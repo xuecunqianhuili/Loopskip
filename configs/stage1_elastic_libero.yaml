@@ -1,0 +1,38 @@
+seed: 42
+output: outputs/libero/elastic_seed42
+model:
+  action_dim: 7
+  proprio_dim: 8
+  horizon: 16
+  hidden_dim: 512
+  heads: 8
+  num_tasks: 20
+  num_views: 2
+  language_dim: 384
+  vision_encoder: resnet18
+  use_xsa: true
+  loop_aware: true
+  lora_rank: 0
+  prelude_layers: 1
+  coda_layers: 1
+data:
+  manifest: configs/libero_tasks.local.yaml
+train:
+  device: cuda
+  mode: elastic
+  gear: 6
+  steps: 30000
+  batch_size: 32
+  workers: 4
+  lr: 0.0001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  bf16: true
+  log_every: 20
+  save_every: 1000
+  val_batches: 20
+  weighting: final_plus_mean
+  skip_weight: 1.0
+  distill_weight: 0.5
+  static_deep_supervision: true
+

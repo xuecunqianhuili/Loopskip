@@ -1,0 +1,14 @@
+backend: robomimic
+split_seed: 42
+val_fraction: 0.1
+proprio_keys: [robot0_eef_pos, robot0_eef_quat, robot0_gripper_qpos, object]
+# 53 is the maximum state dimension of the four official v1.5 PH tasks.
+# For RGB, remove object, set proprio_dim=9 and enable both camera keys.
+image_keys: []
+image_size: 84
+tasks:
+  - {name: lift, path: ../simulator/datasets/robomimic_hdf5/lift/ph/low_dim_v15.hdf5, group: easy}
+  - {name: can, path: ../simulator/datasets/robomimic_hdf5/can/ph/low_dim_v15.hdf5, group: easy}
+  - {name: square, path: ../simulator/datasets/robomimic_hdf5/square/ph/low_dim_v15.hdf5, group: hard}
+  - {name: tool_hang, path: ../simulator/datasets/robomimic_hdf5/tool_hang/ph/low_dim_v15.hdf5, group: hard}
+

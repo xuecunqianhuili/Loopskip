@@ -1,0 +1,12 @@
+name: loopskip
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -e .[test,vision,rollout]
+      - -e ./simulator/robomimic
+      - robosuite==1.5.1
+      - qpsolvers==4.13.0
+      - quadprog==0.1.13
+

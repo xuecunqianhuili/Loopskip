@@ -1,0 +1,19 @@
+seed: 42
+output: outputs/robomimic/router_2d
+data:
+  train: outputs/robomimic/oracle/train
+  val: outputs/robomimic/oracle/val
+epsilon_start: 0.01
+epsilon_end: 0.01
+router:
+  hidden_dim: 512
+  proprio_dim: 53
+  width: 256
+  mode: 2d
+  allowed_gears: [0, 1, 2, 3, 4, 5, 6]
+train:
+  device: cuda
+  batch_size: 512
+  epochs: 20
+  lr: 0.001
+
