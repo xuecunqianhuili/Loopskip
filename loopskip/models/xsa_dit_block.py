@@ -11,14 +11,28 @@ def adapter(width, rank):
     return layers
 
 
+class RMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        normed = x.float() * torch.rsqrt(x.float().pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        return normed.to(x.dtype) * self.weight
+
+
 class DiTBlock(nn.Module):
-    def __init__(self, width, heads, xsa=False, rank=0):
+    def __init__(self, width, heads, xsa=False, rank=0, qk_norm=False):
         super().__init__()
         if width % heads or width // heads < 2:
             raise ValueError("Invalid attention dimensions")
         self.heads = heads
         self.xsa = xsa
+        head_dim = width // heads
         self.qkv = nn.Linear(width, 3 * width)
+        self.q_norm = RMSNorm(head_dim) if qk_norm else None
+        self.k_norm = RMSNorm(head_dim) if qk_norm else None
         self.projection = nn.Linear(width, width)
         self.adapters = nn.ModuleList(adapter(width, rank) for _ in range(3)) if rank else None
         self.norm = nn.LayerNorm(width, elementwise_affine=False, eps=1e-6)
@@ -33,6 +47,9 @@ class DiTBlock(nn.Module):
         inputs = self.norm(tokens) * (1 + scale) + shift
         packed = self.qkv(inputs).unflatten(-1, (3, self.heads, -1)).transpose(1, 3)
         query, key, value = packed.unbind(2)
+        if self.q_norm is not None:
+            query = self.q_norm(query)
+            key = self.k_norm(key)
         output = functional.scaled_dot_product_attention(query, key, value)
         if self.xsa:
             output = exclusive_self_attention(output, value)

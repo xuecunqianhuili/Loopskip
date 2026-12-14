@@ -12,7 +12,8 @@ REGIMES = {"elastic": tuple(range(7)), "static2": (0,), "static12": (3,), "stati
 
 class ElasticDiT(nn.Module):
     def __init__(self, state_dim, action_dim, vocab, words, views, width=512, heads=8, horizon=16,
-                 grid=4, xsa=True, rank=0, regime="elastic", crop=4, pretrained=False, initialize=True):
+                 grid=4, xsa=True, rank=0, regime="elastic", crop=4, pretrained=False, qk_norm=False,
+                 initialize=True):
         super().__init__()
         self.regime = regime
         self.rank = rank
@@ -23,14 +24,14 @@ class ElasticDiT(nn.Module):
         self.action = nn.Linear(action_dim, width)
         self.positions = nn.Parameter(torch.randn(1, horizon, width) * 0.02)
         self.time = TimeEncoder(width)
-        self.prelude = DiTBlock(width, heads)
-        self.coda = DiTBlock(width, heads)
+        self.prelude = DiTBlock(width, heads, qk_norm=qk_norm)
+        self.coda = DiTBlock(width, heads, qk_norm=qk_norm)
         self.gear_embedding = nn.Parameter(torch.randn(7, width) * 0.02)
         self.readout = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, action_dim))
         if regime != "static2":
             loops = 1 if regime == "static12" else 4
             self.loop_embedding = nn.Parameter(torch.randn(loops, width) * 0.02)
-            self.core = nn.ModuleList(DiTBlock(width, heads, xsa, rank if loops > 1 else 0)
+            self.core = nn.ModuleList(DiTBlock(width, heads, xsa, rank if loops > 1 else 0, qk_norm=qk_norm)
                                       for _ in range(10))
 
     def block_flops(self, gear):

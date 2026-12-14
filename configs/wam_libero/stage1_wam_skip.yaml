@@ -1,0 +1,26 @@
+# Stage 1: 7-Gear Skip-and-Loop + Fast/Slow Video Prefill Distillation on Pretrained LoopedWAM (4x A800)
+data: data/prepared/libero
+vae: checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
+teacher: checkpoints/LoopedWAM/libero/LoopedWAM/policy.pt
+output: outputs/wam_libero/stage1_skip7
+
+epochs: 10
+global_batch: 128
+microbatch: 32          # 4x A800 x 32 = 128 global batch
+seed: 42
+end_prefix: 10          # LIBERO: 32 predicted actions, first 10 executed per query
+gripper_loss: true
+enable_fast_video: true # Jointly train Gears 0..3 compatibility with 12-layer Fast Video Prefill
+
+action_lr: 3.0e-5
+cond_lr: 1.0e-3
+warmup_fraction: 0.03
+weight_decay: 0.01
+grad_clip: 1.0
+ema_decay: 0.999
+
+save_epochs: [5, 10]
+checkpoint_every: 1000
+log_every: 50
+checkpoint_blocks: false
+deterministic: false

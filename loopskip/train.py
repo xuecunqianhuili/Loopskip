@@ -128,7 +128,8 @@ def run(config, rank, world, device):
         with autocast(device, config["bf16"]):
             predictions = policy(batch, noisy, time, skip)
             loss, terms = objective(predictions, target, batch["mask"], skip,
-                                    train["weighting"], train["skip_weight"])
+                                    train["weighting"], train["skip_weight"],
+                                    train.get("distill_weight", 0.5))
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), train["clip"], error_if_nonfinite=True)
         optimizer.step()

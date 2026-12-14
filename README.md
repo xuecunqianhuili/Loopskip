@@ -120,3 +120,11 @@ python -m loopskip.eval.gates "$RESULTS/results.csv" "$ELASTIC_ID" --static12 "$
 ```
 
 Gate 1 查浅挡达到静态 12 层简单任务成绩的 95%、深挡比单环困难任务高 5 个百分点。Gate 2 查 Oracle 与 joint 成功率落差不超过 2 个百分点、平均深度分别不超过 12 与 13。Gate 3 分 K 查 joint 对两类受限路由的成功率与实测延迟支配、简单任务 3.5 倍加速、困难任务落差和二阶差分。阈值是实验判断规则，缺失输入显示 incomplete。ManiSkill 仅作为 PDF 的备选仿真器检出。
+
+## 基于预训练 LoopedWAM 底座的双级快慢系统（LIBERO-40 主实验）
+
+除轻量从头训练主干外，`loopskip/wam/` 在冻结/预训练 `LoopedWAM`（~575M 双专家 WAM，`Pre 3 + Core 6×4 + Coda 3 = 30` 虚拟层）之上实现了 **7 挡跳层+循环动作专家（`4/6/9/12/18/24/30` 层）+ `12L/30L` 快慢感知 Prefill 联动 + 免重训误差预测型 2D 路由器（`WAMDepthRouter` & `VideoFastGate`）**，保持 `third_git/LoopedWAM` 上游目录零侵入修改：
+
+- 一键脚本位于 `scripts/wam_libero/01_*.sh` 至 `05_*.sh`，配置位于 `configs/wam_libero/`。
+- LIBERO 遵循官方 `32` 步预测、前 `10` 步执行、四套件 40 任务 × 50 初始状态评测协议。
+- 全部实验日志、逐局深度轨迹、分模块 3090 墙钟延迟及配对显著性结果统一写入版本控制目录 [results/libero/](results/libero/README.md)，跑完后执行 `python -m loopskip.wam.collect_results results/libero` 自动汇总校验。

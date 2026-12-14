@@ -16,7 +16,11 @@ def errors(predictions, mask, gripper_weight=5.0):
     last = mask[:, 0].sum(-1).long() - 1
     gripper = torch.arange(mask.size(-1), device=mask.device) == last[:, None]
     scale = 1 + (gripper_weight ** 0.5 - 1) * gripper
-    return torch.linalg.vector_norm(difference * (mask * scale[:, None])[:, None], dim=(-2, -1))
+    raw = torch.linalg.vector_norm(difference * (mask * scale[:, None])[:, None], dim=(-2, -1))
+    if mask.size(1) > 1:
+        valid_steps = (mask.sum(-1) > 0).float().sum(-1).clamp_min(1.0)
+        raw = raw * (predictions.size(2) / valid_steps).sqrt()[:, None]
+    return raw
 
 
 def choose(deviations, time, contact, gears, epsilon, contact_weight):

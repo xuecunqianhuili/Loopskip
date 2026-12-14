@@ -37,6 +37,8 @@ def measure(args):
             samples, gears = [], []
             per_task = defaultdict(list)
             generator = torch.Generator(device=device).manual_seed(args.seed)
+            if device.type == "cuda":
+                torch.cuda.reset_peak_memory_stats(device)
             for index, (transform, batch) in enumerate(examples):
                 if device.type == "cuda":
                     torch.cuda.synchronize(device)
@@ -61,6 +63,7 @@ def measure(args):
                 hz=1000 / mean, depth=float(np.mean([DEPTHS[gear] for gear in gears])),
                 selected_block_gflops=sum(policy.model.block_flops(gear) for gear in gears) / args.runs / 1e9,
                 histogram=np.bincount(gears, minlength=7).tolist(),
+                peak_vram_mb=round(torch.cuda.max_memory_allocated(device) / (1024 ** 2), 2) if device.type == "cuda" else None,
                 task_ms={task: float(np.mean(values)) for task, values in per_task.items()})
 
 
