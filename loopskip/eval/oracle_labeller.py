@@ -1,124 +1,71 @@
-"""Teacher-agreement oracle; this is not a success-rate oracle."""
-import argparse
-import hashlib
-import json
 from pathlib import Path
+
 import torch
-from torch.utils.data import DataLoader, Subset
-from loopskip.data import TrajectoryDataset
-from loopskip.flow.rectified_flow import flow_pair
-from loopskip.models.depth_router import router_features
-from loopskip.utils.runtime import load_model, to_device, seed_all, atomic_save
+from torch.utils.data import DataLoader
+
+from loopskip.data.chunks import Chunks
+from loopskip.flow.rectified_flow import euler, start_flow
+from loopskip.models.depth_router import joint_features, state_features
+from loopskip.runtime import autocast, move, save
 
 
-def checkpoint_digest(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def errors(predictions, mask, gripper_weight=5.0):
+    if gripper_weight < 0:
+        raise ValueError("Negative gripper weight")
+    difference = predictions.float() - predictions[:, 6:7].float()
+    last = mask[:, 0].sum(-1).long() - 1
+    gripper = torch.arange(mask.size(-1), device=mask.device) == last[:, None]
+    scale = 1 + (gripper_weight ** 0.5 - 1) * gripper
+    return torch.linalg.vector_norm(difference * (mask * scale[:, None])[:, None], dim=(-2, -1))
 
 
-def gear_errors(predictions, mask=None, gripper_weight=1.):
-    teacher = predictions[6].float()
-    weights = torch.ones_like(teacher) if mask is None else mask.expand_as(teacher).clone()
-    last_dimension = (weights.sum(1) > 0).long().sum(-1).sub(1).clamp_min(0)
-    dimension_weights = torch.ones(teacher.shape[0], teacher.shape[-1], device=teacher.device)
-    dimension_weights.scatter_(1, last_dimension[:, None], gripper_weight)
-    weights *= dimension_weights[:, None]
-    return torch.stack([((predictions[g].float() - teacher).square() * weights).sum((1, 2)) / weights.sum((1, 2)).clamp_min(1)
-                        for g in range(7)], -1)
-
-
-def choose_gears(errors, t, epsilon_start=.01, epsilon_end=.01, allowed=tuple(range(7))):
-    if epsilon_start < 0 or epsilon_end < 0:
-        raise ValueError("Oracle squared-error tolerances must be nonnegative")
-    if not torch.isfinite(errors).all():
-        raise FloatingPointError("Non-finite oracle errors")
-    if not allowed or tuple(sorted(set(allowed))) != tuple(allowed):
-        raise ValueError("allowed must be a sorted nonempty set of gear IDs")
-    threshold = epsilon_start * (1 - t) + epsilon_end * t
-    ids = torch.tensor(allowed, device=errors.device)
-    valid = errors[:, ids] <= threshold[:, None]
-    index = valid.long().argmax(-1)
-    # Pure-skip may have no gear matching the deepest teacher; retain this flag.
-    matched = valid.any(-1)
-    index = torch.where(matched, index, torch.full_like(index, len(allowed) - 1))
-    return ids[index], matched
-
-
-class OraclePolicy:
-    def __init__(self, epsilon_start=.01, epsilon_end=.01, allowed=tuple(range(7)), gripper_weight=1.):
-        self.epsilon_start, self.epsilon_end = epsilon_start, epsilon_end
-        self.allowed, self.gripper_weight = tuple(allowed), gripper_weight
-
-    def __call__(self, model, h, c, t):
-        predictions = model.loop_exits(h, c)
-        predictions.update({g: model.forward_core_and_coda(h, c, g) for g in range(3)})
-        errors = gear_errors(predictions, gripper_weight=self.gripper_weight)
-        labels, _ = choose_gears(errors, t, self.epsilon_start, self.epsilon_end, self.allowed)
-        g = int(labels.item())
-        return predictions[g], g
+def choose(deviations, time, contact, gears, epsilon, contact_weight):
+    if min(epsilon) < 0 or contact_weight < 0:
+        raise ValueError("Negative Oracle threshold or contact weight")
+    threshold = epsilon[0] + time * (epsilon[1] - epsilon[0])
+    penalty = 1 + contact_weight * contact
+    matches = deviations.index_select(1, gears) * penalty[:, None] <= threshold[:, None]
+    matches[:, -1] = True
+    return matches.long().argmax(dim=1)
 
 
 @torch.inference_mode()
-def extract(args):
-    torch.set_num_threads(2)
-    seed_all(args.seed)
-    model, ckpt = load_model(args.checkpoint, args.device)
-    dataset = TrajectoryDataset(ckpt["data_spec"], model.cfg, args.split, ckpt["stats"])
-    if args.max_batches:
-        indices = torch.linspace(0, len(dataset) - 1, min(len(dataset), args.max_batches * args.batch_size)).long().tolist()
-        dataset = Subset(dataset, indices)
-    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False)
-    out = Path(args.output)
-    out.mkdir(parents=True, exist_ok=True)
-    if (out / "manifest.json").exists():
-        raise FileExistsError("Oracle output exists; choose a fresh output directory")
-    shards, total = [], 0
-    for i, batch in enumerate(loader):
-        if args.max_batches and i >= args.max_batches:
+def extract(model, payload, cfg, device, split, directory):
+    root = cfg["root"] or payload["config"]["data"]["root"]
+    data = Chunks(payload["metadata"], root, model.horizon, split)
+    generator = torch.Generator().manual_seed(cfg["seed"])
+    loader = DataLoader(data, batch_size=cfg["batch_size"], num_workers=cfg["workers"], shuffle=True,
+                        generator=generator, pin_memory=device.type == "cuda")
+    files, buffer = [], []
+
+    def flush():
+        name = f"{split}_{len(files):05d}.pt"
+        save({key: torch.cat([row[key] for row in buffer]).cpu() for key in buffer[0]}, Path(directory) / name)
+        files.append(name)
+        buffer.clear()
+
+    for index, cpu in enumerate(loader):
+        if cfg["max_batches"] and index >= cfg["max_batches"]:
             break
-        batch = to_device(batch, args.device)
-        # Same noisy action and timestep for every gear and router variant.
-        x, _, t = flow_pair(batch["actions"])
-        h, c = model.prepare(x, t, batch["obs"])
-        predictions = model.loop_exits(h, c)
-        predictions.update({g: model.forward_core_and_coda(h, c, g) for g in range(3)})
-        errors = gear_errors(predictions, batch["mask"], args.gripper_weight)
-        labels, matched = choose_gears(errors, t, args.epsilon_start, args.epsilon_end)
-        payload = {"features_2d": h.mean(1).cpu(),
-                   "features_1d": router_features(model, batch["obs"], x, t, "1d").cpu(),
-                   "proprio": batch["obs"]["proprio"].cpu(), "t": t.cpu(), "errors": errors.cpu(),
-                   "labels": labels.cpu(), "matched": matched.cpu(), "trajectory": batch["trajectory"], "frame": batch["frame"].cpu()}
-        name = f"shard_{i:06d}.pt"
-        atomic_save(payload, out / name)
-        shards.append({"path": name, "count": len(t)})
-        total += len(t)
-    metadata = {"checkpoint": str(Path(args.checkpoint).resolve()), "checkpoint_sha256": checkpoint_digest(args.checkpoint),
-                "split": args.split, "seed": args.seed, "epsilon_start": args.epsilon_start, "epsilon_end": args.epsilon_end,
-                "error_metric": "masked_mean_squared_velocity_error", "gripper_weight": args.gripper_weight,
-                "model_config": ckpt["config"]["model"], "selection": "evenly_spaced" if args.max_batches else "all",
-                "samples": total, "shards": shards}
-    (out / "manifest.json").write_text(json.dumps(metadata, indent=2))
-    print(json.dumps({"output": str(out), "samples": total, "split": args.split}))
-
-
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--checkpoint", required=True)
-    p.add_argument("--output", required=True)
-    p.add_argument("--split", choices=["train", "val"], default="train")
-    p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
-    p.add_argument("--batch-size", type=int, default=64)
-    p.add_argument("--epsilon-start", type=float, default=.01)
-    p.add_argument("--epsilon-end", type=float, default=.01)
-    p.add_argument("--gripper-weight", type=float, default=1.)
-    p.add_argument("--max-batches", type=int, default=0)
-    p.add_argument("--seed", type=int, default=123)
-    extract(p.parse_args())
-
-
-if __name__ == "__main__":
-    main()
-
+        batch = move(cpu, device)
+        with autocast(device, cfg["bf16"]):
+            observation = model.encoder(batch)
+            noisy, times = start_flow(batch, model.horizon, cfg["steps"])
+            for time in times:
+                hidden, condition = model.begin(observation, noisy, time)
+                predictions = model.all_gears(hidden, condition)
+                deviations = errors(predictions, batch["mask"], cfg["gripper_weight"])
+                labels = choose(deviations, time, batch["contact"], torch.arange(7, device=device),
+                                cfg["epsilon"], cfg["contact_weight"])
+                row = {key: batch[key] for key in ("task", "episode", "offset", "contact")}
+                row["state"] = state_features(observation, batch["state"])
+                row["joint"] = joint_features(observation, hidden, batch["state"], time)
+                buffer.append(dict(**row, time=time, errors=deviations, label=labels))
+                noisy = euler(noisy, predictions[:, 6], len(times), batch["dims"])
+        if (index + 1) % cfg["shard_batches"] == 0:
+            flush()
+    if buffer:
+        flush()
+    if not files:
+        raise ValueError("Empty label set")
+    return files

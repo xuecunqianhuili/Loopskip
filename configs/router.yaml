@@ -1,0 +1,27 @@
+seed: 42
+device: cuda
+bf16: true
+checkpoint: outputs/${benchmark}/elastic/latest.pt
+output: outputs/${benchmark}/router
+root: null
+operation: both
+steps: 4
+batch_size: 128
+workers: 4
+max_batches: 0
+shard_batches: 16
+epsilon: [0.15, 0.30]
+contact_weight: 50.0
+mode: joint
+width: 160
+target_depth: null
+tag: ""
+gripper_weight: 5.0
+epochs: 10
+router_batch: 1024
+lr: 0.001
+hydra:
+  run:
+    dir: ${output}/hydra
+  job:
+    chdir: false

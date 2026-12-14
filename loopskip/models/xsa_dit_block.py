@@ -1,47 +1,44 @@
-"""AdaLN-Zero block. XSA formulation follows Looped-DiT (see THIRD_PARTY.md)."""
 import torch
+import torch.nn.functional as functional
 from torch import nn
-from torch.nn import functional as F
+
+from loopskip.upstream import exclusive_self_attention
 
 
-def exclusive_self_attention(out, value):
-    direction = F.normalize(value.float(), dim=-1)
-    projected = (out.float() * direction).sum(-1, keepdim=True) * direction
-    return (out.float() - projected).to(out.dtype)
+def adapter(width, rank):
+    layers = nn.Sequential(nn.Linear(width, rank, bias=False), nn.Linear(rank, width, bias=False))
+    nn.init.zeros_(layers[-1].weight)
+    return layers
 
 
 class DiTBlock(nn.Module):
-    def __init__(self, dim, heads, mlp_ratio=4, use_xsa=False, lora_rank=0):
+    def __init__(self, width, heads, xsa=False, rank=0):
         super().__init__()
+        if width % heads or width // heads < 2:
+            raise ValueError("Invalid attention dimensions")
         self.heads = heads
-        self.use_xsa = use_xsa
-        self.norm1 = nn.LayerNorm(dim, elementwise_affine=False)
-        self.norm2 = nn.LayerNorm(dim, elementwise_affine=False)
-        self.qkv = nn.Linear(dim, dim * 3)
-        self.proj = nn.Linear(dim, dim)
-        self.mlp = nn.Sequential(nn.Linear(dim, dim * mlp_ratio), nn.GELU(approximate="tanh"), nn.Linear(dim * mlp_ratio, dim))
-        self.ada = nn.Sequential(nn.SiLU(), nn.Linear(dim, dim * 6))
-        nn.init.zeros_(self.ada[-1].weight)
-        nn.init.zeros_(self.ada[-1].bias)
-        self.lora_rank = lora_rank
-        if lora_rank:
-            self.lora_down = nn.ModuleList([nn.Linear(dim, lora_rank, bias=False) for _ in range(3)])
-            self.lora_up = nn.ModuleList([nn.Linear(lora_rank, dim, bias=False) for _ in range(3)])
-            for up in self.lora_up:
-                nn.init.zeros_(up.weight)
+        self.xsa = xsa
+        self.qkv = nn.Linear(width, 3 * width)
+        self.projection = nn.Linear(width, width)
+        self.adapters = nn.ModuleList(adapter(width, rank) for _ in range(3)) if rank else None
+        self.norm = nn.LayerNorm(width, elementwise_affine=False, eps=1e-6)
+        self.mlp = nn.Sequential(nn.Linear(width, width * 4), nn.GELU(approximate="tanh"),
+                                 nn.Linear(width * 4, width))
+        self.condition = nn.Sequential(nn.SiLU(), nn.Linear(width, 6 * width))
+        nn.init.zeros_(self.condition[-1].weight)
+        nn.init.zeros_(self.condition[-1].bias)
 
-    def forward(self, x, condition, loop=0):
-        s1, c1, g1, s2, c2, g2 = self.ada(condition).unsqueeze(1).chunk(6, -1)
-        u = self.norm1(x) * (1 + c1) + s1
-        b, n, d = u.shape
-        q, k, v = self.qkv(u).reshape(b, n, 3, self.heads, d // self.heads).permute(2, 0, 3, 1, 4).unbind(0)
-        y = F.scaled_dot_product_attention(q, k, v)
-        if self.use_xsa:
-            y = exclusive_self_attention(y, v)
-        y = y.transpose(1, 2).reshape(b, n, d)
-        x = x + g1 * self.proj(y)
-        x = x + g2 * self.mlp(self.norm2(x) * (1 + c2) + s2)
-        if self.lora_rank and loop > 0:
-            x = x + self.lora_up[loop - 1](self.lora_down[loop - 1](u)) / self.lora_rank
-        return x
-
+    def forward(self, tokens, condition, iteration=0):
+        shift, scale, gate, shift_ff, scale_ff, gate_ff = self.condition(condition).unsqueeze(1).chunk(6, -1)
+        inputs = self.norm(tokens) * (1 + scale) + shift
+        packed = self.qkv(inputs).unflatten(-1, (3, self.heads, -1)).transpose(1, 3)
+        query, key, value = packed.unbind(2)
+        output = functional.scaled_dot_product_attention(query, key, value)
+        if self.xsa:
+            output = exclusive_self_attention(output, value)
+        output = output.transpose(1, 2).reshape_as(tokens)
+        update = self.projection(output)
+        if iteration and self.adapters is not None:
+            update = update + self.adapters[iteration - 1](output)
+        tokens = tokens + gate * update
+        return tokens + gate_ff * self.mlp(self.norm(tokens) * (1 + scale_ff) + shift_ff)

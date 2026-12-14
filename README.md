@@ -1,187 +1,122 @@
-# LoopSkip
+# LooSkip
 
-依据 `/home/jmguo/code/search/LoopSkip.md` 后半部分的 **7 挡位方案**实现的机器人动作流匹配实验框架。
+一套共享 12 个物理 DiT 块的动作策略实验框架。先训练七挡主干，冻结 EMA 权重，再由离线 Oracle 监督三层 MLP。完整依据、上游源码路径、PDF 逐页对照与旧版审计复查见 [RESEARCH.md](RESEARCH.md)。
 
-已实现模型、两阶段训练、静态基线、Oracle、路由消融、HDF5 数据、Robomimic/LIBERO rollout 接口、编译挡位、计时与结果图表。真实 Robomimic 四任务的短训练和短闭环已验证；完整成功率实验尚未完成。当前验证记录见 [docs/VALIDATION.md](docs/VALIDATION.md)，实验口径见 [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)。
+## 快速运行
 
-## 目录
+本机已跑通的任务、输出样例、检查结果及限制见 [VALIDATION.md](VALIDATION.md)。
 
-```text
-third_git/                    六个参考仓库，运行时不依赖它们的训练环境
-simulator/                    robomimic、robosuite、LIBERO、ManiSkill 源码及 datasets/
-loopskip/models/              多模态编码、AdaLN/XSA、共享循环主干、DepthRouter
-loopskip/flow/                Rectified Flow、深度监督、stop-gradient 蒸馏
-loopskip/data/                HDF5 轨迹切分、padding/mask、训练集归一化
-loopskip/train.py             Stage 1；CPU/CUDA、BF16、DDP、断点续训
-loopskip/train_router.py      Stage 2；1D/2D、纯跳层/纯循环、阈值扫描
-loopskip/eval/                Oracle、并行仿真、延迟、CSV/图表、数值 gates
-configs/                     训练配置；支持 Hydra/OmegaConf 点号覆盖
-scripts/a800_train/           四卡 Stage 1 与独立静态基线
-scripts/rtx3090_eval/          checkpoint 评测、Oracle/Router、编译计时
-outputs/                     本地运行产物，不纳入版本控制
-sources.lock.json             已拉取第三方源码的 URL 与 commit
-```
-
-## 当前机器直接使用
+以下命令从 `LooSkip` 根目录执行。本机已有 `loopskip` 环境可跑训练、Robomimic 和计时，`easywam` 环境可跑 LIBERO 闭环。请使用 `python -m loopskip.…` 或本项目脚本，避免调用环境中其他项目注册的同名入口。
 
 ```bash
-cd /home/jmguo/code/LoopSkip
-source /home/jmguo/miniconda3/etc/profile.d/conda.sh
-conda activate /home/jmguo/miniconda3/envs/loopskip
-python -m pytest -q
-# 新输出目录，避免覆盖已有实验
-PYTHON=python bash scripts/smoke.sh outputs/smoke_new
-```
-
-当前使用独立 Conda 环境 `/home/jmguo/miniconda3/envs/loopskip`，Python 3.10.22 / PyTorch 2.11.0+cu128。迁移时克隆 easywam 的基础依赖，再安装 LoopSkip、robomimic 0.5.0、robosuite 1.5.1、qpsolvers、quadprog 和 egl_probe；运行不依赖原 easywam 环境。也可以用 `conda activate loopskip` 激活。无需激活时，直接使用 `/home/jmguo/miniconda3/envs/loopskip/bin/python`。
-
-换机器时先拉取源码，再创建环境（`environment.yml` 中的 editable 安装需要 robomimic 源码存在）：
-
-```bash
+git clone https://github.com/xuecunqianhuili/Loopskip.git LooSkip
+cd LooSkip
+conda activate loopskip
 bash init_workspace.sh
-conda env create --prefix /home/jmguo/miniconda3/envs/loopskip -f environment.yml
-conda activate /home/jmguo/miniconda3/envs/loopskip
-# 如果 PyTorch 安装没有匹配驱动，安装对应 CUDA wheel。
+bash scripts/smoke.sh outputs/quick
 ```
 
-LIBERO 源码要求 robosuite 1.4.0，与 Robomimic v1.5 数据环境分开安装。LIBERO 环境也需要安装 `loopskip`、PyTorch 和数据/绘图依赖；不要混装第三方参考仓库的全部依赖。
+冒烟脚本默认用 CPU 和真实低维 HDF5，训练 4 步、提取小批标签、训练 Router、在 Lift 和 Square 做短闭环，生成 `outputs/quick/roll/results.csv`、`pareto.png` 和每个任务的 `episode_000.png`。可加 `DEVICE=cuda`。这些结果只用于检查链路。
+
+新机器可用以下步骤建立独立环境。初次初始化会检出 9 个参考仓库与 4 个仿真相关仓库，版本锁在 `references.lock`。`bash init_workspace.sh core` 仅准备低维训练运行时使用的两个参考仓库。已有非空目录不会被重置，版本冲突时会报错。
 
 ```bash
-# 在单独的 LIBERO 环境中执行
-pip install -e . -e simulator/LIBERO 'robosuite==1.4.0'
-python scripts/setup_libero_paths.py
-export LIBERO_CONFIG_PATH="$PWD/simulator/libero_config"
-export MUJOCO_GL=egl
+conda env create -f environment.yml
+conda create -n looskip-libero --clone looskip
+conda run -n looskip-libero python -m pip install --no-deps robosuite==1.4.0
+conda activate looskip
+bash init_workspace.sh
 ```
 
-## 模型约定
+Robomimic v1.5 数据闭环使用 robosuite 1.5.1。LIBERO 环境只需用于该套件的仿真，训练和标注可在主环境运行。无头渲染用 EGL。切换环境后仍从本目录启动。
 
-物理层：Prelude × 1 + Core × 10 + Coda × 1。Core 在各环共享同一组参数；Prelude/Coda 每个流步只需执行一次，深度监督时会多次执行 Coda。
+## 数据
 
-| Gear | 核心物理层 | 环数 | 有效层数 |
-|---|---|---:|---:|
-| 0 | 无 | 0 | 2 |
-| 1 | L5、L9 | 1 | 4 |
-| 2 | L3、L5、L7、L9、L11 | 1 | 7 |
-| 3 | L2–L11 | 1 | 12 |
-| 4 | L2–L11 | 2 | 22 |
-| 5 | L2–L11 | 3 | 32 |
-| 6 | L2–L11 | 4 | 42 |
-
-默认 d=512 的低维模型实际 **57,289,223 参数**，Router **212,743 参数**；参数量由实现测得，不沿用方案中约 65M 的估算。RGB ResNet18 会增加参数。
-
-- 流方向：`x_t = (1-t) noise + t action`，预测 `action-noise`，从 t=0 到 1 做 K 次 Euler 更新。
-- 深度监督：共享四环状态，每环单独通过 Coda；默认权重 `[1/3,1/3,1/3,1]`。随机一个浅挡位使用 `0.5 FM + 0.5 stop-gradient teacher MSE`。
-- XSA 是对自身 value 方向的正交投影消除，见 [第三方说明](THIRD_PARTY.md)。不是任意 sigmoid 门控。
-- 2D Router 输入当前 Prelude 池化、本体状态、t。1D Router 以**零动作、零 t 的固定 Prelude**取观测特征，避免从隐藏状态泄漏流时间；额外 Prelude 的计算计入实际延迟。
-- 只在 Batch=1 做动态整序列路由。Python 读取预测挡位包含 GPU→CPU 同步，实测时保留这个成本。
-- `compile_gears` 编译固定 Core+Coda 图，共享权重。`reduce-overhead` 请求 CUDA Graph 优化，但不保证所有硬件/版本必然捕获；编译验证和实际计时需分别检查。
-
-## 数据准备
-
-当前已下载四任务 PH 低维数据（约 304 MiB，800 条演示）。生成的 `configs/robomimic_state.local.yaml` 使用物体状态，自动推断最大输入维度为 **53**。固定配置也已对应此维度。
+初次初始化可设置 `ROBOMIMIC_ROOT`、`LIBERO_ROOT` 软链已有数据。也可用 Hydra 的 `data.root=...` 和第二阶段 `root=...` 覆盖目录。转换和下载脚本会向目标目录写数据，外部软链目录只读时请另选可写目录。
 
 ```bash
-python scripts/prepare_robomimic.py --download
-# 有本地数据时指定 root，不加 --download
-python scripts/prepare_robomimic.py --root /path/to/robomimic_hdf5
+python scripts/prepare_robomimic.py
+python scripts/fetch_libero.py
 ```
 
-RGB 需要先用 robomimic 的 `dataset_states_to_obs.py` 从 raw 数据渲染 `image_v15.hdf5`，相机为 `agentview` 与 `robot0_eye_in_hand`。随后：
+- Robomimic 的默认相对路径为 `simulator/datasets/robomimic_hdf5/{lift,can,square,tool_hang}/ph/low_dim_v15.hdf5`。本机四份数据通过单文件软链复用。任务以可学习词向量区分。低维输入含末端、夹爪及物体特权状态，不能用作真实视觉性能。
+- RGB 使用同目录的 `image_v15.hdf5`。可运行 `python scripts/prepare_robomimic.py --rgb` 用官方 robomimic 转换器从存有模拟器状态与 XML 的低维文件重放。完整转换开销较大。小样本命令为 `python scripts/prepare_robomimic.py --rgb --sample --rgb-root outputs/rgb_sample`，训练加 `data.rgb=true data.root=outputs/rgb_sample output=outputs/rgb_sample_model`。ToolHang 用 sideview，其他任务用 agentview，均有腕部相机。
+- LIBERO 取原始 `libero_spatial` 与 `libero_10`，共 20 个任务，约 20 GB。下载支持断点续传和 SHA-256 校验。训练使用双视角、八维本体和官方英语指令，按词切分后联合学习，不要求预先下载文本模型。单任务可传 `'data.tasks=[任务文件名去掉_demo.hdf5]'`。
+- 数据按整条演示切分，优先采用 HDF5 的 train/valid mask，缺失时按 demo 编号保留末尾 10%。统计量仅使用训练轨迹。每个任务逐维 min/max 归一化，先处理再补齐动作维数，损失与离线标注屏蔽轨迹末尾填充。训练默认按任务等概率抽样。
+
+## 第一步 · 静态对照与弹性训练
 
 ```bash
-python scripts/prepare_robomimic.py --root /path/to/data --image \
-  --output configs/robomimic_rgb.local.yaml
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+GPUS=4 bash scripts/a800_train/run_baselines.sh
+GPUS=4 bash scripts/a800_train/run_stage1_elastic.sh
+BENCHMARK=libero GPUS=4 bash scripts/a800_train/run_stage1_elastic.sh train.batch_size=32
 ```
 
-数据读取约定：`data/demo_N/actions [T,A]`，`data/demo_N/obs/<key>`；图像支持 uint8 HWC/CHW。任务间不同状态/动作维度补零，loss 排除补齐维度与轨迹末端不足的动作。训练/验证按整条 demo 分离；统计只使用训练轨迹。官方演示的低维 `object` 只用于状态实验，RGB 实验移除该键。
+四个独立训练目录默认为 `outputs/<benchmark>/{static2,static12,static42,elastic}`。重跑不同种子或输入时使用独立输出路径，例如 `'output=outputs/rgb_seed43/${model.regime}' seed=43 data.rgb=true`。单卡直接执行 `python -m loopskip.train`，CPU 加 `device=cpu`。恢复时保留原配置，追加 `resume=outputs/robomimic/elastic/latest.pt`。训练过程写入 `train.jsonl`，可用 `train.tensorboard=true` 开启事件日志。每个检查点含配置、词表、数据切分、归一化、原始参数、EMA 和优化器。保存完成后原子更新 `latest.pt`。
 
-LIBERO 合并 Spatial 和 Long（代码名 `libero_10`），先取得官方 HDF5 与冻结语言向量 NPZ（`task.name → 向量`，默认 384 维）：
+| Gear | L1 与 L12 之间实际执行的层 | 总深度 |
+|---|---|---|
+| 0 | 空 | 2 |
+| 1 | L5、L9 | 4 |
+| 2 | L3、L5、L7、L9、L11 | 7 |
+| 3–6 | L2 到 L11 共享参数，重复 1–4 轮 | 12、22、32、42 |
+
+流时间从噪声 1 积分到干净动作 0，预测噪声减干净动作。四个深挡共用一次展开，每个出口单独通过共享 Coda，额外均匀抽一个浅挡。默认 `train.weighting=final_plus_mean`、`train.skip_weight=0.5`。可设 `model.rank=8` 给第 2–4 环的注意力输出添加独立低秩增量，或 `model.xsa=false` 关闭 XSA。默认使用 PyTorch SDPA，实际内核由设备、张量形状及精度决定。默认宽度 512 的低维主干约 57.1M，视觉版额外包含 ResNet18。参数量以训练首行记录为准。
+
+## 第二步 · 提取和复用标签
 
 ```bash
-python scripts/prepare_libero.py --root /path/to/libero/datasets \
-  --embeddings /path/to/task_language_embeddings.npz
+export BASE=outputs/robomimic
+export CKPT=$BASE/elastic/step_0030000.pt
+ROUTER_GPU=6 bash scripts/rtx3090_eval/extract_oracle_and_train_router.sh checkpoint="$CKPT"
+CUDA_VISIBLE_DEVICES=6 python -m loopskip.stage2 operation=fit mode=joint target_depth=12 tag=_d12
 ```
 
-可以用自己已有的文本编码器生成向量。这里不把任务 one-hot 冒充语言编码；缺语言输入会报错。未提供自动下载大型文本权重的隐式流程。
+将 `CKPT` 指向实际保存的版本。跨机器需要复制该文件和对应数据，保持相同目录或覆盖数据根路径。默认每次标注沿全深教师的 K=4 欧拉轨迹，在同一噪声、观测和流时间点比较七个速度场。写入 `$BASE/router/labels.pt` 及其指向的分片。后续 `operation=fit` 仅读取当前标签缓存，按训练缓存二分标定或重设阈值，无需重新执行主干。Router 与主干按 checkpoint 身份绑定，错配直接报错。
 
-## Stage 1 与静态对照
+- `joint` 逐流步看 Prelude 的观测池化、动作池化、本体和 t。`state` 只用观测和本体，整块选一次。`skip` 限于 0–3，`loop` 限于 3–6。受限路由独立生成标签和训练，若没有合格挡位则回退到允许的最深挡。
+- `epsilon=[0.15,0.30]` 依次对应 t=0、1，中间线性插值。速度差使用加权 L2，夹爪平方误差权重 `gripper_weight=5`，再乘 `1 + contact_weight × 相邻夹爪观测变化量`。要用纯 L2，设 `gripper_weight=1 contact_weight=0`。更改夹爪维权重需重新提取。
+- 脚本前加 `EPSILONS="0.1 0.3 1.0"` 可一次提取、四类策略分别扫描，产物如 `joint_eps0.3.pt`。`target_depth` 是训练集 Oracle 目标，真实 Router 深度须单独测。不同 K 的标签缓存请指定不同 `output`。LIBERO 使用 `BENCHMARK=libero` 或 `--config-name stage2_router_libero`。
+
+## 闭环、计时和统计
 
 ```bash
-# 在已分配的 GPU 上运行。不要直接占用当前已有任务的设备。
-CUDA_VISIBLE_DEVICES=0,1,2,3 NPROC_PER_NODE=4 \
-  bash scripts/a800_train/run_baselines.sh configs/robomimic_state.local.yaml
-CUDA_VISIBLE_DEVICES=0,1,2,3 NPROC_PER_NODE=4 \
-  bash scripts/a800_train/run_stage1_elastic.sh configs/robomimic_state.local.yaml
-
-# 单进程 / 配置覆盖示例
-python -m loopskip.train --config configs/stage1_elastic_libero.yaml \
-  train.batch_size=32 output=outputs/libero/elastic_seed42
-
-# 续训保留模型、优化器、每个 rank 的 RNG、epoch 与 batch offset
-python -m loopskip.train --config configs/robomimic_state.local.yaml \
-  --resume outputs/robomimic/elastic_seed42/latest.pt
+export RESULTS=outputs/rollouts
+SOURCE_DIR=$BASE/elastic RESULT_DIR=$RESULTS EVAL_GPUS=0,1,2,3,4,5 ONCE=1 \
+  bash scripts/rtx3090_eval/watch_and_eval_gears.sh --episodes 50
+for steps in 1 2 4; do
+  CUDA_VISIBLE_DEVICES=0,1,2,3,4,5 torchrun --standalone --nproc_per_node=6 \
+    -m loopskip.eval.parallel_rollout --checkpoint "$CKPT" --steps "$steps" \
+    --modes 0 1 2 3 4 5 6 oracle --output "$RESULTS" --episodes 50
+  for family in joint state skip loop; do
+    CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 \
+      -m loopskip.eval.parallel_rollout --checkpoint "$CKPT" --router "$BASE/router/$family.pt" \
+      --modes router --steps "$steps" --episodes 50 --videos 1 --output "$RESULTS"
+  done
+done
 ```
 
-默认全局 batch=4×64；实际显存/吞吐测量后再增大。三个静态基线独立初始化、独立训练，固定 Gear 0/3/6。Static-42 默认含四环深度监督。静态模型保留统一的类和 checkpoint 格式，未激活核心参数仍会占存储；不要把总分配参数量等同于活跃参数量。
-
-## Stage 2、消融与 Oracle
+上面的监控与指定检查点评测可独立运行。监控默认持续轮询，`ONCE=1` 扫描现有文件一轮。静态基线用对应 checkpoint，省略 `--modes` 即只跑受训路径。每个任务默认执行前 8 个动作再观测。可追加 `--backend graph` 预编译闭环、`--smooth` 对非夹爪维做 Savitzky–Golay 平滑、`--oracle-family skip` 或 `--epsilon 0.15 0.30 --gripper-weight 5 --contact-weight 50`。不同种子、平滑、Oracle 阈值请指定不同的 `--output`。每个 episode 记录成功、初态哈希、动作、逐流步挡位及时间。视频与热图按执行帧索引对齐。
 
 ```bash
-# 建议传入不可变的 step_*.pt，方便绑定 backbone SHA256。
-CUDA_VISIBLE_DEVICES=6 OUTPUT_ROOT=outputs/robomimic/oracle \
-  bash scripts/rtx3090_eval/extract_oracle_and_train_router.sh \
-  outputs/robomimic/elastic_seed42/step_0030000.pt
+PROFILE_GPU=7 bash scripts/rtx3090_eval/benchmark_real_latency.sh \
+  --checkpoint "$CKPT" --router "$BASE/router/joint.pt" --output outputs/ms.jsonl
+for family in state skip loop; do
+  PROFILE_GPU=7 bash scripts/rtx3090_eval/benchmark_real_latency.sh \
+    --checkpoint "$CKPT" --router "$BASE/router/$family.pt" --modes router --output outputs/ms.jsonl
+done
+python -m loopskip.utils.report "$RESULTS" --latency outputs/ms.jsonl
+python -m loopskip.utils.vis_depth_trace "$RESULTS"
 ```
 
-脚本提取训练/验证两份 Oracle 缓存，扫描 1D/2D 和三个 ε，另训纯跳层 `{0,1,2,3}`、纯循环 `{3,4,5,6}` 路由器。缓存保存每个挡位的误差，可重设 ε 后重训路由器，无需重复跑主干。**现有分类路由器不会因修改 ε 自动形成新的预算策略**；ε 控制离线标签，阈值扫描需要重新训练 Router。
+`ms.jsonl` 使用真实验证观测轮流采样任务，Batch=1，编译与预热不计时。测量从已预处理 CPU 输入到 CPU 动作块，含传输、编码、采样、路由同步和反归一化。Hz 为每秒动作块数，不含传感器、仿真和控制器。闭环 `rollout_ms` 另含观测整理。理论 GFLOPs 只计算选中 DiT 路径线性层及注意力矩阵乘，乘加按两次操作计。Oracle 实际执行所有候选，所选深度只表示潜在成本。报告排除 Oracle 的速度 Pareto 比较。正式计时请在同一型号独占 GPU 上运行，单独保存不同后端和精度的日志。
 
-Oracle 使用 masked mean squared velocity error，阈值线性插值 `ε(t)=(1-t)ε_start+tε_end`。误差不假设随深度单调，选择所有可用挡位中最浅的合格者。纯跳层若全部超阈值，回退最高可用挡位并记录 `matched=false`。Oracle 在仿真中实际执行全部挡位，**其 selected depth 不是实际推理成本**，不能用 Oracle 耗时宣称部署加速。
+配对检验与 Gates 使用 `$RESULTS` 下的检查点身份目录名，记为 `ELASTIC_ID` 和 `STATIC12_ID`。两组需用相同种子、任务和初态。主表使用各任务成功率的宏平均。二阶差分均方按原 PDF 称 Jerk，额外保存三阶差分均方。
 
 ```bash
-python scripts/experiment_matrix.py
-# 输出 JSON 包含三个 seed 的静态/弹性/消融命令，以及 Router ε 扫描。
-# 消融：no-XSA、no-loop-embedding、no-distill、no-deep-supervision、LoRA rank8、2+2 固定首尾。
+python -m loopskip.eval.paired_compare "$RESULTS/$ELASTIC_ID/k4/joint" "$RESULTS/$ELASTIC_ID/k4/6"
+python -m loopskip.eval.gates "$RESULTS/results.csv" "$ELASTIC_ID" --static12 "$STATIC12_ID"
 ```
 
-## 闭环、轨迹、计时
-
-```bash
-export MUJOCO_GL=egl
-python -m loopskip.eval.parallel_rollout \
-  --checkpoint outputs/robomimic/elastic_seed42/step_0030000.pt \
-  --output outputs/robomimic/static_rollouts \
-  --devices cuda:0 cuda:1 cuda:2 cuda:3 cuda:4 cuda:5 --episodes 50
-
-# 换成 --policies oracle；或加载训练好的 router
-python -m loopskip.eval.parallel_rollout \
-  --checkpoint /path/to/step_0030000.pt --router /path/to/router/best.pt \
-  --policies router --steps 4 --action-steps 8 --episodes 50 --max-steps 700 \
-  --devices cuda:0 --output outputs/router_rollouts --video
-
-python -m loopskip.eval.report outputs/router_rollouts --output outputs/router_report
-python -m loopskip.eval.paired_compare --left outputs/router_rollouts --left-policy router \
-  --right outputs/robomimic/static_rollouts --right-policy gear6 --output outputs/paired.json
-python -m loopskip.utils.vis_depth_trace outputs/router_rollouts/task00_router_ep0000.json \
-  --output outputs/router_report/depth.png
-
-CUDA_VISIBLE_DEVICES=7 OUTPUT=outputs/latency.json \
-  bash scripts/rtx3090_eval/benchmark_real_latency.sh /path/to/checkpoint.pt \
-  --router /path/to/router/best.pt
-```
-
-环境异常独立记为 error，程序以非零状态退出；不会变成“任务失败”混入成功率。评测支持原目录续跑及 `--retry-errors`，校验 checkpoint、seed、K 等 run manifest，防止复用错实验。静态/动态用配对环境 seed 和动作噪声 seed，并记录初始仿真状态 SHA256。配对比较先校验状态，再给出 bootstrap 区间和 exact McNemar p 值。视频与逐次 replanning 的物理步、流步、gear/depth 一起保存。
-
-延迟报告包含预热、p50/p95/mean、chunk Hz、设备/精度、峰值分配显存。只计模型编码、Prelude、路由、Core/Coda 和 Euler；**不含仿真、图像预处理、动作反归一化或硬件通信**。当前实现仅 Core+Coda 编译，不把它称为整个控制器零 CPU 开销。孤立性能报告需在独占设备上测，至少 20 次预热、100 次计时。
-
-```bash
-# 默认只评测当前已有 step checkpoint；WATCH=1 才持续监控
-DEVICES='cuda:0 cuda:1 cuda:2 cuda:3 cuda:4 cuda:5' \
-  bash scripts/rtx3090_eval/watch_and_eval_gears.sh /path/to/checkpoint_dir
-python -m loopskip.eval.gates --baseline12 /path/to/static12/summary.json \
-  --elastic /path/to/elastic/summary.json --oracle /path/to/oracle/summary.json \
-  --dynamic /path/to/router/summary.json --latency outputs/latency.json \
-  --output outputs/gates.json
-```
-
-缺失实验在 gates 中保留 `pending`。物理相位对齐与统计显著的 Pareto 支配需要真实 rollout、配对统计和视频证据；代码不会按预期自动生成阳性结论。
+Gate 1 查浅挡达到静态 12 层简单任务成绩的 95%、深挡比单环困难任务高 5 个百分点。Gate 2 查 Oracle 与 joint 成功率落差不超过 2 个百分点、平均深度分别不超过 12 与 13。Gate 3 分 K 查 joint 对两类受限路由的成功率与实测延迟支配、简单任务 3.5 倍加速、困难任务落差和二阶差分。阈值是实验判断规则，缺失输入显示 incomplete。ManiSkill 仅作为 PDF 的备选仿真器检出。

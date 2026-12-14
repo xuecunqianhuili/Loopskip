@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
-PYTHON="${PYTHON:-python}"
-CHECKPOINT_DIR="${1:?checkpoint directory required}"
-read -r -a DEVICES <<< "${DEVICES:-cuda:0 cuda:1 cuda:2 cuda:3 cuda:4 cuda:5}"
+cd "$(dirname "$0")/../.."
+export CUDA_VISIBLE_DEVICES=${EVAL_GPUS:-0,1,2,3,4,5}
+export MUJOCO_GL=egl
+IFS=, read -ra cards <<< "$CUDA_VISIBLE_DEVICES"
+source_dir=${SOURCE_DIR:-outputs/${BENCHMARK:-robomimic}/elastic}
+result_dir=${RESULT_DIR:-outputs/rollouts}
+mkdir -p "$result_dir/.watch"
+shopt -s nullglob
 while true; do
-  shopt -s nullglob
-  for CHECKPOINT in "$CHECKPOINT_DIR"/step_*.pt; do
-    NAME="$(basename -- "$CHECKPOINT" .pt)"
-    OUT="${OUTPUT_ROOT:-outputs/rollouts}/$NAME"
-    if [[ -f "$OUT/.complete" ]]; then continue; fi
-    if "$PYTHON" -m loopskip.eval.parallel_rollout --checkpoint "$CHECKPOINT" --output "$OUT" \
-       --devices "${DEVICES[@]}" --episodes "${EPISODES:-50}" --retry-errors; then
-      touch "$OUT/.complete"
-      "$PYTHON" -m loopskip.eval.report "$OUT" --output "$OUT/report"
-    else
-      echo "Evaluation incomplete: $CHECKPOINT; inspect episode errors in $OUT" >&2
-      exit 1
-    fi
-  done
-  if [[ "${WATCH:-0}" != 1 ]]; then break; fi
-  sleep "${POLL_SECONDS:-30}"
+    for checkpoint in "$source_dir"/step_*.pt; do
+        key=$(printf '%s\n' "$(stat -c '%n %i %y' "$checkpoint")" "$@" | sha256sum | cut -d' ' -f1)
+        done_file="$result_dir/.watch/$key"
+        [[ ! -e "$done_file" ]] || continue
+        if torchrun --standalone --nproc_per_node="${#cards[@]}" -m loopskip.eval.parallel_rollout \
+            --checkpoint "$checkpoint" --output "$result_dir" "$@"; then
+            touch "$done_file"
+        else
+            echo "Evaluation failed for $checkpoint" >&2
+            [[ ${ONCE:-0} == 0 ]] || exit 1
+        fi
+    done
+    [[ ${ONCE:-0} == 0 ]] || break
+    sleep "${INTERVAL:-60}"
 done
-

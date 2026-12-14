@@ -1,60 +1,41 @@
-"""Paired success comparison with initial-state validation and bootstrap CI."""
 import argparse
 import json
-import math
 from pathlib import Path
+
 import numpy as np
+from scipy.stats import binomtest
 
 
-def records(root, policy):
-    result = {}
-    for path in Path(root).glob("task*_ep*.json"):
-        row = json.loads(path.read_text())
-        if row["policy"] != policy:
-            continue
-        if row["error"] is not None:
-            raise ValueError(f"Unresolved episode error: {path}")
-        key = (row["task"], row["episode"], row["seed"])
-        if key in result:
-            raise ValueError(f"Duplicate episode: {key}")
-        result[key] = row
-    return result
+def records(directory):
+    pairs = {}
+    for path in directory.glob("*/episodes.jsonl"):
+        with path.open() as source:
+            for row in map(json.loads, source):
+                key = path.parent.name, row["episode"], row["seed"]
+                if key in pairs or not row["initial_state_sha256"]:
+                    raise ValueError(f"Invalid pair {key}")
+                pairs[key] = row["initial_state_sha256"], int(row["success"])
+    return pairs
 
 
-def paired(left, right, draws=5000, seed=0):
-    if not left or left.keys() != right.keys():
-        raise ValueError("Require identical nonempty task/episode/seed sets")
-    keys = sorted(left)
-    for key in keys:
-        if not left[key].get("initial_state_sha256") or left[key]["initial_state_sha256"] != right[key].get("initial_state_sha256"):
-            raise ValueError(f"Initial-state pairing cannot be verified: {key}")
-    a = np.array([left[k]["success"] for k in keys], dtype=int)
-    b = np.array([right[k]["success"] for k in keys], dtype=int)
-    difference = a - b
-    wins, losses = int((difference > 0).sum()), int((difference < 0).sum())
-    discordant = wins + losses
-    pvalue = min(1., 2 * sum(math.comb(discordant, k) for k in range(min(wins, losses) + 1)) / 2**discordant) if discordant else 1.
-    rng = np.random.default_rng(seed)
-    means = [difference[rng.integers(len(keys), size=len(keys))].mean() for _ in range(draws)]
-    return {"episodes": len(keys), "left_success": float(a.mean()), "right_success": float(b.mean()),
-            "difference_percentage_points": float(difference.mean() * 100), "ci95_percentage_points": (np.percentile(means, [2.5, 97.5]) * 100).tolist(),
-            "left_only_success": wins, "right_only_success": losses, "mcnemar_exact_p": pvalue,
-            "initial_states_verified": True, "bootstrap_unit": "paired episode; report training seeds separately"}
-
-
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--left", required=True)
-    p.add_argument("--right", required=True)
-    p.add_argument("--left-policy", required=True)
-    p.add_argument("--right-policy", required=True)
-    p.add_argument("--output", required=True)
-    args = p.parse_args()
-    result = paired(records(args.left, args.left_policy), records(args.right, args.right_policy))
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(result, indent=2))
-    print(json.dumps(result, indent=2))
+def compare(left, right):
+    first, second = records(left), records(right)
+    if not first or first.keys() != second.keys():
+        raise ValueError("Mismatched task, episode or seed")
+    if any(value[0] != second[key][0] for key, value in first.items()):
+        raise ValueError("Mismatched initial states")
+    differences = np.array([first[key][1] - second[key][1] for key in sorted(first)])
+    wins, losses = int(sum(differences > 0)), int(sum(differences < 0))
+    probability = binomtest(wins, wins + losses).pvalue if wins + losses else 1.0
+    generator = np.random.default_rng(42)
+    draws = [generator.choice(differences, len(differences)).mean() for _ in range(5000)]
+    return dict(episodes=len(first), difference_pp=differences.mean() * 100, mcnemar_p=probability,
+                left_only=wins, right_only=losses, ci95_pp=(np.quantile(draws, [0.025, 0.975]) * 100).tolist())
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("left", type=Path)
+    parser.add_argument("right", type=Path)
+    arguments = parser.parse_args()
+    print(json.dumps(compare(arguments.left, arguments.right), indent=2))

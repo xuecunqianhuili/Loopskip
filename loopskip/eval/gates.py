@@ -1,60 +1,70 @@
-"""Numerical gates on completed benchmark reports; missing evidence stays pending."""
 import argparse
+import csv
 import json
 from pathlib import Path
+from statistics import mean
 
 
-def group_metrics(path, policy, group):
-    if not path:
-        return None
-    rows = [r for r in json.loads(Path(path).read_text()) if r["policy"] == policy and r["group"] == group]
-    if not rows or any(r["errors"] or r["success_rate"] is None for r in rows):
-        return None
-    return {"success": sum(r["success_rate"] for r in rows) / len(rows),
-            "depth": sum(r["mean_selected_depth"] for r in rows) / len(rows),
-            "tasks": sorted(r["task"] for r in rows)}
+def evaluate(rows, identity, baseline, steps):
+    entries = [row for row in rows if int(row["steps"]) == steps and row["identity"] in (identity, baseline)]
+    tasks = {row["task"] for row in entries}
+    if not entries or {row["group"] for row in entries} != {"easy", "hard"}:
+        return {"incomplete": "Need both easy and hard tasks"}
 
+    def metric(mode, column="success", group=None):
+        selected = [row for row in entries if row["identity"] == (baseline if mode == "static12" else identity)
+                    and row["mode"] == ("3" if mode == "static12" else mode)]
+        if len(selected) != len(tasks) or {row["task"] for row in selected} != tasks:
+            raise ValueError(f"Missing or duplicate tasks for {mode}")
+        if any(not row[column] for row in selected):
+            raise ValueError(f"Missing {column} for {mode}")
+        return mean(float(row[column]) for row in selected if not group or row["group"] == group)
 
-def compare(a, b, predicate):
-    if a is None or b is None or a["tasks"] != b["tasks"]:
-        return "pending"
-    return "pass" if predicate(a, b) else "fail"
-
-
-def main():
-    p = argparse.ArgumentParser()
-    for key in ("baseline12", "elastic", "oracle", "dynamic", "skip", "loop", "latency"):
-        p.add_argument(f"--{key}")
-    p.add_argument("--output", required=True)
-    p.add_argument("--steps", type=int, default=4)
-    args = p.parse_args()
-    base = group_metrics(args.baseline12, "gear3", "easy")
-    shallow = group_metrics(args.elastic, "gear1", "easy")
-    deep = group_metrics(args.elastic, "gear6", "hard")
-    single = group_metrics(args.elastic, "gear3", "hard")
-    report = {"gate1_shallow_retains_95_percent": compare(shallow, base, lambda a, b: a["success"] >= .95 * b["success"]),
-              "gate1_loop_gain_5_percentage_points": compare(deep, single, lambda a, b: a["success"] - b["success"] >= .05),
-              "gate2": {}, "gate3": {},
-              "physical_phase_alignment": "pending: inspect trace against video/contact evidence; depth alone cannot establish alignment"}
-    latency = json.loads(Path(args.latency).read_text()) if args.latency else None
-    speeds = {r["policy"]: r["mean_ms"] for r in latency["results"] if r["steps"] == args.steps} if latency else {}
-    report["gate3"]["speedup_vs_gear6_2point5x"] = "pending" if not all(k in speeds for k in ("gear6", "router")) else ("pass" if speeds["gear6"] / speeds["router"] >= 2.5 else "fail")
-    for group in ("easy", "hard"):
-        full = group_metrics(args.elastic, "gear6", group)
-        oracle = group_metrics(args.oracle, "oracle", group)
-        dynamic = group_metrics(args.dynamic, "router", group)
-        report["gate2"][group] = compare(oracle, full, lambda a, b: a["success"] >= b["success"] - .02 and a["depth"] <= 14)
-        report["gate3"][f"{group}_retains_deep"] = compare(dynamic, full, lambda a, b: a["success"] >= b["success"] - .02)
-        for family in ("skip", "loop"):
-            other = group_metrics(getattr(args, family), "router", group)
-            report["gate3"][f"{group}_accuracy_vs_{family}"] = compare(dynamic, other, lambda a, b: a["success"] >= b["success"])
-    report["pareto_dominance"] = "pending: compare matched K/device/precision isolated latency files for all router families; success and depth proxies alone are insufficient"
-    report["interpretation"] = "Engineering gate point estimates, not significance tests. Use paired episodes and confidence intervals before research claims."
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(report, indent=2))
-    print(json.dumps(report, indent=2))
+    results = {}
+    try:
+        easy = metric("static12", group="easy")
+        gain = metric("6", group="hard") - metric("3", group="hard")
+        results["gate1"] = dict(hard_gain_pp=100 * gain, easy_static12=easy,
+                                passed=easy > 0 and metric("1", group="easy") >= 0.95 * easy and gain >= 0.05)
+    except ValueError as error:
+        results["gate1"] = dict(incomplete=str(error))
+    try:
+        deep = metric("6")
+        results["gate2"] = {mode: dict(depth=metric(mode, "mean_depth"), gap_pp=(metric(mode) - deep) * 100,
+                                      passed=deep > 0 and metric(mode) >= deep - 0.02
+                                      and metric(mode, "mean_depth") <= limit)
+                            for mode, limit in (("oracle", 12), ("joint", 13))}
+    except ValueError as error:
+        results["gate2"] = dict(incomplete=str(error))
+    try:
+        hardware = {(row["device"], row["backend"]) for row in entries
+                    if row["mode"] in ("joint", "skip", "loop", "6") and row["profile_ms"]}
+        if len(hardware) != 1:
+            raise ValueError("Expected matching latency device and backend")
+        speedup = metric("6", "profile_ms", "easy") / metric("joint", "profile_ms", "easy")
+        dominates = {}
+        for mode in ("skip", "loop"):
+            gain = metric("joint") - metric(mode)
+            saved = metric(mode, "profile_ms") - metric("joint", "profile_ms")
+            dominates[mode] = gain >= 0 and saved >= 0 and (gain > 0 or saved > 0)
+        jerk_delta = metric("joint", "jerk") - metric("6", "jerk")
+        hard_gap = metric("joint", group="hard") - metric("6", group="hard")
+        results["gate3"] = dict(easy_speedup=speedup, dominates=dominates, second_difference_delta=jerk_delta,
+                                hard_gap_pp=hard_gap * 100, hardware=list(hardware)[0],
+                                passed=all(dominates.values()) and speedup >= 3.5 and hard_gap >= -0.02
+                                and jerk_delta <= 0 and metric("6", group="hard") > 0)
+    except ValueError as error:
+        results["gate3"] = dict(incomplete=str(error))
+    return results
 
 
 if __name__ == "__main__":
-    main()
-
+    parser = argparse.ArgumentParser()
+    parser.add_argument("csv", type=Path)
+    parser.add_argument("elastic")
+    parser.add_argument("--static12")
+    parser.add_argument("--steps", nargs="+", type=int, default=[1, 2, 4])
+    args = parser.parse_args()
+    with args.csv.open() as source:
+        records = list(csv.DictReader(source))
+    print(json.dumps({steps: evaluate(records, args.elastic, args.static12, steps) for steps in args.steps}, indent=2))

@@ -1,155 +1,191 @@
-"""Stage 1: torchrun-compatible baseline and elastic training."""
-import argparse
-from contextlib import nullcontext
-import json
+import math
 import os
+import random
+import uuid
+from copy import deepcopy
 from pathlib import Path
-import time
+
+import hydra
 import torch
-import torch.distributed as dist
-from torch.nn.parallel import DistributedDataParallel as DDP
-from torch.utils.data import DataLoader, DistributedSampler, Subset
-from loopskip.data import TrajectoryDataset, load_manifest
-from loopskip.models import ElasticDiT, ModelConfig
-from loopskip.flow.rectified_flow import flow_pair
-from loopskip.flow.losses import elastic_loss, masked_mse
-from loopskip.utils.runtime import seed_all, to_device, atomic_save, append_json, load_config, runtime_metadata
+import torch.distributed as distributed
+from omegaconf import OmegaConf
+from torch.nn.parallel import DistributedDataParallel
+from torch.utils.data import DataLoader, WeightedRandomSampler
+
+from .data.chunks import Chunks, describe
+from .flow.losses import objective
+from .flow.rectified_flow import training_pair
+from .models.elastic_dit import ElasticDiT
+from .runtime import autocast, log, move, save
 
 
-def train(config, resume=None):
-    rank, world, local = int(os.getenv("RANK", 0)), int(os.getenv("WORLD_SIZE", 1)), int(os.getenv("LOCAL_RANK", 0))
-    device = torch.device(config["train"].get("device", "cuda" if torch.cuda.is_available() else "cpu"))
-    if device.type == "cuda":
-        torch.cuda.set_device(local)
-        device = torch.device("cuda", local)
-    if world > 1:
-        dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
-    torch.set_num_threads(config["train"].get("cpu_threads", 2))
-    seed_all(config["seed"])
-    out = Path(config["output"])
-    out.mkdir(parents=True, exist_ok=True)
-    old = torch.load(resume, map_location="cpu", weights_only=False) if resume else None
-    if old and (old["config"]["model"] != config["model"] or old["config"]["data"] != config["data"]):
-        raise ValueError("Resume requires identical model/data configuration")
-    spec = old["data_spec"] if old else load_manifest(config["data"]["manifest"])
-    model = ElasticDiT(ModelConfig(**config["model"])).to(device)
-    dataset = TrajectoryDataset(spec, model.cfg, stats=old["stats"] if old else None)
-    val = TrajectoryDataset(spec, model.cfg, "val", dataset.stats)
-    sampler = DistributedSampler(dataset, num_replicas=world, rank=rank, seed=config["seed"])
-    tr = config["train"]
-    loader_rng = torch.Generator()
-    loader = DataLoader(dataset, batch_size=tr["batch_size"], sampler=sampler, num_workers=tr.get("workers", 0), pin_memory=device.type == "cuda", generator=loader_rng)
-    val_count = min(len(val), tr.get("val_batches", 10) * tr["batch_size"])
-    if val_count < 1:
-        raise ValueError("val_batches must be positive")
-    val_indices = torch.linspace(0, len(val) - 1, val_count).long().tolist()
-    val_loader = DataLoader(Subset(val, val_indices), batch_size=tr["batch_size"], shuffle=False, num_workers=0)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=tr["lr"], weight_decay=tr.get("weight_decay", .01))
-    step, epoch, offset = 0, 0, 0
-    if old:
-        model.load_state_dict(old["model"])
-        optimizer.load_state_dict(old["optimizer"])
-        step, epoch, offset = old["step"], old["epoch"], old["batch_offset"]
-    # Gear-0 static baselines intentionally leave all core parameters unused.
-    unused = tr.get("mode", "elastic") == "static" and tr["gear"] < 6
-    wrapped = DDP(model, device_ids=[local] if device.type == "cuda" else None, find_unused_parameters=unused) if world > 1 else model
-    seed_all(config["seed"] + rank)
-    if old and "rng_states" in old:
-        state = old["rng_states"][rank % len(old["rng_states"])]
-        torch.set_rng_state(state["cpu"])
-        if device.type == "cuda" and state["cuda"] is not None:
-            torch.cuda.set_rng_state(state["cuda"], device)
-    bf16 = tr.get("bf16", True) and device.type == "cuda"
-    amp = lambda: torch.autocast(device.type, dtype=torch.bfloat16) if bf16 else nullcontext()
-    if rank == 0:
-        (out / "config.json").write_text(json.dumps(config, indent=2))
-        (out / "stats.json").write_text(json.dumps(dataset.stats, indent=2))
-        (out / "environment.json").write_text(json.dumps(runtime_metadata(), indent=2))
-        print(json.dumps({"parameters": sum(p.numel() for p in model.parameters()), "train_frames": len(dataset), "val_frames": len(val), "world_size": world}), flush=True)
-    start = time.perf_counter()
-    while step < tr["steps"]:
-        sampler.set_epoch(epoch)
-        loader_rng.manual_seed(config["seed"] + epoch)
-        for batch_index, batch in enumerate(loader):
-            if batch_index < offset:
-                continue
-            model.train()
-            batch = to_device(batch, device)
-            x, target, t = flow_pair(batch["actions"])
-            # Counter-based selection is identical on all ranks and on resume.
-            skip = int(torch.randint(3, (), generator=torch.Generator().manual_seed(config["seed"] + step)).item())
-            optimizer.zero_grad(set_to_none=True)
-            with amp():
-                if tr.get("mode", "elastic") == "elastic":
-                    exits = wrapped(x, t, batch["obs"], deep_supervision=True, skip_gear=skip)
-                    loss, metrics = elastic_loss(exits, target, batch["mask"], skip,
-                                                tr.get("skip_weight", 1.), tr.get("distill_weight", .5), tr.get("weighting", "final_plus_mean"))
-                elif tr["mode"] == "static":
-                    if tr["gear"] == 6 and tr.get("static_deep_supervision", True):
-                        exits = wrapped(x, t, batch["obs"], deep_supervision=True)
-                        loss, metrics = elastic_loss(exits, target, batch["mask"])
-                    else:
-                        loss = masked_mse(wrapped(x, t, batch["obs"], gear=tr["gear"]), target, batch["mask"])
-                        metrics = {"loss": loss.detach()}
-                else:
-                    raise ValueError("train.mode must be static or elastic")
-            if not torch.isfinite(loss):
-                raise FloatingPointError(f"Non-finite loss at step {step}")
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), tr.get("grad_clip", 1.), error_if_nonfinite=True)
-            optimizer.step()
-            step += 1
-            if rank == 0 and (step == 1 or step % tr.get("log_every", 20) == 0):
-                row = {"step": step, "seconds": time.perf_counter() - start, "skip_gear": skip, **{k: float(v) for k, v in metrics.items()}}
-                append_json(out / "train.jsonl", row)
-                print(json.dumps(row), flush=True)
-            save = step % tr.get("save_every", 1000) == 0 or step == tr["steps"]
-            if save:
-                # Validation and logging must not alter training RNG streams.
-                rng = {"cpu": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state(device) if device.type == "cuda" else None}
-                states = [None] * world
-                if world > 1:
-                    dist.all_gather_object(states, rng)
-                else:
-                    states[0] = rng
-                if rank == 0:
-                    model.eval()
-                    result = {g: [0., 0.] for g in range(7) if tr.get("mode", "elastic") == "elastic" or g == tr["gear"]}
-                    with torch.inference_mode(), torch.random.fork_rng(devices=[local] if device.type == "cuda" else []):
-                        torch.manual_seed(config["seed"] + 10000)
-                        for vi, vb in enumerate(val_loader):
-                            if vi >= tr.get("val_batches", 10):
-                                break
-                            vb = to_device(vb, device)
-                            vx, vy, vt = flow_pair(vb["actions"])
-                            for g in result:
-                                with amp():
-                                    error = masked_mse(model(vx, vt, vb["obs"], gear=g), vy, vb["mask"])
-                                count = float(vb["mask"].sum())
-                                result[g][0] += float(error) * count
-                                result[g][1] += count
-                    append_json(out / "validation.jsonl", {"step": step, **{f"flow_mse_g{g}": total / count for g, (total, count) in result.items()}})
-                    payload = {"model": model.state_dict(), "optimizer": optimizer.state_dict(), "config": config,
-                               "stats": dataset.stats, "data_spec": spec, "step": step, "epoch": epoch,
-                               "batch_offset": batch_index + 1, "rng_states": states}
-                    atomic_save(payload, out / f"step_{step:07d}.pt")
-                    atomic_save(payload, out / "latest.pt")
-                if world > 1:
-                    dist.barrier()
-            if step >= tr["steps"]:
-                break
+def batches(dataset, train, rank, seed, start, device):
+    batch_size = train["batch_size"]
+    count = max(1, len(dataset) // batch_size)
+    weights = torch.cat([torch.full((size,), 1 / size if train["balanced"] else 1.0)
+                         for size in dataset.task_lengths])
+    generator = torch.Generator()
+    sampler = WeightedRandomSampler(weights, count * batch_size, generator=generator)
+    loader = DataLoader(dataset, sampler=sampler, batch_size=batch_size, num_workers=train["workers"],
+                        generator=torch.Generator().manual_seed(seed), pin_memory=device.type == "cuda",
+                        persistent_workers=train["workers"] > 0)
+    epoch, skip = divmod(start, count)
+    while True:
+        generator.manual_seed(seed + rank + 10000 * epoch)
+        for index, batch in enumerate(loader):
+            if index >= skip:
+                yield move(batch, device)
         epoch += 1
-        offset = 0
+        skip = 0
+
+
+@torch.no_grad()
+def validate(model, loader, device, bf16):
+    model.eval()
+    errors = {}
+    with torch.random.fork_rng(devices=[device.index] if device.type == "cuda" else []):
+        torch.random.default_generator.manual_seed(123)
+        if device.type == "cuda":
+            torch.cuda.manual_seed(123)
+        for batch in loader:
+            batch = move(batch, device)
+            noisy, time, target = training_pair(batch)
+            with autocast(device, bf16):
+                hidden, condition = model.begin(model.encoder(batch), noisy, time)
+                if model.regime == "elastic":
+                    predictions = model.all_gears(hidden, condition).unbind(1)
+                else:
+                    predictions = [model.tail(hidden, condition, model.gears[0])]
+            for gear, prediction in zip(model.gears, predictions):
+                values = ((prediction.float() - target).square() * batch["mask"]).sum((1, 2))
+                values = values / batch["mask"].sum((1, 2))
+                errors.setdefault(gear, []).append(torch.stack([batch["task"], values], dim=1))
+    results = {}
+    for gear, rows in errors.items():
+        tasks, losses = torch.cat(rows).cpu().unbind(1)
+        results[gear] = {transform.task["name"]: losses[tasks == index].mean().item()
+                         for index, transform in enumerate(loader.dataset.transforms) if (tasks == index).any()}
+    return results
+
+
+def run(config, rank, world, device):
+    train, seed = config["train"], config["seed"]
+    output = Path(config["output"])
+    output.mkdir(exist_ok=True, parents=True)
+    torch.manual_seed(seed)
+    resume = torch.load(config["resume"], map_location="cpu", weights_only=True) if config["resume"] else None
+    if resume:
+        for key in ("data", "model", "seed"):
+            if config[key] != resume["config"][key]:
+                raise ValueError(f"Resume changed {key}")
+    metadata = resume["metadata"] if resume else describe(config["data"])
+    model = ElasticDiT(**metadata["shape"], **config["model"], initialize=resume is None).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=train["lr"], betas=(0.9, 0.95),
+                                  weight_decay=train["weight_decay"])
+    start = 0
+    if resume:
+        model.load_state_dict(resume["model"])
+        optimizer.load_state_dict(resume["optimizer"])
+        start = resume["step"]
+    if start >= train["steps"]:
+        raise ValueError("Set train.steps above the starting step")
+    policy = model
     if world > 1:
-        dist.destroy_process_group()
+        policy = DistributedDataParallel(model, device_ids=[device.index] if device.type == "cuda" else None)
+    dataset = Chunks(metadata, config["data"]["root"], model.horizon)
+    stream = batches(dataset, train, rank, seed, start, device)
+    if rank == 0:
+        writer = None
+        if train["tensorboard"]:
+            from torch.utils.tensorboard import SummaryWriter
+
+            writer = SummaryWriter(output / "events", purge_step=start + 1)
+        ema = deepcopy(model).requires_grad_(False).eval()
+        if resume:
+            ema.load_state_dict(resume["ema"])
+        ema_parameters = list(ema.parameters())
+        parameters = [param.detach() for param in model.parameters()]
+        log(output / "train.jsonl", params=sum(parameter.numel() for parameter in model.parameters()),
+            samples=dataset.task_lengths, world=world, start=start, config=config)
+        if train["valid_batches"]:
+            valid = Chunks(metadata, config["data"]["root"], model.horizon, split="valid")
+            indices = torch.randperm(len(valid), generator=torch.Generator().manual_seed(seed))
+            loader = DataLoader(valid, batch_size=train["batch_size"],
+                                sampler=indices[:train["batch_size"] * train["valid_batches"]].tolist())
+    del resume
+    for step in range(start + 1, train["steps"] + 1):
+        batch = next(stream)
+        torch.random.default_generator.manual_seed(seed + rank + 10000 * step)
+        if device.type == "cuda":
+            torch.cuda.manual_seed(seed + rank + 10000 * step)
+        skip = random.Random(seed + step).randrange(3)
+        warmup = min(train["warmup"], train["steps"] // 5)
+        progress = max(0, step - warmup) / (train["steps"] - warmup)
+        factor = step / warmup if step <= warmup else 0.55 + 0.45 * math.cos(math.pi * progress)
+        optimizer.param_groups[0]["lr"] = train["lr"] * factor
+        optimizer.zero_grad(set_to_none=True)
+        noisy, time, target = training_pair(batch)
+        with autocast(device, config["bf16"]):
+            predictions = policy(batch, noisy, time, skip)
+            loss, terms = objective(predictions, target, batch["mask"], skip,
+                                    train["weighting"], train["skip_weight"])
+        loss.backward()
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), train["clip"], error_if_nonfinite=True)
+        optimizer.step()
+        if rank == 0:
+            decay = min(train["ema_decay"], (step - 1) / (step + 9))
+            torch._foreach_lerp_(ema_parameters, parameters, 1 - decay)
+        if step % train["log_every"] == 0 or step in (start + 1, train["steps"]):
+            metrics = torch.stack([loss.detach(), norm.detach(), *[term.detach() for term in terms.values()]])
+            if world > 1:
+                distributed.all_reduce(metrics)
+                metrics /= world
+            if rank == 0:
+                values = metrics.tolist()
+                log(output / "train.jsonl", step=step, lr=optimizer.param_groups[0]["lr"],
+                    loss=values[0], grad_norm=values[1], terms=dict(zip(terms, values[2:])))
+                if writer:
+                    writer.add_scalar("train/loss", values[0], step)
+                    writer.add_scalar("train/lr", optimizer.param_groups[0]["lr"], step)
+                    for key, value in zip(terms, values[2:]):
+                        writer.add_scalar(f"train/{key}", value, step)
+        if step % train["save_every"] == 0 or step == train["steps"]:
+            if rank == 0:
+                if train["valid_batches"]:
+                    metrics = validate(ema, loader, device, config["bf16"])
+                    log(output / "train.jsonl", step=step, valid=metrics)
+                    if writer:
+                        for gear, tasks in metrics.items():
+                            for name, value in tasks.items():
+                                writer.add_scalar(f"valid/{name}/gear_{gear}", value, step)
+                path = output / f"step_{step:07d}.pt"
+                save(dict(model=model.state_dict(), ema=ema.state_dict(), optimizer=optimizer.state_dict(), config=config,
+                          metadata=metadata, step=step, identity=uuid.uuid4().hex), path)
+                latest = output / ".latest"
+                latest.unlink(missing_ok=True)
+                latest.symlink_to(path.name)
+                latest.replace(output / "latest.pt")
+            if world > 1:
+                distributed.barrier()
+    if rank == 0 and writer:
+        writer.close()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--config", required=True)
-    parser.add_argument("--resume")
-    args, overrides = parser.parse_known_args()
-    train(load_config(args.config, overrides), args.resume)
+@hydra.main(version_base="1.3", config_path="../configs", config_name="stage1_elastic_robomimic")
+def main(cfg):
+    config = OmegaConf.to_container(cfg, resolve=True)
+    rank, world = int(os.getenv("RANK", "0")), int(os.getenv("WORLD_SIZE", "1"))
+    device = torch.device(config["device"])
+    if device.type == "cuda":
+        device = torch.device("cuda", int(os.getenv("LOCAL_RANK", device.index or 0)))
+        torch.cuda.set_device(device)
+    if world > 1:
+        distributed.init_process_group("nccl" if device.type == "cuda" else "gloo")
+    try:
+        run(config, rank, world, device)
+    finally:
+        if world > 1:
+            distributed.destroy_process_group()
 
 
 if __name__ == "__main__":

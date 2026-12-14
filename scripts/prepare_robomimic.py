@@ -1,62 +1,61 @@
-"""Download official low-dimensional PH data and infer a valid state config."""
 import argparse
-import copy
-import json
+import os
+import subprocess
+import sys
 from pathlib import Path
+
 import h5py
-import numpy as np
-import yaml
+from huggingface_hub import hf_hub_download
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--root", default="simulator/datasets/robomimic_hdf5")
-    p.add_argument("--download", action="store_true")
-    p.add_argument("--tasks", nargs="+", default=["lift", "can", "square", "tool_hang"])
-    p.add_argument("--output", default="configs/robomimic_state.local.yaml")
-    p.add_argument("--version", choices=["v1.5", "v1.4.1"], default="v1.5")
-    p.add_argument("--image", action="store_true")
-    args = p.parse_args()
-    root = Path(args.root).resolve()
-    suffix = "v15" if args.version == "v1.5" else "v141"
-    kind = "image" if args.image else "low_dim"
-    filename = f"{kind}_{suffix}.hdf5"
-    if args.download:
-        if args.image:
-            p.error("Render image HDF5 from raw data with robomimic dataset_states_to_obs.py; image download is unavailable")
-        from huggingface_hub import hf_hub_download
-        for task in args.tasks:
-            downloaded = Path(hf_hub_download("robomimic/robomimic_datasets", f"{args.version}/{task}/ph/{filename}", repo_type="dataset", local_dir=root / "download"))
-            target = root / task / "ph" / filename
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if not target.exists():
-                target.symlink_to(downloaded)
-    keys = ["robot0_eef_pos", "robot0_eef_quat", "robot0_gripper_qpos"] + ([] if args.image else ["object"])
-    spec = {"backend": "robomimic", "split_seed": 42, "val_fraction": .1, "proprio_keys": keys,
-            "image_keys": ["agentview_image", "robot0_eye_in_hand_image"] if args.image else [], "image_size": 84, "tasks": []}
-    pd, ad = 0, 0
-    audit = []
-    for task in args.tasks:
-        path = root / task / "ph" / filename
-        with h5py.File(path, "r") as f:
-            demos = list(f["data"])
-            first = f["data"][demos[0]]
-            dims = sum(int(np.prod(first["obs"][k].shape[1:])) for k in keys)
-            pd, ad = max(pd, dims), max(ad, first["actions"].shape[-1])
-            audit.append({"task": task, "episodes": len(demos), "proprio_dim": dims, "env_args": json.loads(f["data"].attrs["env_args"])})
-            spec["tasks"].append({"name": task, "path": str(path), "group": "easy" if task in ("lift", "can") else "hard", "action_dim": first["actions"].shape[-1], "horizon": 700 if task == "tool_hang" else 400})
-    dest = Path(args.output).resolve()
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    manifest = dest.with_name(dest.stem + ".tasks.yaml")
-    manifest.write_text(yaml.safe_dump(spec, sort_keys=False))
-    cfg = yaml.safe_load(Path("configs/stage1_elastic_robomimic.yaml").read_text())
-    cfg["model"].update(proprio_dim=pd, action_dim=ad, num_tasks=len(args.tasks), num_views=len(spec["image_keys"]))
-    cfg["data"]["manifest"] = str(manifest)
-    dest.write_text(yaml.safe_dump(cfg, sort_keys=False))
-    dest.with_suffix(".audit.json").write_text(json.dumps(audit, indent=2))
-    print(json.dumps({"config": str(dest), "proprio_dim": pd, "action_dim": ad, "tasks": len(args.tasks)}))
+def prepare(task, args):
+    relative = f"{task}/ph/low_dim_v15.hdf5"
+    source = args.root / relative
+    if not source.exists():
+        cached = hf_hub_download(repo_id="robomimic/robomimic_datasets", repo_type="dataset",
+                                 filename="v1.5/" + relative)
+        source.parent.mkdir(parents=True, exist_ok=True)
+        if source.is_symlink():
+            source.unlink()
+        source.symlink_to(cached)
+    if not args.rgb:
+        return
+    target = (args.rgb_root or args.root) / task / "ph/image_v15.hdf5"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        print(f"Keeping {target}")
+        return
+    partial = target.with_suffix(".part")
+    camera, size = ("sideview", 240) if task == "tool_hang" else ("agentview", 84)
+    command = [sys.executable, "-m", "robomimic.scripts.dataset_states_to_obs", "--dataset", str(source),
+               "--output_name", str(partial.absolute()), "--done_mode", "2", "--camera_names", camera,
+               "robot0_eye_in_hand", "--camera_height", str(size), "--camera_width", str(size),
+               "--exclude-next-obs", "--compress"]
+    if args.sample:
+        command.extend(["--n", "3"])
+    environment = os.environ.copy()
+    environment.setdefault("MUJOCO_GL", "egl")
+    environment["PYTHONPATH"] = os.pathsep.join([str(Path("simulator/robomimic").absolute()),
+                                                str(Path("simulator/conversion_packages").absolute()),
+                                                environment.get("PYTHONPATH", "")])
+    subprocess.run(command, check=True, env=environment)
+    with h5py.File(partial, "r+") as handle:
+        if args.sample and "mask" in handle:
+            del handle["mask"]
+        if not handle["data"] or f"{camera}_image" not in handle["data/demo_0/obs"]:
+            raise ValueError("Missing RGB data")
+    partial.replace(target)
 
 
 if __name__ == "__main__":
-    main()
-
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path("simulator/datasets/robomimic_hdf5"))
+    parser.add_argument("--tasks", nargs="+", default=["lift", "can", "square", "tool_hang"])
+    parser.add_argument("--rgb", action="store_true")
+    parser.add_argument("--rgb-root", type=Path)
+    parser.add_argument("--sample", action="store_true")
+    options = parser.parse_args()
+    if options.sample and (not options.rgb or not options.rgb_root or options.root.resolve() == options.rgb_root.resolve()):
+        parser.error("Sample conversion requires --rgb and a separate --rgb-root")
+    for name in options.tasks:
+        prepare(name, options)

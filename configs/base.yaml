@@ -1,0 +1,36 @@
+seed: 42
+device: cuda
+bf16: true
+output: outputs/${data.benchmark}/${model.regime}
+resume: null
+model:
+  width: 512
+  heads: 8
+  horizon: 16
+  grid: 4
+  crop: 4
+  pretrained: false
+  xsa: true
+  rank: 0
+  regime: elastic
+train:
+  steps: 30000
+  warmup: 1000
+  batch_size: 128
+  workers: 4
+  balanced: true
+  lr: 0.0002
+  weight_decay: 0.01
+  clip: 1.0
+  weighting: final_plus_mean
+  skip_weight: 0.5
+  ema_decay: 0.999
+  tensorboard: false
+  log_every: 50
+  save_every: 5000
+  valid_batches: 8
+hydra:
+  run:
+    dir: ${output}/hydra/${oc.env:RANK,0}
+  job:
+    chdir: false

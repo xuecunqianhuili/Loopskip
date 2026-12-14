@@ -1,113 +1,88 @@
-from dataclasses import dataclass
-from functools import partial
 import torch
 from torch import nn
-from .encoders import ObservationEncoder, TimeEmbedding
+
+from .encoders import ObservationEncoder, TimeEncoder
 from .xsa_dit_block import DiTBlock
 
-# Core indices are zero-based: physical L5/L9 -> 3/7.
-SKIP_INDICES = {0: (), 1: (3, 7), 2: (1, 3, 5, 7, 9)}
-GEAR_DEPTHS = (2, 4, 7, 12, 22, 32, 42)
 
-
-@dataclass
-class ModelConfig:
-    action_dim: int = 7
-    proprio_dim: int = 9
-    horizon: int = 16
-    hidden_dim: int = 512
-    heads: int = 8
-    num_tasks: int = 4
-    num_views: int = 0
-    language_dim: int = 0
-    vision_encoder: str = "resnet18"
-    use_xsa: bool = True
-    loop_aware: bool = True
-    lora_rank: int = 0
-    prelude_layers: int = 1
-    coda_layers: int = 1
-
-    def __post_init__(self):
-        if self.hidden_dim % 2 or self.hidden_dim % self.heads:
-            raise ValueError("hidden_dim must be even and divisible by heads")
-        if min(self.action_dim, self.proprio_dim, self.horizon, self.num_tasks, self.prelude_layers, self.coda_layers) < 1:
-            raise ValueError("Dimensions and fixed block counts must be positive")
+SKIPS = ((), (5, 9), (3, 5, 7, 9, 11))
+DEPTHS = (2, 4, 7, 12, 22, 32, 42)
+REGIMES = {"elastic": tuple(range(7)), "static2": (0,), "static12": (3,), "static42": (6,)}
 
 
 class ElasticDiT(nn.Module):
-    def __init__(self, cfg: ModelConfig):
+    def __init__(self, state_dim, action_dim, vocab, words, views, width=512, heads=8, horizon=16,
+                 grid=4, xsa=True, rank=0, regime="elastic", crop=4, pretrained=False, initialize=True):
         super().__init__()
-        self.cfg = cfg
-        self.encoder = ObservationEncoder(cfg)
-        self.action_in = nn.Linear(cfg.action_dim, cfg.hidden_dim)
-        self.action_position = nn.Parameter(torch.randn(1, cfg.horizon, cfg.hidden_dim) * 0.02)
-        self.time = TimeEmbedding(cfg.hidden_dim)
-        self.loop_embedding = nn.Parameter(torch.randn(4, cfg.hidden_dim) * 0.02) if cfg.loop_aware else None
-        self.prelude = nn.ModuleList([DiTBlock(cfg.hidden_dim, cfg.heads) for _ in range(cfg.prelude_layers)])
-        self.core = nn.ModuleList([DiTBlock(cfg.hidden_dim, cfg.heads, use_xsa=cfg.use_xsa, lora_rank=cfg.lora_rank) for _ in range(10)])
-        self.coda = nn.ModuleList([DiTBlock(cfg.hidden_dim, cfg.heads) for _ in range(cfg.coda_layers)])
-        self.head = nn.Sequential(nn.LayerNorm(cfg.hidden_dim), nn.Linear(cfg.hidden_dim, cfg.action_dim))
-        nn.init.zeros_(self.head[-1].weight)
-        nn.init.zeros_(self.head[-1].bias)
+        self.regime = regime
+        self.rank = rank
+        self.gears = REGIMES[regime]
+        self.horizon = horizon
+        self.action_dim = action_dim
+        self.encoder = ObservationEncoder(width, state_dim, vocab, words, views, grid, crop, pretrained, initialize)
+        self.action = nn.Linear(action_dim, width)
+        self.positions = nn.Parameter(torch.randn(1, horizon, width) * 0.02)
+        self.time = TimeEncoder(width)
+        self.prelude = DiTBlock(width, heads)
+        self.coda = DiTBlock(width, heads)
+        self.gear_embedding = nn.Parameter(torch.randn(7, width) * 0.02)
+        self.readout = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, action_dim))
+        if regime != "static2":
+            loops = 1 if regime == "static12" else 4
+            self.loop_embedding = nn.Parameter(torch.randn(loops, width) * 0.02)
+            self.core = nn.ModuleList(DiTBlock(width, heads, xsa, rank if loops > 1 else 0)
+                                      for _ in range(10))
 
-    @property
-    def depths(self):
-        offset = self.cfg.prelude_layers + self.cfg.coda_layers - 2
-        return tuple(d + offset for d in GEAR_DEPTHS)
+    def block_flops(self, gear):
+        length = self.encoder.positions.size(1) + self.horizon
+        width = self.positions.size(-1)
+        dense = 2 * ((12 * length + 6) * width**2 + 2 * length**2 * width)
+        adapter = 4 * length * width * self.rank
+        return dense * DEPTHS[gear] + adapter * max(0, DEPTHS[gear] - 12)
 
-    def prepare(self, x, t, obs, encoded=None):
-        if encoded is None:
-            encoded = self.encoder(obs)
-        h = torch.cat([encoded, self.action_in(x) + self.action_position], 1)
-        condition = self.time(t)
-        for block in self.prelude:
-            h = block(h, condition)
-        return h, condition
+    def begin(self, observation, noisy, time):
+        condition = self.time(time)
+        tokens = torch.cat([observation, self.action(noisy) + self.positions], dim=1)
+        return self.prelude(tokens, condition), condition
 
-    def loop_condition(self, condition, loop):
-        return condition if self.loop_embedding is None else condition + self.loop_embedding[loop]
+    def decode(self, hidden, condition, gear):
+        output = self.coda(hidden, condition + self.gear_embedding[gear])
+        return self.readout(output[:, -self.horizon:])
 
-    def decode(self, h, condition):
-        # Coda must never modify the core state used by the next loop.
-        for block in self.coda:
-            h = block(h, condition)
-        return self.head(h[:, -self.cfg.horizon:])
-
-    def forward_core_and_coda(self, h, condition, gear):
-        if gear not in range(7):
-            raise ValueError("gear must be 0..6")
-        if gear < 3:
-            for index in SKIP_INDICES[gear]:
-                h = self.core[index](h, self.loop_condition(condition, 0), 0)
-        else:
-            for loop in range(gear - 2):
-                c = self.loop_condition(condition, loop)
-                for block in self.core:
-                    h = block(h, c, loop)
-        return self.decode(h, condition)
-
-    def loop_exits(self, h, condition):
+    def recurrent(self, hidden, condition, loops, all_exits):
         exits = {}
-        for loop in range(4):
-            c = self.loop_condition(condition, loop)
+        for iteration in range(loops):
+            modulation = condition + self.loop_embedding[iteration]
             for block in self.core:
-                h = block(h, c, loop)
-            exits[loop + 3] = self.decode(h, condition)
+                hidden = block(hidden, modulation, iteration)
+            if all_exits or iteration + 1 == loops:
+                exits[iteration + 3] = self.decode(hidden, condition, iteration + 3)
         return exits
 
-    def forward(self, x, t, obs, gear=6, deep_supervision=False, skip_gear=None):
-        h, c = self.prepare(x, t, obs)
-        if deep_supervision:
-            exits = self.loop_exits(h, c)
-            if skip_gear is not None:
-                if skip_gear not in (0, 1, 2):
-                    raise ValueError("skip_gear must be 0, 1 or 2")
-                exits[skip_gear] = self.forward_core_and_coda(h, c, skip_gear)
-            return exits
-        return self.forward_core_and_coda(h, c, gear)
+    def tail(self, hidden, condition, gear):
+        if gear not in self.gears:
+            raise ValueError(f"Gear {gear} not trained for {self.regime}")
+        if gear >= 3:
+            return self.recurrent(hidden, condition, gear - 2, False)[gear]
+        for layer in SKIPS[gear]:
+            hidden = self.core[layer - 2](hidden, condition + self.loop_embedding[0])
+        return self.decode(hidden, condition, gear)
 
-    def compile_gears(self, mode="reduce-overhead", backend="inductor"):
-        # Gear is a Python constant; router host dispatch is outside these graphs.
-        return {g: torch.compile(partial(self.forward_core_and_coda, gear=g), mode=mode,
-                                 backend=backend, fullgraph=True, dynamic=False) for g in range(7)}
+    def all_gears(self, hidden, condition):
+        if self.regime != "elastic":
+            raise ValueError("Oracle requires an elastic checkpoint")
+        outputs = self.recurrent(hidden, condition, 4, True)
+        outputs.update({gear: self.tail(hidden, condition, gear) for gear in range(3)})
+        return torch.stack([outputs[gear] for gear in self.gears], dim=1)
 
+    def forward(self, batch, noisy, time, skip):
+        hidden, condition = self.begin(self.encoder(batch), noisy, time)
+        if self.regime in ("static2", "static12"):
+            gear = self.gears[0]
+            return {gear: self.tail(hidden, condition, gear)}
+        exits = self.recurrent(hidden, condition, 4, True)
+        if self.regime == "elastic":
+            if skip not in range(3):
+                raise ValueError(skip)
+            exits[skip] = self.tail(hidden, condition, skip)
+        return exits
