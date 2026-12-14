@@ -20,8 +20,11 @@ GPUS=4 bash scripts/wam_libero/02_train_stage1_a800.sh
 # 3. [单卡] Stage 2：提取接触感知离线 Oracle，训练免重训误差预测型 2D Router、1D State、Skip、Loop 与 VideoFastGate
 ROUTER_GPU=0 bash scripts/wam_libero/03_train_stage2_routers.sh
 
-# 4. [多卡并行仿真，如 6x 3090] 跑齐 LIBERO 四套件 × 10 任务 × 50 局闭环评测（自动支持断点续跑）
-EVAL_GPUS=0,1,2,3,4,5 bash scripts/wam_libero/04_eval_all_libero.sh
+# 4a. [多卡仿真 · 先跑 1.5 小时快速验喜报] 只测 Spatial + LIBERO-10 × 20 局（4 组核心对照）
+TIER=quick EVAL_GPUS=0,1,2,3,4,5 bash scripts/wam_libero/04_eval_all_libero.sh
+
+# 4b. [多卡仿真 · 确认有效后跑精简论文全套 (~8h)] 5 组四套件全量主表 + 4 组 Spatial+Long 核心消融（默认 TIER=core；若需全量 24 组设 TIER=full）
+TIER=core EVAL_GPUS=0,1,2,3,4,5 bash scripts/wam_libero/04_eval_all_libero.sh
 
 # 5. [独占单张空闲 RTX 3090] 测量 Batch=1 真实墙钟延迟及 VAE / Video Prefill / Router / Action 分项耗时
 PROFILE_GPU=7 bash scripts/wam_libero/05_profile_latency_3090.sh
