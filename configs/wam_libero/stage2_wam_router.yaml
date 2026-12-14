@@ -1,0 +1,31 @@
+# Stage 2: Offline Contact-Aware Oracle Extraction + Error-Predicting 2D Router & VideoFastGate Training
+checkpoint: outputs/wam_libero/stage1_skip7/final.pt
+vae: checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
+data: data/prepared/libero
+output: outputs/wam_libero/stage2_routers
+
+operation: both
+family: all             # Trains joint (2D), state (1D), skip (0..3), loop (3..6) + VideoFastGate
+device: cuda
+seed: 42
+
+# Oracle extraction parameters
+batch_size: 32
+shard_batches: 16
+steps_list: [2, 5, 10]
+max_train_windows: 24000
+max_val_windows: 3000
+exec_prefix: 10
+prefix_weight: 2.0
+gripper_weight: 5.0
+contact_weight: 25.0
+epsilon: [0.08, 0.16]   # Tight at clean tau->0 (0.08), looser at noisy tau->1 (0.16)
+target_depth: 12.0      # Auto-calibrates epsilon scale so training-set Oracle averages ~12L
+
+# Router architecture & optimization
+width: 256
+video_gate_width: 128
+router_batch: 1024
+epochs: 15
+lr: 1.0e-3
+tag: ""

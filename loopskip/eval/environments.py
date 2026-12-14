@@ -25,14 +25,19 @@ class Robomimic:
                       camera_names=cameras or ["agentview"], camera_heights=resolution, camera_widths=resolution,
                       render_gpu_device_id=gpu, ignore_done=True, hard_reset=False)
         self.front = cameras[0] + "_image" if cameras else None
+        self.seed = seed
         self.env = robosuite.make(meta["env_name"], **kwargs)
         self.env.rng = np.random.default_rng(seed)
 
     def reset(self, episode):
+        self.env.rng = np.random.default_rng(self.seed + episode)
         return self.env.reset()
 
     def observe(self, obs):
-        state = vector(dict(obs, object=obs["object-state"]), self.task)
+        obs_map = dict(obs)
+        if "object-state" in obs:
+            obs_map["object"] = obs["object-state"]
+        state = vector(obs_map, self.task)
         return state, [obs[name][::-1] for name in self.task["cameras"]]
 
     def frame(self, obs):
