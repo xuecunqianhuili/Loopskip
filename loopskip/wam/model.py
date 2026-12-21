@@ -52,7 +52,7 @@ from loopedwam.models.loopedwam import (  # noqa: E402
     load_checkpoint,
     masked_action_loss,
 )
-from loopedwam.models.wan_video_dit import sinusoidal_embedding_1d  # noqa: E402
+from loopedwam.models.wan_video_dit import flash_attention, modulate, sinusoidal_embedding_1d  # noqa: E402
 
 
 # 7 Nested Action Compute Gears: 3 Intra-Loop Skip gears (<1x) + 4 Looped gears (1x..4x)
@@ -119,6 +119,20 @@ class ZeroInitConditionTable(nn.Module):
         return self.table[index]
 
 
+def dense_action_block(mot, block, x, freqs, tmod, context_mask, video_k, video_v, text_k, text_v):
+    """The first frame and current actions are fully visible. Text contains padding."""
+    io = mot._build_expert_attention_io(mot.mixtures["action"], block, x, freqs, tmod)
+    # SDPA under BF16 autocast consumes BF16 keys. Cast only the action suffix
+    # when the frozen video prefix has already been converted.
+    action_k = io[1].to(video_k.dtype)
+    mixed = flash_attention(io[0], torch.cat((video_k, action_k), 1), torch.cat((video_v, io[2]), 1), block.num_heads)
+    x = block.gate(io[3], io[4], block.self_attn.o(mixed))
+    ca = block.cross_attn
+    q = ca.norm_q(ca.q(block.norm3(x)))
+    x = x + ca.o(flash_attention(q, text_k, text_v, ca.num_heads, ctx_mask=context_mask.unsqueeze(1)))
+    return block.gate(x, io[7], block.ffn(modulate(block.norm2(x), io[5], io[6])))
+
+
 def prefill_video_cache_subset(
     mot: LoopMoT,
     video_tokens: torch.Tensor,
@@ -126,7 +140,7 @@ def prefill_video_cache_subset(
     video_t_mod: torch.Tensor,
     video_context: torch.Tensor,
     video_context_mask: torch.Tensor,
-    video_attention_mask: torch.Tensor,
+    video_attention_mask: Optional[torch.Tensor],
     slots: Sequence[int] = VIDEO_FULL_SLOTS,
 ) -> Tuple[List[Optional[torch.Tensor]], List[Optional[torch.Tensor]]]:
     """Run clean observation through selected virtual layers (30L full or 12L fast) into a 30-slot KV list."""
@@ -139,7 +153,8 @@ def prefill_video_cache_subset(
         phys_idx = schedule[slot][1]
         block = expert.blocks[phys_idx]
         io = mot._build_expert_attention_io(expert, block, x, video_freqs, video_t_mod)
-        mixed = mot._mixed_attention(*io[:3], video_attention_mask)
+        mixed = (flash_attention(*io[:3], mot.num_heads) if video_attention_mask is None
+                 else mot._mixed_attention(*io[:3], video_attention_mask))
         keys[slot] = io[1]
         values[slot] = io[2]
         x = mot._post(block, io, mixed, video_context, video_context_mask)
@@ -153,18 +168,30 @@ class LoopedWAMSkip(nn.Module):
         self,
         parent: LoopedWAM,
         *,
+        action_horizon: int = ACTION_HORIZON,
         end_prefix: int = 10,
         gripper_loss: bool = True,
         enable_fast_video: bool = True,
         checkpoint_blocks: bool = False,
+        checkpoint_above: int = 0,
         seed: int = 42,
     ):
         super().__init__()
         self.parent = parent.requires_grad_(False).eval()
+        self.action_horizon = int(action_horizon)
         self.end_prefix = int(end_prefix)
+        if not 1 <= self.end_prefix <= self.action_horizon <= ACTION_HORIZON:
+            raise ValueError("Expected 1 <= end_prefix <= action_horizon <= 32")
         self.gripper_loss = bool(gripper_loss)
         self.enable_fast_video = bool(enable_fast_video)
         self.checkpoint_blocks = bool(checkpoint_blocks)
+        self.checkpoint_above = int(checkpoint_above)
+        self.dense_first_frame = False
+        self.teacher_block = None
+        self.teacher_graph = None
+        self.compact_kv = False
+        self.activation_budget = None
+        self.keep_layers = 0
 
         action = copy.deepcopy(parent.action_expert).requires_grad_(True)
         width = action.hidden_dim
@@ -227,7 +254,7 @@ class LoopedWAMSkip(nn.Module):
         ]
 
     @torch.no_grad()
-    def prefill(self, sample: dict, video_mode: str = "full30"):
+    def prefill(self, sample: dict, video_mode: str = "full30", *, teacher: bool = False):
         """Encode first-frame video KV cache in either 30-layer full mode or 12-layer fast mode."""
         if video_mode not in ("full30", "fast12"):
             raise ValueError(f"Unknown video_mode {video_mode!r}; expected 'full30' or 'fast12'")
@@ -245,17 +272,24 @@ class LoopedWAMSkip(nn.Module):
             fuse_vae_embedding_in_latents=True,
         )
         n = video[0].shape[1]
-        attention = parent._build_mot_attention_mask(n, ACTION_HORIZON, video[9], latents.device)
+        horizon = ACTION_HORIZON if teacher else self.action_horizon
+        dense = self.dense_first_frame and n == video[9]
+        attention = None if dense else parent._build_mot_attention_mask(n, horizon, video[9], latents.device)
         slots = VIDEO_FULL_SLOTS if video_mode == "full30" else VIDEO_FAST_SLOTS
         keys, values = prefill_video_cache_subset(
-            parent.mot, video[0], video[5], video[2], video[3], video[4], attention[:n, :n], slots=slots
+            parent.mot, video[0], video[5], video[2], video[3], video[4],
+            None if dense else attention[:n, :n], slots=slots
         )
-        return context, mask, keys, values, attention[n:, :]
+        if dense and self.compact_kv and torch.is_autocast_enabled() and torch.get_autocast_dtype("cuda") == torch.bfloat16:
+            for slot in slots:
+                keys[slot] = keys[slot].bfloat16()
+                values[slot] = values[slot].bfloat16()
+        return context, mask, keys, values, None if dense else attention[n:, :]
 
-    @staticmethod
-    def conditioning(expert, context: torch.Tensor, mask: torch.Tensor):
+    def conditioning(self, expert, context: torch.Tensor, mask: torch.Tensor):
         embedded = expert.text_embedding(context)
-        return embedded, mask[:, None, :].expand(-1, ACTION_HORIZON, -1), cache_text_kv(expert, embedded)
+        horizon = ACTION_HORIZON if expert is self.parent.action_expert else self.action_horizon
+        return embedded, mask[:, None, :].expand(-1, horizon, -1), cache_text_kv(expert, embedded)
 
     def base_tmod(
         self,
@@ -276,6 +310,19 @@ class LoopedWAMSkip(nn.Module):
             tmod = tmod + self.step_condition(tau.new_full(tau.shape, d)) + self.video_mode_condition(v_idx).to(tmod)
         return tmod
 
+    def _run_slot(self, mot, index, slot, x, freqs, tmod, context_mask, keys, values, mask, text_kv,
+                  teacher, recompute):
+        if mask is None:
+            fn = self.teacher_block if teacher and self.teacher_block is not None else dense_action_block
+            args = (mot, mot.mixtures["action"].blocks[index], x, freqs, tmod, context_mask,
+                    keys[slot], values[slot], *text_kv[index])
+        else:
+            fn = partial(_block, mot, index, slot)
+            args = (x, freqs, tmod, context_mask, keys, values, mask, text_kv)
+        if recompute:
+            return checkpoint(fn, *args, use_reentrant=False, preserve_rng_state=False)
+        return fn(*args)
+
     def forward_prelude_slot0(
         self,
         z: torch.Tensor,
@@ -292,10 +339,9 @@ class LoopedWAMSkip(nn.Module):
         keys, values, attn_mask = cache
         freqs = expert.get_freqs(z.shape[1])
         x0 = expert.action_encoder(z)
-        fn = partial(_block, mot, 0, 0)
-        args = (x0, freqs, tmod_base, ctx_mask, keys, values, attn_mask, text_kv)
-        use_ckpt = self.checkpoint_blocks and not teacher and torch.is_grad_enabled()
-        return checkpoint(fn, *args, use_reentrant=False) if use_ckpt else fn(*args)
+        use_ckpt = self.checkpoint_blocks and self.keep_layers == 0 and not teacher and torch.is_grad_enabled()
+        return self._run_slot(mot, 0, 0, x0, freqs, tmod_base, ctx_mask, keys, values,
+                              attn_mask, text_kv, teacher, use_ckpt)
 
     def forward_gear_tail(
         self,
@@ -307,7 +353,7 @@ class LoopedWAMSkip(nn.Module):
         gear: int = 6,
         teacher: bool = False,
     ) -> torch.Tensor:
-        """Run remaining slots `ACTION_GEAR_SLOTS[gear][1:]` and project velocity `[B, 32, action_dim]`."""
+        """Run remaining slots and project velocity [B, horizon, action_dim]."""
         if gear not in ACTION_GEAR_SLOTS:
             raise ValueError(f"gear must be in 0..6, got {gear}")
         mot = self.parent.mot if teacher else self.student
@@ -327,14 +373,13 @@ class LoopedWAMSkip(nn.Module):
 
         x = x_after_slot0
         use_ckpt = self.checkpoint_blocks and not teacher and torch.is_grad_enabled()
-        for slot in ACTION_GEAR_SLOTS[gear][1:]:
+        for layer, slot in enumerate(ACTION_GEAR_SLOTS[gear][1:], 1):
             if keys[slot] is None:
                 raise RuntimeError(f"Gear {gear} requested uncomputed video cache slot {slot}")
             phys_idx = schedule[slot][1]
             slot_tmod = tmod_coda if slot >= 27 else tmod_core
-            fn = partial(_block, mot, phys_idx, slot)
-            args = (x, freqs, slot_tmod, ctx_mask, keys, values, attn_mask, text_kv)
-            x = checkpoint(fn, *args, use_reentrant=False) if use_ckpt else fn(*args)
+            x = self._run_slot(mot, phys_idx, slot, x, freqs, slot_tmod, ctx_mask, keys, values,
+                               attn_mask, text_kv, teacher, use_ckpt and layer >= self.keep_layers)
         return expert.post(x)
 
     def velocity(
@@ -391,9 +436,18 @@ class LoopedWAMSkip(nn.Module):
         video_mode: Optional[str] = None,
     ):
         """Distillation loss for one `(gear in 0..6, steps N in {2, 5, 10})` setting."""
+        if self.activation_budget is not None:
+            self.keep_layers = self.activation_budget // steps
+            self.checkpoint_blocks = ACTION_GEAR_DEPTHS[gear] > self.keep_layers
+        elif self.checkpoint_above:
+            self.checkpoint_blocks = ACTION_GEAR_DEPTHS[gear] * steps > self.checkpoint_above
         # Always compute 30-layer teacher trajectory on full30 video cache
-        context, mask, full_keys, full_values, attention = self.prefill(sample, video_mode="full30")
-        full_cache = (full_keys, full_values, attention)
+        h = self.action_horizon
+        context, mask, full_keys, full_values, attention = self.prefill(sample, video_mode="full30", teacher=True)
+        teacher_cache = (full_keys, full_values, attention)
+        # Video tokens precede actions. Only the teacher sees the remaining action tokens.
+        video_tokens = full_keys[0].shape[1]
+        full_cache = (full_keys, full_values, None if attention is None else attention[:h, :video_tokens + h])
 
         # When `enable_fast_video` is active and gear is in {0..3}, train half the updates on 12-layer fast video cache
         # (which is an exact slice of the 1-loop video forward pass).
@@ -404,8 +458,8 @@ class LoopedWAMSkip(nn.Module):
                 video_mode = "full30"
 
         if video_mode == "fast12":
-            _, _, fast_keys, fast_values, _ = self.prefill(sample, video_mode="fast12")
-            student_cache = (fast_keys, fast_values, attention)
+            _, _, fast_keys, fast_values, fast_attention = self.prefill(sample, video_mode="fast12")
+            student_cache = (fast_keys, fast_values, fast_attention)
         else:
             student_cache = full_cache
 
@@ -413,7 +467,10 @@ class LoopedWAMSkip(nn.Module):
             teacher_condition = self.conditioning(self.parent.action_expert, context, mask)
 
         def teacher_fn(z_in: torch.Tensor, t_in: torch.Tensor) -> torch.Tensor:
-            return self.velocity(z_in, t_in, teacher_condition, full_cache, teacher=True)
+            return self.velocity(z_in, t_in, teacher_condition, teacher_cache, teacher=True)
+
+        if self.teacher_graph is not None and attention is None:
+            teacher_fn = self.teacher_graph.bind(self, teacher_condition, teacher_cache, noise)
 
         student_condition = self.conditioning(self.student_action, context, mask)
 
@@ -427,7 +484,8 @@ class LoopedWAMSkip(nn.Module):
                 endpoint = endpoint + (grid[j + 1] - grid[j]) * velocities[-1]
 
         n = int(steps)
-        z = noise
+        z = noise[:, :h]
+        pad = sample["action_is_pad"][:, :h]
         local = z.new_zeros(len(z))
         for j in range(n):
             if j <= n - 3:
@@ -439,15 +497,17 @@ class LoopedWAMSkip(nn.Module):
                 target = (
                     velocities[0]
                     if stop == 1
-                    else ((states[stop] - z.detach()) / (grid[stop] - grid[start])).detach()
+                    else ((states[stop] - noise.detach()) / (grid[stop] - grid[start])).detach()
                 )
             else:
-                target = teacher_target(teacher_fn, z, tau, next_tau)
+                # Lift the student's current prefix to the teacher's native 32-token trajectory.
+                teacher_z = z if h == ACTION_HORIZON else torch.cat((z.detach(), states[start][:, h:]), dim=1)
+                target = teacher_target(teacher_fn, teacher_z, tau, next_tau)
             v = self.velocity(
                 z, current_tau, student_condition, student_cache,
                 teacher=False, gear=gear, d=1.0 / n, video_mode=video_mode,
             )
-            local = local + masked_action_loss(v, target, sample["action_is_pad"]) / n
+            local = local + masked_action_loss(v, target[:, :h], pad) / n
             z = z + (grid[stop] - grid[start]) * v
 
         end, grip = endpoint_losses(
@@ -456,13 +516,16 @@ class LoopedWAMSkip(nn.Module):
         )
 
         # Native full-depth (Gear 6, full30, d=0) flow-matching anchor locks System-2 ceiling
-        clean = sample["action"]
+        clean = sample["action"][:, :h]
+        anchor_noise = anchor_noise[:, :h]
         noisy = anchor_tau[:, None, None] * anchor_noise + (1.0 - anchor_tau[:, None, None]) * clean
+        if self.activation_budget is not None:
+            self.checkpoint_blocks = self.activation_budget == 0
         v_anchor = self.velocity(
             noisy, anchor_tau, student_condition, full_cache,
             teacher=False, gear=6, d=0.0, video_mode="full30",
         )
-        anchor = masked_action_loss(v_anchor, anchor_noise - clean, sample["action_is_pad"])
+        anchor = masked_action_loss(v_anchor, anchor_noise - clean, pad)
         anchor = anchor * self.parent.train_action_scheduler.training_weight(anchor_tau * 1000.0)
 
         components = dict(local=local, end=end, grip=grip, anchor=anchor)
@@ -479,6 +542,7 @@ def load_wam_skip(path, vae_path, *, device: str = "cuda", use_ema: bool = True)
     cfg = payload.get("loopskip_config", payload.get("transport_config", {}))
     policy = LoopedWAMSkip(
         parent,
+        action_horizon=cfg.get("action_horizon", ACTION_HORIZON),
         end_prefix=cfg.get("end_prefix", 10),
         gripper_loss=cfg.get("gripper_loss", True),
         enable_fast_video=cfg.get("enable_fast_video", True),
@@ -499,6 +563,7 @@ def wam_skip_payload(
     ema_trainable: Optional[dict] = None,
 ) -> dict:
     """Self-contained checkpoint compatible with LoopedWAM loader + LoopSkip 7-gear/EMA metadata."""
+    config = dict(config, action_horizon=policy.action_horizon, end_prefix=policy.end_prefix)
     trainable = policy.trainable_state_dict()
     export_action = ema_trainable["student_action"] if ema_trainable is not None else trainable["student_action"]
     mot = dict(teacher_payload["mot"])

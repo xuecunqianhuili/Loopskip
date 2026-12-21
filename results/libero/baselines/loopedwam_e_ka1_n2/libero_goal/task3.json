@@ -1,0 +1,6034 @@
+{
+  "suite": "libero_goal",
+  "task": 3,
+  "instruction": "open the top drawer and put the bowl inside",
+  "seed": 42,
+  "successes": 45,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00044,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00705,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "b6fce79edf35576dcb08c3ccde81590c048668b43fffd6bedf9ff5a80600c5c7",
+      "action_sha256": "eb34388d8365e3e84a3793c9937966988c29f043c98ab5ef17fe2f2542ac85ef",
+      "jerk_2nd_mse": 0.0009618364006138615,
+      "jerk_3rd_mse": 0.0025066367625793365
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 178,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00101,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00128,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "ee92b53852c3d173ef1144da359fa7b999832e8c85d097bc8461c64aff218097",
+      "action_sha256": "fa4501934af810e3f946232a10be7cc5ee4ade16099ff0fbb468b21aba8a5596",
+      "jerk_2nd_mse": 0.0011154571838675395,
+      "jerk_3rd_mse": 0.0030726642796233745
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 176,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00054,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00503,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "5c6e76facba6e9ca29cfd5d83115bb8b258c224737ed55b196bcbb601be7a0b1",
+      "action_sha256": "f44797b9f4ab9c2dbf7d34ccb8bea59b3b200949b1ddfcf3f765de60d3ec0b5a",
+      "jerk_2nd_mse": 0.0011928271499279332,
+      "jerk_3rd_mse": 0.003174186339554817
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 181,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00183,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00285,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00192,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "51ed9a52c674e9d159402fc32e05c9ff058a234ccd72a43c314c1a1dd39d9627",
+      "action_sha256": "06e13554510a55e2ec9e70e903453967126d6e446c7c2a4ab7dfc0ac3c91d73e",
+      "jerk_2nd_mse": 0.0010574401983686416,
+      "jerk_3rd_mse": 0.00257851795105353
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00057,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00141,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00125,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "c971d1ee3bd5534ed9590c406cf5a35f656803f123101ece3c5faecfc4551122",
+      "action_sha256": "e44dde56aebb8af3c6add78604d07c365eca4955ff8cbf176069d83ace1a2bd7",
+      "jerk_2nd_mse": 0.001043856664247049,
+      "jerk_3rd_mse": 0.0026816599948765985
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 179,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00191,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00219,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "f9967a03171aa286503f929e3c723bd302c5479db13d16de56bee5d0f8f8bc47",
+      "action_sha256": "dab460e0ec0deee09057d83f276efc3c3ff54d7d426fcbee6ae1b67a39712914",
+      "jerk_2nd_mse": 0.0016806547937099376,
+      "jerk_3rd_mse": 0.004607096050370418
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00173,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00597,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00047,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "74e42cc922dba8c78351eb4aaf9569e2ccc838102a2ea4d4de9b47ca253bef87",
+      "action_sha256": "d0d0b28e97edec92bcb85a79b61e66a0891ef060a464b97ed30757b42859c63a",
+      "jerk_2nd_mse": 0.001701578406706946,
+      "jerk_3rd_mse": 0.00483754668271567
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 183,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00181,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00021,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00426,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "396ebd14660f346decb674b817303e744aabf22f31c82318d4ce697551a113c3",
+      "action_sha256": "8b5d64f168eed4e26cb33caff9d374f23299db4e10ef4430e1f134b123807fa8",
+      "jerk_2nd_mse": 0.0011577789605581985,
+      "jerk_3rd_mse": 0.0030436161592105634
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 183,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00042,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00148,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00329,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00051,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "6f14426f00bbde5cca2877b1abff50600e7c1ab95d20e3609c18926b0cbcde3d",
+      "action_sha256": "5da1d98fb84dd1d5329f47ff2ba9fd40f79831204ff1c64a32052f5b3e276593",
+      "jerk_2nd_mse": 0.001769233810297169,
+      "jerk_3rd_mse": 0.004948979859806931
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 321,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00252,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00447,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00629,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00019,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.00305,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.0028,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "1d7b0c857000b31e77f196c9d53894f91a354de0afc61fcd8b2f353c7c53f48e",
+      "action_sha256": "b491b876e233d05ba6b0c0c38ef44ec3709001e795417b875243b619eb4380b6",
+      "jerk_2nd_mse": 0.002674995917476784,
+      "jerk_3rd_mse": 0.007488595488961516
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 171,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00519,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0021,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "74e652a7ba7d8b27a14d506a1f5cf44b0b7f2366b343952cd8854f9f403ffed6",
+      "action_sha256": "f79f1e9e5057fe84f37fed34663db8a2ed99cb931a9993fed1b0b570ecff873d",
+      "jerk_2nd_mse": 0.0013796280418795453,
+      "jerk_3rd_mse": 0.003691467050989686
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 162,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00505,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "438fb0fcbae7b91ce741e4cfa0ffa9bdd1a665cbc5bdb04fdb8554b9d6db8568",
+      "action_sha256": "1a6feeb3017d5f8207a138972dbeb8de85569ad14eb9b549e3a8983d385d4eb2",
+      "jerk_2nd_mse": 0.001469253015561174,
+      "jerk_3rd_mse": 0.004176482669741069
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 185,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00012,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00016,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00504,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0004,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "81cbae08d69e6e37d03b46686355adb1d6247995880202ed5f9464549c2beb3c",
+      "action_sha256": "965cc8c9c20177df403f256a6115e97849ffebcf6a1f5f648d480f446c33a6d4",
+      "jerk_2nd_mse": 0.0023394717422228553,
+      "jerk_3rd_mse": 0.006579174845861448
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 182,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00215,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00518,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00175,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "cfbe8e97435d72ca9935f4fefdb43d88fff742866ab741ed5756b5844194b64e",
+      "action_sha256": "e9051060ea80f51505d70ba93735b5a341cda97352f6d789d34640a8cf253b76",
+      "jerk_2nd_mse": 0.001096855259935662,
+      "jerk_3rd_mse": 0.0029415564094599496
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 175,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00068,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00488,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00087,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "20a2f0931acdca4af35d7060a5dd64fa4d6d98fee9818df1f003a8e07fc665c5",
+      "action_sha256": "831d0d26fe6389eb32dbada9faac1aaccbf70e5220149dfc9b6473850c2d004f",
+      "jerk_2nd_mse": 0.0014204161612051008,
+      "jerk_3rd_mse": 0.0038919843544632324
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 183,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00487,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00112,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00161,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "0015b73318dcbb8eae57b3003fd4bb32d79a1e4fec32792af605c868561fdf77",
+      "action_sha256": "7228e3f9808ac1986b7ca31d9c6478af42ad5ebaa389a6b0d16312e16a6c5b40",
+      "jerk_2nd_mse": 0.000948138603708938,
+      "jerk_3rd_mse": 0.002421863428447074
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 175,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00012,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00484,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00358,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "552850f074a8cfe6cbaa359d93b4191a232c172f034af2a9e2594702358ce41e",
+      "action_sha256": "215d1706d4a851a4611852abf68fe576b58e735e3f3145f4bb5a82c81326d374",
+      "jerk_2nd_mse": 0.0012145006415108719,
+      "jerk_3rd_mse": 0.0032526338075485562
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00079,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00625,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00029,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "93cff6df109486653ebbdc71fd9e1539956e013def600286206efbafde2fea7d",
+      "action_sha256": "17bb76fc703f5d37b237aba5865d1594f6fc694d602ace722c5825af0cca15d0",
+      "jerk_2nd_mse": 0.0015196963452254997,
+      "jerk_3rd_mse": 0.004226798386499785
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 181,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00166,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00017,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00576,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00076,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00219,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "7ed3892ae4a9fc5e5af2a76f0c599ea0eeb4431ac919aa15d0a7bab9b918657e",
+      "action_sha256": "7afc873ad06b7e4a9dcdf29de1776a3c8abc16facf7f55c050fa6004492b8410",
+      "jerk_2nd_mse": 0.0016513786954014335,
+      "jerk_3rd_mse": 0.00439893465664783
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 182,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00312,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00064,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "5075102ad32573005501296c6e566a09f9be8daf135cf55a5b5c51c0a230f31d",
+      "action_sha256": "c25bcba06bab0a1b767a3cfe8401dbab7559ded100482d7bf76d396bf0152b51",
+      "jerk_2nd_mse": 0.0013634016473653321,
+      "jerk_3rd_mse": 0.0037404106338418384
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 181,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00146,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00052,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00021,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00367,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00023,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00029,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "f7dcabc87d5dc4291d89c2e879aa4b8986ac42db791bc4d08f9a39d919a0ca41",
+      "action_sha256": "1547f09f95561ec1c5b69eaffb62f6510943c7737a16eb2b067255991843d9fe",
+      "jerk_2nd_mse": 0.0009377760571852518,
+      "jerk_3rd_mse": 0.0024254810711042195
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 247,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00209,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00015,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00029,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00439,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00509,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0057,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00035,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00406,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00152,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "23023ad73f314b72bb4bbd4390d75172c8fba2617f6f80f5f84e17be1b91f82e",
+      "action_sha256": "d4ce66d7672c71964a9639f90a5d953c6ec6d4fc7d2b8f0d341824ef5afde84c",
+      "jerk_2nd_mse": 0.002107302677274408,
+      "jerk_3rd_mse": 0.006137895453659117
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 172,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00051,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00593,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00014,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "f67519423a5298ec935da8022312e54df073a5d72e4f8118a4895d216cc33252",
+      "action_sha256": "9f987209c108adf25edf34022cb5d2255795f1d4c9ea0fd73daeafc13b638b42",
+      "jerk_2nd_mse": 0.001448231534714637,
+      "jerk_3rd_mse": 0.004041846184845523
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 171,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00094,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00525,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00197,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "60e3833a5d13085134ebd7c4a76f220e0df517c5599e2634addef176b7d7ab50",
+      "action_sha256": "0af4d544a3dc8cadf4680576090eda59e30e56daa44ebc3545797a041a3b5cbd",
+      "jerk_2nd_mse": 0.001271838788280286,
+      "jerk_3rd_mse": 0.003145744291787535
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 310,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00052,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00032,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00707,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00116,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00045,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00199,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.00044,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.00604,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.00119,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.00079,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "a8421516dca9d176b657e9b4a9e14c7273b768765ccf412699e73d76d29e5453",
+      "action_sha256": "7d73417ffb26d0c8fd57954d557ec467e41d764d2c5e86aa5c5ad5fcf6b01855",
+      "jerk_2nd_mse": 0.00219674566729477,
+      "jerk_3rd_mse": 0.006268807645206729
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00141,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00414,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00282,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00632,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0002,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.00192,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 0.00071,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 0.00087,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.00045,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0006,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.00083,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.00064,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.00023,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": false,
+      "initial_state_sha256": "271ff0740d6218dc81bad695190ce61ced4947138766b512262b42a3e5f96c97",
+      "action_sha256": "0ce38b9c54ad415ee942c0c0205a6f9f0417307d03a2014ce4b784a1b8e430b1",
+      "jerk_2nd_mse": 0.005120745009021168,
+      "jerk_3rd_mse": 0.014856838944901727
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.0005,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00236,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00218,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "91cebf2f3a9f3064e04d7aed200a5d62a626c47329229e252e0d2a849741a26e",
+      "action_sha256": "f604f433e2121f5933636df4e2f164da49af5157a42f80cd7f28d7fdf84cf2e3",
+      "jerk_2nd_mse": 0.001145482590703169,
+      "jerk_3rd_mse": 0.0031166260938145125
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 178,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00656,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00089,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "fbc804e15aca93a20911ffa3ac3d0d712dad21dbd9560a32abe1e8e1f3b30b98",
+      "action_sha256": "2f7930105d9e08f4b8fa0461a22509d3f5397c44f3f3a92dd0bddf44843a2944",
+      "jerk_2nd_mse": 0.0015604852844130835,
+      "jerk_3rd_mse": 0.004371812813297545
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00314,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00607,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00635,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": false,
+      "initial_state_sha256": "ce3383119554b993c6d6e684ef2b84a6e8e38568471b17ab08aa08b2e0bc6320",
+      "action_sha256": "7b69ad7c721130cae8afe46ed15407bc14c4e9a119b92e9e2e87022781c96654",
+      "jerk_2nd_mse": 0.01279332909446281,
+      "jerk_3rd_mse": 0.03744495889333278
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 179,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00159,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00021,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00132,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "65ebb450e01d37fd7770e69c66b3e149e9addd2a6212bb38ca63057da410c573",
+      "action_sha256": "f5b35a9f115d6035eabe5c7dd943c11509c77a75f2a8f4e28eacf9c1732004b2",
+      "jerk_2nd_mse": 0.0034949124009462113,
+      "jerk_3rd_mse": 0.01012459569559308
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 183,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00156,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00062,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00245,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "f28382687069198e5bec853e2ceed85e993742ddcfcab2a867872f22c73a8c1f",
+      "action_sha256": "aa9b390bde7082477ae8584de775703fc8a85d7164372fdc22f5d4e5258d8df9",
+      "jerk_2nd_mse": 0.0016023084403949514,
+      "jerk_3rd_mse": 0.004497817781009453
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 187,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00025,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00194,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00254,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "9a8df29c1972ac22434ed1fb116e2a478c8c4ebab310931e351b8aab807957ee",
+      "action_sha256": "cef1dc0c7b7ec7f72fc5aacbd1646ddc04ace1238f260b256b0df63fdb3bf1cf",
+      "jerk_2nd_mse": 0.0015935085192082298,
+      "jerk_3rd_mse": 0.004496098259267022
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 181,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00095,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00015,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00638,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00159,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "a5172f8c7ba035241fbdfdda94f40fb6cb40b735c928d6d8e21af1ef36dec7bc",
+      "action_sha256": "2cefea3b07f5e86a7e7f0894fe693c5ddc6ff91df43a05adfab24754fad277c8",
+      "jerk_2nd_mse": 0.0017499954164063003,
+      "jerk_3rd_mse": 0.0049219590601542905
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.0012,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00017,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00216,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00563,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00344,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00694,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": false,
+      "initial_state_sha256": "d2b6da7cf0a05ce22e681ff50a56cbb4f006795b562f6fec5b79c7772b066477",
+      "action_sha256": "111c8ecc6b0c198c27c034c53aede0563e9c65993accd6c3720f0b3ae1f89b28",
+      "jerk_2nd_mse": 0.0029111583461268135,
+      "jerk_3rd_mse": 0.008478127241171762
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 185,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00038,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0003,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00361,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "fd4769ee891a8a4f4cff01d7d1a9574e35f9d7173da196ef7f964c272cd9a062",
+      "action_sha256": "bff331ed9dbce82daf0f1c3ebefbffaeafad396f2a00a1671110533b920cc99d",
+      "jerk_2nd_mse": 0.0023767831561946114,
+      "jerk_3rd_mse": 0.007070500827148745
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 175,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.0025,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00546,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "8249cd1b1976946da79ae5645997d8c3d4fc29d31cfe28533168bec28a93f55f",
+      "action_sha256": "0dbdedb7e6903e34459557d7bc3a7db4775adde38755fda16b093d140fefbc4c",
+      "jerk_2nd_mse": 0.0011336501786785274,
+      "jerk_3rd_mse": 0.002909174459509931
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 226,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00126,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00037,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00663,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00022,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00022,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "84dda28814cf63a7be8af88a2b6354f8cfac55b7308f884c8ba3b2e1432ec19e",
+      "action_sha256": "bb9b5296ce05c4c7e7eaf1d7cde41c83cd87612f9cfbae7c0f7d44346d0d0d7d",
+      "jerk_2nd_mse": 0.004581023764519124,
+      "jerk_3rd_mse": 0.013568754924850967
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 171,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00018,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00346,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00449,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "147387f833ac9ac7ad16561583bde2136ffa4f2a0ed9cd31a8200fa83d3fd370",
+      "action_sha256": "0af294b18ac1a0f22690b856f91c66dc23370c660c384d6bc425a5d4052ff681",
+      "jerk_2nd_mse": 0.0010152104834042664,
+      "jerk_3rd_mse": 0.002644228698670815
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 171,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00472,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00205,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0002,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "0a2e1bf604df05c9c53ef12ec0ab047d278c922921ebf7577845c81c4648da59",
+      "action_sha256": "cb2acdd5184a34f33a6f4d55e01dca6fffeab8e89130f5f58d2883c3111227bd",
+      "jerk_2nd_mse": 0.0011978559906645854,
+      "jerk_3rd_mse": 0.0032290036779869884
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 171,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00104,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00514,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00132,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "55c8b2d4f96c74f9c1d62e53bb081e3cf89421a22866caaf3d2f5bbddf4b6b58",
+      "action_sha256": "cfc8264ff9f73e4d547d45d415cba93be2c5199ad57fa2c6b0e9dc9ea5c7eaec",
+      "jerk_2nd_mse": 0.0010920583521269263,
+      "jerk_3rd_mse": 0.0027043346771405815
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 187,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00187,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00201,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00441,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00118,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "4a055667c4d813dc21a1d8932a2e09a9d6d5b12873b4b5e9eebcb484478d7d02",
+      "action_sha256": "3357199f1f91cb24268a168d0ffd54ed2af1c222869a9559fcea4f20ecd132d2",
+      "jerk_2nd_mse": 0.0019163625993533701,
+      "jerk_3rd_mse": 0.005322507406077916
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 177,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00035,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00014,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00343,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00239,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "8e2c1ebda80b00915d95d72c3de043d3132afccb8cb9d4e7f9e1655ceb6bfa38",
+      "action_sha256": "d45acb31d82dac4a65fbd5de14c06fea096b998d3d4d8d6f7c93fb2b2b8c508e",
+      "jerk_2nd_mse": 0.0009902945476061142,
+      "jerk_3rd_mse": 0.0026412933214370387
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 178,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00402,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00211,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "47771789403bdb13bfce0bb41353bdc85abf3e1ca971143287f222ef5c3b3bc7",
+      "action_sha256": "a8e676013ec84dbf9395265673445d7265c28e86bc76517383bc5138b61fec96",
+      "jerk_2nd_mse": 0.0015842241891015731,
+      "jerk_3rd_mse": 0.004382543079419581
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 178,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00051,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00013,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00411,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00147,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "cffd9b9b6125d42463e58e89c001fcb1d3f25274e05970289faf48d706670d51",
+      "action_sha256": "0b1612db86a9bb71e64a2d1216a774cddacd26e0ba2dda98fb6f3b9aeade0d32",
+      "jerk_2nd_mse": 0.0016615709458840376,
+      "jerk_3rd_mse": 0.004740416025881388
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 184,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00163,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 9e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00015,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00056,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00361,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0009,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00046,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00033,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "aa96474b18b74342a5ffd026aa21356cf7ae73d73ef388e7895d14b613de1bd7",
+      "action_sha256": "0c131ec82eeb51f1d09cf20e36428b11765d704c3e0c280643dabfffd2e6645d",
+      "jerk_2nd_mse": 0.0016578095997920434,
+      "jerk_3rd_mse": 0.004639857030301424
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.0013,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00244,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00267,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00622,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00013,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 9e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": false,
+      "initial_state_sha256": "5da98d4fcc4ee3c665d378a99bec3b9bd03e92ccf47851fe10cfd083619a5dcb",
+      "action_sha256": "2c4d0012641008baa31e780498e42da0d8e34c5cab37e606865673d2fe54f4f0",
+      "jerk_2nd_mse": 0.00738024540527238,
+      "jerk_3rd_mse": 0.019882725476993417
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 180,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00019,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0001,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00443,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00592,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00038,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "68b08797edceca50e1ad0ff5f19168d9d98e0efc91fac2ab338fd18b0e6fbe6c",
+      "action_sha256": "d6d98c31f0eb27e2166e8a47a8fc8bc6eb42e0dc8c10aae2b9b970fff55d175b",
+      "jerk_2nd_mse": 0.0015529279178344132,
+      "jerk_3rd_mse": 0.004400130303058123
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 184,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00021,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00677,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "076ca904f0826c480ddd508e0f9d0e2bb724db17439fa2a7f55752b6ef4d4bc1",
+      "action_sha256": "b1df93122095ebfe42ba0052a7967658b34f4474b4138769408a526df499f0d2",
+      "jerk_2nd_mse": 0.0013555028902980239,
+      "jerk_3rd_mse": 0.0038836227768554
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00168,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0002,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00125,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00378,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00087,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00664,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.00016,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.00031,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": false,
+      "initial_state_sha256": "6d44113ee772362382f2c5a66209da1b96b439d39e5f2688d15c6749de264d9d",
+      "action_sha256": "81b215771c4702f4b123af9c6f003a4b4250e6b236549b220100e81933d4fe06",
+      "jerk_2nd_mse": 0.00783361850130657,
+      "jerk_3rd_mse": 0.022702225333083338
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 177,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00108,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00022,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00562,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "success": true,
+      "initial_state_sha256": "5e7850aebc86dc1e68273241131e1d90715c89c8252e6f80fa8c6bcfdad7e657",
+      "action_sha256": "1db48728a4e79391007c366c5139b0e497044467cde1e8785f3ac8fffb82522c",
+      "jerk_2nd_mse": 0.0012260219851030491,
+      "jerk_3rd_mse": 0.0033537894021632695
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 1,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "74ee938f4d744ddfbbd8742ac97bf7d8",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka1_n2/libero_goal/task03",
+    "mode": "sync"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "checked_utc": "2026-12-14T13:22:33.740941+00:00",
+  "base_manifest": "router_protocol_update.json",
+  "training": {
+    "identity": "4d34df7d10934b7dbbf1712e11602117",
+    "global_batch": 128,
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shared": true,
+    "resume_after": [
+      3000,
+      3250
+    ],
+    "first_new_update": [
+      3001,
+      3251
+    ],
+    "last_update": 3350,
+    "balanced_cycles": 159,
+    "bad_cycles": [],
+    "invalid_lines": [],
+    "before": {
+      "updates": 210,
+      "first": 2773,
+      "last": 2982,
+      "local": 0.06311274934227445,
+      "end": 0.014870277182975162,
+      "grip": 0.06980773172829123,
+      "anchor": 0.017164646896223226,
+      "grad_norm": 0.4347080654331616,
+      "seconds": 4.8514333333333335,
+      "loss": 0.08611098455470276,
+      "grad_max": 1.678329348564148,
+      "above_clip": 11,
+      "windows_per_second": 26.38395525720921,
+      "peak_mib": null
+    },
+    "compiled": {
+      "updates": 231,
+      "first": 3004,
+      "last": 3234,
+      "local": 0.05865113807890516,
+      "end": 0.013653600249778141,
+      "grip": 0.06360064618676514,
+      "anchor": 0.016871525373842036,
+      "grad_norm": 0.421997467160741,
+      "seconds": 3.547285714285714,
+      "loss": 0.08027376550939176,
+      "grad_max": 2.74700927734375,
+      "above_clip": 8,
+      "windows_per_second": 36.08392734887842,
+      "peak_mib": 29221
+    },
+    "compiled_with_eager_casts": {
+      "updates": 84,
+      "first": 3256,
+      "last": 3339,
+      "local": 0.05910556817737719,
+      "end": 0.014220244830496432,
+      "grip": 0.06649214435102684,
+      "anchor": 0.01728822991606735,
+      "grad_norm": 0.417957293313174,
+      "seconds": 3.67025,
+      "loss": 0.08150901998576175,
+      "grad_max": 1.0955160856246948,
+      "above_clip": 3,
+      "windows_per_second": 34.875008514406375,
+      "peak_mib": 29221
+    },
+    "rate_ratio": 1.3218263969302728,
+    "eta_hours": 18.70807986111111,
+    "gpu_sampling": [
+      {
+        "gpu": 0,
+        "samples": 60,
+        "our_sm_percent": 37.77,
+        "combined_sm_percent": 95.85
+      },
+      {
+        "gpu": 1,
+        "samples": 60,
+        "our_sm_percent": 41.92,
+        "combined_sm_percent": 94.68
+      },
+      {
+        "gpu": 2,
+        "samples": 60,
+        "our_sm_percent": 39.73,
+        "combined_sm_percent": 95.95
+      },
+      {
+        "gpu": 3,
+        "samples": 60,
+        "our_sm_percent": 32.55,
+        "combined_sm_percent": 93.12
+      }
+    ]
+  },
+  "verification": {
+    "teacher_b32": {
+      "masked": {
+        "median_ms": 106.9,
+        "n": 6,
+        "rmse": 0.0,
+        "cosine": 1.0
+      },
+      "flash": {
+        "median_ms": 108.25,
+        "n": 6,
+        "rmse": 0.004109893925487995,
+        "cosine": 0.9999940991401672
+      },
+      "compile": {
+        "median_ms": 76.55,
+        "n": 6,
+        "rmse": 0.007601651828736067,
+        "cosine": 0.999980092048645
+      },
+      "emulate": {
+        "median_ms": 81.7,
+        "n": 6,
+        "rmse": 0.004070086870342493,
+        "cosine": 0.9999940991401672
+      }
+    },
+    "complete_forward_backward_g6_n10_b2": {
+      "8_compiled": {
+        "loss_relative_change": 0.023141330814766103,
+        "gradient_cosine": 0.9989052500004014
+      },
+      "8_emulate": {
+        "loss_relative_change": 0.015408903979459154,
+        "gradient_cosine": 0.9997107785146263
+      },
+      "32_compiled": {
+        "loss_relative_change": 0.0742329201649452,
+        "gradient_cosine": 0.9306631649604604
+      },
+      "32_emulate": {
+        "loss_relative_change": 0.0062299860216239455,
+        "gradient_cosine": 0.9945350963119156
+      }
+    },
+    "attention": "PyTorch SDPA flash for fully visible single-frame attention, efficient SDPA for text masks",
+    "tests": "21 passed in 11.34s",
+    "restored_checkpoint_update": 3271,
+    "restored_optimizer_entries": 345,
+    "updated_ema_tensors": 345
+  },
+  "evaluation": {
+    "framework": "vla-evaluation-harness",
+    "harness_root": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "mode": "sync",
+    "gpus": [
+      4,
+      5,
+      7
+    ],
+    "raw_rgb": true,
+    "seed": 42,
+    "settling_steps": 30,
+    "max_steps": [
+      400,
+      400,
+      400,
+      700
+    ],
+    "reused_native": {
+      "teacher_loopedwam_n10": {
+        "tasks": 40,
+        "trials": 2000,
+        "successes": 1911,
+        "sha256": {
+          "libero_10/task0.json": "f0d57c8c970aa5047c9a10b251a48a3ee7009fa4b93a1e605cf3c2b46996f9c0",
+          "libero_10/task1.json": "43803978b57dd2f9aa3821525e51b0f203e39a1ef4faf4e969274fc3c83c2841",
+          "libero_10/task2.json": "f366c14c42127dd0044a282e670265288c0b6c0e9ed52e897120803337ecedab",
+          "libero_10/task3.json": "417810a0c1b54e712cb148850307ba5294c6c2b9005a3245ab351c523fb1d68d",
+          "libero_10/task4.json": "5ca612ac425ad5fcd7514ee828c8b7c8430feb60ab19c81b909698fc3d682c02",
+          "libero_10/task5.json": "e4e414d50c0c2fecd8f81f82dfa75332f462fd365689e81a54704b7a3cc961bf",
+          "libero_10/task6.json": "658a68bccc7c7d0ce1c6a1660c1b15ec6745a70c8201a7f0b1276f1b3fd7f3bb",
+          "libero_10/task7.json": "cf28df71cce6c29fe526fcb833fc1397b2b1bac1099f31cef27745ec0f5289a5",
+          "libero_10/task8.json": "ef6f510aa796cff4158e605cfae44efa8072ab1f2118c39794659228786becbb",
+          "libero_10/task9.json": "2705935dde8aae186acff8ad81bdf1ab5ead5ea074a96d17911a2323bdecb17f",
+          "libero_goal/task0.json": "7fae35142175996b54cb9e58146f3e4e34bcb676eaa8602134bd4890a8c9444f",
+          "libero_goal/task1.json": "461ed2ba782b174262daf5468dafabbb616adb24898f0f342efef3c642a098f7",
+          "libero_goal/task2.json": "53ae17b5e38bb3f04d7c792392100fbde9c2e2635c43c173b8df80939b4bfdfe",
+          "libero_goal/task3.json": "3f681e7402e18da0134502e53a60d1f4d442f260601cfe810648629292933c08",
+          "libero_goal/task4.json": "0d5d1fd4305eb39b502f488d211c97c59e95dac5ad6321a4baa0cc3d19341913",
+          "libero_goal/task5.json": "b51f84a87d13e84e2bab04b5d5f573b909f98d7b3c1c7a5273c3190d238ac626",
+          "libero_goal/task6.json": "200842692e100e2c51488b755cb99abd317bc0bf98550f628190f516ef9b1d47",
+          "libero_goal/task7.json": "7ded7f37b6a35d301046978be9589c38ffee48c55e7d0ba943a3740b93ec5601",
+          "libero_goal/task8.json": "04b0fee383eccd2d9f82df6ac9f8cc4a886504a5c3c96b4c13a04f56126331d3",
+          "libero_goal/task9.json": "c1c4a7eca63bccb70f044c083839f48ea75bb4903c351e69f7d78e39eeea2977",
+          "libero_object/task0.json": "a1372c99beb79a21fe785cf32ebf4c3ecc2dff17b113d901b024f070084ab7bd",
+          "libero_object/task1.json": "dc777939da3a96d631e3e3acfdd0fc11c549577400fab72e18dd0c2be5e246d4",
+          "libero_object/task2.json": "c24bda2c3ebc65b75445cbc5bafe5c24316cc57f251f8cc5a96323eb95d765db",
+          "libero_object/task3.json": "8db70229a46b302cd606085928c329c91ae26f8a4c546a2f88778980e083bfbe",
+          "libero_object/task4.json": "5ec4ff60507c14a79acd6e1e11abf1d34cf2fc10d2dc1cb3d1396bbe957844c8",
+          "libero_object/task5.json": "1c2ac74b4737eb2afde619a5172ce346f1426c52b2b4cf2d0ec80ea79bbd60b5",
+          "libero_object/task6.json": "9c26a405d0fc26a83bd3b7bf712c879a6878984edf7795c406cc8c6446e6b2a4",
+          "libero_object/task7.json": "03c22dfb4e53881649917cb8365325d51b569372745418f8395dd0a53e16f033",
+          "libero_object/task8.json": "e8580478793ead16ec7b38c110ecf9d4783aab5bad215411911786691f5415a3",
+          "libero_object/task9.json": "94c4cc1422230c037434960ad72f638930fd3524a6a2ee49db0b8328f8c08d3e",
+          "libero_spatial/task0.json": "c33a497620dc99b1ebd5ffa9546af87273b2738caa79d2380ad5f7f75948ee43",
+          "libero_spatial/task1.json": "4d9707bcb386e59386180c9bc7059b30c5e0a48361751d21039bd647627afa88",
+          "libero_spatial/task2.json": "239cf98c4880e761110b17d732318350e5287d4394048233632006cf8ff77c1c",
+          "libero_spatial/task3.json": "b14f46c078712c697dba55554cc34d471056e3d80bbaf4b189373765589a9d03",
+          "libero_spatial/task4.json": "ed7eb416cc794537ef236684a2667faaf1bf0755d0d345ae64ff5669d35ccb28",
+          "libero_spatial/task5.json": "965c30a5b5b98d94c497e89133f75452e3918ebe31b18154a1c3fac5c9d7abca",
+          "libero_spatial/task6.json": "33d82eee59cf5b5ec9b2816a2684189fa05ff34d1c6caeaa3c59157bf247f970",
+          "libero_spatial/task7.json": "23a507b8c2d088bf7b25fc817d550fd4e5cd618736502b78c7e7eb02902304b5",
+          "libero_spatial/task8.json": "21cdddc52c43e3a5f17a329d3412367d9fd5aa1f3915b80246e82f801a9b8033",
+          "libero_spatial/task9.json": "872c609e7741fea52a8918a52be27f3c12e9aec13e53e2b9e2e6a78dcd67b0e8"
+        }
+      },
+      "loopedwam_e_ka1_n2": {
+        "tasks": 7,
+        "trials": 350,
+        "successes": 340,
+        "sha256": {
+          "libero_spatial/task0.json": "f7b7d343ac82a776e36486768d2d65d90bffa22fe96b1eb37995b26607ce74ee",
+          "libero_spatial/task1.json": "7e981cbf897b900aaaf7d8f9c1d5998a6c3ff2deb1be9161ae1113a70b091c75",
+          "libero_spatial/task2.json": "057bccaabe29ceb139b3328cf34ae95375830610011184f6ab01fdc862ff060c",
+          "libero_spatial/task3.json": "c53f17f5c2d44fadcf8f7fcc6a0acc76e33baf4045330d73cf1ba7b296c0b212",
+          "libero_spatial/task4.json": "48ae74e627086e289be4fe3614ecaa6af2465a2c4e17d3b30e0f17279f04a88b",
+          "libero_spatial/task5.json": "bccdf4cfda4ad49b5839d6ef027f785b2488e8744fc81e8ac092a7a36d2a717f",
+          "libero_spatial/task6.json": "5afc8de68e15df2d4ffff5939749b611f1a1fdfd3c42430e69b1cf959d627b9e"
+        }
+      }
+    },
+    "partial_harness_recordings": {
+      "harness/loopedwam_e_ka1_n2/libero_object/task00/recording-a0796cedadd841acbe2af151470e6d50.sqlite": {
+        "success": {
+          "episodes": 5,
+          "steps": 657
+        }
+      },
+      "harness/loopedwam_e_ka1_n2/libero_object/task01/recording-3bbe4a0c7db34c81a77303e8982e9851.sqlite": {
+        "success": {
+          "episodes": 4,
+          "steps": 483
+        }
+      },
+      "harness/loopedwam_e_ka1_n2/libero_object/task02/recording-0f2977b275104c0d942bec684bfc9918.sqlite": {},
+      "harness/loopedwam_e_ka1_n2/libero_spatial/task07/recording-e8dd4b8cb0ca476f89e8ef3c67943b6b.sqlite": {
+        "fail": {
+          "episodes": 1,
+          "steps": 400
+        },
+        "success": {
+          "episodes": 49,
+          "steps": 6007
+        }
+      },
+      "harness/loopedwam_e_ka1_n2/libero_spatial/task08/recording-6846779f15794ca7bd6e1ab8f87847c2.sqlite": {
+        "fail": {
+          "episodes": 2,
+          "steps": 800
+        },
+        "success": {
+          "episodes": 48,
+          "steps": 4959
+        }
+      },
+      "harness/loopedwam_e_ka1_n2/libero_spatial/task09/recording-fa900fa05f9d4f4d81cedca460a96dcb.sqlite": {
+        "fail": {
+          "episodes": 1,
+          "steps": 400
+        },
+        "success": {
+          "episodes": 49,
+          "steps": 5894
+        }
+      }
+    },
+    "replay": {
+      "official_e_ka1": true,
+      "h8_joint_preflight": true,
+      "episodes_per_policy": 2,
+      "steps_per_episode": 11,
+      "same_input_command_hashes_equal": true,
+      "independent_egl_frames_can_differ": true
+    },
+    "verified_harness_spatial_tasks": [
+      {
+        "task": 7,
+        "trials": 50,
+        "successes": 49,
+        "steps": 6407,
+        "eval_id": "e8dd4b8cb0ca476f89e8ef3c67943b6b"
+      },
+      {
+        "task": 8,
+        "trials": 50,
+        "successes": 48,
+        "steps": 5759,
+        "eval_id": "6846779f15794ca7bd6e1ab8f87847c2"
+      },
+      {
+        "task": 9,
+        "trials": 50,
+        "successes": 49,
+        "steps": 6294,
+        "eval_id": "fa900fa05f9d4f4d81cedca460a96dcb"
+      }
+    ]
+  },
+  "updated_files_sha256": {
+    "configs/wam_libero/stage1_wam_skip.yaml": "54d9f91fd8af3e027434b1a36f2d962730ea888bdf16b7ae0981394a7664dd5a",
+    "loopskip/wam/eval_libero.py": "6f31c57b1a7d43c1da33db7b8ea760e01fa926ffc0a616e53053cd67ed9608c4",
+    "loopskip/wam/harness.py": "471f4314f80ceb4d4a8e3f73c7c8181af776a2b7a5e5a0956b24c25d1fbd5d65",
+    "loopskip/wam/model.py": "ff1d47fdbcbbff338ff1eb2c9d106b18bd015cb38bf6c826bc73ab531fea36dc",
+    "loopskip/wam/train.py": "e6a788af5816241ae6b5d6462aee611ac607ceb99ba43c69b18ff76068cae3b3",
+    "scripts/wam_libero/04_eval_all_libero.sh": "c7266d784629563f6c5b0cf0fb14dd3676c3928e0281ca6d028cacb6c92acdbc",
+    "scripts/wam_libero/06_horizon_study.sh": "cf67cb2a6505828114ad877d8bb9582e91b7582d7296ec3edde7f95655577aed",
+    "scripts/wam_libero/training_gpus.py": "b58ac066e271ee645d7644f473ec5dd9f33abd49df3c29f8d4dbd0520fe37cde",
+    "scripts/wam_libero/harness_env.sh": "959cd74c5a3eda6278d8a01ab1fcb9c322dd75af472483b5a36f8ba56724f822",
+    "scripts/wam_libero/inspect_training.py": "e3c2c0469e95745b49bfc2468554ba98698b5af9bc87249aac62a9a25cc5a668",
+    "results/libero/training_logs/stage1_wam_skip.yaml": "201bdf1d6c13bd8ef49297522455d331e00e3d6dd459ae3ec2ee613caf120c1a",
+    "results/libero/training_logs/h8_e8_stage1_wam_skip.yaml": "a02dd68a22cdf77262d394c8fa63de3bf4027f67214b242a37fae4fdcade5a2b",
+    "tests/test_wam_acceleration.py": "ec3f5901461decee5482eacaa598580235d2efc688f039073c88e8e47ad5e23b",
+    "tests/test_wam_harness.py": "3117df099b48e8809c4a3f079d6624cd3060a84c5cf1933102e03beab9888427",
+    "tests/test_libero_protocol.py": "08c9f645f2a9583d1ea8e13e89ea74255eaf34c484b741fa9f6f14f1b0b2ffea",
+    "docs/LoopSkip_LIBERO.md": "62fcac203952374400d8ceaa48d98c56c4377fb5d908307bbdc1c9d264a1a8c1",
+    "results/libero/README.md": "8fc068f8317a4eda1bc440edc3b35508c641f3d155cfd1b9ca42590bdf6b2601",
+    "outputs/wam_runs/schedule.sh": "3bb178e21f25872f0ddb11918da1438dce08ebd613155a8918a350b24c61b6f7",
+    "outputs/wam_runs/monitor.py": "c24c3e2662db264b9c5eff0a906ece577b5014de2b95ef3aad7ffa8b42a1d8d1"
+  }
+}

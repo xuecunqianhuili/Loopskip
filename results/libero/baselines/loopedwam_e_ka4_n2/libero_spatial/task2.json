@@ -1,0 +1,3449 @@
+{
+  "suite": "libero_spatial",
+  "task": 2,
+  "instruction": "pick up the black bowl from table center and place it on the plate",
+  "seed": 42,
+  "successes": 48,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00302,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00102,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "2fd0b8d310b961c4348ba9d3449f35a1f02d5e364934dedbfed10d97be050223",
+      "action_sha256": "25d0589617e64647d5fa9b9aa20d7fcf7b43f7d6a1adb38f9c15161e06c5ce86",
+      "jerk_2nd_mse": 0.0007737262642047696,
+      "jerk_3rd_mse": 0.002130711376917474
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 96,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "5eb9dec4a82ce36a5e5cf144be186cba46af80e117488204212692bc9f95e8d0",
+      "action_sha256": "69e17477394535eb9a9bb981e6ea3716666a80adca34e4f4fd93c2d9a130b5e9",
+      "jerk_2nd_mse": 0.000531096558009854,
+      "jerk_3rd_mse": 0.001445299685739894
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "0697d33803ab55bd2a4e5b91974e65b4dfd30db1d78c074fbd1ac56f95c951d7",
+      "action_sha256": "5eaeaea77b6a38739cfa8ac3c9b5b389e4bfb3f6052bcc9655974bc0cfb3daba",
+      "jerk_2nd_mse": 0.0004648127466636046,
+      "jerk_3rd_mse": 0.001232323515366583
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00694,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "27e1145f751abab12bad0c58066d32d810df773881e96ee67892814fa0db717b",
+      "action_sha256": "9755a47e9fb736d09369e83b91ce45cc79366dbc1031483ef8162f8b9d6fc7dc",
+      "jerk_2nd_mse": 0.0007149089726220296,
+      "jerk_3rd_mse": 0.0020075604297100664
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "1a346c6ce4faebdf5edc8848b1aec4028d03c7e31bcb47d188722f39ac91342b",
+      "action_sha256": "ebc9cb6bc10d2e5a6f049495068aa9001403f20b88a813aa3bcbdd778a5a36ae",
+      "jerk_2nd_mse": 0.0007411532618058429,
+      "jerk_3rd_mse": 0.002145639247228779
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0069,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "76018ec988b4dd1fadba0ea16e7e8351ffcac340a584ae26e404cdfcf0af5a8e",
+      "action_sha256": "1c13796dfab193fb627c1444c1b3602e7a6167f0cc35979f33a5ed16f19584a5",
+      "jerk_2nd_mse": 0.0005316600487152143,
+      "jerk_3rd_mse": 0.0014581327122448794
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "fe2fcce19fc396f814b3702588d2a2f2d1fb00b4209242d31015b50908bcd1fa",
+      "action_sha256": "9a5d6fddab222235df145cad2b3b903b81685bd85d43a76ddacea7efb2dc21d1",
+      "jerk_2nd_mse": 0.0004944529859111247,
+      "jerk_3rd_mse": 0.001297519986188413
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00619,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "5ceff7218c0994016b8146593cc0ab235abb4e07ccadde323e5d08dd0947a29c",
+      "action_sha256": "903bc2e01b432eef758ee1649256d521240789a4c2421c77fcef9641d5a21f91",
+      "jerk_2nd_mse": 0.0005645022554915925,
+      "jerk_3rd_mse": 0.0015631292806618045
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00151,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "c39cca4e1cb4626995dae89f08cdcc7bf897257cebb2f162200f218942922339",
+      "action_sha256": "fee97aa227d24242d6a544ec7777a060c075c7fed343f1e82e93bdb4c5341972",
+      "jerk_2nd_mse": 0.000451326193610269,
+      "jerk_3rd_mse": 0.001251604908757955
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "00d1b1ddcf0930b50a40f84303d7ebef865dc71e01e534657901ac7c1a02f6e7",
+      "action_sha256": "120091d8243a09a9a5a01c78ee43b1c6f89ad482d729c8243c136a13d6515b8c",
+      "jerk_2nd_mse": 0.000488775382324589,
+      "jerk_3rd_mse": 0.0013125970685307108
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00479,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "83ed912956c95726580bfc97b3e0a052d346014c29cf17eb14544cd3c7d7c99c",
+      "action_sha256": "a6380580e3f9242bfe8ee42382bb7ec28d844dd5306be91cd7324cfd018f1c1b",
+      "jerk_2nd_mse": 0.0007927815310064263,
+      "jerk_3rd_mse": 0.002189710258011077
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0066,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00039,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00354,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00351,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00354,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00353,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00693,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00664,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00486,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00664,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00465,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00267,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.00677,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.00588,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.00596,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.00593,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 0.00354,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 0.00672,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 0.00663,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.00551,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.00267,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.00688,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.0068,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": false,
+      "initial_state_sha256": "673ec70a4bda3895e759801b5a3083b379985f3f41f9d500aecf66439a9f8055",
+      "action_sha256": "3b16a91f6a64f1ab230e6841239463df49e3533767db6f8d7ae611791a3ab858",
+      "jerk_2nd_mse": 0.005270298983702006,
+      "jerk_3rd_mse": 0.015191713310308014
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "34b76d308cbad5a6e93ffdde0103811694e68dbbd1743add83a70ea0c3d989f1",
+      "action_sha256": "e54ceb271a018194874fd4058237220d64182636e60a3105d444dd7177e873ff",
+      "jerk_2nd_mse": 0.0009478323933738531,
+      "jerk_3rd_mse": 0.002380480092027249
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "9ed2d5439c6335d22728c1fec1ebf5c10be97a07bff3c004640574b7d4c556a5",
+      "action_sha256": "139d615fd2ae163a7f41e92b8c730e0a5a614aa58bd73284dbda209e135f7aef",
+      "jerk_2nd_mse": 0.0008304376812346834,
+      "jerk_3rd_mse": 0.0023650653679482977
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "a05fa05b1fbad9acce1ac434bae1f6c6aa2c638f44f9f0184737d54468eb2c14",
+      "action_sha256": "90924b637cd3e40f01af719c90bc6af96964ac87ad09bdfc4c1f5b737be48402",
+      "jerk_2nd_mse": 0.0005529203351876806,
+      "jerk_3rd_mse": 0.0016126549226330614
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00212,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "684b371e4d0e482ec70a1466d2207266fddf6a2ef6bd5151a95ea7ca4b1d2639",
+      "action_sha256": "fc3505cc90cd10d6127197a2652f535e2eaa1bb0e254e95020d51f316df9237a",
+      "jerk_2nd_mse": 0.00036726070111366707,
+      "jerk_3rd_mse": 0.000967985047523261
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00635,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00214,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "76b49eee9deb49f0b9cffc01ee75280edb71cef424c71feb30e0f284bbf60bbc",
+      "action_sha256": "a63826a554b88d54d2f90015a2f7f404bbe0031a3d9bca02722d3db5b22ba2a6",
+      "jerk_2nd_mse": 0.0008022038951521412,
+      "jerk_3rd_mse": 0.0023110804755613985
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "16eb0c0ee24a8ead7ca356f69cc6c63fed6cc9fb104a770ad0302906f66cd7e8",
+      "action_sha256": "d7f39e34cccc9cb7f74cba3766136d2e5a6e14b86313936188b80bb66d6db0ca",
+      "jerk_2nd_mse": 0.0008128741834123214,
+      "jerk_3rd_mse": 0.0016098971446099764
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "1ab0966120068c2cdd71685d2a877785fdd6eb51d43648ccf1ae2c3307c6f454",
+      "action_sha256": "60efdbdd70e34f99168e4dd4a8e6a8e2d6339aa4a99fe86a5f1f3ef9a8dbb4a0",
+      "jerk_2nd_mse": 0.0005047446714344671,
+      "jerk_3rd_mse": 0.0013701102803197712
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00635,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00037,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00354,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00352,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00354,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00353,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00596,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.00351,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00596,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00351,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00682,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.00039,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.00023,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 0.00172,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.0035,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": false,
+      "initial_state_sha256": "57a1980d2db3601a88fb9820aeb72111d389561fab72660d2122e211689d8419",
+      "action_sha256": "2faa104555c06ae08cc8eb4c57b866ba51d870f005c80ebb470be45eeed97c10",
+      "jerk_2nd_mse": 0.006613773666322757,
+      "jerk_3rd_mse": 0.019140061276466624
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 95,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "c457a4b6738ca36c88faf25a5ad34730ac097b3c44e021724da8565770e66a50",
+      "action_sha256": "7ccae264c138bcd369767c47c630822a971cd85d977bedf813e58cbb77f83df7",
+      "jerk_2nd_mse": 0.0006531385265533208,
+      "jerk_3rd_mse": 0.0019205973054300981
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00694,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "04a34d5fad1f6ba42a1b16c2ad1962aa0c705c1c5ea2e2b77123217a8227b3da",
+      "action_sha256": "31aa5d07c5050c9fb39c3ab3a4278168ceeebfb2339b537107a349c8e0273005",
+      "jerk_2nd_mse": 0.0005710445715510403,
+      "jerk_3rd_mse": 0.001642337479053586
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 99,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "2d35829eb42b41f6abd637201d38ba25a420f4af0d90151cbaac48dde3f3cc0c",
+      "action_sha256": "911d8538fdc3a4a8965b75af207fcf81c428db5b25ddb2d4b95690e8b3173581",
+      "jerk_2nd_mse": 0.0008452259632679526,
+      "jerk_3rd_mse": 0.0024078891374797206
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00604,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "7bcc53db463ab95ad56ed2d5c38d35ed25e4d094bbb0f1dbe2d7a54de6432c5c",
+      "action_sha256": "cb18f17bf985868945f6c2a49422becadfc5ea37dc8f7612df0ba0d7f8218c17",
+      "jerk_2nd_mse": 0.0005128877708696451,
+      "jerk_3rd_mse": 0.0014271079564199857
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00479,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00072,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "c25b863875d805f8b9d2f9232e0c3bdaeff5c56cab6fe804069bba72f9ae3a95",
+      "action_sha256": "80e411037db4bae09220a7d2374728c447f4bd9cdb08405420bf0cde908c0de8",
+      "jerk_2nd_mse": 0.0010984925610272522,
+      "jerk_3rd_mse": 0.0030748073697402815
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00633,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "cbe8d1ad0e40c0fe0d93eef05148572777654ebad1c8bfb135b71b603f1ec930",
+      "action_sha256": "36a6070c63040910e1b74a2c303fae678681c2899c673e8ca5636ebe7cfa31ac",
+      "jerk_2nd_mse": 0.0007100818687279573,
+      "jerk_3rd_mse": 0.0018935514335152025
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00118,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "3f291619e7823f1053cfae82b46fda586340d7a33738743a98a2437f711021b5",
+      "action_sha256": "d6309b894073b0f857186fdc1e1619444554d81a767697cfbf0527f080889401",
+      "jerk_2nd_mse": 0.0006974924460345799,
+      "jerk_3rd_mse": 0.001814630118689908
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00297,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "c09182af9e6f6cf446e1d5b81eba43d16b3a1e2b6dac01b4fa19c49b83393143",
+      "action_sha256": "419c73e6173c8e9ebe092fe79c57f672f73abffcd31e94c1a8cc09528aaf2d95",
+      "jerk_2nd_mse": 0.0006947366484095245,
+      "jerk_3rd_mse": 0.0018349823065086143
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "11284d850044b2dbd20471f3ec6a7288aec3f1e1b69162810df4b19dc365910f",
+      "action_sha256": "16ca18c8cfc093d228a11740feedb3ac3c896e71184ea1aa451324734802203d",
+      "jerk_2nd_mse": 0.001410503422535436,
+      "jerk_3rd_mse": 0.004073130090503108
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00351,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "5b99fd36b5d947ef431d6af1f4d73e2d46e2b0dd176fb2a4ffc8b78e75c373cd",
+      "action_sha256": "b9216965ec2b62058f71a77bce9f5b6776953a882315e495a4309d33eb29939d",
+      "jerk_2nd_mse": 0.0011692267896124175,
+      "jerk_3rd_mse": 0.003394491682772083
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00021,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "ccefdec9a740917d2b81a2801391508ffb3d68ca08a57d4a3bdbf79a0f2be08b",
+      "action_sha256": "1e8ee985ac64bf36e0c79e31002b6e1081ad6567330f22bd356e2978679ce27c",
+      "jerk_2nd_mse": 0.000993286555521408,
+      "jerk_3rd_mse": 0.0026759118860853327
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00597,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "36ebcc48f67652d210eee48c645721f695555b6f9aa29826383dd04386b2ffd0",
+      "action_sha256": "29133b3f07af70b835a108eeddb40e09d632c45aac04f487ee9219fa51378707",
+      "jerk_2nd_mse": 0.0008009418377009389,
+      "jerk_3rd_mse": 0.0023578753249364837
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00055,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "d1ba78c674f85d12fa47b2ae138522a2038a6f20133b6aa343a80507aa6d710d",
+      "action_sha256": "50b43de43529040044741c961300051a4493998562da3d836315603c4f7afd52",
+      "jerk_2nd_mse": 0.00047808432179393713,
+      "jerk_3rd_mse": 0.0012891626288402003
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 102,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00302,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00137,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00043,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "a2d4fcfaa0d4910e4838ca22a2b63798b73a17f5b6c8a088f5e44a8e40fc6d10",
+      "action_sha256": "01d216748611344737e81d52c9e11193bb68b91f62f64a220604a915b9dad945",
+      "jerk_2nd_mse": 0.0006303143552146876,
+      "jerk_3rd_mse": 0.001720838487934429
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00552,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00148,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "30afd7781b2fba0920dc80cd0427998a0e206e5753f2ab00549069e3118995ff",
+      "action_sha256": "0d33e31f4f2b7e32ce48e4ddc45a43fbd317bad7f24704b6c8b136e2e3fa8340",
+      "jerk_2nd_mse": 0.0006341900004416929,
+      "jerk_3rd_mse": 0.0016945188561581757
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 86,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00694,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00072,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "2c4a9e26834c18dfad6a32f0c15ee5b80c3fb9ae3df1ea8d2692dd2c512a058c",
+      "action_sha256": "e63297b043e448fc60474fa20a01797eee15bdd00f9bbdb7b116ab1c56d53c3a",
+      "jerk_2nd_mse": 0.0005229366617814924,
+      "jerk_3rd_mse": 0.0014020550021353407
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 100,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00077,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "4b665ea55659562505d8a70e0cdb4f8f6f748fda1945a8a35b0d8b14310b7e41",
+      "action_sha256": "e31559ad68a88b48befd2086cdb5a6be289d044b7ce4246776d85c606c378645",
+      "jerk_2nd_mse": 0.0011020548692669471,
+      "jerk_3rd_mse": 0.0031790729104990935
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00479,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "95950f3a992c9ce5742fd0799eed81bdd656e47d5f9bb685e990f947b2e5f23c",
+      "action_sha256": "b55a2ce4a07cb3bbf4268fc8748d3566d13fff4dba37982bbb5fdbc34cb48bdb",
+      "jerk_2nd_mse": 0.0008756023446051858,
+      "jerk_3rd_mse": 0.0025457483980298084
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00593,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "e1eb4d4bd59cfef6b4beaa15e39cd72d4681afe2a814a326f35adbaa49baea66",
+      "action_sha256": "7832e7fbe4666100c7bae382e7c40298d841c9aa5d3cdf18ee38e4440bd526ce",
+      "jerk_2nd_mse": 0.00038348762634329755,
+      "jerk_3rd_mse": 0.0009792890464721293
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00635,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00071,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00142,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "93ae337f74daafe965951426cda96eddb52fe5baa0da0e95bc5016d9653e1c29",
+      "action_sha256": "e7f3fc769291cf4563c1a780e67f641f58786c9ea3094fdaed16eb309f935f61",
+      "jerk_2nd_mse": 0.0013168673074516613,
+      "jerk_3rd_mse": 0.0036896795460450646
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00065,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "a713c07de6aba1c3259e4f425c55f5aa06984b1143c87e414806f1e98c98b589",
+      "action_sha256": "ff9d2198c7c62ae66cbae2d32d4bef15420b80b330f3c82e9c4278173a380ead",
+      "jerk_2nd_mse": 0.0005831959749177889,
+      "jerk_3rd_mse": 0.0015527249943362745
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.005,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00178,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "dc43025fc6f89921dc308049eec9451d62a5c580cfd7e2c7aec4803a7a9e3fce",
+      "action_sha256": "63ee60482384c9c5a32f9df598020288ec687a9f4e924b5220d00e4f1ba62a87",
+      "jerk_2nd_mse": 0.0011485141875949183,
+      "jerk_3rd_mse": 0.0033167951098616658
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "ce60e2b8adbbbddf12d3db4383b2b3d02fd44ad1c7499c7fc2066c210db135e1",
+      "action_sha256": "a4a232625b0dfd8f15b72feb3536764e5b0b36670250dfcc7d9126601c06decb",
+      "jerk_2nd_mse": 0.00033175706379892796,
+      "jerk_3rd_mse": 0.0008336951172383363
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00581,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "5a117da40b4865f50341f1ed56ac89b8eb0bdc2c9fca0496b94bb8a10a64d451",
+      "action_sha256": "6b6d6b4dca7937a79b9725e504d2fe4985f1d40cb1cb49d0a6007e647e7e7276",
+      "jerk_2nd_mse": 0.0004703672356479547,
+      "jerk_3rd_mse": 0.001225783140041203
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00145,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "ca1cb9bc5fe6a59deaf62000d5cc613afd2d5591037bc7324a5099f411f32094",
+      "action_sha256": "e198b5cb5b9ef0e7de03c8542c528708db6afb9ab99f08654be1f8787b375f1a",
+      "jerk_2nd_mse": 0.00037838653919445675,
+      "jerk_3rd_mse": 0.0009079079393274787
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 96,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00633,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "b1d594e91a6f5ad93df6b3d2bd76cd20f672018bdd1564ed8fd19485a321dd3b",
+      "action_sha256": "fb46a0b18e69f67013fa64c283f3ea13bdaa2edf315c8e690419445e401db930",
+      "jerk_2nd_mse": 0.0006452168951987887,
+      "jerk_3rd_mse": 0.0018502126988705582
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00118,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "f5f7c8281c0b37a93d93cb9562a967f2e98471f67e5b4a6b326b49e3cc6d3ad6",
+      "action_sha256": "8c5f2a9dfead6ced86a875c1f3162272fbaef940d8749de3cecaa0a5174e34fa",
+      "jerk_2nd_mse": 0.0007114272647973112,
+      "jerk_3rd_mse": 0.001910869126023277
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00635,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00235,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "211a32ac9e3a633ebac332642df821e9f0648ed16bd8f23e7fd3ca64f0162377",
+      "action_sha256": "ec87cf4d166481ceb29c8ebd9515057829cc305a6eddd7d77d5e8d2965a8e0eb",
+      "jerk_2nd_mse": 0.0006764497011431933,
+      "jerk_3rd_mse": 0.0017617705934003605
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "91d452582200cd73b351b4c27968b68d6dabb3ee3f6e890bf3a8f692c1ef3f42",
+      "action_sha256": "74b330615e8e4a04a26874aa82b5198dba6efa66b98cb1334e754b21f9912d48",
+      "jerk_2nd_mse": 0.0005618427654886229,
+      "jerk_3rd_mse": 0.0016232489589217258
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 97,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00694,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00052,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "9336652aa6ac30f308210ad0e38e1fc4fd26433c2190595f78bfd00d16f77f81",
+      "action_sha256": "e4c87ad85cdab01879a43dfe4d95fece3673481c953a4f7965ccd499a91460df",
+      "jerk_2nd_mse": 0.0005528429689536853,
+      "jerk_3rd_mse": 0.0015914750790283559
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 4,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "c829b8e0698e48c1af3e07c8fa1a9560",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka4_n2/libero_spatial/task02",
+    "mode": "sync"
+  }
+}

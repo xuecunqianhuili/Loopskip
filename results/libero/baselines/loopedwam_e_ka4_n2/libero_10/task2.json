@@ -1,0 +1,6934 @@
+{
+  "suite": "libero_10",
+  "task": 2,
+  "instruction": "turn on the stove and put the moka pot on it",
+  "seed": 42,
+  "successes": 49,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 238,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00448,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00127,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00047,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00151,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00211,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00099,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00299,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "7645bfd45c7d2d161ffbe7040dd538b202fcdfedc0c67a5ee3c18b18d8ac5512",
+      "action_sha256": "e55dfcd085da5301e589f99d7cf696244bbc8bb23912ff49ad7a10ae9885bef3",
+      "jerk_2nd_mse": 0.0008846970492563754,
+      "jerk_3rd_mse": 0.0025525093029715624
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 234,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00455,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00149,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00104,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0033,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "c575d8c56dc59f5b2b3690c20104e834380b340b33c5938616c51a67325b524f",
+      "action_sha256": "fbf122891c3a8b00fac0920d374e3b35074d72019533a475626bafa4e1795867",
+      "jerk_2nd_mse": 0.0005105397918102661,
+      "jerk_3rd_mse": 0.001477240782480264
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 230,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00022,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0021,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00101,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0007,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00059,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "a77fb89f77a8ebf6b0ff1276a119189687f72ee983001665b3bf049e68b4ce59",
+      "action_sha256": "1bdfabeb61ace5382e7f1e03239da3830105b4c7d7517edc4d51ae2bd0797d06",
+      "jerk_2nd_mse": 0.0004914083232400386,
+      "jerk_3rd_mse": 0.0013901079100328724
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 255,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00564,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00056,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00078,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00092,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00593,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00585,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "489873f540ca453639c1079a6de3490e7a3c3ce9920e12c7cd2eae5d6a964f45",
+      "action_sha256": "9fe3f63f2517f4900034ba9133a8cc5b5acb198639ecfd9aebb34dc293a15def",
+      "jerk_2nd_mse": 0.00047291244529629395,
+      "jerk_3rd_mse": 0.0013410142233434403
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 218,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00515,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00127,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00151,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00104,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00656,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "ab9c0553af022ae7d7679ed91ebfe68d4e52524a81eb07ede192066ef01b6d82",
+      "action_sha256": "6eb184b680eb9fdaecab69b108b66327650b6c4e4c7fbc92e8a3792e8455820d",
+      "jerk_2nd_mse": 0.0004885012400311661,
+      "jerk_3rd_mse": 0.0013893063080525267
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 256,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00411,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00043,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00072,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00596,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00302,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "ac62f515a2809b0cf584530a274a0581bde40a71203db35616a0c0a77c1dfc70",
+      "action_sha256": "28928c854c9d03eb1381c381c620cf916daeffc4484e130d44c74c999377bd28",
+      "jerk_2nd_mse": 0.000866055228102515,
+      "jerk_3rd_mse": 0.002550055398515596
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 230,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00476,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00027,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0007,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00164,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00156,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "c580f682626209e48c0cddb6502333328e7610a6ccd43f3f36c6e23b53aa61ed",
+      "action_sha256": "fa4e29c0de274db2cb832776ea47a33bd374f10c079ddfd1c6cf5e808bec62f5",
+      "jerk_2nd_mse": 0.0006742397938157293,
+      "jerk_3rd_mse": 0.0019249755321770596
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 232,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00333,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00103,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00105,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00208,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00143,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00575,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00472,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00135,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "b4ae0204e7dc1d043bcfb596a80cbd835bb24bd57b19cf132021ac20fc3b5f0e",
+      "action_sha256": "3d9c13f7b90ae0c4b80a07b64b0f667234102fb654e178afb000c46eba41accc",
+      "jerk_2nd_mse": 0.000567149834111781,
+      "jerk_3rd_mse": 0.001637275720731993
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 221,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00101,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00232,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00034,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00103,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "496b6e5ffd424ad396b9c2b740d1fd6a94c0cd43eb54512417ef584ee6b79cd1",
+      "action_sha256": "f0511d7d5e364cbc9b2bfc1ac7e0327045a7416be39f4e3e0324ca804a69b96f",
+      "jerk_2nd_mse": 0.0005900200727030513,
+      "jerk_3rd_mse": 0.0016484209034728018
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 237,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00264,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00083,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00052,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00079,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00081,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00566,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00455,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00282,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "5e4bd2e95bfab7c2c618becb6c12027337c8ade2e86635d1480c87291c5e786a",
+      "action_sha256": "a5db4e0909649ee0ca4c62335dad2a655160bf32ef60fcf00b79a8bc431803fc",
+      "jerk_2nd_mse": 0.0005038847323872616,
+      "jerk_3rd_mse": 0.0014498010101458103
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 245,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00436,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0008,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0004,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00103,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00633,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00069,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "5a47adfbc85444ce299b16464e0e2704ae0359a8a24f6eeacca5f6c457e7e660",
+      "action_sha256": "e2a9dc6fc859a39015a73f3cd8fbafc3831ef0cb17c86fcf7565936231e09af4",
+      "jerk_2nd_mse": 0.000581250103522769,
+      "jerk_3rd_mse": 0.001651599368547774
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 239,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00455,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00364,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00239,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00082,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00541,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00496,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "ca64e88f2dd21c994ffdfdbe221cf6922f71405f012ace68954215a0651bf29d",
+      "action_sha256": "da9153f5335735dad125471430e67f53bc826f34c7ddfd71e04b03debc805821",
+      "jerk_2nd_mse": 0.0005376275645856853,
+      "jerk_3rd_mse": 0.001563245377301692
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 240,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00238,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00032,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00208,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00559,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00762,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "25d5d28193e013c7d7dbfaa188c365e1941e8296228c703de8aaa0202b182bfe",
+      "action_sha256": "259e921e88742b5deb36074fd4f2ae51be27a43afbe81fc6010de4e8a2d01508",
+      "jerk_2nd_mse": 0.0005548636473057103,
+      "jerk_3rd_mse": 0.0016036223857985763
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 700,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00079,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00082,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00161,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00059,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 400,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 410,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 420,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 430,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 440,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 450,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 460,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 470,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 480,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 490,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 500,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 510,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 520,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 530,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 540,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 550,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 560,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 570,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 580,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 590,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 600,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 610,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 620,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 630,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 640,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 650,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 660,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 670,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 680,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 690,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": false,
+      "initial_state_sha256": "737f17329ee1084207fcf68cc49f98eb282a002b800607fd1895ec2eebd7c917",
+      "action_sha256": "5e665e5751c925733120904be289f1e11291e1ee2241ecf3d33238a275a89b1f",
+      "jerk_2nd_mse": 0.0016881530454292356,
+      "jerk_3rd_mse": 0.004966239168364372
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 257,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00102,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00263,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.00301,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00059,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "90dc62c67e27f9f0b59f3fceeed40d1b9c59f0d2155d16a94e38179ab312c0f3",
+      "action_sha256": "f23a79ed6ca60a66f3a32fe940fce53f06382a87f5679257453f40243f4ce28d",
+      "jerk_2nd_mse": 0.0011390717467217825,
+      "jerk_3rd_mse": 0.003298791721846333
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 208,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00069,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00598,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00137,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00017,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00185,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00507,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "0007e5dc927b3d2586303256a74620b5da5e24f116a021d4e6cd4be8004a461f",
+      "action_sha256": "236077921b556e0888bf91d915c553de884c1ddc4b09a5d333d2a00b18290dd2",
+      "jerk_2nd_mse": 0.0004589079718248945,
+      "jerk_3rd_mse": 0.0012738836260280733
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 235,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0047,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00081,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00208,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00049,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00335,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00214,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00477,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00067,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00054,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "df1d44129cc0a6c3e50b0b91a39a725a9bd8a3a5a3234e4e0c69cd9db3ddc4a5",
+      "action_sha256": "86d96e59237f9eb9c0d86b01f4d2e3c3f10b583e8d7231fa156c157d3470cf9a",
+      "jerk_2nd_mse": 0.0004712952592213929,
+      "jerk_3rd_mse": 0.001339014276218599
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 239,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00421,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00109,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00158,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00633,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "1cbbcb2b479edf8dd23d9ee005e541eca4dfa0cb0f3b508b71154ea35bc84de8",
+      "action_sha256": "b0a9d82e3a4926d26051bdb7d5489dc9b8d334f6da36bf1b135d9eeee1471265",
+      "jerk_2nd_mse": 0.0009517310882747024,
+      "jerk_3rd_mse": 0.002776749490796209
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 251,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00765,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00096,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00107,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00592,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0022,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "4e78a7ebf5a50300dd5d7ac2d0399bd38f62b5e5570807288d4e83d06b7777a8",
+      "action_sha256": "66aa8ca44c83ae90205079ee04b8143c1e65327bbe0cc09e94d5eee0780db82d",
+      "jerk_2nd_mse": 0.0009888808168281374,
+      "jerk_3rd_mse": 0.0028886321511536516
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 230,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00766,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00071,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00176,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00171,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00548,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "4ae9afb4ea6252c9e94aae4a49e86908f435c85c8cfa235bc4d985015df1d487",
+      "action_sha256": "294bcf18323edd232c914e79e1e305cd9f77452710bbd17ed70bf34b596fcf58",
+      "jerk_2nd_mse": 0.0008724444527835988,
+      "jerk_3rd_mse": 0.0025218213538400606
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 228,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00449,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00104,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00022,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00159,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00034,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00187,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00095,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "35948debb9a4b2eb79de3b117144828ed0ba86395a27d539701856ca7fdfcb2f",
+      "action_sha256": "db654b9e29535cc40abeda6a89870c1bd28ca72f848d20cca73f409a3766e27e",
+      "jerk_2nd_mse": 0.0003857604454551533,
+      "jerk_3rd_mse": 0.0011152933859781926
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 222,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00093,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00156,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0033,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00423,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "1c3afad700c86d5038db320b7ff13b1cc2dae3c048e2425b26fbbe4b062164e5",
+      "action_sha256": "d40654f79f5a7ca1976906e00019dc907f2169fd1fbf28dd857e89fc1063b615",
+      "jerk_2nd_mse": 0.0006007357422314305,
+      "jerk_3rd_mse": 0.001704509434969172
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 223,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00291,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00635,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "505846729561d698cee9ebda49d5b8b18e9be8c5beb63bdfad0f752f5d65c9f0",
+      "action_sha256": "6d9ab4dcce280248680a9d26a7d5b04f9aad03c488c0040421be9eef55fd0ef1",
+      "jerk_2nd_mse": 0.001260136573276421,
+      "jerk_3rd_mse": 0.0036943613290782236
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 240,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00481,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00088,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00097,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00387,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00018,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "f636cd234022948c988a516a36da279cc5c8ddc39d9de73e8118332e987ec40d",
+      "action_sha256": "e443c6a264e246308f3f283250081708bebb87e083863fedaf0d4dc155f46ba4",
+      "jerk_2nd_mse": 0.00041726792122086524,
+      "jerk_3rd_mse": 0.0011840181039219381
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 223,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00544,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00033,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00148,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00211,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00599,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00479,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00038,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "b757ec27f86a39fa7372571835cffa7663e171ffdc6fe6c3c74f49f3ac066ee8",
+      "action_sha256": "2b6fdf9ef0bf5e7ddb04a461b41a24d6b2d90d670d1baf8769943114614f4859",
+      "jerk_2nd_mse": 0.0005439555509040027,
+      "jerk_3rd_mse": 0.0015354063462562429
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 233,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00454,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00055,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00089,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00122,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00493,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "d23098fd0e020fea98bb17df8434e61c4fcf3f4a36cf2c980f0dfc2e6576b64e",
+      "action_sha256": "a2bfe0672f7ba89351890aaf15cb78ea75465b986c930a023d6685be0e5b73ab",
+      "jerk_2nd_mse": 0.0004401019247029324,
+      "jerk_3rd_mse": 0.0012532783676001999
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 258,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00456,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00097,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0027,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00033,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00059,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "ef05b4e9e9b58519a360e8ae14045b162bbcbc9cd5b4476987c6c06e9ca435c8",
+      "action_sha256": "d8028c08817c8a861e7d9c085c1b88de63e574c473b73cb5bb99873d0cc7645a",
+      "jerk_2nd_mse": 0.0006245829174096831,
+      "jerk_3rd_mse": 0.001803024885915891
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 229,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00089,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00155,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00146,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00048,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "36e5757544260b5c8dad3fa8f53f51d547a5d5ded6c6464e42cd45d66487912d",
+      "action_sha256": "27743449b9b148dab04ee6437e725e244b20696583a2cf87ed06035729be79b8",
+      "jerk_2nd_mse": 0.000687789550414811,
+      "jerk_3rd_mse": 0.0019365261103635708
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 221,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00482,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00083,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00203,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00229,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00058,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00303,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "b89075d3d20e268c5f812fd8ad8c7c0e56bbf77ffb17ec8bb42e6491be80066c",
+      "action_sha256": "3eef6f0dd89acc50425efcf5cbcbbaf71f3d0bcaf26b6a2aa7d7437a33405c25",
+      "jerk_2nd_mse": 0.0004073642400090871,
+      "jerk_3rd_mse": 0.00116076800718113
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 243,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00502,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00127,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.001,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00189,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "38e8b93dc286b55094c0f925e25a8a4c79c62630881e7c477a50c26f09387e7c",
+      "action_sha256": "410851d13a8a8b0db6525bdf2e22c5a23ddf93926eb7b016639a11ac8af8fb68",
+      "jerk_2nd_mse": 0.00045639790517623116,
+      "jerk_3rd_mse": 0.001348259259102304
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 227,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00049,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00127,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00098,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00594,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "c42020acd0ba66f2cc7a0e541ce75e3cc8eb4ac8977ba7470d99b360d9e0c29e",
+      "action_sha256": "bd399244419b44fb57e966913982888d52516b79cb0c68379721ee18af2cb8b2",
+      "jerk_2nd_mse": 0.0004354074194840095,
+      "jerk_3rd_mse": 0.0011970982491115835
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 233,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00547,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00202,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00157,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00023,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00623,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00664,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "99801440624499f27c390baca2f102905da3075cc292f88eb3b2c60b08016b1e",
+      "action_sha256": "bc68934a38af47068eac0303cf95aea2d58da69490cf31ea12702d4995fde657",
+      "jerk_2nd_mse": 0.0006339227717559733,
+      "jerk_3rd_mse": 0.0018383978478218783
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 226,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00183,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00136,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00138,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00187,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00627,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "b64cd00dca64a4c84e01d73ba080ec9f0b0f009aa483b280e1c4d41522b2ed8d",
+      "action_sha256": "5a34269be71cd60450f2777dc79458084849c8497f0640f6494b36ea06890a29",
+      "jerk_2nd_mse": 0.0006700028878380806,
+      "jerk_3rd_mse": 0.0019185272551764329
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 209,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00138,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00114,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00131,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00545,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00053,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00295,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "bdcd62b2005ce6c8cb60892c7b36618bf93b15d748325a2c29b8018c298cdf18",
+      "action_sha256": "8eaf377e81a3ef5d5bd8599696ad08535b4e9222ed7d9c6e4ed68083ba487dcd",
+      "jerk_2nd_mse": 0.0005364903289605044,
+      "jerk_3rd_mse": 0.0015267076549517625
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 241,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0072,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00059,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00336,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00033,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00479,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "224657e62511ae8ecd7d7e365dd4c558a9a4931451c5e2ced76850701aedfb8e",
+      "action_sha256": "4aeafa8018f75ef63a1df2c6e5908b2c9f6ad3bee42d26de6655e2d59acb5213",
+      "jerk_2nd_mse": 0.0005348393922724932,
+      "jerk_3rd_mse": 0.0015488286445217057
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 234,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00486,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00076,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00253,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00058,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00018,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00527,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00045,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "7e2f074acb8c2a8ea400dbfe48a01e158f5de7008adff048041546398d465fcf",
+      "action_sha256": "bdd34c3fbaf73fba3309bd25c99dbabd5d6b91e4d95ee2b1d17100eff70ba3a7",
+      "jerk_2nd_mse": 0.0004856472621413377,
+      "jerk_3rd_mse": 0.0013549987026024303
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 239,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00274,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00379,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "2c320ef7dae9df84d841ef5bd06d78214b9f8fb81e2ffc65b82f79368a815676",
+      "action_sha256": "a416682c4980386ae0e405f3baf73a92ccf5b933de05296e59a0686beb4f0a1b",
+      "jerk_2nd_mse": 0.0007575620123225981,
+      "jerk_3rd_mse": 0.002226533241557025
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 237,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00077,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00036,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00095,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00043,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00392,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00019,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00093,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "d404c52a5adb483ae7376ade2b98d2b7e2aedc235cbd05a51ddd91a28083948f",
+      "action_sha256": "02456125346207302d8775e4e68c1542ffbbfe3d5fd8fcc9406b77049ae3efe7",
+      "jerk_2nd_mse": 0.0006255754727764267,
+      "jerk_3rd_mse": 0.001786785401337686
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 247,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00801,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00081,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00139,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00123,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00646,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00299,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00133,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "9950927086b22a631466ead1b17bcfacff6bffd294affc9ef5e1e7f9f10e8cb9",
+      "action_sha256": "6dd3b2d765ba0f71132bafb302cc463adec9bcb62f80ba30fa41fca960f71092",
+      "jerk_2nd_mse": 0.0006110482966019106,
+      "jerk_3rd_mse": 0.001812446113310823
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 255,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00102,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00099,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00619,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00694,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "90e1b8ad19eb7375199d73948be0af358bf9ed4ebd326c23530e4a0bf214763d",
+      "action_sha256": "767119f7e4be35f35427bc7730e996f331684e5c2694b4c6695ff5893cd2b867",
+      "jerk_2nd_mse": 0.000631555788308158,
+      "jerk_3rd_mse": 0.001814101812067158
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 254,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00386,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00047,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00131,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00174,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00037,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00105,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00108,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "4ad41201d856aec8c5535162c2f35f36720064e7db33ed20ba364370c483c89b",
+      "action_sha256": "2e44afeace84badcea384c39222fd182fea87ea79a4163eaa75fc4648154dfb2",
+      "jerk_2nd_mse": 0.0005452549022248897,
+      "jerk_3rd_mse": 0.0015847433944312787
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 246,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00205,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0044,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00018,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0066,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00033,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "5331b01c1099e2a10c42b8a018de5a8bf09ce42c151d9390110884010bee683f",
+      "action_sha256": "89b15535920ad33b6f76acef8fbcb4f257acd293a66d43225c40ca50f4d5733b",
+      "jerk_2nd_mse": 0.0006340511648779757,
+      "jerk_3rd_mse": 0.0018369456606070458
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 243,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00233,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00218,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00103,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00107,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00113,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00551,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00029,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "41e2ac346055edee60a12f4050dfcbb7b73b6bedd26ecca1577312b2aaf41534",
+      "action_sha256": "902d526518576af551a489ad17d55f8403ece44c1cecce5fdd985e7fd17c057e",
+      "jerk_2nd_mse": 0.0004914611415690279,
+      "jerk_3rd_mse": 0.0014158395494274156
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 226,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00414,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00098,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00133,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0004,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0019,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00032,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00027,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "067433c1edbf4de6e5ff2400e7b07eebee262b4eb69ac02275e940aafaa60a50",
+      "action_sha256": "e2e9d807f40b3a5a0eeb48b4a67f23751ea42a18fcbe29bd376826fe2545a8f7",
+      "jerk_2nd_mse": 0.0004638676009369005,
+      "jerk_3rd_mse": 0.0013179373310705296
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 241,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00642,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00033,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00089,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00076,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00506,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00479,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "c43e38be57bd0b1f8af9dc2f727a82f8543a8546be4bc17c91ee0f38c2bbc7c4",
+      "action_sha256": "644fe42c79bc99e7cc053064f24b9dde525cb0c78e43b906a9dfdfded8edf959",
+      "jerk_2nd_mse": 0.0005159820756898372,
+      "jerk_3rd_mse": 0.001453666317318177
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 229,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00386,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00356,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00144,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00558,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "754bf4f8fe7d6e2b335d224a9628fa2504c229a5a43d08b80d3839e99a984fc0",
+      "action_sha256": "fa8624c3a02773aaac1b25aa457601d3547eab3c8d71bed511b936678c3b9836",
+      "jerk_2nd_mse": 0.000580821242709664,
+      "jerk_3rd_mse": 0.001685924694325008
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 235,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00485,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00118,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00309,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00322,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00059,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00145,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00076,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "55f8567f34bbe4b6a7a98806cbf03d41fc1a9f0a7f2bf742d79da0057c9d84fc",
+      "action_sha256": "51559a58969f39c6fd1c60fd28fac85f67e98ebb554be0f129ac521f758e5a94",
+      "jerk_2nd_mse": 0.0007489026135070508,
+      "jerk_3rd_mse": 0.00213212486624841
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 237,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0056,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00114,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00103,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00223,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00607,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 8e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00501,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "40c60e11e3219f69cb76a69e8023f408bc2b74aa154ca44e715e00f5eb1bec59",
+      "action_sha256": "b62a0308b69b9052ee0a96ec3a4de620a54ccc09975287cd40160708ce669ea9",
+      "jerk_2nd_mse": 0.0005267306924681823,
+      "jerk_3rd_mse": 0.0015182335112861093
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 241,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00252,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00258,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00321,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.00012,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "eee4ea69170022763590b35add5b96df5f5ef278bd136acc68c6389a7782cd89",
+      "action_sha256": "acc9b09d078be8aac503e099ced522f20527f1188d0dda48ea12269b04481e36",
+      "jerk_2nd_mse": 0.0006130963439924537,
+      "jerk_3rd_mse": 0.0017896243122693682
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 223,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0004,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0004,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00158,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00346,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00033,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00408,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00666,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "success": true,
+      "initial_state_sha256": "4f3b7cc2d3c6a06dd7ff0a71550ea07bb7d79779fb5885304fa5038f5448249b",
+      "action_sha256": "3ae82b1bdfb371c90b04383c5b00e6f3f529add6af6c1380f8e310a64f5d94b2",
+      "jerk_2nd_mse": 0.00042682288066861484,
+      "jerk_3rd_mse": 0.0011930478635813753
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 4,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "7bc8536f8b0f46cb9974ef3354b59429",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka4_n2/libero_10/task02",
+    "mode": "sync"
+  }
+}

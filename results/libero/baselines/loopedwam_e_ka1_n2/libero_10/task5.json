@@ -1,0 +1,5354 @@
+{
+  "suite": "libero_10",
+  "task": 5,
+  "instruction": "pick up the book and place it in the back compartment of the caddy",
+  "seed": 42,
+  "successes": 49,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00685,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "b65def607c97d73a1c3cf5135d73da9490af0d813c647c6517f5d1aab7c52ff5",
+      "action_sha256": "2e3c13ffb39b6296213e4a62b73866e4305c7ac74cd518d158f09e05b8e0c53b",
+      "jerk_2nd_mse": 0.0007707970470895577,
+      "jerk_3rd_mse": 0.002362279536792011
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 160,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00414,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00051,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "d3a154c8d424081a98ed969dc899378415eaaae4fc1e222df8fa047fe3155f22",
+      "action_sha256": "dd70d11dbd3b8756b4fbcb524f16c29e3dca0901498c94f29aa60b2a0d12685f",
+      "jerk_2nd_mse": 0.0006847625217562674,
+      "jerk_3rd_mse": 0.002077271139691899
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 164,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00473,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "260139521e4f1bb2aa622135e732a832d350a71014b886c4cb08d4b4a23a9724",
+      "action_sha256": "4b5527fac08c5dd007c756b132103a971c4c86fcfcb8c023628d064d9314f5ab",
+      "jerk_2nd_mse": 0.0005469430068417507,
+      "jerk_3rd_mse": 0.001652654495827245
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 155,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "8fe7811c4d428dbf0497f01280efa28b29361449a5b90be6bbd88f98f516c383",
+      "action_sha256": "347af81ba2926ca277b5969f3919f473a8cbc47d9ebaa400fcaac503c4956765",
+      "jerk_2nd_mse": 0.0006127111611705954,
+      "jerk_3rd_mse": 0.0018606965329608662
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 165,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "57d0efa4738b72849800e0938cd06c3961d210b2cb449837ef866a729e548787",
+      "action_sha256": "e41c74da2acb7895714dd830b0907dfb9b79126967de37efec09035c1033eaf2",
+      "jerk_2nd_mse": 0.0005292366816392205,
+      "jerk_3rd_mse": 0.0015597099344544152
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 181,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00635,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00033,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "5cc21265d956fa61452f6d085880724662597acedb9470e1f052b1aed0e07366",
+      "action_sha256": "b51616ab9266967a722e712978521577c5836188bd4ee82b6b3feb71d6a75132",
+      "jerk_2nd_mse": 0.0008440504061325717,
+      "jerk_3rd_mse": 0.0025123446496590385
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 159,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "a707ec38386a3c5b0a7de85e6171aa6f55402f558efe2507be37b0e6e435a525",
+      "action_sha256": "5b395c7ba741a93d1f49f5f81e9170874915236520190a5ecbbf116861e917cf",
+      "jerk_2nd_mse": 0.0004923610606108514,
+      "jerk_3rd_mse": 0.0014737508658820067
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 167,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00123,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "5ade0687a18b0c204d0b62da32f0bdf58a27a82f24e7fea0db1a301dffedc948",
+      "action_sha256": "959fddc11ada6ec85c979972c2bfd67fed6fde98f5417e76824b56ebc6a8b09f",
+      "jerk_2nd_mse": 0.0009666304123962809,
+      "jerk_3rd_mse": 0.002875596873560595
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 244,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00037,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00037,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.00021,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00028,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "12966ccbcfd07983e2e714f946543dc18017825dd06c79c4c2f71f01b2465b70",
+      "action_sha256": "71575fffb460f02e8464ab0ddf615543b61d9bed5ed91e4396021d04aeb68726",
+      "jerk_2nd_mse": 0.0020289467553779223,
+      "jerk_3rd_mse": 0.006395870835333032
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 189,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00305,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "4f586c9ef9f6d1d4e5bacf8e6a046eb47c904b03e6cea1a51e91c2b7ba7effae",
+      "action_sha256": "230040dfc7045d11ce3e8911eee6299455338efd8e775683dae3aa4a82241588",
+      "jerk_2nd_mse": 0.0007616051579872335,
+      "jerk_3rd_mse": 0.002304707564505016
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 196,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00037,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "2f1622f85e3cc121350be0b6993fbd195a3c520a7cadba8aeda1ac03438532ef",
+      "action_sha256": "fa1c3362e613f9dcaac37446e073568cc7a88666f8bd04b350987f1690770661",
+      "jerk_2nd_mse": 0.0009528555675004004,
+      "jerk_3rd_mse": 0.0028713534361636613
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 145,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00124,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "3de0b3deab9ecff4359cc901d74777848b3c77a3610eff25bf0f604ad4aadbdb",
+      "action_sha256": "74c8982d21211b92f09d5d70163508e340c5d1e01bad2930980186f9806f99f3",
+      "jerk_2nd_mse": 0.0008413379164627513,
+      "jerk_3rd_mse": 0.0024406593890247256
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 172,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "41228e935725d7ea4bb9a156f32fa54440b8a6d17a1bac493075da332f2eac3a",
+      "action_sha256": "eebc916a0ae2f6b4d15afc6b4622cc84c9d81765c1788ddef15570d88f36c364",
+      "jerk_2nd_mse": 0.0006507493280426601,
+      "jerk_3rd_mse": 0.0019845935067118094
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 168,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "95a5d5de7aad16637843ff9c6f761a70fd3e336d0807264d89f0f7a54c91b47d",
+      "action_sha256": "f1a462b1dd3282bbd2d9809a2882e87c645987c3d712980d7c728e670b28d459",
+      "jerk_2nd_mse": 0.0005882080216345379,
+      "jerk_3rd_mse": 0.0017729908516861588
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 177,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "bdaa85c83faa096e540efc76d6cabe51d51615b58ee3c0bca291c21e5fd5f7b3",
+      "action_sha256": "05b4e40fbb338851eaf7af485d2a3b9272a1aa9b425433aba1e28ec3b63f93ba",
+      "jerk_2nd_mse": 0.0005133207351559888,
+      "jerk_3rd_mse": 0.001528961600450331
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 167,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00156,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "845824a130d705b0ddc6dc47e50c473f84bbe3f0d430c01b7281261b01b31973",
+      "action_sha256": "ed09c1c8bcf5e6e1bc43e64b3f4ccca73241c640dd0db272e1004e3e2f96fc9c",
+      "jerk_2nd_mse": 0.0009719985040173865,
+      "jerk_3rd_mse": 0.0029016715168138597
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 161,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00061,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00027,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "fc84159817982e89807b36d193919436dda91a3ac0ef0dd83f716f18aee108ae",
+      "action_sha256": "6a46d0397c85ef44f6eab65c37dfb7c0ecb472596cf05704ddc6396971ab5043",
+      "jerk_2nd_mse": 0.0005503120017977984,
+      "jerk_3rd_mse": 0.0016409480153356665
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 166,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "463f523ef1247dd37a9c9914a1cd07d7bcabae1c0893145ea0b326fdbd0b4b24",
+      "action_sha256": "f30fb8220c3fdcc28f8f5425d9ebd4c0dc91dfc6cd5b9a816367860e155e9c1d",
+      "jerk_2nd_mse": 0.000768451511827438,
+      "jerk_3rd_mse": 0.002309534490015555
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 164,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00198,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "a6438ee1dba81c7f3fb15e9fddfaea771167643dc6ae1e440edec29da3dfe4c0",
+      "action_sha256": "50d5d477eb0940bcd96724d1deb994daf2272298fed54d75afc09e95f8ee80bb",
+      "jerk_2nd_mse": 0.0006610342894855793,
+      "jerk_3rd_mse": 0.002030986878374033
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 176,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "38a047d8a319a72087561ba7d6b3e6f879eb0192ae01224c6e8eafe9bfd21fc7",
+      "action_sha256": "b5de4c4d0be7effec8aab271d338390d6c347000110591d9e1ed74dba1669be8",
+      "jerk_2nd_mse": 0.0008303886971931996,
+      "jerk_3rd_mse": 0.002518619457728293
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 179,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00632,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "40cd6720068dbc1405ce2d6378173f743e45c85718036210743855a37589d684",
+      "action_sha256": "3d6dd4f8e84bf82adc507f80e398c6b19078fc4deb7770ff71a786763eaaa191",
+      "jerk_2nd_mse": 0.0007061470138424763,
+      "jerk_3rd_mse": 0.0021193003239055198
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 161,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00524,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "0e886051c1382d542683e9293d01e4ac78d7b8ab3d6227fb577766e1c38ca7fc",
+      "action_sha256": "96af0328b83d7e96d5dd1290a8692c99bec5a8f4bf64f98ef5e309180eb35f5a",
+      "jerk_2nd_mse": 0.0004347050188607949,
+      "jerk_3rd_mse": 0.0012181044054007406
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 151,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00305,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "642c38e6da3e67e166bdb4c16d2efaa1be178661c8eb5b2c2102ff0271e0c7b0",
+      "action_sha256": "886094ed27b149be15d9a715da65939d3ece4967b5c79949ffed33869e2c2e7e",
+      "jerk_2nd_mse": 0.0006071686413580189,
+      "jerk_3rd_mse": 0.001777420703798395
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 155,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "e04fc57a01db13d582e593a0be6f6180423fa8e209b97ab53a2f5fe734b2cffd",
+      "action_sha256": "cbf06bba8e038f6fcf2db336390da273adb29a22a8bcbe2807c820fc28f80aaf",
+      "jerk_2nd_mse": 0.0006703413413159682,
+      "jerk_3rd_mse": 0.001987905010222506
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 164,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00614,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "8eed06189c50dd7715600c4a0e53d57bb4435c256e28788d109a76d082b7f5e4",
+      "action_sha256": "5b55e5d568d88ad608372688754e39e871cb1f6c958c679a2b4904131dc87e62",
+      "jerk_2nd_mse": 0.0005911799494570376,
+      "jerk_3rd_mse": 0.0017818663334472718
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 157,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "c19e4a6b304794887efa16fa4dbc992feed167bccf8ee03a097dae34b0912b19",
+      "action_sha256": "c0704f305017dcfbcfff7123272b93f3cb513427c113855f9aeb030b79475615",
+      "jerk_2nd_mse": 0.0005547525111913264,
+      "jerk_3rd_mse": 0.0016451669796291592
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 138,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00469,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "3f80f6d848aaa7b05133e38f72eae9572644520c0d549d498e5cb73cbba766c3",
+      "action_sha256": "9c454e310a29ac10cd9b19573eaa4fca3ec687857c0e5c14b53050710fd789cb",
+      "jerk_2nd_mse": 0.0007140784593120466,
+      "jerk_3rd_mse": 0.00213249322970475
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 184,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00043,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "6a99101a75c2d5d096ee89d16bd1d810fa26f97169c9b7c856defe2f0b177f04",
+      "action_sha256": "905ae4b8714d4908327204e522a3ea43c91396099b12cf2f7124f080ad6b7c1f",
+      "jerk_2nd_mse": 0.0007332760778722162,
+      "jerk_3rd_mse": 0.002199670499469027
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 175,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00021,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "ea8043c0092cb441beab640c6bff32a5969a8bd6e43826db7f3194ba53755600",
+      "action_sha256": "73cbf6bc9dcfcba07cbddd12a614ec5de716f8408c944bb75381d80d61dde868",
+      "jerk_2nd_mse": 0.0007903384051880809,
+      "jerk_3rd_mse": 0.002370054232066878
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 159,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "4050bb595514fbcf4ff81c1d22e4a3044033e58d451fbaf1eabed947d8e2a00f",
+      "action_sha256": "3861f48598de1610bb6e3138068415bbc60b32b3f65471aa7ae66ee03cfb7132",
+      "jerk_2nd_mse": 0.0005020623003400274,
+      "jerk_3rd_mse": 0.0014816929247139909
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 170,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00325,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "adc53a21ad1074973636c5247a1277cb45c39928d653026ab3da4190894ca279",
+      "action_sha256": "33c479b7466207381a32d43245757f862004e78878aa364a4a657b476887c537",
+      "jerk_2nd_mse": 0.000632922354579421,
+      "jerk_3rd_mse": 0.0019008130817612292
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 185,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "69b667d8df1e29a3dd0171713c5bfcea22c1159c8292b4f4113c8a6cf9ae482d",
+      "action_sha256": "07e525217162f2e18dec332693e2844d1c83e351b7f3af799b2ca60b4ab9adbb",
+      "jerk_2nd_mse": 0.0007420581199695604,
+      "jerk_3rd_mse": 0.002169109508952388
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 167,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00085,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "1f86cccc24b40428b3d0448e04f36b7378da6619ea8ced15d945f3d7b973f411",
+      "action_sha256": "639d5e2352b4a502e8f27293e0f26a82ba52980df5735804a11063e866f136d4",
+      "jerk_2nd_mse": 0.0004814155028182145,
+      "jerk_3rd_mse": 0.0015103470166961805
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 182,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "fa486d0c4cc13df52698a101ca619d37f08eb93b60521f5e07e324f3dee5a3cf",
+      "action_sha256": "2d580d2b6ea473133c3360db90744ec88a6a54f36b60aaf573d890f272aa37cc",
+      "jerk_2nd_mse": 0.00105802868871813,
+      "jerk_3rd_mse": 0.003085741745385774
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 166,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "1bd4a62f482529ba8464e57671c4920636292a1c86cfd183b1887dcdff401465",
+      "action_sha256": "3d0302ba054bfa29be4923ce5ef3f054bb5a45274c57536e4b907fecd0890dcb",
+      "jerk_2nd_mse": 0.0005689986946442574,
+      "jerk_3rd_mse": 0.0016844235764099985
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 195,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00021,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "982e9ceaedb11143a7ef4e8b16eaafca824fa96e5a0a2b369f9c9e626bad2640",
+      "action_sha256": "76cf4234e8257b6312e2666fa819dbba7e7e4e77f20f7fb81264360133cc5d6e",
+      "jerk_2nd_mse": 0.0008281669237736529,
+      "jerk_3rd_mse": 0.0025230923735804663
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 189,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "932fc2c90623baae98c4d93331f30d7327266369eb00aea2ba088c1e7d363dac",
+      "action_sha256": "22e89ff97404e181a577e71691b632dbc6aca3f660d1e59064e42a2f2e7793dd",
+      "jerk_2nd_mse": 0.0011508092388416646,
+      "jerk_3rd_mse": 0.003458161236541082
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 157,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "15c76173b61136de65df20585a5893ac7fc8fe7a7ef1cbe58322d71578bcff36",
+      "action_sha256": "98b817763c0a1d7460ad726f959f9bac5edac9fd25896fa228fe7789be4ca972",
+      "jerk_2nd_mse": 0.0005312473040773401,
+      "jerk_3rd_mse": 0.0015487193448963546
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 162,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "177cde2076b314bc7207d8c7d1bf0d352c70c6e8614befbff646845564d1bbdd",
+      "action_sha256": "d20cfc1c12399ea4a0251d53fa924e606d455e8f2eb8119a437599bcb4479bd6",
+      "jerk_2nd_mse": 0.0006892796690526772,
+      "jerk_3rd_mse": 0.0020581233911059625
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 167,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.005,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "10673079aa0dc6aa2cf608745a42e83bd6769ca07ab9f5a465f1de2c091960a0",
+      "action_sha256": "da766a211ad4d2a71fa24e22e31f9c75ad3ec758ebaaa38c9e9b23df789fe457",
+      "jerk_2nd_mse": 0.0008235272537458062,
+      "jerk_3rd_mse": 0.0024711137815440097
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 193,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00029,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00029,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0004,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "1b051211c4cc9b843841e9ad97214125d1384084e8944e2979b736e3c075ae08",
+      "action_sha256": "f5772ffde1b5e94c44078ea93a819f3f9b82994bf83e8561dfd20bd9a746e930",
+      "jerk_2nd_mse": 0.000585415017436922,
+      "jerk_3rd_mse": 0.0017087845342820015
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 173,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00099,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "133bbb2e3dc4d1c4fd2162e1dbbf68e72d45afd920c8a9e9aef07fac44cd9e6b",
+      "action_sha256": "0f2327b6cf4c249811f0551b98aa5aed28060db9b366e2229aea9c0902b5503f",
+      "jerk_2nd_mse": 0.0009437465629931646,
+      "jerk_3rd_mse": 0.0028540072422225857
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 143,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00667,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "57e3af31107d52f30e050c90e066a202cfb7bdb8bd222f11fff557b2a1703d4e",
+      "action_sha256": "f09958b7e021e22e8cb2b3675d09d1ec770fa0b516470297694f1636ed56aa23",
+      "jerk_2nd_mse": 0.0004188720296888147,
+      "jerk_3rd_mse": 0.0012340963845126676
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 164,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "af20ff71d07ca961c42d1e1e38762182cffb8083e3a73f9518a3ac0aedc74935",
+      "action_sha256": "93dae930b2ad118746f4afda8d20c0f0ca544221908a6076cb0496ac38acaf4d",
+      "jerk_2nd_mse": 0.0007935210251430769,
+      "jerk_3rd_mse": 0.002429156019210411
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 168,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "34e14ceb69769032d11a4afe50f4f9188df3a1c994e20aef8df9cf763689785c",
+      "action_sha256": "636747cd2f0e560b8d6d0b6ef4062997e6e135feb04217c964a048c14080498e",
+      "jerk_2nd_mse": 0.0006829236573685148,
+      "jerk_3rd_mse": 0.002009762898218079
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 700,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00633,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00184,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00089,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 400,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 410,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 420,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 430,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 440,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 450,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 460,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 470,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 480,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 490,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 500,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 510,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 520,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 530,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 540,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 550,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 560,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 570,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 580,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 590,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 600,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 610,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 620,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 630,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 640,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 650,
+          "contact_delta": 0.00023,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 660,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 670,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 680,
+          "contact_delta": 0.00028,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 690,
+          "contact_delta": 0.00045,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": false,
+      "initial_state_sha256": "abf14b0533446402a54ec4e9a92e51683a35596d12c148ca9290450333f809b4",
+      "action_sha256": "e3fcf0ee8ce1615fd3ffa51f198f4ccf13b64ff66e882e13e2055aa9b4d37bab",
+      "jerk_2nd_mse": 0.004037556930435642,
+      "jerk_3rd_mse": 0.012940826479156927
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 160,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "83ef4d2bd9ef3edba5f465b7901e7ab75ed7e8d3feeb42b74c83280704b88d64",
+      "action_sha256": "5b2d220cd721e17f2248faefb80f717da373e4ee458f2cf309e8fdb85564049b",
+      "jerk_2nd_mse": 0.0007202020240119038,
+      "jerk_3rd_mse": 0.002120190246975357
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 188,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00072,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "bc631cc1750d2004532340b2b32b1df8b499f1bac2ee11405293717548523405",
+      "action_sha256": "e2ee584b26effcbb56a9814d453a53096f01cc41ed79da53a06c89a1b256cdce",
+      "jerk_2nd_mse": 0.00126846694123822,
+      "jerk_3rd_mse": 0.003762726507451232
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 174,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "e930f111042354143251a40011ae09f0b8229137ceda0004c4e168a4178f7129",
+      "action_sha256": "bcb4fb5f224252123e73e45625e44102d8380d322405ecb5418fb5363e245f7e",
+      "jerk_2nd_mse": 0.0008241640583502075,
+      "jerk_3rd_mse": 0.002557809490113046
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 199,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00136,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00028,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "success": true,
+      "initial_state_sha256": "346aa1a796b247c8071cd738d53e1efa40760a261582a7b1f421f40f9dccfb05",
+      "action_sha256": "86f4ab557cd85929727112d91050a450fdc47611e403851e3d073b7b6954ff75",
+      "jerk_2nd_mse": 0.0007245874150731196,
+      "jerk_3rd_mse": 0.0022213910850743886
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 1,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "badcd02e88244c389ade3ac800e0b083",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka1_n2/libero_10/task05",
+    "mode": "sync"
+  }
+}

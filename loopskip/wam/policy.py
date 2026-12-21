@@ -14,7 +14,6 @@ ensure_loopedwam_path()
 
 from loopedwam.data.normalizer import MODES, load_normalizers  # noqa: E402
 from loopedwam.data.text import DEFAULT_PROMPT, PromptEncoder  # noqa: E402
-from loopedwam.models.loopedwam import ACTION_HORIZON  # noqa: E402
 
 from .model import (  # noqa: E402
     ACTION_GEAR_DEPTHS,
@@ -67,6 +66,8 @@ class WAMSkipPolicy:
         self.normalizer = load_normalizers(dataset_stats, MODES[benchmark])
         self.text = PromptEncoder(wan_dir, str(self.device), text_cache)
         self.action_dim = self.model.parent.action_dim
+        self.action_horizon = self.model.action_horizon
+        self.exec_prefix = self.model.end_prefix
 
         self.mode = str(mode)
         self.steps = int(steps)
@@ -87,8 +88,11 @@ class WAMSkipPolicy:
         self.video_gate = None
         if router_path:
             self.router, self.video_gate, self.router_meta = load_wam_router(
-                router_path, device=self.device, expected_identity=None
+                router_path, device=self.device, expected_identity=self.payload.get("identity")
             )
+            cfg = self.router_meta["config"]
+            if (cfg.get("action_horizon", 32), cfg.get("exec_prefix", 10)) != (self.action_horizon, self.exec_prefix):
+                raise ValueError("Router and student prediction/execution horizons must match")
         elif self.mode == "router":
             raise ValueError("mode='router' requires --router checkpoint path")
 
@@ -122,7 +126,7 @@ class WAMSkipPolicy:
         contact_delta: float = 0.0,
         sync_timing: bool = False,
     ) -> Tuple[np.ndarray, dict]:
-        """Predict denormalized `[32, A]` action chunk and detailed per-step routing & latency telemetry."""
+        """Predict a denormalized [horizon, A] action chunk with routing and latency telemetry."""
         proprio = self.normalizer["state"].forward(torch.as_tensor(np.asarray(raw_state, dtype=np.float32)))
         context, ctx_mask = self.text(DEFAULT_PROMPT.format(task=instruction))
 
@@ -130,7 +134,7 @@ class WAMSkipPolicy:
             gen = torch.Generator(device="cpu").manual_seed(self.seed)
         else:
             gen = self._rolling_gen
-        noise = torch.randn((1, ACTION_HORIZON, self.action_dim), generator=gen, dtype=torch.float32)
+        noise = torch.randn((1, self.action_horizon, self.action_dim), generator=gen, dtype=torch.float32)
 
         img = image.unsqueeze(0) if image.ndim == 3 else image
         prop_gpu = proprio.reshape(1, 1, -1).to(self.device, dtype=torch.float32)
@@ -153,6 +157,7 @@ class WAMSkipPolicy:
             # 2. Optional pre-prefill 1D VideoFastGate (decides 12L fast vs 30L full Video Prefill)
             t_r0 = time.perf_counter_ns()
             active_vmode = "full30"
+            video_gate_used = False
             if self.video_mode in ("full30", "fast12"):
                 active_vmode = self.video_mode
             elif self.video_mode == "auto":
@@ -160,6 +165,7 @@ class WAMSkipPolicy:
                     active_vmode = "fast12"
                 elif self.mode == "router" and self.video_gate is not None and self.model.enable_fast_video:
                     vg_feat = wam_video_gate_features(latents, prop_gpu[:, 0], contact_t)
+                    video_gate_used = True
                     if bool(self.video_gate.should_use_fast12(vg_feat, self.video_threshold).item()):
                         active_vmode = "fast12"
             if sync_timing:
@@ -237,10 +243,11 @@ class WAMSkipPolicy:
                         g: self.model.forward_gear_tail(x1, tmod_base, cond, cache, gear=g, teacher=False)
                         for g in set(allowed) | {6}
                     }
-                    pad_mask = torch.zeros((1, ACTION_HORIZON), dtype=torch.bool, device=self.device)
+                    pad_mask = torch.zeros((1, self.action_horizon), dtype=torch.bool, device=self.device)
                     # Evaluate full 7-gear vector (fill unrequested slots with Gear 6)
                     full_preds = {g: preds.get(g, preds[6]) for g in range(7)}
-                    errs = compute_wam_gear_errors(full_preds, preds[6], pad_mask, gripper_weight=self.gripper_weight)
+                    errs = compute_wam_gear_errors(full_preds, preds[6], pad_mask, exec_prefix=self.exec_prefix,
+                                                 gripper_weight=self.gripper_weight)
                     allowed_t = torch.tensor(allowed, dtype=torch.long, device=self.device)
                     idx, _ = choose_oracle_gears(
                         errs, tau, contact_t, allowed_t, epsilon=self.epsilon, contact_weight=self.contact_weight
@@ -254,7 +261,8 @@ class WAMSkipPolicy:
                         else:
                             t_rj = time.perf_counter_ns()
                             d_t = tau.new_full((1,), d_val)
-                            j_feat = wam_joint_features(x1, values[0], prop_gpu[:, 0], tau, d_t, contact_t)
+                            j_feat = wam_joint_features(x1, values[0], prop_gpu[:, 0], tau, d_t, contact_t,
+                                                        exec_prefix=self.exec_prefix)
                             gear = int(
                                 self.router.select_gear(
                                     j_feat,
@@ -287,6 +295,8 @@ class WAMSkipPolicy:
 
         actions_norm = z[0].float().cpu()
         denorm = self.normalizer["action"].backward(actions_norm[None])[0].numpy()
+        if denorm.shape != (self.action_horizon, self.action_dim) or not np.isfinite(denorm).all():
+            raise ValueError("Invalid action chunk")
         if sync_timing:
             self._sync()
         total_ms = (time.perf_counter_ns() - t_total0) / 1e6
@@ -295,6 +305,7 @@ class WAMSkipPolicy:
         action_depths = [ACTION_GEAR_DEPTHS[g] for g in selected_gears]
         telemetry = {
             "video_mode": active_vmode,
+            "video_gate_used": video_gate_used,
             "video_depth": video_depth,
             "action_gears": selected_gears,
             "action_depths": action_depths,

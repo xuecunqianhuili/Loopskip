@@ -1,0 +1,3289 @@
+{
+  "suite": "libero_goal",
+  "task": 6,
+  "instruction": "put the cream cheese in the bowl",
+  "seed": 42,
+  "successes": 49,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "cbe760e2947fe56082e76e381e6bab2adc10479e59fba37f238547285167644a",
+      "action_sha256": "5624006fecafb703b3675759f00bfb2f810b6d74236300abc1c5d7da9dd57664",
+      "jerk_2nd_mse": 0.0012600340592717918,
+      "jerk_3rd_mse": 0.0033126902806524887
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00198,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00036,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "570ae12ba9027b412a9412bba03a159eadfedb38f753bcc4562c6e0e610b1eff",
+      "action_sha256": "2b56988379f3727367195e020dd246d704a14252a0f4301b02fc22121a3e2e41",
+      "jerk_2nd_mse": 0.0009756168005672957,
+      "jerk_3rd_mse": 0.0026710631153184965
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00199,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00041,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "e0d180e8874ee107d8f0aa977066743e781323f699516bd30da8b96d1fde67f9",
+      "action_sha256": "3c8c634a3a7f431dd6553f86e1ea3bcf1abdae60ce6f7b252888f7a62fb22e40",
+      "jerk_2nd_mse": 0.0011410322794755472,
+      "jerk_3rd_mse": 0.003155404105148023
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00212,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00219,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "d40cf1125d0001041fe5b285656249a4df0844987969bc8c6cefed856dd926cf",
+      "action_sha256": "3551a6e4dddff73108c5a16e4f0674031578d808f3f016196e7f000471d212bc",
+      "jerk_2nd_mse": 0.001134672680220817,
+      "jerk_3rd_mse": 0.0029379680920464763
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00046,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00428,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": false,
+      "initial_state_sha256": "294754543c27b939c1ab6e0608a7ed09f497cde1d1a2896c03ea4ee959af318d",
+      "action_sha256": "5d7d0da4a612eccd03e391483f195844472e28609bbf9a8edcb59ed89b84e9fb",
+      "jerk_2nd_mse": 0.003783359248506433,
+      "jerk_3rd_mse": 0.01111327386155279
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00219,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "ed13c7323e4e45923ac1d8f39b9d4a05d208c8896be3690d2134b9dfa59f6875",
+      "action_sha256": "7ba81dfd54f8142f1d343fb885bd68623804179c43da129f43fb7137eb0ddaf3",
+      "jerk_2nd_mse": 0.0009276986512442364,
+      "jerk_3rd_mse": 0.0024951196638564248
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00045,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00034,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "6425c35908155c117412790ae75360c4e9cda434fda5f82646d39c35fa919d64",
+      "action_sha256": "3a798d60163afbcaef310c95856c0a44af7a93705f1543727c94da3a483167af",
+      "jerk_2nd_mse": 0.0010075196456564137,
+      "jerk_3rd_mse": 0.0026972821435634203
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00221,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "512b1f3f429036922325a3ed57de3b943d7f5a8ede60105fd82ac2853cba8b15",
+      "action_sha256": "1e930d3b6540ece9e9a2dd56505acb5eaffeaa729605ab396ecff9c04a9bb327",
+      "jerk_2nd_mse": 0.0009543924476288638,
+      "jerk_3rd_mse": 0.002500432906591509
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00011,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "f0af869efcadf885544d23ec8851d81104ba2bd51a2c2abe634fc18f00acb82e",
+      "action_sha256": "7fd0185fb958c9bc6d75d88c4aac902762fae38468d84528afd322d9db30f5b9",
+      "jerk_2nd_mse": 0.0010787810756921325,
+      "jerk_3rd_mse": 0.0027894870193544545
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 82,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0004,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "460931ccedb77aa9082855e7d455300a5686ea041475054d7d30b953454ddf8f",
+      "action_sha256": "5cf59aa4ee2bca88621fc4f0cbfea624d114e166c2278a9bb35a51422a769fad",
+      "jerk_2nd_mse": 0.0016159661314533661,
+      "jerk_3rd_mse": 0.004416449720427484
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00032,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "0b00a2af1097d56ffb0577f478ff5f6e713d19ea413c06d901f9f3da532b6101",
+      "action_sha256": "d9c0fabc2d0d0fc65f2d5249ad452fd8095bf34f964cf97de4f991f346c690e5",
+      "jerk_2nd_mse": 0.0030073076637601843,
+      "jerk_3rd_mse": 0.008440771762129389
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00823,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00045,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "70cd29970b9c252b2f3eb4f0140980b23311c7664f4688536253803afd3ba673",
+      "action_sha256": "08e39ad79361d6106dc0c4eecc469b378ee6b0a2958831957ed66138521a9b1d",
+      "jerk_2nd_mse": 0.0009569103585464239,
+      "jerk_3rd_mse": 0.0024780609731653654
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "6b716ea6cedcdad0b76397de6847e164e17de0d927960555e04e0ca7cb346d6c",
+      "action_sha256": "0b39aaaa3bf05ef0bc2d3cb9eeb8f7e350459c38bcc3d8fbca9604a3ef9b8cf2",
+      "jerk_2nd_mse": 0.001218813809987683,
+      "jerk_3rd_mse": 0.003224834770940286
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00146,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "7c0020ce0be5f0d97bcdaef5b5f4dc05db53c195505371bc0dfdee189bf91f41",
+      "action_sha256": "39a9172044c3c7fe779212093a71634385025bcbee41cb0dafbd4cf7f497e91b",
+      "jerk_2nd_mse": 0.0012314578242566313,
+      "jerk_3rd_mse": 0.003344924887659346
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 86,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00013,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "889cbec2818a3dac4fa0d0490bb4fa02fa9b60f82b3b385c02c4a4cad5a6b641",
+      "action_sha256": "d3f1c026223ca4b2e713b96f80f68d89f31d306c09be0e5f8bac768f74995a0a",
+      "jerk_2nd_mse": 0.0012831985198559649,
+      "jerk_3rd_mse": 0.0035774069315193165
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00201,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "a57124564d3b3c61b525818a6df37aa6780b2972813328748b936fe59b5a5630",
+      "action_sha256": "43a55acc53087f292b0a9f422b1ac648fdf5c5fbb207ac9dcba92f593a64b5d4",
+      "jerk_2nd_mse": 0.0012712026899513813,
+      "jerk_3rd_mse": 0.0034088301341802943
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 80,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "b53957d38382bb3dac04c69898866fcb82d9a5a5ef04061b06e32e2a2f546bbb",
+      "action_sha256": "4764ecb06c38a8dcf2d26ecaa72c9dc0dd5694b8242e9d721bc54630cc5135c2",
+      "jerk_2nd_mse": 0.0008407538235287285,
+      "jerk_3rd_mse": 0.0020739965237003485
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00204,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "d82bab71019e35b5e3ff1259829018631223d7fce8ee128ca9823e0b5b4821fb",
+      "action_sha256": "810b9ff27af147993395bde8297e0967a10de96264f2ee6bc940b2c946905b5a",
+      "jerk_2nd_mse": 0.0011005508944713748,
+      "jerk_3rd_mse": 0.0028907894487269475
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00036,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "3c13cc4cd71783d70fbab85660566b789646f86cc377b718c413f03a59c2dad9",
+      "action_sha256": "a83b88634505924849b22b1acfbd2bd96ff52e0d2f5eaa03d35d21712a708efc",
+      "jerk_2nd_mse": 0.001143722007895791,
+      "jerk_3rd_mse": 0.003031066839472187
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00024,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00174,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "288150e8d111b6f5b6f1104a7ac6f9bdfb375a6f47e28ec376f0c4de78359289",
+      "action_sha256": "7efbf7b7092e80c394b4a13ad57e0f0aaac90e3aaded2190d3be7942e954d581",
+      "jerk_2nd_mse": 0.0013445057787371192,
+      "jerk_3rd_mse": 0.00343970625532052
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "c0374572ef358ac89fadba1863ef46a1277efe112df7af18bf32b7fa64edc843",
+      "action_sha256": "d81c248aa0b8355b04189efc90e5a91932de4f3b357ec7baad4bca4c3efac26e",
+      "jerk_2nd_mse": 0.0010025769687751504,
+      "jerk_3rd_mse": 0.0025877885417665567
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00087,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "84e9a3e239a8427afea390c278fbbc98d2a92e49d5720f0913948fdf801890b7",
+      "action_sha256": "162ce2443156c9bd2beec2548f4b786d2f992ac7c38c1214cf427fda3f36e9c3",
+      "jerk_2nd_mse": 0.0008964246924168463,
+      "jerk_3rd_mse": 0.0022203727763006284
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00087,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00039,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "af615c63fa1ca666cb357074f4b7ea09cb14bb69dd67a18d0537621bc823b173",
+      "action_sha256": "9bc355d8dd2661309c789293e56561042c132b39f010073d5821bee1ce80f5bd",
+      "jerk_2nd_mse": 0.0013140860464619705,
+      "jerk_3rd_mse": 0.003400258166382911
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00032,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00037,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "85cd186fb1ed6e96a84557804daa141870367f120a9d7b3bd36f0911d77a9c1c",
+      "action_sha256": "680258e6811aa31bf4b58352a782b1253516ee0c03ec953c8c543bb2bcd47e3d",
+      "jerk_2nd_mse": 0.0008619197632285414,
+      "jerk_3rd_mse": 0.00214639831830817
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 80,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00038,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "bc402e5b63633a9c37855c29a4f571bb7397bd142a5deae4889565d447f2f77f",
+      "action_sha256": "d406be17e925255963c733c8c05ece1b7cb784c8dea7452ca16323cec36940b7",
+      "jerk_2nd_mse": 0.0007182363954553675,
+      "jerk_3rd_mse": 0.001630624287274798
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 83,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "4174f45730f30bffadaa03745215f92e11a80788116063717fff8d2d9da6d084",
+      "action_sha256": "88534af9168189eb4af99c8da178680bfe32b89880d438f04b2437b1cfa29b6c",
+      "jerk_2nd_mse": 0.000951788652367976,
+      "jerk_3rd_mse": 0.0022866801502803916
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "5fcca24f04f7555732a1858f035a9c00571eec05de41aa0caaf612914ee1d3f0",
+      "action_sha256": "5fdc751617852d50dd23a84c7247546ce69c6b481f4a3ea2a6aabddb4f0b88f0",
+      "jerk_2nd_mse": 0.0009379948063353988,
+      "jerk_3rd_mse": 0.0023749991650553887
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00094,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "880a97e898dcd2f4b5c8e255c80f52da0dbf5229cc185467d472611e9244395f",
+      "action_sha256": "0e17f810a7865c74a7be3d94aaede4e36b2d21bfaa9990165a2d0ce512ce5036",
+      "jerk_2nd_mse": 0.0006861779603196847,
+      "jerk_3rd_mse": 0.0015143638306774898
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 79,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00123,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "3edc504aac6b6aee6247f0a8418bf85578b99195a379037ffbfcdd8d04b354d3",
+      "action_sha256": "1093938609e5f7e4ad9748974709895fcf1a8c6aa35044e8defe54a3cb2bfd2e",
+      "jerk_2nd_mse": 0.003023313924458879,
+      "jerk_3rd_mse": 0.008554302704558661
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00771,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0005,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "76518910ad34577d443ecd851312c4c53929b44ab2133e913bc349bf67f3885b",
+      "action_sha256": "6fc1cb5dbc46877d640a14f10fee83831dc24cc12915533203cf7788362481cf",
+      "jerk_2nd_mse": 0.001221815255111899,
+      "jerk_3rd_mse": 0.003354077123675997
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00034,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "5f1cde85176d99592fcd230f3f0d98e797fbd28f4185c5b9a41029ea1373de56",
+      "action_sha256": "61617a06215e34f56ae1a4a2e963061a156f426910cf879b4cff81fd6dda427e",
+      "jerk_2nd_mse": 0.0008736424546450568,
+      "jerk_3rd_mse": 0.0022416263972079536
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "616f86a98fcda8b831b15270d0bd3f9ca49d470e6e49eeaa3fac0716cc2524f4",
+      "action_sha256": "ac75fd009197b6578c6bd3e2cf2e53e2378cf1181f3c01a0eebbe5fa0551ddbb",
+      "jerk_2nd_mse": 0.0025457788077431483,
+      "jerk_3rd_mse": 0.007009345163131222
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00052,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "9a172a416cdf82660f6218c6bf4f2fec89c3a55a8596965fcf1c9cdf258310a8",
+      "action_sha256": "44c0d5f167d65e4b69da0c95dcc3f16b67237a637ec03287f72efb4efe43233e",
+      "jerk_2nd_mse": 0.0007327839520197906,
+      "jerk_3rd_mse": 0.0018708463704084318
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 151,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00065,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00047,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00017,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "5bef48880e33f863a6c1a7e394ad681a2e2323113d9c4a5f55262d852b40bb70",
+      "action_sha256": "125880a28abd6af4873aa7e1db8b179c8252d102e868fc5e3d785f4d04d69179",
+      "jerk_2nd_mse": 0.000908354978591394,
+      "jerk_3rd_mse": 0.0024974202284391983
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 80,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "d26fadaa5216f9e0f169c704561c4512c658cf7fde28b38d3d72a51f3d7bf461",
+      "action_sha256": "fc548ba1af1564feef8eb71dc1c7015dfbb36e7b029330587ea373da58179337",
+      "jerk_2nd_mse": 0.0014458071466524865,
+      "jerk_3rd_mse": 0.0038757923547558877
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00165,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "2c320edb26a4d696bc52c26a213b3274d8b97c3190284871a0a20cf27398f364",
+      "action_sha256": "9dc9e0c1018bef19d91688b4d4c76d0ec5fdaf410ee7a41bb49c6475a1532d78",
+      "jerk_2nd_mse": 0.0012564605170286608,
+      "jerk_3rd_mse": 0.0034629204982389384
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 92,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00216,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00043,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "e9f85e2149058a73d5b67c01fab6738094fa734ca1cdb227c0a78cd20d460eac",
+      "action_sha256": "74504ea65bd941afa8fa6e659af3f856bbbe0b822958a01cf42cd4fc86bb799c",
+      "jerk_2nd_mse": 0.001621909873068978,
+      "jerk_3rd_mse": 0.004714648671893178
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00025,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "44422f451af22629389254d3f2fe8a483abfd073f16e298e8d111b59ca31d9ea",
+      "action_sha256": "605078b6920a24c41725259912d269ef99258c14e0fc46fcb9425c8fa8b0e7cf",
+      "jerk_2nd_mse": 0.0012528714590671279,
+      "jerk_3rd_mse": 0.0034674506767631568
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 93,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00034,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "955f16547719988218a7128f1cf07561873a7a44675b274222c8c232c5df2e51",
+      "action_sha256": "ba967cf68339ccdb60e7db14db9bf8b37f6a679cab04a7e8598d624c0c68903b",
+      "jerk_2nd_mse": 0.0007755099711444247,
+      "jerk_3rd_mse": 0.002075778639256193
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00053,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "6a46f9ed5c47b224993edfbb7cf475643a3d99c71f9e9145dcb41ec4f4fd7f30",
+      "action_sha256": "6a421bdf00bd68ec439f3e7579ec05363d8af6207f237c397d4b928816870cd6",
+      "jerk_2nd_mse": 0.0015120254173483993,
+      "jerk_3rd_mse": 0.00414945608564518
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 80,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "a0523f05b7db42d4de27b34feedf07d8ad1e49f1a14b17d84ecbc2f646e96acc",
+      "action_sha256": "c940f42ab1befec44b0e50914db174a73dd845810abb0216a635291dc09c4d46",
+      "jerk_2nd_mse": 0.0010806075038453636,
+      "jerk_3rd_mse": 0.0027398135962876003
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "4970a0228173bb40107a943119556219c7b2e6549b1a0cde5b372f1296077966",
+      "action_sha256": "791b831d5d352d523688f6582acdc31aceaf9d34067fdd5d641fc70776a07ddf",
+      "jerk_2nd_mse": 0.0008239893824256254,
+      "jerk_3rd_mse": 0.0021140346464282775
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00071,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "4298f3a1bfc5b0067dd38e32ae5b9a8e35ab4768de38de76548e104eebecc133",
+      "action_sha256": "e30a2458466aa8d040bd2e61a08788ad894d22c2ec67389b62711ebad11d6254",
+      "jerk_2nd_mse": 0.0009881183075558615,
+      "jerk_3rd_mse": 0.0026483016691359706
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 79,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "99a8d5a1eafa889b82c1f3fd4d47178128dbb752e7f0cfa1ec160f131512a866",
+      "action_sha256": "2871385b8157b6a8f54b36bd25384e11ab82bdb5306b6f4f96351d9ddfd97374",
+      "jerk_2nd_mse": 0.0009671500197214451,
+      "jerk_3rd_mse": 0.002492812765166778
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "1a05c5f51dcafa4400f411c0606f18a1609b60843d492d7a0dfd0365b92e1742",
+      "action_sha256": "b7e03f2cd9b1b76699c8b3e420cb93eae200e221e477c9ee861a2e9aee2a9e87",
+      "jerk_2nd_mse": 0.0010941423906449684,
+      "jerk_3rd_mse": 0.0029454657416438023
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00353,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00023,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "782ae31853370c98b8664761e2b7a4a1eb74159af77e2ff673bad48c76b5fde4",
+      "action_sha256": "05d2da7016163b1fe26f1280b388bd4aead6b261584b53c6399213deb8100e64",
+      "jerk_2nd_mse": 0.00100780754344682,
+      "jerk_3rd_mse": 0.0027921375388595925
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 86,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00047,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "31d559a53d75b50d65d9d85c81949cdfeeb58209172eb4e837aed1f761ba672a",
+      "action_sha256": "a0583358a3a1b676aebba5170a9999a7ab93c68aab93c74cd8da2f5ba20474a9",
+      "jerk_2nd_mse": 0.0007812774571995157,
+      "jerk_3rd_mse": 0.0018644097391630392
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "e28b5ab574c939eb45eaba3a810580efaa9e0aed964c7676d9bf5da931ac3271",
+      "action_sha256": "de21f250074ac815b27096c0a62ab14edc655d16a86cdc8d7c6376abb45a322b",
+      "jerk_2nd_mse": 0.0009317537465796192,
+      "jerk_3rd_mse": 0.0025095478994498753
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00019,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "c9a2462f296a5548a1569bec3f80ba144d1d395a63787860f007c8800b75efd7",
+      "action_sha256": "bfe8190f7da3f6913b985ddcabc57b335750d347a53fe45c5d5530098cefba0a",
+      "jerk_2nd_mse": 0.001830790511504464,
+      "jerk_3rd_mse": 0.005006898822522393
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 280,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00056,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00054,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "success": true,
+      "initial_state_sha256": "9670fe60599c263fb1eb5ddc9ef9b66677304f3d33e064653cfcb6cc89bd7914",
+      "action_sha256": "2692bf6fd467fcd0720b05123dd68fbeb982328e178e76c4f77149d8043f0b50",
+      "jerk_2nd_mse": 0.0022558149342286424,
+      "jerk_3rd_mse": 0.0065313391644358666
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 4,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "put_the_cream_cheese_in_the_bowl",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "b6ecf1915c81480cbdeb9ff67e91758a",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka4_n2/libero_goal/task06",
+    "mode": "sync"
+  }
+}

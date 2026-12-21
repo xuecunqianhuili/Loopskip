@@ -1,0 +1,3389 @@
+{
+  "suite": "libero_spatial",
+  "task": 6,
+  "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+  "seed": 42,
+  "successes": 50,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 108,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00274,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "190955ec79cd13f87dda423609b4f745cbd8098c175af72f0a992a818b63ee69",
+      "action_sha256": "c28de9ce484dc1e888b077afda8e2a1759e81722c8db0e5240029a44cbf52e47",
+      "jerk_2nd_mse": 0.0007777455703131699,
+      "jerk_3rd_mse": 0.0020544053736458404
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00046,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00381,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "687363daaeb8d598f35fd2f392025e798551383abc8155c38e8dcbd52c2cd6c2",
+      "action_sha256": "23d5f01a63785808669bb04781797b1330f985bf2197e921e0e8445f21166cc8",
+      "jerk_2nd_mse": 0.000760694148730754,
+      "jerk_3rd_mse": 0.002068493065362155
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0046,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00068,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "bad98293293e9d8743b9256ab3972db3827ae8c994b6287c2297527c075d8cce",
+      "action_sha256": "3dd29f688f855a0c3c0bcfe979768e4f9bc5bdccba293ef62f0e194d38edba36",
+      "jerk_2nd_mse": 0.0006394436146797905,
+      "jerk_3rd_mse": 0.001644215647873185
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 103,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00629,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "b9cbb53ceb1d35ef0e614b99be6e6ee8cffa1bb2b39c5eacdfdff32b32c3d869",
+      "action_sha256": "85c1ded9a1ec13046bf699db322456810ae70b838a8db398cc643bfe6b39f2c4",
+      "jerk_2nd_mse": 0.0011884538473644027,
+      "jerk_3rd_mse": 0.0033115261523068776
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 96,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00238,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00156,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "ab43c66cceaed8eb584bb1dd5a62298d8879b76d61aefd2ab7561605a0cc9226",
+      "action_sha256": "357e9830b217cbdeea0b907187a3980ecaa52fd333d266ecfa8f7e62cf7bfa5a",
+      "jerk_2nd_mse": 0.0007012248845895811,
+      "jerk_3rd_mse": 0.001839656185172715
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 97,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00226,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00151,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "57b786aa73e362add95f77d6e3eec32bf8a3d4eead33a46c942ab1f50f991217",
+      "action_sha256": "fdd829a9ff384eabe3a568cee1c8e0cbdb9c7703cc62394804cc70bf055a5804",
+      "jerk_2nd_mse": 0.0007171041998209867,
+      "jerk_3rd_mse": 0.0018340459868097267
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 107,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "3caa9feb346e459fd2f36b9799f306e2ba68748c8422643092deed3f8b010fdb",
+      "action_sha256": "60c2bb4bb4cea300d2d822fde827732096d96afb7d0465eccb0b10c3c3675ef1",
+      "jerk_2nd_mse": 0.0007178528645830115,
+      "jerk_3rd_mse": 0.0019535275182671896
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 100,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00077,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "3a5d67f3a98f8f52606d88122e6b46713f9068351c44fc8e8230c3b76c2a7a71",
+      "action_sha256": "29be366aaaf435b95d7d0a75def22568fb8cc34460640150690a495241156253",
+      "jerk_2nd_mse": 0.0006537980898846172,
+      "jerk_3rd_mse": 0.001719548217968786
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 103,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "f6c35856658d6e0da3af8b1dc9083d16a7b23c7d044d7e2a34f392d15c6aefba",
+      "action_sha256": "a529c3d84af36f6104a74ffd94d9cb9373b60a13357270718fa22092114bd525",
+      "jerk_2nd_mse": 0.000514220246115222,
+      "jerk_3rd_mse": 0.0013058950479591695
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 110,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00842,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "aa38e5ddcfeb577249d85a82e763c71d9251f58fda847d0c3d984771c524e036",
+      "action_sha256": "b96957d3987d27f6d13d0b92e5e1908a1296567fb0c9b0786e1706014f77b8cf",
+      "jerk_2nd_mse": 0.0005882545226991294,
+      "jerk_3rd_mse": 0.0015439957811770834
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 108,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00593,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "e04588a6e059c15ea37969f49cdbbcdc976ed85b98595c84eaad33c2c65dec16",
+      "action_sha256": "e803dcc33f41b811fcd0b288f4496039ab1ab9b39e8a08febf2fa4030eb32181",
+      "jerk_2nd_mse": 0.0006334244706474605,
+      "jerk_3rd_mse": 0.001641551376487302
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 96,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0046,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00131,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "ff35d88208afe5201fe6506e5e121b5cde3b63fd87f36655a597de4b19bc9eb4",
+      "action_sha256": "edb1e6c6dc7f6312aefd31e01cef26f23ee28b6bd46cafc3e13577e1f5cdc3ce",
+      "jerk_2nd_mse": 0.000740381778339648,
+      "jerk_3rd_mse": 0.0020017161075460334
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 99,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00125,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "b8ad3342949d17cd6faca1f191ceb6c00c7235a07fdb3ca789d5f9798ccd7713",
+      "action_sha256": "0d21faef77fa53ad4b194f5242376a4b2ad4d5fbdf684cb38fc94e58eb06e579",
+      "jerk_2nd_mse": 0.0007182008676579866,
+      "jerk_3rd_mse": 0.001811160254295782
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 107,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00834,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "4a65aa99132087e3fea5fdc436898075606f276a13521876acbf60059da482a7",
+      "action_sha256": "7a5274eb3cc6c4fdd259fb4e23eba7ab4b3c553f8f96f92efa02fdb002648bc2",
+      "jerk_2nd_mse": 0.0008147840042936657,
+      "jerk_3rd_mse": 0.0021891713650543446
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 108,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00031,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00746,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "c43a14621ec99a927d51fd2b5827dbed1483321a6ea8b7857c7dfe7196299dcb",
+      "action_sha256": "60d3dc86ef3c6c56104f6c21de506320579a347d8abc99a5ab2fe675a28060e3",
+      "jerk_2nd_mse": 0.00047159791926349397,
+      "jerk_3rd_mse": 0.0012005141885899813
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 102,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "49a27e7fea15e1311f2fc9c2b41460d6fcbecb243c3aa5bdadd93e725b3d8317",
+      "action_sha256": "2eaff5ed03f7f631cf671149e6ed854c37b3273e5f4a896840574cf7bede6306",
+      "jerk_2nd_mse": 0.0011829986626038188,
+      "jerk_3rd_mse": 0.003188501560889751
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 99,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00224,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00149,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "26a52f7d60e456470f454f3bb0a62ea98ebcb8d809fbb5f1b4fa860932097d31",
+      "action_sha256": "0687c7d8fabaa1bb5b88b66717a13aede423d896f613b725f59a4f07b534d0f5",
+      "jerk_2nd_mse": 0.000903393676360016,
+      "jerk_3rd_mse": 0.002469901885830922
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 95,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00677,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "732bf4c5de0a7ffcd321705c8c5f73a62080a6024d5cb46489c056142eb4f4a9",
+      "action_sha256": "84020872eccdb070dfa9b1d804f588830bc256a6e2f3562ea4777e1ce98c97d5",
+      "jerk_2nd_mse": 0.0012165421015810805,
+      "jerk_3rd_mse": 0.0033904970279184294
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 105,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00223,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00139,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "fe1915e7a0f64ba9f0f3c2d83703a8bb89727365d8c25a7aac77c4e9dc2a445c",
+      "action_sha256": "06b98915aacc7e07ebc91b0e338f54fed04e73dc4ee364b7178a44ccd3ecc656",
+      "jerk_2nd_mse": 0.0007686337265243228,
+      "jerk_3rd_mse": 0.002076527862005212
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 96,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00361,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00091,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "4ae59d9b1743b1a55b87220326522d0f59c18039514714f1ae3b9b7f408380a6",
+      "action_sha256": "ca5e47917bdc3cdb470eaa7a2d3e1010efc0e065e1b003406d9d736042b21ddf",
+      "jerk_2nd_mse": 0.0012958705588615362,
+      "jerk_3rd_mse": 0.003730205816909072
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 103,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00591,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "2bf65c25310a787b50225d7455b3e029a43b4d229054805b77cbfd2f518c0b7b",
+      "action_sha256": "0ec04ba0096392271236e1d7eacec75283b557f6f9f2aa97b605dd5a804a043d",
+      "jerk_2nd_mse": 0.0006946487006239061,
+      "jerk_3rd_mse": 0.0018507704435209737
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 106,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00583,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "37837bb645764f8bd557cd45a4eb94a8d7f33786f2ebee33fcc17aad279720c7",
+      "action_sha256": "1667b33247758cd7369d90230cbe20d4a35d7a43336cfe5afbe3029d0109ecc3",
+      "jerk_2nd_mse": 0.0007834316867257619,
+      "jerk_3rd_mse": 0.0021268674623513236
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 94,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00036,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "ec47c165efc6af029b0dc259576f3b2c6f5ff97d695aac7e642d55433ce369d2",
+      "action_sha256": "fca9ae48b141b47de87f40b98d4f911bbd010968ef1390bba1f2f77af4c87318",
+      "jerk_2nd_mse": 0.0007333001096123145,
+      "jerk_3rd_mse": 0.0018722860249393053
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 96,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00746,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "8559351f339e9d6b23f33226ded06e3d18df7bfba369ee2dd09a62e27e9030dc",
+      "action_sha256": "fc7b0076600948d15be773e5be766dbfeee43be95b46066bb3139212489bedc9",
+      "jerk_2nd_mse": 0.00075993577549703,
+      "jerk_3rd_mse": 0.0021029489106210927
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "351c3c8f4f1320fb91da210877066976257a3423db19973805ee5e2d495347c6",
+      "action_sha256": "8d223412f07c78ebd334ab609696142dbc601f186103ce787d789ff80d690a9e",
+      "jerk_2nd_mse": 0.000745533775777273,
+      "jerk_3rd_mse": 0.001966254004637772
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 106,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00319,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "265d7d87f8791ae4d0b3d84eedac57324eee3928100b2d61a70ce1a9500bd6bd",
+      "action_sha256": "c055e871f3c7683418c57f18d73d34403bb7b971e9bc9c8aa211ab86d983be87",
+      "jerk_2nd_mse": 0.001052507184467443,
+      "jerk_3rd_mse": 0.0028149622871096
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 103,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00043,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00459,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "5059856737a0f12091cf89138950c48f87368ea8592602937cebb851e4932b60",
+      "action_sha256": "b7e12ed6b23f55259eac2b57ceb9aaf257a08d127015591634bc64bb798d9677",
+      "jerk_2nd_mse": 0.000884262260827138,
+      "jerk_3rd_mse": 0.002342912268519879
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 99,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00853,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "62d08b5bbc064f9aa3a57893e77b6baaaf30b1249fa7182c27c10e5154e90840",
+      "action_sha256": "540fbcb9164c9cf7dbfd724b330a8f0c28bd3801214abb7069b1a1275e82ebb1",
+      "jerk_2nd_mse": 0.0007014862968092417,
+      "jerk_3rd_mse": 0.0019388181502883696
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 110,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00131,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "9f215ce95bc83f2a80694f5ce068c931a682ca98b2ee94b8e182befc2844a116",
+      "action_sha256": "012f184b9953ec05d058bb0a3b7c10f75cef226b1e949f6a2b1c56302d73b585",
+      "jerk_2nd_mse": 0.0007844546042539761,
+      "jerk_3rd_mse": 0.0021038812588812924
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 105,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00716,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "f8a89bcdf52bfd9883cb2df06d302e726d3ffb54ff68424cd7c9d41b8004383f",
+      "action_sha256": "2dd3bec2e1e202454088ad7899bd61a06b7989cd51ea333ead94f53b2f84a80b",
+      "jerk_2nd_mse": 0.0005254693677965009,
+      "jerk_3rd_mse": 0.0011956170264215257
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 106,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0006,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "a076e968fdf6b6a02b0bfe910b2b884cd3031244814d26641a992170a3edcdc3",
+      "action_sha256": "2ace013ef05dce55154f3f1af7459f3ca684279a25cd1ec74c7207a08b8a12a0",
+      "jerk_2nd_mse": 0.0007526448191014536,
+      "jerk_3rd_mse": 0.002107633033136286
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 102,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00211,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "eb56b88c65f37faaf78d54886fef228c3a1f773e8ea78144456191cfcc088f46",
+      "action_sha256": "5c4109888ca081fde07139a0090376e3ee3bc9fe992dbcde8ac5336193070fbf",
+      "jerk_2nd_mse": 0.0005981864310183016,
+      "jerk_3rd_mse": 0.001462626578765608
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 106,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00215,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00157,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "aa51c044379394a4dd75ad0c98bd8579cd500829377b12828bea81c937902ffc",
+      "action_sha256": "ec8cd9bbc3c8510a0fc90204b6c813f76fa294b3f5a9d6cedb72c188df0e21fa",
+      "jerk_2nd_mse": 0.0008366105381608763,
+      "jerk_3rd_mse": 0.002302849220453093
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 104,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00234,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "64b95f1bd7c22302373e1d13a3a5aa95fbfc970acdbd8dcc52aeae3db6e7a107",
+      "action_sha256": "9ed4504808a4fd138325c300c691d753ba9db1ee49604beb201430d1821a5e98",
+      "jerk_2nd_mse": 0.0006626130091917143,
+      "jerk_3rd_mse": 0.001696293333374612
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 100,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "2df0879a0ccc4c03e380422f073acc04ec16ea087fd96a8ba6ac573965f9f4ab",
+      "action_sha256": "36d6890b14bd1724a9db6ae974b4881b083f2811521b2b399c8fe33a20b330d8",
+      "jerk_2nd_mse": 0.0005730254489748693,
+      "jerk_3rd_mse": 0.0015088810905794228
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 107,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00596,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "1732b54b3075376719f61178e971b42ca245fba5f499186f550fbd46bd969d92",
+      "action_sha256": "7b28f89406280e7160054a0a9cfa440480bdf3fda65858bf750aac71257b4687",
+      "jerk_2nd_mse": 0.0013168127086439572,
+      "jerk_3rd_mse": 0.003692214212971352
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00052,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00287,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "b67878039ac7bef6bbb3604e2ecf7f2768684dc4e4fb724c29b7ede138125467",
+      "action_sha256": "70e47cab83a9eb849f64cf009fc22a559590bc87b5bc2c7e387e31cd877d1641",
+      "jerk_2nd_mse": 0.0008391323217442246,
+      "jerk_3rd_mse": 0.0022347259491934572
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 108,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "33ef58669eae3c55223b367a2a7d750b47fff01e0a280b914cf044396e5d573c",
+      "action_sha256": "fc3af1243d402841ceb8f749746fadd1dabdd5c3e6ea4f21d026e7bcd56c7803",
+      "jerk_2nd_mse": 0.0006884328119716774,
+      "jerk_3rd_mse": 0.0018546616945911293
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 102,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00675,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "f0ec3e9ea6ca1baf30db94b84b7ef7af69f01140c74807912904df82247bfc8a",
+      "action_sha256": "2394ec6fc615f89074902871c6b5ba27fcc600d255201f5018f383bb38f7ce40",
+      "jerk_2nd_mse": 0.0008341648390571943,
+      "jerk_3rd_mse": 0.002357491780518864
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 108,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00304,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00038,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "e968a964ef6c5dc1572447d17b233a5f9cc3512a397088151dfd9ebb2f1233c5",
+      "action_sha256": "d700f6986bb7816007ab6fce425d99785f244b9a58979d810ba8c0c56bd57883",
+      "jerk_2nd_mse": 0.0012459376046475947,
+      "jerk_3rd_mse": 0.003438218656276102
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 99,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "03e083ba1640420800c767103be760526c0ba0095223fb5481f9b782ae16bc3c",
+      "action_sha256": "c43321778d5463321e7cf2ef60b85a414390de8baf405e3b3b1bfe7b21c1ca61",
+      "jerk_2nd_mse": 0.0007465544874388511,
+      "jerk_3rd_mse": 0.0020559449645553766
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 112,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00721,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "74093f93cca38d22504b0ef2f8b5888ee319ea5bffe67a1385fc48257c694aee",
+      "action_sha256": "badf8dcc9ee5c134570a9cf5dc2168745b0207b76dad1cdc08dad67bc3701476",
+      "jerk_2nd_mse": 0.0008730462244341374,
+      "jerk_3rd_mse": 0.002455252025875662
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 112,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00864,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "c5885e47b464746b071b95ed6de9ef5281d303e8fdbfd4ee38b6f1dbec6628a1",
+      "action_sha256": "10e61aac76b6aaba94fc7de3f8d70ac675aa88af943bb870a68ded1f2b0b7633",
+      "jerk_2nd_mse": 0.0008529571449767537,
+      "jerk_3rd_mse": 0.0023198646215240415
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 103,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00037,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "dbb5744230aecfefe2324d21d76b0a05eb75b95773f2866969dc67573ef88cbf",
+      "action_sha256": "b124b822f30580a2cc2c811bad8f92086fda8a12aa9010da98cb69cf9de0bd33",
+      "jerk_2nd_mse": 0.0007130926549337499,
+      "jerk_3rd_mse": 0.001898434850736439
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 109,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "7ebc3485868b89b4ac3fc7607a6a9f56dec6f6630ed0d8ef0319eda45d2c411e",
+      "action_sha256": "62398fb358a09c2264e572c60b5066ea4d04b57f4d1511e452d018ecf9ed5671",
+      "jerk_2nd_mse": 0.0008103455606509175,
+      "jerk_3rd_mse": 0.002223888283638988
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00579,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "911caaf4c9f443e2b2663ff76901efed2cdf823b771f8b2dc48ee55cb8a9393e",
+      "action_sha256": "4fa2903a9e08ae47ad8eed80819984cb925303322aa6c1d78ab09a27385c67f5",
+      "jerk_2nd_mse": 0.0006492301570333958,
+      "jerk_3rd_mse": 0.0016422338695167966
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 131,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00652,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00146,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00681,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00198,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "9ff2523b3973474204d08ee586dba03787cf74d69a2c00bad2ab710b01c529b3",
+      "action_sha256": "c42c39b65a7a8cf44888171497f8ff06bb9a729ffd1d2f8aadb86d7a2a42508e",
+      "jerk_2nd_mse": 0.002155822194041173,
+      "jerk_3rd_mse": 0.005955204595372879
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 108,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00351,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00162,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "1ecbdc5a0f7d11a70d320f7f056d7a6098fd5133cd6369515b056f1c026c7c62",
+      "action_sha256": "77e60ebb6d4256bd524d3d53185b827f9e9874f54e5ef154bef997b96aab980b",
+      "jerk_2nd_mse": 0.0011215444230368798,
+      "jerk_3rd_mse": 0.003158014505357265
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 98,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00705,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "4a0e076d065555ff52722d0c9f9e62cab97b36824827f6e389d775800e8888d2",
+      "action_sha256": "72739d6fe74539eb8781b3418a92ca22bf59a3de163bed09f796859a5d7b62e8",
+      "jerk_2nd_mse": 0.0006471356646007882,
+      "jerk_3rd_mse": 0.001799863690458611
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 106,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00229,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00102,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "success": true,
+      "initial_state_sha256": "f152398cd44989bf961501dc38934daf90f02fedacb23514ed1ebce8eaee42f4",
+      "action_sha256": "63a48877ae3e157fc60d3df382f00de0b9dea8dd96131554ddac3d6a28d47ea0",
+      "jerk_2nd_mse": 0.0007665060590984558,
+      "jerk_3rd_mse": 0.0021674711438046546
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 4,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "a99b89d5ffe14bb98d8f492cc925711b",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka4_n2/libero_spatial/task06",
+    "mode": "sync"
+  }
+}

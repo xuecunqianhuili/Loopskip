@@ -1,0 +1,3269 @@
+{
+  "suite": "libero_goal",
+  "task": 4,
+  "instruction": "put the bowl on top of the cabinet",
+  "seed": 42,
+  "successes": 48,
+  "trials": 50,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 42,
+      "steps": 91,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00252,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00029,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "083238077f799a317b7bc084426a8fd39385c245eecb4e7ab7d641b59ffbdee3",
+      "action_sha256": "d4563f156fec9e4a10e57e3f9149eb97169664ee8ec3933a848a0e993082aab3",
+      "jerk_2nd_mse": 0.0011256233232735076,
+      "jerk_3rd_mse": 0.003082688445674823
+    },
+    {
+      "episode": 1,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00482,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00032,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "f8e0a84b8d9e8f024ab1d34ae72b961bdb84522b8bf8ada0644ede9e12f6384f",
+      "action_sha256": "01765de46a3527b73d63bc66da18fc9c57a84a8dda83a56354423b939f2e5abd",
+      "jerk_2nd_mse": 0.0010225351330702547,
+      "jerk_3rd_mse": 0.0029046674228884843
+    },
+    {
+      "episode": 2,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00364,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "e3dcdb4bfc629dc62f668e1672bbd1f94fb8c0e74db17a65784b6fa8fcafcb50",
+      "action_sha256": "262efeaa346d8af8b7315b27404837f894257dbf44b06132e68eea8547ed88aa",
+      "jerk_2nd_mse": 0.0013292039825950426,
+      "jerk_3rd_mse": 0.003640316312874115
+    },
+    {
+      "episode": 3,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00472,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "2bdef2f80b2242f603bdaf87019dc6994de19467fd44c83bdfd12f934c25baf1",
+      "action_sha256": "d3ac371a903fad3278d8d2f366fdb48093471a31f2037e9b442b4b436a69c323",
+      "jerk_2nd_mse": 0.0010114399384606372,
+      "jerk_3rd_mse": 0.00256443064198825
+    },
+    {
+      "episode": 4,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "0ca529627f71b869ed19795fec62cb8e5788181a1731ab71cf28e7fb0702541b",
+      "action_sha256": "d3230928c62a467e5cc22f6462d49a67e61a90e17b6ac0a44281a7d67b704609",
+      "jerk_2nd_mse": 0.0011816633013782966,
+      "jerk_3rd_mse": 0.003147743024116808
+    },
+    {
+      "episode": 5,
+      "seed": 42,
+      "steps": 83,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00058,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00207,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00048,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "1ef81793508a67edff3d44c374c57d4862d5bd4deeaafd5bbf541e43bcdc14a7",
+      "action_sha256": "7834a576ea3eb000f1031ad997eecaea08555729720876cae4a8d78d8f75f35b",
+      "jerk_2nd_mse": 0.0011783876120792286,
+      "jerk_3rd_mse": 0.0031565144186461195
+    },
+    {
+      "episode": 6,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00153,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00073,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00032,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "1ac07af1b32914b77d092a486316d6aa76a88d65e34d4072889da29c7d97dda4",
+      "action_sha256": "b095c50f24059a2d83ae5b8d29bc1562fd3816eb0f5d1a23836c5ef0b4837cc9",
+      "jerk_2nd_mse": 0.0024377409644143902,
+      "jerk_3rd_mse": 0.0072163521441568354
+    },
+    {
+      "episode": 7,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00315,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "2aed06017fa5df2da3f30d8d4cca77640eabf139f3aa28eae21658988b4500fb",
+      "action_sha256": "17d7e5687d16eea3db194a0ba05227be2f60c4e0d8af3f4b2bd184968de74e9f",
+      "jerk_2nd_mse": 0.0014049388248292558,
+      "jerk_3rd_mse": 0.0040000836893881835
+    },
+    {
+      "episode": 8,
+      "seed": 42,
+      "steps": 86,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "5c64c9443399ee188ad23b9204282b9418a22c0b980c6e95252a3789dc89f369",
+      "action_sha256": "710afa0f4590a5e956b63d08af38febd880a1a5e59ea2d245009f5f6593424b5",
+      "jerk_2nd_mse": 0.0014434310931549816,
+      "jerk_3rd_mse": 0.0042440405806898306
+    },
+    {
+      "episode": 9,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00163,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "a57efa05ceefdce221bcfa966dafb28978e62807804f243ba23c7821f2016b1b",
+      "action_sha256": "9d1b51e6032a80da1de97305966b92b39145c1088042c39feeb4613393978c2c",
+      "jerk_2nd_mse": 0.0009433050824627559,
+      "jerk_3rd_mse": 0.002488488772523894
+    },
+    {
+      "episode": 10,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0008,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "ede14d6a6f18a34310a31fdee3bf800c88e8cbde6ce3301b38f924708315152b",
+      "action_sha256": "355374e40f9cfac690225619004ff759766865aec3d4e8c63db70ff4128cbe3e",
+      "jerk_2nd_mse": 0.0015298055811245302,
+      "jerk_3rd_mse": 0.004546886781218826
+    },
+    {
+      "episode": 11,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00472,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "88dc306a7752f150735e529bf3ab8c98d135293ab01689401e68e14d498cfc75",
+      "action_sha256": "e7d2e070ae82fa5488250f606c42e3025bc353cfda1750f6f44794fef9e68f44",
+      "jerk_2nd_mse": 0.0012015063377478334,
+      "jerk_3rd_mse": 0.0032914981391154183
+    },
+    {
+      "episode": 12,
+      "seed": 42,
+      "steps": 83,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00016,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "0e44fdce30c615a371b721ce65dba32d06fb9eeebf5e24054ea666fcefd3717d",
+      "action_sha256": "5b47e7d0ac71feb14b20215b38b0c4c56a552787c4b4ed0387708e0bba4949bd",
+      "jerk_2nd_mse": 0.0013115152810828535,
+      "jerk_3rd_mse": 0.003580303590234942
+    },
+    {
+      "episode": 13,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00073,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00131,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00092,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "6cc289aaf8bd89cda0a226cb9a43f76d0d7192dc12bfbcda9473f104acdf1f15",
+      "action_sha256": "793b014882af71c99513b903384822ff0e2a101886f110a25ddef781012aa44a",
+      "jerk_2nd_mse": 0.0011621337644745463,
+      "jerk_3rd_mse": 0.0027290281724787068
+    },
+    {
+      "episode": 14,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00475,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00042,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "2eaa5e78ec4aab03b135b532ac19345afa6472429d503e8d096091d738dbc4c5",
+      "action_sha256": "7c5aae31b987655a60a9fe2df7f7d6d0e913af04497a6ddf114e141ef517bf43",
+      "jerk_2nd_mse": 0.001262621783439056,
+      "jerk_3rd_mse": 0.00358562989328124
+    },
+    {
+      "episode": 15,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00173,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "de4eda6515987f5d628c27a206176d2c0a0341880c1e1bf650a3a251860fb5d6",
+      "action_sha256": "d10b173cf5b916df26df4e869f5a0b05d0562bc75647b7318514d4e5714a1f4e",
+      "jerk_2nd_mse": 0.0008436209428521681,
+      "jerk_3rd_mse": 0.0022434214798570744
+    },
+    {
+      "episode": 16,
+      "seed": 42,
+      "steps": 82,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00662,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00064,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "d77d85841f5bb4694599792580ac166775cf37048ed52bfff4dfb1428db14315",
+      "action_sha256": "4b99503a6434dd55b548e7b3b4a7a5a17866461caf02df849bbbc3e5dd2d6a6c",
+      "jerk_2nd_mse": 0.001107686268550207,
+      "jerk_3rd_mse": 0.003075933019402597
+    },
+    {
+      "episode": 17,
+      "seed": 42,
+      "steps": 82,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00189,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "7893da3028e8cd557758088fb09b9ff5b9de991b3ef655f5f80b099fb6ef8f88",
+      "action_sha256": "0c346a8beeb2ccc17905d38acbf4673b0e30883ed57cef506796c4039de582b2",
+      "jerk_2nd_mse": 0.0010838288031218026,
+      "jerk_3rd_mse": 0.0028517510400387952
+    },
+    {
+      "episode": 18,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00684,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00079,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "0a881f9e6e76a8d82facde8ad0b10c06ce796ae00fd8e6b58563f18a0b8170f5",
+      "action_sha256": "1e7c041d3a6d07c1d4b7574a97745ce1ce7db05487ef933fc6e396a820ad3b75",
+      "jerk_2nd_mse": 0.001453505417451402,
+      "jerk_3rd_mse": 0.004237798762253837
+    },
+    {
+      "episode": 19,
+      "seed": 42,
+      "steps": 83,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00477,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00073,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "fe16141495bb6de2ac4de36b75d5d7baf209691bef2fccf8d6515af1854bd624",
+      "action_sha256": "7bb638117a34f90ca9c02063a1c7a9e7312eb1372bc9f5a6bea09f4b480f6290",
+      "jerk_2nd_mse": 0.0009429934638731325,
+      "jerk_3rd_mse": 0.0025209603443223927
+    },
+    {
+      "episode": 20,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00034,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00078,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "ac2992ca5fc3fdb8e7d8168030c12f491be03cacce7e706c585c0a268e567a03",
+      "action_sha256": "73b54cb0178dd06df76c56cb14173e5838390a4a5cef9355f3ef70493428c813",
+      "jerk_2nd_mse": 0.001018886303386187,
+      "jerk_3rd_mse": 0.0028622506125303387
+    },
+    {
+      "episode": 21,
+      "seed": 42,
+      "steps": 82,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00321,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00023,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "2be78b87df049fc0c4f832f50d69eaed72d106df1f0b14edc650935b53bd4040",
+      "action_sha256": "1c6bca0a806299b91981de611a8a8f24722343f298aec66b34193c43df42d303",
+      "jerk_2nd_mse": 0.0009459621642431488,
+      "jerk_3rd_mse": 0.002545665920627449
+    },
+    {
+      "episode": 22,
+      "seed": 42,
+      "steps": 83,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00156,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00026,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "33fb3bb1cd284d90a5e407fd27fde6ef9cd20b773e3f3eac2b741ce113cc6aa9",
+      "action_sha256": "be97805a6d5249c6fdc00f6f30d20628db5bc36ed41f7f2cf2261e0e5bc857a5",
+      "jerk_2nd_mse": 0.0015811058501980794,
+      "jerk_3rd_mse": 0.004680326180941604
+    },
+    {
+      "episode": 23,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00257,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "1c83f3fcf9ec9f0ba067cfe2d563a3c2d49f9905402b08dbb09b923ec5f5b463",
+      "action_sha256": "75d2667762301e13e2075daf237987ff1f62d9adc406d6b60463c3702aef04b3",
+      "jerk_2nd_mse": 0.000868957488196724,
+      "jerk_3rd_mse": 0.0022891571453465885
+    },
+    {
+      "episode": 24,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00377,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00045,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00039,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00035,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00691,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 0.00038,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 0.00031,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 0.00013,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00032,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 0.00043,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 0.00057,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 0.00056,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 0.00045,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 0.00036,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": false,
+      "initial_state_sha256": "a8961f68b3d8b61a92f48cafe96e7c06ca49f0ad73595e1dfd3fc941304c1118",
+      "action_sha256": "447f245e40769bd94b2e47b45f9f5342820d157df8c5e51519ba1e187ffdf815",
+      "jerk_2nd_mse": 0.005051037091358859,
+      "jerk_3rd_mse": 0.014800336005616263
+    },
+    {
+      "episode": 25,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00441,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "ba1a384890fc5f9d0003e9c65291728dc8ca140e0ddc4bd8c995750d7a6fc5f4",
+      "action_sha256": "2d1002a4f66e5b7786071452eaaa313b31926663196656479918f2ee42e24b39",
+      "jerk_2nd_mse": 0.0012708511218739468,
+      "jerk_3rd_mse": 0.0034893202403696115
+    },
+    {
+      "episode": 26,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00516,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00129,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "4904a9458e116b5f8bbfe49b50007a2d5088d9c74e12a364de98a8cbba8e4c5c",
+      "action_sha256": "9defb86b02f3eb65635c117b816986b51d2e48b7a3e36d9ad37f6eee6a184dbe",
+      "jerk_2nd_mse": 0.0017432591176451552,
+      "jerk_3rd_mse": 0.005167953507405969
+    },
+    {
+      "episode": 27,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "00ab55b7ce5ee8a771bae48dde703ba538b6deace925695441f9de32da063532",
+      "action_sha256": "2019e29b515138ac23bfc3f7426120d6ade90fec248a8def10de8a904be6b06b",
+      "jerk_2nd_mse": 0.0011689069104678592,
+      "jerk_3rd_mse": 0.003318304614227491
+    },
+    {
+      "episode": 28,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00289,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00022,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "49cea372e68ac303d7d246200fc562cfa269d1773a91b8563b8eea181ecbaf8e",
+      "action_sha256": "90fa67acecb334013e95f41cf5c40acaedaeabf8acade35150a6b7004075cac0",
+      "jerk_2nd_mse": 0.0011615857803212635,
+      "jerk_3rd_mse": 0.0033485657940685153
+    },
+    {
+      "episode": 29,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00503,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00025,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "c71ce64a3e9f184d8be501606de60b58f12c67f3b19ddfb1b4c90b5775579ad4",
+      "action_sha256": "23ebcfee083c728554c2910f92ad37c405f69b34634dc7d6bf443477e4df07f8",
+      "jerk_2nd_mse": 0.0009908377172633568,
+      "jerk_3rd_mse": 0.0026418956222800357
+    },
+    {
+      "episode": 30,
+      "seed": 42,
+      "steps": 86,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00468,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00051,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "754588d4d774c6542722088f24cab6e16cb14757d96966cc3a2c4f27838f6162",
+      "action_sha256": "a6069f96d3fc8ae2645f6569b69bde5235020999bd85ba0222e08f1b635c9422",
+      "jerk_2nd_mse": 0.0011331447177263057,
+      "jerk_3rd_mse": 0.003197923687545593
+    },
+    {
+      "episode": 31,
+      "seed": 42,
+      "steps": 400,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00117,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00031,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 90,
+          "contact_delta": 0.00683,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 100,
+          "contact_delta": 7e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 110,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 120,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 130,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 140,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 150,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 160,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 170,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 180,
+          "contact_delta": 0.00023,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 190,
+          "contact_delta": 0.00012,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 200,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 210,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 220,
+          "contact_delta": 5e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 230,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 240,
+          "contact_delta": 4e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 250,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 260,
+          "contact_delta": 3e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 270,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 280,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 290,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 300,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 310,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 320,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 330,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 340,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 350,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 360,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 370,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 380,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 390,
+          "contact_delta": 6e-05,
+          "gripper_cmd": -1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": false,
+      "initial_state_sha256": "76543fc58d84ecb6beaaea0650720c9627aa26f69fd612e3e164cf594e2571b6",
+      "action_sha256": "e4eb10c62f6f61cca67bee1c68029ffa22d92cfb134760a2bd520a57d2121a44",
+      "jerk_2nd_mse": 0.004948639214643839,
+      "jerk_3rd_mse": 0.014205803335132982
+    },
+    {
+      "episode": 32,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00578,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00094,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00041,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "ee21b55aed5217486b99114ca511a265536dfcf3bef59c0707264f7d21859347",
+      "action_sha256": "5adcc199d35775d49adb6626d690e86c6dd2aaee7e40911b0a767fa02b00e4fa",
+      "jerk_2nd_mse": 0.001327833881314948,
+      "jerk_3rd_mse": 0.003647819183817423
+    },
+    {
+      "episode": 33,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.0045,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00176,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00205,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "3d227d9e8fe1cf5dd3c40f37955be784ccb3a2f02787dd56224affc0603ea558",
+      "action_sha256": "24442aa46037a1b127a870c0e54be42ea9aea85790ee0ad3353cc5df6d907b90",
+      "jerk_2nd_mse": 0.0007606996423437869,
+      "jerk_3rd_mse": 0.0020110227295764946
+    },
+    {
+      "episode": 34,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00383,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "581ba89cf83ba8639473a6ec07795fc3cde57a1853dc452c1ff9381e107a46f6",
+      "action_sha256": "1bbf0392211ccb474de2481ad989291334c9b9cc512cc9f059a39be7bea77fa8",
+      "jerk_2nd_mse": 0.0012290985533790078,
+      "jerk_3rd_mse": 0.003167944341270998
+    },
+    {
+      "episode": 35,
+      "seed": 42,
+      "steps": 82,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00104,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 8e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "6e651ab91bf65c3d95aefe07a470e2b23ea102e607accddb23e3676558184258",
+      "action_sha256": "db20267464f99034791561a5dd0669f4268e984979b62a9e2e9e7b443f6796c0",
+      "jerk_2nd_mse": 0.0011831719312401109,
+      "jerk_3rd_mse": 0.003187740857808229
+    },
+    {
+      "episode": 36,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00067,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00129,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "fc4235ac4fb49878a76efee4f3a4b0313eb6b095c1ba59764c9fb61bc1f106af",
+      "action_sha256": "b2456fdb51dddc6d5cc47dca4b6564051c7644e30d9badabc66d89e874fc9bf6",
+      "jerk_2nd_mse": 0.0008700814796109393,
+      "jerk_3rd_mse": 0.002289371521953359
+    },
+    {
+      "episode": 37,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00107,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00049,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00014,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00018,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "1af019a2a9aafe4418e933787337287a668f3296fbf1de03ed92a1a61f143088",
+      "action_sha256": "8197fd1d38807d5a57908dbae420e4bc9ac57e873a729a963620ca93c2a2aae0",
+      "jerk_2nd_mse": 0.001109985080912464,
+      "jerk_3rd_mse": 0.003132132139514403
+    },
+    {
+      "episode": 38,
+      "seed": 42,
+      "steps": 87,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00164,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00044,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "71be23ed4ed1c15ab6b9b346eea346cd5256e7cd78bfde8e4d10be2e0bb0ea6c",
+      "action_sha256": "d0523dba20ff4ad3d4c6fbc44e0a58a1d8a1d4cc66d2f3bb3886853320bcf5a7",
+      "jerk_2nd_mse": 0.001400159473987261,
+      "jerk_3rd_mse": 0.004047609806227364
+    },
+    {
+      "episode": 39,
+      "seed": 42,
+      "steps": 88,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0053,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00054,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "ff743d6c81bcff4db851000760e7add1d2ab530013aedd500d9e85890910bfe6",
+      "action_sha256": "1ba510eca7f23961737097af2cdf83db5dcb6b642ff4088ec4dbf66b2b5624d0",
+      "jerk_2nd_mse": 0.000987619531070687,
+      "jerk_3rd_mse": 0.0025221657034228922
+    },
+    {
+      "episode": 40,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00438,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0001,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "d12a89b0cd2269a9682fe83527b4c262f627bbbdbeddf9e11b8d54e8824ae62b",
+      "action_sha256": "7705e739b0503cbfd80befa72ca584a497dc9a81f44fae46725a839072833068",
+      "jerk_2nd_mse": 0.0011721764469854541,
+      "jerk_3rd_mse": 0.0033382998872416134
+    },
+    {
+      "episode": 41,
+      "seed": 42,
+      "steps": 83,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00526,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00074,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00024,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00033,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "7ed3405089860821bf0e125c56370df27b2771e587d7d31fd518d48de3f6757e",
+      "action_sha256": "474f89d90290a26687b7b1649960ac35184ce34a4ff8520f879170f401965bc7",
+      "jerk_2nd_mse": 0.0013607592953215283,
+      "jerk_3rd_mse": 0.00394501462312908
+    },
+    {
+      "episode": 42,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00477,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00094,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "013c15402a192cc948d9eff30e9e3dbb830206e93d406f2506d63e136f37fbe5",
+      "action_sha256": "f925a92af6115913b562d92ebb5cd53291f3e81d20be3e9c868906f6247f9b4e",
+      "jerk_2nd_mse": 0.0011602052754648541,
+      "jerk_3rd_mse": 0.0030738451650812095
+    },
+    {
+      "episode": 43,
+      "seed": 42,
+      "steps": 81,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00355,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.0,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00113,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "5f7216e32fb37058e44ca9dca9190cb77d4bc3b748a87ecbca5138776ceb91ff",
+      "action_sha256": "27e3c9c154021cc4206dbb73007f8e6124361ab2d2cd8201de832856274f5541",
+      "jerk_2nd_mse": 0.0008751917565216392,
+      "jerk_3rd_mse": 0.002351702949383512
+    },
+    {
+      "episode": 44,
+      "seed": 42,
+      "steps": 84,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.003,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00201,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 4e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 9e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "1fc01693fca328c179084c18cbaa2b1a87884a0ac7a1adb3872a3a74b6b36983",
+      "action_sha256": "fabbb1dfff9ff042974244475fd2257ea3c77f1bbcb1941ed01a43c9e0fcffa3",
+      "jerk_2nd_mse": 0.001233803881649782,
+      "jerk_3rd_mse": 0.003611939768181703
+    },
+    {
+      "episode": 45,
+      "seed": 42,
+      "steps": 79,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00477,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00173,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00011,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "72cc1c9c2932a134b1be3e547abbace9a30c82d0103b27ce7da1a4f604f853b3",
+      "action_sha256": "3f21b2070df1d3d95614f6f661c1162b995cd52a030a33bd1dcb2021591eec8f",
+      "jerk_2nd_mse": 0.001040874608947753,
+      "jerk_3rd_mse": 0.002810550011880549
+    },
+    {
+      "episode": 46,
+      "seed": 42,
+      "steps": 86,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 0.00057,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0017,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00012,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 0.00013,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 3e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "de2dc402121ad0eb1ec1af557854444d4d96fa51b7597a18ec5d2fdc5feea724",
+      "action_sha256": "40b53909f7edc61729c74c4b95aca1c667c46f54a6d0d43d7712012ab9fd5502",
+      "jerk_2nd_mse": 0.0009227133742894075,
+      "jerk_3rd_mse": 0.002621939404068077
+    },
+    {
+      "episode": 47,
+      "seed": 42,
+      "steps": 90,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00252,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00182,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 0.00019,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 6e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 0.00015,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "d14b1377d61d72a30230f4d0b509e085aaf4e0c45f2ab9ce413bd1b6f629b67e",
+      "action_sha256": "a6edf37b2e994e7b16be899b86781bb2720e8b2338287da7906db01381eb26fb",
+      "jerk_2nd_mse": 0.0016310856587931457,
+      "jerk_3rd_mse": 0.004870256249567378
+    },
+    {
+      "episode": 48,
+      "seed": 42,
+      "steps": 85,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.0049,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.00122,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 1e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 2e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "34c13a1f080c090686f12ae0754105d533ce7411446f45b601cdc1783d8a14a7",
+      "action_sha256": "0108055fabdb45ae477a123c4bebdb5dc39c482248260370339935bc13b3fadd",
+      "jerk_2nd_mse": 0.0010215975642927453,
+      "jerk_3rd_mse": 0.002773603759827891
+    },
+    {
+      "episode": 49,
+      "seed": 42,
+      "steps": 89,
+      "trace": [
+        {
+          "physical_step": 0,
+          "contact_delta": 0.0,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 10,
+          "contact_delta": 2e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 20,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 30,
+          "contact_delta": 1e-05,
+          "gripper_cmd": -1.0
+        },
+        {
+          "physical_step": 40,
+          "contact_delta": 0.00429,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 50,
+          "contact_delta": 0.0002,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 60,
+          "contact_delta": 7e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 70,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        },
+        {
+          "physical_step": 80,
+          "contact_delta": 5e-05,
+          "gripper_cmd": 1.0
+        }
+      ],
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "success": true,
+      "initial_state_sha256": "7a38f9c5af43a028bfb35adfd7ce5fccc2e558ec7b04a8288eec56a206e31389",
+      "action_sha256": "9758651ad05914ea76c555c7eb723a5ce9cd418f69601d1bf8bab114c03e9494",
+      "jerk_2nd_mse": 0.0009251382080120743,
+      "jerk_3rd_mse": 0.00251956056196025
+    }
+  ],
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      2761409574,
+      1797235171980102214
+    ],
+    "official": true,
+    "action_loops": 1,
+    "router": null,
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      973,
+      1797233474153645922
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": ""
+  },
+  "evaluator": {
+    "task_name": "put_the_bowl_on_top_of_the_cabinet",
+    "framework": "vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "eval_id": "6658a433ee3b4b858674f3fdf41902aa",
+    "recording": "outputs/wam_runs/harness/loopedwam_e_ka1_n2/libero_goal/task04",
+    "mode": "sync"
+  }
+}

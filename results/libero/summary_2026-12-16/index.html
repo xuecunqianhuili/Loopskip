@@ -1,0 +1,684 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LoopSkip · LIBERO 实验结果汇总 · 2026-12-16</title><style>*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;background:#eff3f4;color:#1b3444;font:16px/1.76 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:26px auto;background:#fff;box-shadow:0 4px 32px #0b263809}header,section{padding:30px clamp(16px,5vw,62px)}header{border-top:5px solid #05777a;padding-top:38px;background:#f9fcfc}.eyebrow,small{font-weight:700;color:#007176;letter-spacing:.09em;font-size:12px}h1,h2,h3,strong{color:#102f42}h1{font-size:clamp(26px,4vw,38px);line-height:1.35;margin:8px 0}header p:first-of-type{font-size:14px;margin:8px 0 22px;color:#526975}p{margin:.85em 0}header p:last-child{margin-bottom:0}nav{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:24px;padding:14px clamp(16px,5vw,62px);overflow-x:auto;white-space:nowrap;background:#123649}nav a,nav a:hover{color:#fff;font-size:14px;letter-spacing:.02em;text-decoration:none}nav a:hover{text-decoration:underline}small{color:#83ded2;margin-right:3px}h2{font-size:clamp(21px,2.4vw,26px);line-height:1.45;margin:4px 0 18px;border-left:4px solid #027871;padding-left:14px}h3{font-size:19px;margin:26px 0 8px}section+section{border-top:1px solid #dce6e8}a{color:#006b70;text-underline-offset:3px;text-decoration-color:#90b7bb}a:hover{color:#b54b18}code{background:#eef3f5;font-size:.9em;padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}ul{padding-left:22px}li{margin:.48em 0}li::marker{color:#05777a}.wide,.chart{overflow-x:auto}.wide{margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}th,td{padding:10px 11px;border-bottom:1px solid #dee7ea;text-align:left}th{white-space:nowrap;background:#e6f1f1;color:#0f525b}td:first-child,td[style],th[style]{white-space:nowrap}tbody tr:nth-child(even){background:#f6f9fa}tbody tr:hover{background:#ebf5f2}td strong{color:#006c66}figure{margin:24px 0 16px;padding:18px 20px;background:#fbfdfd;border:1px solid #d9e6e6;border-radius:8px}svg{display:block;width:100%;min-width:640px;font:14px system-ui,"Noto Sans CJK SC",sans-serif;fill:#34505e}figcaption{font-weight:700;margin-bottom:10px}figcaption span,.note{font-size:13px;color:#5a707c;font-weight:400}figcaption span{display:inline-block;margin-left:12px}.note{text-align:center}footer{border-top:1px solid #dee7ea;padding:14px 5%;font-size:14px;text-align:right}@media(max-width:600px){body{font-size:15px}main{margin:0}section,header{padding:20px 16px}figure{padding:12px}th,td{padding:8px}}@media print{body{background:white;font-size:10pt}main{margin:0;box-shadow:none}nav,footer{display:none}section,header{padding:10pt 0}.chart,.wide{overflow:visible}table{font-size:8pt}td,th{padding:4pt}td:first-child,td[style],th[style]{white-space:normal}h2,h3{break-after:avoid}figure,tr,table{break-inside:avoid}svg{min-width:0}a{text-decoration:none}}</style></head><body><main id="top"><header><div class="eyebrow">LOOPSKIP　 /　 LIBERO　 /　 2026.12.16</div><h1>LoopSkip · LIBERO 实验结果汇总</h1>
+<p>2026 年 12 月 16 日　｜　<a href="runs.csv">各组数据</a> · <a href="tasks.csv">40 个任务明细</a> · <a href="paired.csv">同初态配对</a> · <a href="../../../experiments/2026-12-15/02-gear-comparison/reports/gears.csv">七挡原始表</a></p>
+<p><strong>32/10 Joint 全量成功率为 94.05%，8/8 Joint 为 89.20%。</strong> 两者相差 97 局。当前最高的动态学生是加了夹爪换向保护的 32/10 变体，成功率 94.30%，距 98.5% 的验收线还差 84 局。没有动态学生达标。</p>
+<p><strong>日常迭代已跑进 10 小时。</strong> 32/10 两轮主干、Joint 路由和 200 局快测共用 5 小时 28 分 16 秒。后续独立跑完 2,000 局的 32/10 主评测用时 41 分 31 秒。两次评测使用的 GPU 数和推理方式不同。</p>
+</header><nav><a href="#s1"><small>01</small> 全量对比</a><a href="#s2"><small>02</small> 固定七挡</a><a href="#s3"><small>03</small> 动态路由</a><a href="#s4"><small>04</small> 历史实验</a><a href="#s5"><small>05</small> 训练与效率</a><a href="#s6"><small>06</small> 资料索引</a></nav><section id="s1"><h2>1　全量成绩与同初态比较</h2>
+<p>每行独立完成 4 套件 × 10 任务 × 50 初态，每套件 500 局。32/10 表示一次预测 32 步、最多执行 10 步，8/8 只预测 8 步并最多执行 8 步。除教师去噪 10 步外，表中各组都去噪 2 步。学生达标需至少 1,970 局成功。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">Spatial</th>
+<th style="text-align:right">Object</th>
+<th style="text-align:right">Goal</th>
+<th style="text-align:right">Long</th>
+<th style="text-align:right">成功局数</th>
+<th style="text-align:right">成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoopedWAM 教师</td>
+<td style="text-align:right">96.0%</td>
+<td style="text-align:right">99.2%</td>
+<td style="text-align:right">97.0%</td>
+<td style="text-align:right">90.0%</td>
+<td style="text-align:right">1,911</td>
+<td style="text-align:right">95.55%</td>
+</tr>
+<tr>
+<td>LoopedWAM-E Kₐ=1</td>
+<td style="text-align:right">97.2%</td>
+<td style="text-align:right">98.6%</td>
+<td style="text-align:right">96.0%</td>
+<td style="text-align:right">88.0%</td>
+<td style="text-align:right">1,899</td>
+<td style="text-align:right">94.95%</td>
+</tr>
+<tr>
+<td>LoopedWAM-E Kₐ=4</td>
+<td style="text-align:right">98.0%</td>
+<td style="text-align:right">99.0%</td>
+<td style="text-align:right">97.8%</td>
+<td style="text-align:right">89.6%</td>
+<td style="text-align:right">1,922</td>
+<td style="text-align:right"><strong>96.10%</strong></td>
+</tr>
+<tr>
+<td>32/10 Joint · j32</td>
+<td style="text-align:right">96.6%</td>
+<td style="text-align:right">99.0%</td>
+<td style="text-align:right">96.0%</td>
+<td style="text-align:right">84.6%</td>
+<td style="text-align:right">1,881</td>
+<td style="text-align:right"><strong>94.05%</strong></td>
+</tr>
+<tr>
+<td>8/8 Joint · j8</td>
+<td style="text-align:right">92.0%</td>
+<td style="text-align:right">98.4%</td>
+<td style="text-align:right">91.8%</td>
+<td style="text-align:right">74.6%</td>
+<td style="text-align:right">1,784</td>
+<td style="text-align:right"><strong>89.20%</strong></td>
+</tr>
+<tr>
+<td>32/10 换向保护 · R03 A</td>
+<td style="text-align:right">96.8%</td>
+<td style="text-align:right">98.8%</td>
+<td style="text-align:right">95.6%</td>
+<td style="text-align:right">86.0%</td>
+<td style="text-align:right">1,886</td>
+<td style="text-align:right"><strong>94.30%</strong></td>
+</tr>
+<tr>
+<td>32/10 特征补偿 · R03 B</td>
+<td style="text-align:right">94.6%</td>
+<td style="text-align:right">99.2%</td>
+<td style="text-align:right">94.6%</td>
+<td style="text-align:right">86.2%</td>
+<td style="text-align:right">1,873</td>
+<td style="text-align:right">93.65%</td>
+</tr>
+</tbody>
+</table></div>
+<p>j32 使用第 4,340 次更新的两轮 EMA，j8 使用第 21,700 次更新的十轮 EMA。两者都使用 Joint balanced、自动视觉深度和 0.08/0.16 动作阈值。训练轮数、预测长度、重规划间隔和路由器权重同时变化，不能把全部差距归因于时域。</p>
+<h3>同一初态下，哪些变化改善了成功率</h3>
+<p>每对各有 2,000 个匹配初态。左独胜指左侧成功、右侧失败。差值为左减右，单位为百分点。按任务、初态编号及稳定后状态 SHA-256 配对，逐局重采样 5,000 次，种子 42。区间描述这批初态的波动，未校正多次比较和开发集重叠。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>左侧与右侧</th>
+<th style="text-align:right">左独胜</th>
+<th style="text-align:right">右独胜</th>
+<th style="text-align:right">净增局数</th>
+<th style="text-align:right">成功率差</th>
+<th style="text-align:right">95% 配对区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>j32 对 Kₐ=4</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">−41</td>
+<td style="text-align:right">−2.05</td>
+<td style="text-align:right">[−3.25, −0.90]</td>
+</tr>
+<tr>
+<td>j8 对 Kₐ=4</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">175</td>
+<td style="text-align:right">−138</td>
+<td style="text-align:right">−6.90</td>
+<td style="text-align:right">[−8.30, −5.45]</td>
+</tr>
+<tr>
+<td>j32 对 j8</td>
+<td style="text-align:right">174</td>
+<td style="text-align:right">77</td>
+<td style="text-align:right">+97</td>
+<td style="text-align:right">+4.85</td>
+<td style="text-align:right">[+3.30, +6.35]</td>
+</tr>
+<tr>
+<td>R03 A 对 j32</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">+5</td>
+<td style="text-align:right">+0.25</td>
+<td style="text-align:right">[−0.75, +1.25]</td>
+</tr>
+<tr>
+<td>R03 B 对 j32</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">75</td>
+<td style="text-align:right">−8</td>
+<td style="text-align:right">−0.40</td>
+<td style="text-align:right">[−1.55, +0.75]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Long 是首要排查对象。</strong> j32 的 119 次失败有 77 次发生在 Long。相对 Kₐ=4 少成功的 41 局中，Long 净少 25 局。j32 相对 j8 的 97 局优势也有 50 局来自 Long。以下任务编号从 0 起，每格为 50 局内的成功数。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Long 任务</th>
+<th style="text-align:right">Kₐ=4</th>
+<th style="text-align:right">j32</th>
+<th style="text-align:right">j8</th>
+<th style="text-align:right">R03 A</th>
+<th style="text-align:right">R03 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 · 把书放入收纳架后格</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">42</td>
+</tr>
+<tr>
+<td>6 · 白杯放上盘子，布丁放在盘子右边</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td>4 · 把两只杯子分别放到左右盘子上</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>8 · 把两只摩卡壶放到炉子上</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">41</td>
+</tr>
+</tbody>
+</table></div>
+<p>任务 5 和 6 合计解释了 j32 相对 Kₐ=4 的 21 局净损失。任务 4 和 8 上 j8 合计比 j32 少成功 39 局。任务 5 上 j8 反而多成功 8 局，时域差异随任务变化。</p>
+</section><section id="s2"><h2>2　G0–G6 固定挡位的性能和耗时</h2>
+<p>使用 <strong>8/8 第 20,750 步 EMA 快照</strong>，固定 30 层视觉、两步去噪，关闭动态路由和视觉门控。耗时来自共享 A800 上的 eager 单样本推理，每挡预热 20 次，对同一批 100 个合成输入乱序计时。规划包含图像编码、视觉预填充、去噪和动作返回，不含仿真与网络。表内单位为毫秒。</p>
+<figure><figcaption>固定挡位的规划耗时与动作误差 <span>8/8 · 400 个配对窗口</span></figcaption><div class="chart"><svg role="img" viewBox="0 0 910 330" aria-label="横轴为规划中位耗时，纵轴为动作均方误差。教师误差在 G5 至 G6 趋于平缓，示范误差继续下降。"><text x="15" y="20" font-size="14">归一化动作 MSE × 10³</text><path d="M74 267.0 H882" stroke="#d9e4e7"/><text x="59" y="272.0" text-anchor="end">0</text><path d="M74 221.4 H882" stroke="#d9e4e7"/><text x="59" y="226.4" text-anchor="end">4</text><path d="M74 175.8 H882" stroke="#d9e4e7"/><text x="59" y="180.8" text-anchor="end">8</text><path d="M74 130.2 H882" stroke="#d9e4e7"/><text x="59" y="135.2" text-anchor="end">12</text><path d="M74 84.6 H882" stroke="#d9e4e7"/><text x="59" y="89.6" text-anchor="end">16</text><path d="M74 39.0 H882" stroke="#d9e4e7"/><text x="59" y="44.0" text-anchor="end">20</text><text x="74.0" y="291" text-anchor="middle">110</text><text x="221.0" y="291" text-anchor="middle">130</text><text x="368.0" y="291" text-anchor="middle">150</text><text x="515.0" y="291" text-anchor="middle">170</text><text x="662.0" y="291" text-anchor="middle">190</text><text x="809.0" y="291" text-anchor="middle">210</text><text x="882.5" y="291" text-anchor="middle">220</text><text x="478" y="320" text-anchor="middle">单次规划 P50（ms）</text><path d="M660 15 h30" stroke="#006d73" stroke-width="3" /><text x="698" y="20">对教师</text><polyline points="131.52,76.23 190.10,144.57 275.38,184.55 369.23,218.03 509.12,237.71 695.17,248.67 839.53,248.66" fill="none" stroke="#006d73" stroke-width="2.5" /><circle cx="131.51742500000003" cy="76.23312591284045" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G0 · 117.83 ms · 对教师 MSE 0.016734</title></circle><circle cx="190.09692500000003" cy="144.56571970767982" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G1 · 125.80 ms · 对教师 MSE 0.010740</title></circle><circle cx="275.3752999999999" cy="184.55320697007846" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G2 · 137.40 ms · 对教师 MSE 0.007232</title></circle><circle cx="369.2348" cy="218.0313032095073" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G3 · 150.17 ms · 对教师 MSE 0.004295</title></circle><circle cx="509.1199999999999" cy="237.7116156416887" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G4 · 169.20 ms · 对教师 MSE 0.002569</title></circle><circle cx="695.1742250000001" cy="248.6692413692599" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G5 · 194.51 ms · 对教师 MSE 0.001608</title></circle><circle cx="839.5319" cy="248.6589981705256" r="4.2" stroke="#006d73" fill="white" stroke-width="2.5"><title>G6 · 214.15 ms · 对教师 MSE 0.001609</title></circle><path d="M780 15 h30" stroke="#bf531f" stroke-width="3" stroke-dasharray="6 5"/><text x="818" y="20">对示范</text><polyline points="131.52,66.43 190.10,131.07 275.38,176.82 369.23,208.15 509.12,226.91 695.17,235.30 839.53,245.75" fill="none" stroke="#bf531f" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="131.51742500000003" cy="66.42726258971379" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G0 · 117.83 ms · 对示范 MSE 0.017594</title></circle><text x="131.51742500000003" y="52.42726258971379" font-weight="700" text-anchor="middle">G0</text><circle cx="190.09692500000003" cy="131.07319032352825" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G1 · 125.80 ms · 对示范 MSE 0.011923</title></circle><text x="190.09692500000003" y="117.07319032352825" font-weight="700" text-anchor="middle">G1</text><circle cx="275.3752999999999" cy="176.8230788284127" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G2 · 137.40 ms · 对示范 MSE 0.007910</title></circle><text x="275.3752999999999" y="162.8230788284127" font-weight="700" text-anchor="middle">G2</text><circle cx="369.2348" cy="208.148457541698" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G3 · 150.17 ms · 对示范 MSE 0.005162</title></circle><text x="369.2348" y="194.148457541698" font-weight="700" text-anchor="middle">G3</text><circle cx="509.1199999999999" cy="226.91276355651644" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G4 · 169.20 ms · 对示范 MSE 0.003516</title></circle><text x="509.1199999999999" y="212.91276355651644" font-weight="700" text-anchor="middle">G4</text><circle cx="695.1742250000001" cy="235.30326308826625" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G5 · 194.51 ms · 对示范 MSE 0.002780</title></circle><text x="695.1742250000001" y="221.30326308826625" font-weight="700" text-anchor="middle">G5</text><circle cx="839.5319" cy="245.74770197891485" r="4.2" stroke="#bf531f" fill="white" stroke-width="2.5"><title>G6 · 214.15 ms · 对示范 MSE 0.001864</title></circle><text x="839.5319" y="231.74770197891485" font-weight="700" text-anchor="middle">G6</text></svg></div><div class="note">越靠左，规划越快。越靠下，与参照动作越接近。各挡闭环局数见表。</div></figure><div class="wide"><table>
+<thead>
+<tr>
+<th>挡位</th>
+<th style="text-align:right">层数</th>
+<th style="text-align:right">规划 P50</th>
+<th style="text-align:right">规划 P95</th>
+<th style="text-align:right">去噪 P50</th>
+<th style="text-align:right">较 G6 省时</th>
+<th style="text-align:right">教师 MSE</th>
+<th style="text-align:right">示范 MSE</th>
+<th style="text-align:right">闭环试跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">117.83</td>
+<td style="text-align:right">123.95</td>
+<td style="text-align:right">20.99</td>
+<td style="text-align:right">45.0%</td>
+<td style="text-align:right">0.016734</td>
+<td style="text-align:right">0.017594</td>
+<td style="text-align:right">3/4</td>
+</tr>
+<tr>
+<td>G1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">125.80</td>
+<td style="text-align:right">133.41</td>
+<td style="text-align:right">29.99</td>
+<td style="text-align:right">41.3%</td>
+<td style="text-align:right">0.010740</td>
+<td style="text-align:right">0.011923</td>
+<td style="text-align:right">4/4</td>
+</tr>
+<tr>
+<td>G2</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">137.40</td>
+<td style="text-align:right">141.63</td>
+<td style="text-align:right">40.22</td>
+<td style="text-align:right">35.8%</td>
+<td style="text-align:right">0.007232</td>
+<td style="text-align:right">0.007910</td>
+<td style="text-align:right">4/4</td>
+</tr>
+<tr>
+<td>G3</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">150.17</td>
+<td style="text-align:right">154.04</td>
+<td style="text-align:right">52.75</td>
+<td style="text-align:right">29.9%</td>
+<td style="text-align:right">0.004295</td>
+<td style="text-align:right">0.005162</td>
+<td style="text-align:right">4/4</td>
+</tr>
+<tr>
+<td>G4</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">169.20</td>
+<td style="text-align:right">176.89</td>
+<td style="text-align:right">73.04</td>
+<td style="text-align:right">21.0%</td>
+<td style="text-align:right">0.002569</td>
+<td style="text-align:right">0.003516</td>
+<td style="text-align:right">4/4</td>
+</tr>
+<tr>
+<td>G5</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">194.51</td>
+<td style="text-align:right">199.99</td>
+<td style="text-align:right">97.98</td>
+<td style="text-align:right">9.2%</td>
+<td style="text-align:right">0.001608</td>
+<td style="text-align:right">0.002780</td>
+<td style="text-align:right">4/4</td>
+</tr>
+<tr>
+<td>G6</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">214.15</td>
+<td style="text-align:right">221.65</td>
+<td style="text-align:right">118.27</td>
+<td style="text-align:right">基准</td>
+<td style="text-align:right">0.001609</td>
+<td style="text-align:right">0.001864</td>
+<td style="text-align:right">4/4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>G0 比 G6 少用 96.33 ms</strong>，规划速度约为 1.82 倍。即使动作只走 4 层，图像编码和视觉预填充仍需约 94 ms。</li>
+<li><strong>G3 到 G4</strong> 每次多用 19.03 ms，教师均方误差下降 40.2%，40 个任务里有 36 个改善。<strong>G5 和 G6</strong> 对教师的平均误差接近，G6 对示范的误差仍低约 33%。</li>
+<li>每挡的两个 MSE 都来自相同的 400 个窗口，每任务 10 个，比较前 8 步归一化动作。主干训练见过这些示范，误差不能代替闭环成功率。</li>
+<li>每挡只跑各套件任务 0、初态 0。40 次尝试中 28 局通过初态匹配，G0 的 Long 局在 700 步超时。<strong>每挡 4 局不足以给七挡的正式成功率排名。</strong> 固定挡位的 2,000 局评测和独占 RTX 3090 计时均缺失。</li>
+</ul>
+<p><a href="../../../experiments/2026-12-15/02-gear-comparison/README.md">七挡实验说明</a> · <a href="../../../experiments/2026-12-15/02-gear-comparison/reports/compare.html">交互对照图</a> · <a href="../../../experiments/2026-12-15/02-gear-comparison/reports/timing.csv">700 次计时</a> · <a href="../../../experiments/2026-12-15/02-gear-comparison/reports/episodes.csv">28 局记录</a></p>
+</section><section id="s3"><h2>3　动态路由在闭环里如何选挡</h2>
+<p>按每次实际规划等权统计，末段即使提前成功也保留。每次规划选一次视觉深度、两次动作挡位。下表中的平均层数按每个去噪步计算，第一步和第二步单独列出。墙钟是整组评测实耗。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align:right">重规划次数</th>
+<th style="text-align:right">次数/局</th>
+<th style="text-align:right">第一步</th>
+<th style="text-align:right">第二步</th>
+<th style="text-align:right">平均动作层数</th>
+<th style="text-align:right">12 层视觉占比</th>
+<th style="text-align:right">评测墙钟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32/10 快测 200 局</td>
+<td style="text-align:right">3,244</td>
+<td style="text-align:right">16.22</td>
+<td style="text-align:right">6.72</td>
+<td style="text-align:right">13.78</td>
+<td style="text-align:right">10.25</td>
+<td style="text-align:right">1.54%</td>
+<td style="text-align:right">11 分 48 秒</td>
+</tr>
+<tr>
+<td>j32 全量</td>
+<td style="text-align:right">35,392</td>
+<td style="text-align:right">17.70</td>
+<td style="text-align:right">6.55</td>
+<td style="text-align:right">13.58</td>
+<td style="text-align:right">10.07</td>
+<td style="text-align:right">1.45%</td>
+<td style="text-align:right">41 分 31 秒</td>
+</tr>
+<tr>
+<td>j8 全量</td>
+<td style="text-align:right">49,172</td>
+<td style="text-align:right">24.59</td>
+<td style="text-align:right">4.11</td>
+<td style="text-align:right">6.83</td>
+<td style="text-align:right">5.47</td>
+<td style="text-align:right">7.85%</td>
+<td style="text-align:right">35 分 15 秒</td>
+</tr>
+<tr>
+<td>R03 A 全量</td>
+<td style="text-align:right">34,977</td>
+<td style="text-align:right">17.49</td>
+<td style="text-align:right">11.62</td>
+<td style="text-align:right">16.07</td>
+<td style="text-align:right">13.85</td>
+<td style="text-align:right">1.46%</td>
+<td style="text-align:right">1 小时 3 分 41 秒</td>
+</tr>
+<tr>
+<td>R03 B 全量</td>
+<td style="text-align:right">35,535</td>
+<td style="text-align:right">17.77</td>
+<td style="text-align:right">6.62</td>
+<td style="text-align:right">13.49</td>
+<td style="text-align:right">10.06</td>
+<td style="text-align:right">1.60%</td>
+<td style="text-align:right">49 分 34 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p>R03 A 含服务器重启及恢复，恢复后的计分控制器用时 30 分 39 秒。R03 B 另有特征提取 8 分 32 秒和拟合约 12 秒。不同组的并发和负载有差异。原始 <code>summary.json</code> 对任务等权，例如 j32 平均动作深度是 10.546，j8 是 5.416。本表按实际调用统计，长局的权重更大。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>动作选挡占比</th>
+<th style="text-align:right">G0</th>
+<th style="text-align:right">G1</th>
+<th style="text-align:right">G2</th>
+<th style="text-align:right">G3</th>
+<th style="text-align:right">G4</th>
+<th style="text-align:right">G5</th>
+<th style="text-align:right">G6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>j32 · 70,784 次</td>
+<td style="text-align:right">27.73%</td>
+<td style="text-align:right">22.29%</td>
+<td style="text-align:right">17.43%</td>
+<td style="text-align:right">9.74%</td>
+<td style="text-align:right">10.08%</td>
+<td style="text-align:right">12.51%</td>
+<td style="text-align:right">0.22%</td>
+</tr>
+<tr>
+<td>j8 · 98,344 次</td>
+<td style="text-align:right">68.79%</td>
+<td style="text-align:right">15.94%</td>
+<td style="text-align:right">8.55%</td>
+<td style="text-align:right">3.67%</td>
+<td style="text-align:right">2.99%</td>
+<td style="text-align:right">0.06%</td>
+<td style="text-align:right">0.00%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>j32</strong> 使用全部七挡，85.51% 的规划在两步之间换挡。每次规划平均执行 20.13 个动作层，较固定 G6 的 60 个少 66.4%。视觉门控只在 512/35,392 次规划选了 12 层，视觉平均仍为 29.74 层。计算节省主要来自动作侧，层数降幅不能当成端到端加速比。</li>
+<li><strong>j8</strong> 第一步有 46,957/49,172 次选择 G0（95.50%），两步合计没有选择 G6。每局重规划比 j32 多 38.9%，包括时域、局长和失败超时共同带来的差异。建议优先核查部署阈值和第一步过度偏浅的问题，现有数据无法证明它造成了失败。</li>
+<li><strong>R03 A</strong> 在夹爪预计换向时提高最低深度，每次规划的动作层数从 20.13 增至 27.70，增加约 37.6%，Long 净增 7 局，其他套件合计净减 2 局。<strong>R03 B</strong> 保留原 Joint 选挡，修正第二步特征，Long 净增 8 局，其他套件净减 16 局。两种改动分别从 j32 出发，配对区间均包含零，暂时保留 j32 作对照。</li>
+</ul>
+</section><section id="s4"><h2>4　快测、8/8 子集与早期探索</h2>
+<h3>为什么先前报 96.5%，全量只有 94.05%</h3>
+<p><a href="../../../experiments/2026-12-15/05-ten-hour/report/paired_iteration.md">05 快测</a> 每任务仅取编号 0–4 的初态，四套件依次成功 48、49、49、47 局，共 <strong>193/200</strong>。Kₐ=4 在同一批初态成功 195/200。两组分别独胜 3 局和 5 局，相差 −1.00 个百分点，95% 配对区间为 [−3.50, +1.50]。</p>
+<p>后续全量 j32 从头评测。重叠的 200 局仍成功 193 局，其中 2 局由胜转败、2 局由败转胜。其余 1,800 局成功 1,688 局（93.78%）。因此全量为 <strong>(193 + 1,688) / 2,000 = 94.05%</strong>。快测已包含在全量初态范围内，不能把两次相加或逐局取优。</p>
+<p>快测通过 vla-evaluation-harness 在 GPU 4、5 上运行，每卡 4 个环境，使用单样本 CUDA Graph。每次规划平均 96.41 ms，P50 为 93.64 ms，P95 为 111.74 ms。全量 j32、j8 使用 6 张 A800，每卡 4 个环境，动态合批上限 4，轨迹记录整批耗时。合批会引入数值差异。上述耗时不能与第 2 节的 eager 固定挡位计时直接相除。</p>
+<h3>8/8 额外对照</h3>
+<p>仅比较四套件任务 0–4 的相同 1,000 个初态，每套件 250 局。balanced 行从 j8 全量中筛出。另两组在确认失败超过 30 局后停止派发新任务，完成在途任务后均只覆盖 20 个任务。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>8/8 策略</th>
+<th style="text-align:right">Spatial</th>
+<th style="text-align:right">Object</th>
+<th style="text-align:right">Goal</th>
+<th style="text-align:right">Long</th>
+<th style="text-align:right">合计</th>
+<th style="text-align:right">成功率</th>
+<th style="text-align:right">相对 balanced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joint balanced</td>
+<td style="text-align:right">229</td>
+<td style="text-align:right">247</td>
+<td style="text-align:right">225</td>
+<td style="text-align:right">194</td>
+<td style="text-align:right">895</td>
+<td style="text-align:right">89.50%</td>
+<td style="text-align:right">基准</td>
+</tr>
+<tr>
+<td>固定 30 层视觉 · act8</td>
+<td style="text-align:right">236</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">219</td>
+<td style="text-align:right">194</td>
+<td style="text-align:right">893</td>
+<td style="text-align:right">89.30%</td>
+<td style="text-align:right">−0.20 个百分点</td>
+</tr>
+<tr>
+<td>Joint fast · fast8</td>
+<td style="text-align:right">225</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">204</td>
+<td style="text-align:right">197</td>
+<td style="text-align:right">870</td>
+<td style="text-align:right">87.00%</td>
+<td style="text-align:right">−2.50 个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p>act8 关闭快速视觉，净少 2 局。fast8 将动作阈值放宽到 0.14/0.28，91.72% 的去噪步走 G0，净少 25 局，其中 Goal 少 21 局。早期中断的 8/8 Spatial 记录为 16/17，另有 4 局只跑 17 个物理步的工程测试，均未并入以上成绩。</p>
+<h3>等计算量下的环内选层</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>实验</th>
+<th>主要观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../experiments/2026-12-15/01-layer-skip/REPORT.md">01 等预算选层</a></td>
+<td>四种策略各 9/9，未覆盖 Long。联合路由相对整轮路由的单次规划和整局等待分别下降 4.21% 和 3.41%，未达到两项均下降 5% 的预设条件。</td>
+</tr>
+<tr>
+<td><a href="../../../experiments/2026-12-15/03-layer-skip/REPORT.md">03 固定四轮删层</a></td>
+<td>使用 8/8 第 5 轮 EMA，每规划都执行 36 个动作块。四轮稀疏路径的留出 MSE 为完整两轮的 3.62 倍，加校正头后为 2.00 倍，CPU 动作耗时优势不明确。</td>
+</tr>
+<tr>
+<td><a href="../../../Agent/R01/RETURN.md">R01 状态选路</a></td>
+<td>8/8 最终 EMA 的 80 个留出窗口中，在 G4 条件下将计算分散到四轮只胜 19 窗。撤回状态选择器。</td>
+</tr>
+<tr>
+<td><a href="../../../Agent/R02/RETURN.md">R02 路径筛查</a></td>
+<td>640 窗口中，用示范真值逐窗选四条稀疏路径中最优者，MSE 仍达 0.005792，完整两轮为 0.003548。另有 35 组 CPU 闭环开发对照，G4、G6、Joint 分别为 33/35、34/35、31/35。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些试验的权重、执行环境和样本不同。它们支持继续用原生完整两轮作等预算对照，不能补入七挡正式成绩。</p>
+</section><section id="s5"><h2>5　训练、损失与吞吐</h2>
+<p>Stage 1 使用 4 张共享 A800，全局批量 128。8/8 完成 10 轮，主干墙钟为 24 小时 4 分 4 秒，含重启，四个路由器提取与训练另用 1 小时 1 分 46 秒。32/10 保留原 10 轮学习率计划，在第 2 轮结束时保存 EMA 与可续训断点。下表是每轮全部 2,170 次更新的算术平均。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>时域</th>
+<th style="text-align:right">轮次</th>
+<th style="text-align:right">local</th>
+<th style="text-align:right">end</th>
+<th style="text-align:right">grip</th>
+<th style="text-align:right">anchor</th>
+<th style="text-align:right">梯度范数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32/10</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.123331</td>
+<td style="text-align:right">0.024531</td>
+<td style="text-align:right">0.103623</td>
+<td style="text-align:right">0.013340</td>
+<td style="text-align:right">0.591271</td>
+</tr>
+<tr>
+<td>32/10</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.063405</td>
+<td style="text-align:right">0.013108</td>
+<td style="text-align:right">0.058834</td>
+<td style="text-align:right">0.011833</td>
+<td style="text-align:right">0.328434</td>
+</tr>
+<tr>
+<td>8/8</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.121518</td>
+<td style="text-align:right">0.025802</td>
+<td style="text-align:right">0.110806</td>
+<td style="text-align:right">0.023384</td>
+<td style="text-align:right">0.696789</td>
+</tr>
+<tr>
+<td>8/8</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.059445</td>
+<td style="text-align:right">0.014030</td>
+<td style="text-align:right">0.065194</td>
+<td style="text-align:right">0.016829</td>
+<td style="text-align:right">0.414525</td>
+</tr>
+<tr>
+<td>8/8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.036465</td>
+<td style="text-align:right">0.008613</td>
+<td style="text-align:right">0.040543</td>
+<td style="text-align:right">0.011266</td>
+<td style="text-align:right">0.271552</td>
+</tr>
+</tbody>
+</table></div>
+<p>四项分别监督局部速度、最终执行段、夹爪方向和示范动作，损失权重为 1、0.5、0.1、0.5。两组共 26,040 次更新，编号连续，四项损失与梯度均为有限值。按 21 步分组，32/10 的 206 个、8/8 的 1,033 个完整分组都覆盖了 G0–G6 与去噪 2、5、10 步的全部组合。较低的训练损失不能单独预测跨时域闭环成功率。</p>
+<h3>路由验证</h3>
+<p>每组训练 15 轮。下表取验证回归损失加 0.5 倍交叉熵最低的保存轮，验证集有 16,912 个选挡样本。分类准确率比较分类头与 Oracle 标签，选挡一致率比较误差阈值决策与 Oracle。深度按验证时的标签阈值统计。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">保存轮</th>
+<th style="text-align:right">回归损失</th>
+<th style="text-align:right">分类准确率</th>
+<th style="text-align:right">选挡一致率</th>
+<th style="text-align:right">平均层数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32/10 Joint</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.028952</td>
+<td style="text-align:right">51.33%</td>
+<td style="text-align:right">47.26%</td>
+<td style="text-align:right">11.75</td>
+</tr>
+<tr>
+<td>8/8 Joint</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0.024956</td>
+<td style="text-align:right">49.67%</td>
+<td style="text-align:right">43.40%</td>
+<td style="text-align:right">12.36</td>
+</tr>
+<tr>
+<td>8/8 State</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0.040146</td>
+<td style="text-align:right">29.04%</td>
+<td style="text-align:right">23.52%</td>
+<td style="text-align:right">12.35</td>
+</tr>
+<tr>
+<td>8/8 Skip</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0.034898</td>
+<td style="text-align:right">70.83%</td>
+<td style="text-align:right">66.53%</td>
+<td style="text-align:right">7.25</td>
+</tr>
+<tr>
+<td>8/8 Loop</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0.014666</td>
+<td style="text-align:right">84.58%</td>
+<td style="text-align:right">83.70%</td>
+<td style="text-align:right">13.39</td>
+</tr>
+</tbody>
+</table></div>
+<p>Joint 和 State 按目标平均 12 层校准。32/10 Joint 标签阈值为 0.096641/0.193283，8/8 Joint 和 State 为 0.049600/0.099201。Skip 和 Loop 仅分别允许 G0–G3 和 G3–G6，按约定采用固定 0.08/0.16 生成标签。验证时各自可用挡位均有出现。候选数和阈值不同，分类准确率不能直接用来选择部署方案。</p>
+<h3>32/10 两轮迭代的时间账</h3>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align:right">实耗</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主干训练、重启与断点核验</td>
+<td style="text-align:right">4 小时 36 分 55 秒</td>
+<td>4,340 次更新，保留第 1、2 轮恢复点</td>
+</tr>
+<tr>
+<td>EMA 导出</td>
+<td style="text-align:right">16 秒</td>
+<td>第 4,340 步权重</td>
+</tr>
+<tr>
+<td>标签提取与 Joint 训练</td>
+<td style="text-align:right">39 分 16 秒</td>
+<td>53 个分片，含 VideoFastGate</td>
+</tr>
+<tr>
+<td>Harness 快测</td>
+<td style="text-align:right">11 分 48 秒</td>
+<td>40 任务 × 5 局</td>
+</tr>
+<tr>
+<td>配对汇总</td>
+<td style="text-align:right">1 秒</td>
+<td>200 对初态匹配，控制器退出码 0</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align:right"><strong>5 小时 28 分 16 秒</strong></td>
+<td>北京时间 12 月 15 日 16:18:47 至 21:47:03</td>
+</tr>
+</tbody>
+</table></div>
+<p>全可见首帧注意力使用 PyTorch SDPA 的 FlashAttention 路径，文本掩码保留。第 1,000 次更新后，在教师编译基础上加入 CUDA Graph 回放、视觉 KV 预转换和数据预取。比较各含 10 个完整组合周期的第 778–987 步与第 4,117–4,326 步，平均每次更新从 3.744 秒降至 2.711 秒，吞吐从 34.2 升到 47.2 窗口/秒，提升约 <strong>38.1%</strong>。两段采样时主机负载不同，不能单独归因于某个内核。</p>
+<p>8/8 加速切换时每卡采了 60 次 GPU 数据。本训练进程的平均 SM 利用率在 32.55%–41.92%，整卡合计在 93.12%–95.95%。该短窗口有其他作业共享 GPU，无法据此认定本训练全程占满四卡。</p>
+</section><section id="s6"><h2>6　验收边界与复核入口</h2>
+<p><strong>已完成的范围</strong>包括三组官方基线、两个时域的 Joint balanced 和两组 R03 变体的全量闭环。官方教师与 Kₐ=1 前 350 局缺少可核验的稳定后初态哈希，保留总体成功率，未纳入全量配对。全量数据与前期开发初态有重叠，结论限于本次评测。</p>
+<p><strong>仍缺的范围</strong>包括 Kₐ=2、正式固定七挡、其余路由与消融、完整 8/8 G1/G6 和 fast、标准 quick 四组及 41 项独占 RTX 3090 计时。05 快测每任务 5 局，标准 quick 仅跑 Spatial 和 Long、每任务 20 局。现有结果没有覆盖原清单中的全部 24 组 32/10、4 组 quick 和 4 组 8/8。</p>
+<p>本报告按现有逐任务记录重算。旧主表只收录三组官方基线，后续的 FullEval 和 R03 独立保存在项目的 <code>Agent/</code> 下。报告未改写任何实验记录，也未启动补测。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>复核内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结果与统计</td>
+<td><a href="runs.csv">各组成功数、选挡次数和计时</a> · <a href="tasks.csv">逐任务成功数</a> · <a href="paired.csv">配对区间与精确 McNemar 检验</a></td>
+</tr>
+<tr>
+<td>协议与官方基线</td>
+<td><a href="../../../docs/LoopSkip_LIBERO.md">项目说明</a> · <a href="../README.md">执行清单</a> · <a href="../paired_stats_and_plots/master_table.csv">官方主表</a></td>
+</tr>
+<tr>
+<td>32/10 两轮迭代</td>
+<td><a href="../../../outputs/wam_libero/stage1_skip7/metrics.jsonl">训练日志</a> · <a href="../../../experiments/2026-12-15/05-ten-hour/outputs/router/joint_train.jsonl">路由日志</a> · <a href="../../../experiments/2026-12-15/05-ten-hour/runs/controller.log">控制器</a> · <a href="../../../experiments/2026-12-15/05-ten-hour/checkpoints/">权重与断点</a></td>
+</tr>
+<tr>
+<td>8/8 与吞吐</td>
+<td><a href="../training_logs/h8_e8_stage1_skip7_metrics.jsonl">训练日志</a> · <a href="../oracle_and_router_fit/">四组路由</a> · <a href="../env_and_hardware/execution_upgrade.json">GPU 采样</a> · <a href="../../../experiments/2026-12-15/04-throughput/README.md">加速复核</a></td>
+</tr>
+<tr>
+<td>全量与补充</td>
+<td><a href="../../../Agent/FullEval/RETURN.md">FullEval 报告</a> · <a href="../../../Agent/FullEval/results/">原始任务</a> · <a href="../../../Agent/R03_full/RETURN.md">R03 A</a> · <a href="../../../Agent/R03_comp/RETURN.md">R03 B</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tasks.csv</code> 每格为成功次数，<code>quick05</code> 每任务 5 局，其他列每任务 50 局，空白代表未测。<code>runs.csv</code> 中 G0–G6 为实际调用次数，<code>batch_wall</code> 记录整批耗时，<code>single_graph</code> 记录单样本图耗时。<code>paired.csv</code> 的全量和千局比较沿用 <a href="../../../loopskip/wam/collect_results.py">collect_results</a> 的重采样方法，快测沿用 <a href="../../../scripts/wam_libero/paired_iteration.py">paired_iteration</a> 的方法。</p>
+</section><footer><a href="README.md">Markdown 原文</a>　·　<a href="#top">回到顶部 ↑</a></footer></main></body></html>

@@ -1,0 +1,4 @@
+category,experiment_tag,protocol_complete,suite_count,mode,action_horizon,executed_actions,steps,video_mode,epsilon,trials_total,macro_success,spatial_success,object_success,goal_success,long10_success,wilson_ci95_low,wilson_ci95_high,mean_action_depth,mean_video_depth,action_blocks_per_chunk,mean_jerk_2nd_mse,rollout_chunk_ms,isolated_3090_ms,isolated_3090_hz,isolated_video_ms,isolated_action_ms,peak_vram_mb
+baselines,loopedwam_e_ka1_n2,True,4,official,32,10,2,,null,2000,0.9495,0.972,0.986,0.96,0.88,0.939,0.9583,12,30,24,,,,,,,
+baselines,loopedwam_e_ka4_n2,True,4,official,32,10,2,,null,2000,0.961,0.98,0.99,0.978,0.896,0.9516,0.9686,30,30,60,,,,,,,
+baselines,teacher_loopedwam_n10,True,4,official,32,10,10,,null,2000,0.9554999999999999,0.96,0.992,0.97,0.9,0.9456,0.9637,30,30,300,,,,,,,

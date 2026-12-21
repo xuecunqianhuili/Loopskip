@@ -20,7 +20,10 @@ prefix_weight: 2.0
 gripper_weight: 5.0
 contact_weight: 25.0
 epsilon: [0.08, 0.16]   # Tight at clean tau->0 (0.08), looser at noisy tau->1 (0.16)
-target_depth: 12.0      # Auto-calibrates epsilon scale so training-set Oracle averages ~12L
+target_depth: 12.0
+# At 12 layers Skip is at its maximum and Loop at its minimum.
+# Both use the fixed deployment epsilon above for Oracle labels.
+calibrate_families: [joint, state]
 
 # Router architecture & optimization
 width: 256

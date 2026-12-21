@@ -1,0 +1,71 @@
+{
+  "checked_utc": "2026-12-14T12:50:38.993412+00:00",
+  "base_manifest": "protocol_verification.json",
+  "scope": "LIBERO 8/8 and 32/10. Existing 8/8 training and evaluation processes were left running.",
+  "updated_files_sha256": {
+    "configs/wam_libero/stage2_wam_router.yaml": "971f4363d0ae683be8d1bf92d65fbe0bdba5bf7aeeb91f84884f8290a7b5ae60",
+    "docs/LoopSkip_LIBERO.md": "88cc948b31a0d042b48c1c72fc0666aa2e76de75dad8db710817f98b8e1f0966",
+    "loopskip/wam/collect_results.py": "6cbf51f6fce430b3ee7a3445c3830a6d10c6fe622a04e3dee5ef356ff81172f7",
+    "loopskip/wam/experiment_audit.py": "42a74a300ab08feee4e3eb1e451b9d1abf0ae3df17c2a3a49f576e54b01ff896",
+    "loopskip/wam/latency_profiler.py": "c17952bbc2c9def9126c90b6f5f4c1fffe1f1224fab03c246f9bb44fc28bb389",
+    "loopskip/wam/policy.py": "99d843a18b3f93d5c53b229ab34b4a2fe00e80d7c6aa0fdf620e5e16f01e1e72",
+    "loopskip/wam/stage2.py": "6b145c3bd6aaa67b6d2fa670b4e58c766affffa9c92fa85e25dcc4a2f95bd131",
+    "loopskip/wam/train.py": "d66131fe3f80e8577d4540146926cf6255aad02b6ab2f982b2dfeee2a5b820fb",
+    "loopskip/wam/training_log.py": "04a61dcab700c3d7ec1db0b4962225ce9a6784ff3e23767044b10b06b889bb4e",
+    "results/libero/README.md": "3393c0321d418df9ca7095e503fe4d88c51f8316c634e9e3ad6139b39bc2a136",
+    "results/libero/oracle_and_router_fit/h8_e8_stage2_wam_router.yaml": "de7ac7b4ca9733659a319952120bf09203bf5af22d6e0a4f86d48ae7cda34f2d",
+    "results/libero/oracle_and_router_fit/stage2_wam_router.yaml": "abc42578028b0b9d0136ea15a34e618562bd7ae9aa3d2a1f395ea12e2768b501",
+    "scripts/wam_libero/05_profile_latency_3090.sh": "3c3ad826a24144c3fe1367ed67b1ea859423518673a18db0eaff84cdd0ba88b3",
+    "scripts/wam_libero/inspect_training.py": "fdb9a386eaf0b01bd240a1aa69d6988a406b0ac43ca5f9b6b5c277ddf1d43021",
+    "tests/test_libero_protocol.py": "2a0fbcc628b038303e70ef443aa14128d909a7d742e12fd437081c6f24d824f9"
+  },
+  "fixed_label_epsilon": {
+    "skip": [
+      0.08,
+      0.16
+    ],
+    "loop": [
+      0.08,
+      0.16
+    ]
+  },
+  "calibrated_target_depth": {
+    "joint": 12,
+    "state": 12
+  },
+  "stage1_optimization_unchanged": true,
+  "stage1_attention_unchanged": true,
+  "checks": {
+    "unit_tests_passed": 15,
+    "shell_syntax_checks_passed": 6,
+    "preflight_cpu_export_matches_original_ema": true,
+    "preflight_oracle_gear_counts": {
+      "skip": [
+        0,
+        4,
+        0,
+        24,
+        0,
+        0,
+        0
+      ],
+      "loop": [
+        0,
+        0,
+        0,
+        1,
+        8,
+        12,
+        7
+      ]
+    },
+    "preflight_included_in_evaluation": false,
+    "teacher_verified_episodes": 2000
+  },
+  "profiling": {
+    "required_device": "exclusive NVIDIA GeForce RTX 3090",
+    "warmup": 20,
+    "runs": 100,
+    "tags": 41
+  }
+}

@@ -49,8 +49,12 @@ def wam_joint_features(
     exec_prefix: int = 10,
 ) -> torch.Tensor:
     """Decoupled 2D features: executed action prefix + lookahead actions + video context + state + (tau, d, contact)."""
+    if not 1 <= exec_prefix <= action_slot0.size(1):
+        raise ValueError("Invalid executed action count")
     exec_pool = action_slot0[:, :exec_prefix].float().mean(dim=1)
-    tail_pool = action_slot0[:, exec_prefix:].float().mean(dim=1)
+    # 8/8 replans without a lookahead tail. The mean of an empty slice would be NaN.
+    tail = action_slot0[:, exec_prefix:]
+    tail_pool = tail.float().mean(dim=1) if tail.size(1) else torch.zeros_like(exec_pool)
     vid_pool = video_slot0_v.float().mean(dim=1)
     state = proprio.float().reshape(len(action_slot0), -1)
     scalars = torch.stack(

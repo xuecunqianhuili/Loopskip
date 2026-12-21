@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 
 import torch
+import pytest
 from torch import nn
 
 from loopskip.eval.gates import evaluate as eval_gates
@@ -10,7 +11,7 @@ from loopskip.eval.oracle_labeller import errors as native_oracle_errors
 from loopskip.flow.losses import objective
 from loopskip.models.elastic_dit import DEPTHS, ElasticDiT
 from loopskip.upstream import ensure_loopedwam_path
-from loopskip.wam.collect_results import main as collect_main
+from loopskip.wam.collect_results import EXPECTED_SUITES, horizon_score, main as collect_main
 from loopskip.wam.model import (
     ACTION_GEAR_DEPTHS,
     ACTION_GEAR_SLOTS,
@@ -116,7 +117,8 @@ def test_gates_custom_router_tags():
     assert res["gate3"]["passed"] is True
 
 
-def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
+@pytest.mark.parametrize("horizon,prefix", [(32, 10), (8, 8)])
+def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match(horizon, prefix):
     assert ACTION_GEAR_DEPTHS == (4, 6, 9, 12, 18, 24, 30)
     for g in FAST_COMPATIBLE_GEARS:
         assert set(ACTION_GEAR_SLOTS[g]).issubset(set(VIDEO_FAST_SLOTS))
@@ -125,7 +127,7 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
     assert len(set(seq[:21])) == 21 and len(set(seq[21:42])) == 21
 
     parent = _make_tiny_loopedwam()
-    wam_skip = LoopedWAMSkip(parent, end_prefix=10, gripper_loss=True, enable_fast_video=True)
+    wam_skip = LoopedWAMSkip(parent, action_horizon=horizon, end_prefix=prefix, gripper_loss=True, enable_fast_video=True)
     sample = {
         "first_frame_latents": torch.randn(2, 4, 1, 4, 4),
         "proprio": torch.randn(2, 1, 8),
@@ -143,11 +145,13 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
     full_cache = (full_k, full_v, attn)
     t_cond = wam_skip.conditioning(wam_skip.parent.action_expert, ctx, mask)
     s_cond = wam_skip.conditioning(wam_skip.student_action, ctx, mask)
-    z = torch.randn(2, 32, 7)
+    z = torch.randn(2, horizon, 7)
     tau = torch.tensor([0.5, 1.0])
-    v_teacher = wam_skip.velocity(z, tau, t_cond, full_cache, teacher=True)
+    assert attn.shape[-2] == horizon
     v_student_g6 = wam_skip.velocity(z, tau, s_cond, full_cache, teacher=False, gear=6, d=0.5)
-    torch.testing.assert_close(v_student_g6, v_teacher, rtol=1e-5, atol=1e-5)
+    if horizon == 32:
+        v_teacher = wam_skip.velocity(z, tau, t_cond, full_cache, teacher=True)
+        torch.testing.assert_close(v_student_g6, v_teacher, rtol=1e-5, atol=1e-5)
 
     # Verify fast12 video prefill works for Gears 0..3 and shared slot 0 matches all_gears_at_step
     _, _, fast_k, fast_v, _ = wam_skip.prefill(sample, video_mode="fast12")
@@ -155,7 +159,11 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
     x1, all_fast = wam_skip.all_gears_at_step(
         z, tau, s_cond, fast_cache, d=0.5, video_mode="fast12", allowed_gears=FAST_COMPATIBLE_GEARS
     )
-    assert x1.shape == (2, 32, 24)
+    assert x1.shape == (2, horizon, 24)
+    feat = wam_joint_features(x1, fast_v[0], sample["proprio"][:, 0], tau, tau, tau, exec_prefix=prefix)
+    assert torch.isfinite(feat).all()
+    if horizon == prefix:
+        assert not feat[:, 24:48].count_nonzero()
     for g in FAST_COMPATIBLE_GEARS:
         direct = wam_skip.velocity(z, tau, s_cond, fast_cache, teacher=False, gear=g, d=0.5, video_mode="fast12")
         torch.testing.assert_close(all_fast[g], direct, rtol=1e-5, atol=1e-5)
@@ -165,6 +173,7 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
     anchor_noise = torch.randn(2, 32, 7)
     anchor_tau = torch.tensor([0.3, 0.7])
     loss, logs = wam_skip(sample, gear=1, steps=2, noise=noise, anchor_noise=anchor_noise, anchor_tau=anchor_tau)
+    assert torch.isfinite(loss)
     loss.backward()
     assert wam_skip.coda_gear_condition.table.grad is not None
     assert set(logs.keys()) == {"local", "end", "grip", "anchor"}
@@ -213,6 +222,18 @@ def test_error_predicting_2d_router_zero_retrain_monotonicity(tmp_path: Path):
     torch.testing.assert_close(errs[0], errs[1], rtol=1e-5, atol=1e-5)
     chosen, _ = choose_oracle_gears(errs, torch.tensor([0.5, 0.5]), torch.zeros(2), torch.arange(7), epsilon=(0.25, 0.25))
     assert (chosen < 6).all()
+
+
+def test_horizon_score_needs_all_four_suites():
+    suites = {k: dict(tasks_completed=10, trials=500, successes=500) for k in EXPECTED_SUITES}
+    summary = {"suites": suites}
+    suites["libero_10"]["successes"] = 470
+    assert horizon_score(summary)["macro_percent"] == 98.5
+    assert horizon_score(summary)["meets_98_5"]
+    suites["libero_10"]["successes"] -= 1
+    assert not horizon_score(summary)["meets_98_5"]
+    del suites["libero_10"]
+    assert horizon_score(summary) == {"status": "incomplete"}
 
 
 def test_collect_results_aggregation(tmp_path: Path, monkeypatch):

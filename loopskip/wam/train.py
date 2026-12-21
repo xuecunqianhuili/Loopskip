@@ -31,13 +31,38 @@ from loopedwam.data.plans import elastic_batches, elastic_noise, updates_per_epo
 from loopedwam.data.windows import Windows  # noqa: E402
 from loopedwam.models.loopedwam import load_checkpoint  # noqa: E402
 from loopedwam.utils import atomic_save, lr_factor  # noqa: E402
+from .observations import observation_cache
+from .throughput import FrozenTeacherGraph, prefetch_one
+from .training_log import align_training_log
 
 from .model import (  # noqa: E402
+    FAST_COMPATIBLE_GEARS,
     WAM_SKIP_SCHEDULES,
     LoopedWAMSkip,
     balanced_gear_step_sequence,
+    dense_action_block,
     wam_skip_payload,
 )
+
+
+def activation_budget(available_gib, horizon, batch):
+    """Budget for retained action layers. Reserve headroom for DDP, the anchor and co-tenants."""
+    # Probe estimates for 32 windows per rank, rounded up for fragmentation.
+    per_layer = 0.15 if horizon == 8 else 0.22
+    layers = (available_gib - 20) * 32 / (batch * per_layer)
+    return min(300, max(0, int(layers // 10) * 10))
+
+
+def refresh_budget(policy, cfg, device, rank, world):
+    free = torch.cuda.mem_get_info(device)[0] + torch.cuda.memory_reserved(device)
+    capacity = torch.tensor(free, dtype=torch.int64, device=device)
+    if world > 1:
+        dist.all_reduce(capacity, op=dist.ReduceOp.MIN)
+    gib = capacity.item() / 2**30
+    budget = activation_budget(gib, policy.action_horizon, cfg["microbatch"])
+    if budget != policy.activation_budget and rank == 0:
+        print(json.dumps(dict(min_available_gib=round(gib, 2), activation_budget=budget)), flush=True)
+    policy.activation_budget = budget
 
 
 def make_batch(windows: Windows, cache: LatentCache, indices):
@@ -97,10 +122,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", required=True, help="YAML configuration file")
     p.add_argument("--resume", action="store_true", help="Resume from <output>/latest.pt")
+    p.add_argument("--stop-after-epoch", type=int, help="Stop after saving that epoch, keeping the original LR schedule")
     p.add_argument("--deterministic", action="store_true", help="Enable strict deterministic CUDA kernels")
     args = p.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
+    stop_epoch = args.stop_after_epoch if args.stop_after_epoch is not None else int(cfg["epochs"])
+    if not 1 <= stop_epoch <= int(cfg["epochs"]):
+        p.error("--stop-after-epoch must be within the configured training schedule")
     rank, world, local = (int(os.environ.get(k, d)) for k, d in (("RANK", 0), ("WORLD_SIZE", 1), ("LOCAL_RANK", 0)))
     if args.deterministic or cfg.get("deterministic", False):
         torch.use_deterministic_algorithms(True)
@@ -122,17 +151,19 @@ def main():
         raise SystemExit("global_batch must be divisible by world_size * microbatch")
 
     windows = Windows(cfg["data"], cfg.get("text"))
-    cache = LatentCache(cfg.get("latents") or Path(cfg["data"]) / "latents", len(windows), windows.latent_shape)
+    cache = observation_cache(cfg, windows)
     if not cache.complete():
         raise SystemExit("Incomplete VAE latent cache; run LoopedWAM precompute_latents.py first")
 
     teacher, teacher_payload = load_checkpoint(cfg["teacher"], cfg["vae"], device=device)
     policy = LoopedWAMSkip(
         teacher,
+        action_horizon=cfg.get("action_horizon", 32),
         end_prefix=cfg.get("end_prefix", 10),
         gripper_loss=cfg.get("gripper_loss", True),
         enable_fast_video=cfg.get("enable_fast_video", True),
         checkpoint_blocks=cfg.get("checkpoint_blocks", False),
+        checkpoint_above=cfg.get("checkpoint_above", 0),
         seed=seed,
     ).to(device)
 
@@ -153,6 +184,8 @@ def main():
     epoch0, micro0, update = 0, 0, 0
     if args.resume:
         state = torch.load(out / "latest.pt", map_location="cpu", weights_only=False)
+        if (state.get("action_horizon", 32), state.get("end_prefix", 10)) != (policy.action_horizon, policy.end_prefix):
+            raise ValueError("Cannot resume a different prediction/execution horizon")
         policy.load_trainable_state_dict(state)
         opt.load_state_dict(state["optimizer"])
         if rank == 0 and "ema_trainable" in state and state["ema_trainable"] is not None:
@@ -166,6 +199,28 @@ def main():
         if world > 1
         else policy
     )
+    accelerated = device.type == "cuda" and cfg.get("first_frame_only", False) and not (
+        args.deterministic or cfg.get("deterministic", False) or os.getenv("WAM_EAGER") == "1"
+    )
+    policy.dense_first_frame = accelerated and cfg.get("dense_first_frame", False)
+    if policy.dense_first_frame and cfg.get("compile_teacher", False) and os.getenv("WAM_NO_COMPILE") != "1":
+        # Only the frozen block is compiled. Reuse one graph across physical blocks and timesteps.
+        # Keep eager BF16 rounding at fused operator boundaries in the distillation target.
+        policy.teacher_block = torch.compile(
+            dense_action_block, dynamic=False, fullgraph=True, options={"emulate_precision_casts": True}
+        )
+    adaptive = accelerated and cfg.get("adaptive_checkpointing", False)
+    prefetch = accelerated and os.getenv("WAM_PREFETCH", "1") == "1"
+    policy.compact_kv = policy.dense_first_frame and os.getenv("WAM_COMPACT_KV", "1") == "1"
+    if policy.compact_kv and os.getenv("WAM_TEACHER_GRAPH", "0") == "1":
+        policy.teacher_graph = FrozenTeacherGraph()
+    if rank == 0:
+        print(json.dumps(dict(resumed=args.resume, start_update=update, identity=identity,
+                              dense_first_frame=policy.dense_first_frame, compile_teacher=policy.teacher_block is not None,
+                              emulate_precision_casts=policy.teacher_block is not None,
+                              compact_kv=policy.compact_kv, teacher_graph=policy.teacher_graph is not None,
+                              prefetch=prefetch, adaptive_checkpointing=adaptive, world_size=world)), flush=True)
+    start_update = update
 
     size, epochs = len(windows), int(cfg["epochs"])
     total = updates_per_epoch(size, cfg["global_batch"]) * epochs
@@ -177,8 +232,8 @@ def main():
     scale, offset = normalizer.scale.to(device), normalizer.offset.to(device)
     config_meta = dict(cfg, schedules=list(WAM_SKIP_SCHEDULES), identity=identity)
 
-    def save_ckpt(name: str, ep: int, next_micro: int):
-        if rank == 0:
+    def save_ckpt(name: str, ep: int, next_micro: int, *, missing_only: bool = False):
+        if rank == 0 and (not missing_only or not (out / name).is_file()):
             ema_state = ema.state_dict() if ema is not None else None
             if name == "latest.pt":
                 atomic_save(
@@ -186,6 +241,8 @@ def main():
                         **policy.trainable_state_dict(),
                         ema_trainable=ema_state,
                         optimizer=opt.state_dict(),
+                        action_horizon=policy.action_horizon,
+                        end_prefix=policy.end_prefix,
                         epoch=ep,
                         next_micro=next_micro,
                         update=update,
@@ -208,28 +265,50 @@ def main():
         if world > 1:
             dist.barrier()
 
+    # latest.pt is committed before the epoch export. Recover an interrupted export
+    # even when the restored epoch already equals the requested epoch count.
+    if args.resume and epoch0 and micro0 == 0:
+        if epoch0 in cfg.get("save_epochs", [epochs]) or epoch0 == epochs:
+            save_ckpt(f"epoch_{epoch0:02d}.pt", epoch0, 0, missing_only=True)
+        if epoch0 == epochs:
+            save_ckpt("final.pt", epoch0, 0, missing_only=True)
+    if rank == 0:
+        align_training_log(out / "metrics.jsonl", update)
     log_file = (out / "metrics.jsonl").open("a") if rank == 0 else None
     policy.train()
-    for epoch in range(epoch0, epochs):
+    for epoch in range(epoch0, stop_epoch):
         start = micro0 if epoch == epoch0 else 0
         logs, started = {}, time.time()
-        for micro, indices in enumerate(
-            elastic_batches(size, cfg["microbatch"], world, rank, seed, epoch, start), start
-        ):
+        def prepare(indices):
+            batch = make_batch(windows, cache, indices)
+            noise = elastic_noise(indices, epoch, seed, windows.action_dim)
+            fast = bool(int(noise[2][0].item() * 1000) % 2)
+            if prefetch:
+                batch = {k: v.pin_memory() for k, v in batch.items()}
+                noise = tuple(t.pin_memory() for t in noise)
+            return batch, noise, fast
+
+        indices = elastic_batches(size, cfg["microbatch"], world, rank, seed, epoch, start)
+        batches = prefetch_one(indices, prepare) if prefetch else map(prepare, indices)
+        for micro, (batch, noise, fast) in enumerate(batches, start):
             group = micro // accumulation
             count = min(cfg["global_batch"], size - group * cfg["global_batch"])
             boundary = (micro + 1) % accumulation == 0 or micro + 1 == micros_per_epoch
             if micro % accumulation == 0:
+                if adaptive and (update == start_update or update % 21 == 0):
+                    refresh_budget(policy, cfg, device, rank, world)
+                if device.type == "cuda":
+                    torch.cuda.reset_peak_memory_stats(device)
                 sched_name = sequence[update]
                 gear, steps = WAM_SKIP_SCHEDULES[sched_name]
-            sample = {k: v.to(device, non_blocking=True) for k, v in make_batch(windows, cache, indices).items()}
+            sample = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
             sample.update(action_scale=scale, action_offset=offset)
-            noise, anchor_noise, anchor_tau = elastic_noise(indices, epoch, seed, windows.action_dim)
+            video_mode = "fast12" if fast and policy.enable_fast_video and gear in FAST_COMPATIBLE_GEARS else "full30"
             sync = runner.no_sync() if world > 1 and not boundary else contextlib.nullcontext()
             with sync:
                 with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
                     loss, components = runner(
-                        sample, gear, steps, noise.to(device), anchor_noise.to(device), anchor_tau.to(device)
+                        sample, gear, steps, *(t.to(device, non_blocking=True) for t in noise), video_mode=video_mode
                     )
                 (loss * world / count).backward()
             for key, value in components.items():
@@ -259,17 +338,26 @@ def main():
                     gear=gear,
                     steps=steps,
                     lr_action=opt.param_groups[1]["lr"],
+                    lr_cond=opt.param_groups[0]["lr"],
+                    activation_budget=policy.activation_budget,
+                    peak_mib=round(torch.cuda.max_memory_allocated(device) / 2**20) if device.type == "cuda" else None,
+                    dense_first_frame=policy.dense_first_frame,
+                    compile_teacher=policy.teacher_block is not None,
+                    compact_kv=policy.compact_kv, prefetch=prefetch, video_mode=video_mode,
+                    teacher_graph=policy.teacher_graph is not None,
+                    teacher_replays=policy.teacher_graph.replays if policy.teacher_graph is not None else 0,
+                    emulate_precision_casts=policy.teacher_block is not None,
                     grad_norm=float(grad),
                     seconds=round(time.time() - started, 3),
                     **{k: float(v) / count for k, v in zip(logs, reduced)},
                 )
                 log_file.write(json.dumps(record) + "\n")
                 log_file.flush()
-                if update <= 10 or update % int(cfg.get("log_every", 50)) == 0:
+                if update <= start_update + 10 or update % int(cfg.get("log_every", 50)) == 0:
                     print(json.dumps(record), flush=True)
             logs, started = {}, time.time()
             epoch_done = micro + 1 == micros_per_epoch
-            if update % int(cfg.get("checkpoint_every", 1000)) == 0 or epoch_done:
+            if update % int(cfg.get("checkpoint_every", 1000)) == 0 or epoch_done or (adaptive and update == start_update + 21):
                 save_ckpt("latest.pt", epoch + int(epoch_done), 0 if epoch_done else micro + 1)
             if epoch_done and (epoch + 1 in cfg.get("save_epochs", [epochs]) or epoch + 1 == epochs):
                 save_ckpt(f"epoch_{epoch + 1:02d}.pt", epoch + 1, 0)

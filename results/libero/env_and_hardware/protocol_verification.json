@@ -1,0 +1,41 @@
+{
+  "checked_utc": "2026-12-14T08:51:06.738683+00:00",
+  "base_manifest": "horizon_study.json",
+  "updated_files_sha256": {
+    "loopskip/wam/collect_results.py": "2b0581841f578eb7464e7bf2f9d2ae46a702fe9f5ad778f2a377314f4df2617d",
+    "loopskip/wam/latency_profiler.py": "da6e1a4dff2c4e1c1817dc7135bedde23535f81f0b01008dbc20b75c3f06a671",
+    "scripts/wam_libero/01_prepare_data_and_teacher.sh": "c27437ff48986776dfaa26e41d9c21fb3e6548ca4b19365b98db1a955263d01c",
+    "scripts/wam_libero/04_eval_all_libero.sh": "cea605a2d0cf817dc292287eb31be9ae51cfaf55d614280cefe4696834704dba",
+    "scripts/wam_libero/05_profile_latency_3090.sh": "9310b57819623a23693bc9ea83432e30673dabf92146bd47f41df3bcf29e42e9",
+    "scripts/wam_libero/06_horizon_study.sh": "4306181de742c314754372a397c6ea385499f24e52e9989c139a3bd76cb38c21",
+    "loopskip/wam/experiment_audit.py": "47177ac84c1fc617b3246f10cf9ebedb98a7d5944ad953c6b83232345d9d835e",
+    "tests/test_libero_protocol.py": "8399ee1cb67e55ab80e7b83463fd467ebd64d818095860dba31eb1994c031bdd",
+    "tests/test_wam_and_core.py": "5ab64afb5e26c6f4ba7b118593dcb34c48d75fde96d2a1bc40d8077d0489b5d4",
+    "docs/LoopSkip_LIBERO.md": "97b59d0edf46f2650389c617148a7c381a49649bbaa0420c70f5653ff24b1922",
+    "results/libero/README.md": "f5a10a3b83a8421f5657507ef00414142bd36fe0854d2c1cbc1c7d2b63b71b00"
+  },
+  "training_and_inference_sources_unchanged": true,
+  "unit_tests_passed": 12,
+  "shell_syntax_checks_passed": 6,
+  "assets_verified": true,
+  "observation_windows": 277713,
+  "preflight": {
+    "training_updates": 6,
+    "task_count": 4,
+    "episode_cap_steps": 17,
+    "used_for_success_rates": false
+  },
+  "plan": {
+    "quick": 4,
+    "full_32_10": 24,
+    "paired_8_8": 4,
+    "core_overlaps_full": true,
+    "profile_3090_tags": 41
+  },
+  "roller_sessions": [
+    "wam_rollout",
+    "wam_full"
+  ],
+  "hardware_blocker": "No exclusive RTX 3090 on this A800 host",
+  "acceptance": "Pending completed evaluations and hardware measurements"
+}

@@ -11,3 +11,6 @@ __pycache__/
 .venv*/
 .ruff_cache/
 .pytest_cache/
+# Local agent runs include nested repositories, checkpoints and live simulations.
+# The portable evaluation snapshot is tracked under results/libero/history/.
+/Agent/

@@ -1,0 +1,81 @@
+{
+  "checkpoint": "checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+  "action_loops": 1,
+  "steps": 2,
+  "seed": 42,
+  "suites": {
+    "libero_spatial": {
+      "success_rate": 0.972,
+      "successes": 486,
+      "trials": 500,
+      "per_task": [
+        0.98,
+        1.0,
+        0.98,
+        0.98,
+        0.92,
+        0.94,
+        1.0,
+        0.98,
+        0.96,
+        0.98
+      ]
+    },
+    "libero_object": {
+      "success_rate": 0.986,
+      "successes": 493,
+      "trials": 500,
+      "per_task": [
+        1.0,
+        1.0,
+        0.98,
+        0.98,
+        0.94,
+        0.98,
+        1.0,
+        1.0,
+        0.98,
+        1.0
+      ]
+    },
+    "libero_goal": {
+      "success_rate": 0.96,
+      "successes": 480,
+      "trials": 500,
+      "per_task": [
+        0.98,
+        1.0,
+        0.84,
+        0.9,
+        0.96,
+        1.0,
+        0.94,
+        1.0,
+        0.98,
+        1.0
+      ]
+    },
+    "libero_10": {
+      "success_rate": 0.88,
+      "successes": 440,
+      "trials": 500,
+      "per_task": [
+        0.9,
+        0.96,
+        0.96,
+        0.86,
+        0.8,
+        0.98,
+        0.64,
+        0.96,
+        0.8,
+        0.94
+      ]
+    }
+  },
+  "evaluator_tasks": {
+    "native_loopedwam": 7,
+    "vla-evaluation-harness": 33
+  },
+  "average": 0.9495
+}

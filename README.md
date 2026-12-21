@@ -1,5 +1,9 @@
 # LooSkip
 
+**[实验迭代总览（2026-12-14 至 12-21）](docs/EXPERIMENT_HISTORY.md)** 汇总 `Agent/` 与 `experiments/` 的跳层、路由、训练、固定路径和复现性实验。可直接查看[全量评测表](results/libero/history/runs.csv)、[逐任务结果](results/libero/history/tasks.csv)与[配对统计](results/libero/history/paired.csv)。
+
+**LIBERO-40 主实验**请先读 [LoopSkip 实验说明](docs/LoopSkip_LIBERO.md)，再按[实验清单](results/libero/README.md)运行。两种动作时域共用示范和预训练教师，学生与路由器分开训练。
+
 一套共享 12 个物理 DiT 块的动作策略实验框架。先训练七挡主干，冻结 EMA 权重，再由离线 Oracle 监督三层 MLP。完整依据、上游源码路径、PDF 逐页对照与旧版审计复查见 [RESEARCH.md](RESEARCH.md)。
 
 ## 快速运行
@@ -123,8 +127,8 @@ Gate 1 查浅挡达到静态 12 层简单任务成绩的 95%、深挡比单环�
 
 ## 基于预训练 LoopedWAM 底座的双级快慢系统（LIBERO-40 主实验）
 
-除轻量从头训练主干外，`loopskip/wam/` 在冻结/预训练 `LoopedWAM`（~575M 双专家 WAM，`Pre 3 + Core 6×4 + Coda 3 = 30` 虚拟层）之上实现了 **7 挡跳层+循环动作专家（`4/6/9/12/18/24/30` 层）+ `12L/30L` 快慢感知 Prefill 联动 + 免重训误差预测型 2D 路由器（`WAMDepthRouter` & `VideoFastGate`）**，保持 `third_git/LoopedWAM` 上游目录零侵入修改：
+`loopskip/wam/` 复用预训练 LoopedWAM。官方 LIBERO 权重中两个专家合计约 584.5M 个参数。视觉专家可运行 12 或 30 层，动作专家可运行 4、6、9、12、18、24 或 30 层。推理时由 `VideoFastGate` 和 `WAMDepthRouter` 选择计算深度。
 
-- 一键脚本位于 `scripts/wam_libero/01_*.sh` 至 `05_*.sh`，配置位于 `configs/wam_libero/`。
-- LIBERO 遵循官方 `32` 步预测、前 `10` 步执行、四套件 40 任务 × 50 初始状态评测协议。
+- 基础配置位于 `configs/wam_libero/`，本次两组对照使用 `scripts/wam_libero/06_horizon_study.sh` 生成并归档实际配置。
+- 比较 LoopedWAM 的 32 步预测、10 步执行与 8 步预测、8 步执行。正式评测覆盖四套件 40 任务，每任务 50 个官方初态。
 - 全部实验日志、逐局深度轨迹、分模块 3090 墙钟延迟及配对显著性结果统一写入版本控制目录 [results/libero/](results/libero/README.md)，跑完后执行 `python -m loopskip.wam.collect_results results/libero` 自动汇总校验。

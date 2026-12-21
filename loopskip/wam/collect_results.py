@@ -19,7 +19,22 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-EXPECTED_SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
+from .eval_libero import wilson_ci95
+from .experiment_audit import SUITES as EXPECTED_SUITES, audit_artifacts, required_runs, run_problem, valid_timing
+
+
+def horizon_score(summary: dict) -> dict:
+    """Require the complete, equally weighted LIBERO protocol before declaring success."""
+    suites = summary.get("suites", {})
+    if set(suites) != set(EXPECTED_SUITES) or any(
+        v.get("tasks_completed") != 10 or v.get("trials") != 500 for v in suites.values()
+    ):
+        return {"status": "incomplete"}
+    counts = {name: suites[name]["successes"] for name in EXPECTED_SUITES}
+    wins = sum(counts.values())
+    return {"status": "complete", "successes": wins, "trials": 2000,
+            "suite_percent": {name: count/5 for name, count in counts.items()},
+            "macro_percent": wins/20, "meets_98_5": wins >= 1970}
 
 
 def load_episode_map(run_dir: Path) -> Dict[Tuple[str, int, int], Tuple[str, int]]:
@@ -28,7 +43,7 @@ def load_episode_map(run_dir: Path) -> Dict[Tuple[str, int, int], Tuple[str, int
     for suite in EXPECTED_SUITES:
         for tf in sorted((run_dir / suite).glob("task*.json")):
             data = json.loads(tf.read_text())
-            t_id = int(data["task_id"])
+            t_id = int(data["task_id"] if "task_id" in data else data["task"])
             for ep in data.get("episodes", []):
                 key = (suite, t_id, int(ep["episode"]))
                 pairs[key] = (ep.get("initial_state_sha256", ""), int(bool(ep["success"])))
@@ -38,11 +53,14 @@ def load_episode_map(run_dir: Path) -> Dict[Tuple[str, int, int], Tuple[str, int
 def paired_test(left_dir: Path, right_dir: Path) -> dict:
     left, right = load_episode_map(left_dir), load_episode_map(right_dir)
     common = sorted(set(left).intersection(right))
-    if not common:
-        return {"status": "no_overlapping_episodes"}
-    mismatched_states = sum(
-        1 for k in common if left[k][0] and right[k][0] and left[k][0] != right[k][0]
-    )
+    if not common or len(common) != len(left) or len(common) != len(right):
+        return {"left": left_dir.name, "right": right_dir.name, "status": "episode_set_mismatch"}
+    if any(not left[k][0] or not right[k][0] for k in common):
+        return {"left": left_dir.name, "right": right_dir.name, "status": "missing_initial_state_hash"}
+    mismatched_states = sum(1 for k in common if left[k][0] != right[k][0])
+    if mismatched_states:
+        return {"left": left_dir.name, "right": right_dir.name, "status": "initial_state_mismatch",
+                "initial_state_mismatches": mismatched_states}
     diffs = np.array([left[k][1] - right[k][1] for k in common], dtype=np.float64)
     wins, losses = int((diffs > 0).sum()), int((diffs < 0).sum())
     pval = float(binomtest(wins, wins + losses).pvalue) if (wins + losses) > 0 else 1.0
@@ -66,12 +84,13 @@ def paired_test(left_dir: Path, right_dir: Path) -> dict:
 
 def load_latency_index(lat_dir: Path) -> Dict[Tuple[str, int], dict]:
     index = {}
-    for jf in sorted(lat_dir.glob("*.jsonl")):
+    for jf in lat_dir.glob("latency_breakdown.jsonl"):
         for line in jf.read_text().splitlines():
             if not line.strip():
                 continue
             row = json.loads(line)
-            index[(str(row.get("tag") or row["mode"]), int(row["steps"]))] = row
+            if valid_timing(row):
+                index[(str(row["tag"]), int(row["steps"]))] = row
     return index
 
 
@@ -125,29 +144,52 @@ def main():
             continue
         summaries.append((sp.parent, json.loads(sp.read_text())))
 
+    plan = required_runs()
+    run_errors = dict.fromkeys(plan, "missing summary")
+    routing = {}
     rows = []
     for run_dir, s in summaries:
+        if run_dir.name in plan and run_dir.parent.name == plan[run_dir.name]:
+            try:
+                issue = run_problem(run_dir, s, routing)
+            except (KeyError, ValueError, TypeError, OSError) as exc:
+                issue = str(exc) or "invalid data"
+            if issue:
+                run_errors[run_dir.name] = issue
+            else:
+                del run_errors[run_dir.name]
         ov = s.get("overall", {})
         suites = s.get("suites", {})
         tag = s.get("experiment_tag") or run_dir.name
         steps = int(s.get("steps", 2))
-        lat = lat_index.get((tag, steps)) or lat_index.get((str(s.get("mode")), steps)) or {}
+        lat = lat_index.get((tag, steps), {})
+        trials = sum(v.get("trials", 0) for v in suites.values())
+        successes = sum(v.get("successes", 0) for v in suites.values())
+        ci = ov.get("wilson_ci95") or wilson_ci95(successes, trials) or [None, None]
+        if run_dir.parent.name == "baselines":
+            # Nominal depths follow the upstream execution schedule, not measured telemetry.
+            depth = 6 + 6*int(s["action_loops"])
+            ov = dict(mean_action_depth=depth, mean_video_depth=30, action_blocks_per_chunk=steps*depth)
         rows.append(
             {
                 "category": run_dir.parent.name,
                 "experiment_tag": tag,
-                "mode": s.get("mode"),
+                "protocol_complete": tag in plan and tag not in run_errors,
+                "suite_count": len(suites),
+                "mode": s.get("mode", "official"),
+                "action_horizon": s.get("action_horizon", 32),
+                "executed_actions": s.get("executed_actions", 10),
                 "steps": steps,
                 "video_mode": s.get("video_mode"),
                 "epsilon": json.dumps(s.get("epsilon")),
-                "trials_total": ov.get("trials"),
-                "macro_success": ov.get("macro_success_rate"),
+                "trials_total": ov.get("trials", trials),
+                "macro_success": ov.get("macro_success_rate", s.get("average")),
                 "spatial_success": suites.get("libero_spatial", {}).get("success_rate"),
                 "object_success": suites.get("libero_object", {}).get("success_rate"),
                 "goal_success": suites.get("libero_goal", {}).get("success_rate"),
                 "long10_success": suites.get("libero_10", {}).get("success_rate"),
-                "wilson_ci95_low": (ov.get("wilson_ci95") or [None, None])[0],
-                "wilson_ci95_high": (ov.get("wilson_ci95") or [None, None])[1],
+                "wilson_ci95_low": ci[0],
+                "wilson_ci95_high": ci[1],
                 "mean_action_depth": ov.get("mean_action_depth"),
                 "mean_video_depth": ov.get("mean_video_depth"),
                 "action_blocks_per_chunk": ov.get("action_blocks_per_chunk"),
@@ -170,33 +212,69 @@ def main():
 
         # Pareto plot (Success vs Latency or Active Blocks)
         fig, ax = plt.subplots(figsize=(8, 5), constrained_layout=True)
-        use_ms = any(r["isolated_3090_ms"] is not None for r in rows)
-        for r in rows:
-            if r["mode"] == "oracle" or r["macro_success"] is None:
-                continue
-            x_val = r["isolated_3090_ms"] if use_ms else (r["rollout_chunk_ms"] or r["action_blocks_per_chunk"])
+        full = [r for r in rows if r["protocol_complete"] and r["trials_total"] == 2000
+                and r["mode"] != "oracle" and r["macro_success"] is not None]
+        use_ms = any(r["isolated_3090_ms"] is not None for r in full)
+        points = []
+        for r in full:
+            x_val = r["isolated_3090_ms"] if use_ms else r["rollout_chunk_ms"]
             if x_val is None:
                 continue
-            ax.scatter(x_val, r["macro_success"] * 100.0, s=45)
-            ax.annotate(f"{r['experiment_tag']}(N={r['steps']})", (x_val, r["macro_success"] * 100.0), fontsize=7.5)
-        ax.set_xlabel("Isolated 3090 Latency (ms/chunk)" if use_ms else "Observed Latency (ms) / Blocks")
+            points.append((x_val, r["macro_success"] * 100, r["experiment_tag"]))
+        frontier = []
+        for x, y, label in sorted(points, key=lambda p: (p[0], -p[1])):
+            ax.scatter(x, y, color="#34768a", s=35)
+            if not frontier or y > frontier[-1][1]:
+                frontier.append((x, y))
+                ax.annotate(label, (x, y), xytext=(3, 5), textcoords="offset points", fontsize=8)
+        if frontier:
+            ax.plot(*zip(*frontier), color="#147353", lw=1.3)
+        else:
+            ax.text(.5, .5, "Awaiting complete LIBERO-40 runs", transform=ax.transAxes, ha="center")
+        ax.set_xlabel("Isolated 3090 latency (ms/chunk)" if use_ms else "Observed rollout latency (ms/chunk)")
         ax.set_ylabel("LIBERO-40 Macro Success Rate (%)")
-        ax.set_ylim(0, 105)
+        if points:
+            ax.set_ylim(max(0, min(y for _, y, _ in points) - 2), 102)
         ax.grid(True, alpha=0.25)
         fig.savefig(out_dir / "pareto_frontier.png", dpi=180)
         plt.close(fig)
 
     # Automatic paired comparisons against full Gear-6 references of matching step count
+    def protocol(s):
+        return (s.get("action_horizon", 32), s.get("executed_actions", 10), int(s.get("steps", 2)),
+                tuple(sorted(s.get("suites", {}))), s.get("overall", {}).get("trials"))
+
     refs_by_steps = {
-        int(s.get("steps", 2)): d
+        protocol(s): d
         for d, s in summaries
         if str(s.get("mode")) == "6" and s.get("video_mode") in ("full30", "auto")
     }
     paired_results = []
     for run_dir, s in summaries:
-        st = int(s.get("steps", 2))
+        st = protocol(s)
         if st in refs_by_steps and run_dir != refs_by_steps[st]:
             paired_results.append(paired_test(run_dir, refs_by_steps[st]))
+    by_tag = {d.name: (d, s) for d, s in summaries}
+    scores = {}
+    for prefix, h, executed in (("h8_e8_", 8, 8), ("", 32, 10)):
+        tag = prefix + "joint2d_dual_balanced_n2"
+        s = by_tag.get(tag, (None, {}))[1]
+        key = f"{h}/{executed}"
+        if not s:
+            scores[key] = {"status": "pending"}
+        elif tag in run_errors:
+            scores[key] = {"status": "incomplete", "reason": run_errors[tag]}
+        elif (s.get("action_horizon"), s.get("executed_actions"), s.get("mode"), s.get("steps"),
+              s.get("video_mode"), s.get("epsilon")) != (h, executed, "router", 2, "auto", [0.08, 0.16]):
+            scores[key] = {"status": "protocol_mismatch"}
+        else:
+            scores[key] = horizon_score(s)
+    (out_dir / "horizon_comparison.json").write_text(json.dumps(scores, indent=2))
+    for name, (d, s) in by_tag.items():
+        if name.startswith("h8_e8_") and name[6:] in by_tag:
+            ref, other = by_tag[name[6:]]
+            if protocol(s)[2:] == protocol(other)[2:]:
+                paired_results.append(paired_test(d, ref))
     (out_dir / "paired_comparisons.json").write_text(json.dumps(paired_results, indent=2))
 
     # Render waveform plots for dynamic routing runs
@@ -209,13 +287,10 @@ def main():
     audit = {
         "completed_runs_found": len(rows),
         "latency_entries_found": len(lat_index),
-        "paired_comparisons_computed": len(paired_results),
+        "paired_comparisons_computed": sum("mcnemar_exact_p" in r for r in paired_results),
+        "closed_loop_routing": routing,
         "waveforms_plotted": waveforms,
-        "missing_checklist": [
-            cat
-            for cat in ("baselines", "static_gears", "dynamic_routing", "latency_3090")
-            if not any((root / cat).rglob("*.json*"))
-        ],
+        **audit_artifacts(root, run_errors, lat_index, paired_results),
     }
     (out_dir / "audit_status.json").write_text(json.dumps(audit, indent=2))
     print(json.dumps(audit, indent=2), flush=True)

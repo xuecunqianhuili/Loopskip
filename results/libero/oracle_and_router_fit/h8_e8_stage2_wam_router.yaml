@@ -1,0 +1,36 @@
+checkpoint: outputs/wam_libero/h8_e8_stage1_skip7/final.pt
+vae: checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
+data: data/prepared/libero
+output: outputs/wam_libero/h8_e8_stage2_routers
+operation: both
+family: all
+device: cuda
+seed: 42
+batch_size: 32
+shard_batches: 16
+steps_list:
+- 2
+- 5
+- 10
+max_train_windows: 24000
+max_val_windows: 3000
+exec_prefix: 8
+prefix_weight: 2.0
+gripper_weight: 5.0
+contact_weight: 25.0
+epsilon:
+- 0.08
+- 0.16
+target_depth: 12.0
+calibrate_families:
+- joint
+- state
+width: 256
+video_gate_width: 128
+router_batch: 1024
+epochs: 15
+lr: 0.001
+tag: ''
+action_horizon: 8
+first_frame_only: true
+latents: data/prepared/libero/observations

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -23,7 +24,8 @@ from loopskip.upstream import ensure_loopedwam_path
 
 ensure_loopedwam_path()
 
-from loopedwam.data.latents import LatentCache  # noqa: E402
+from .observations import observation_cache
+from .training_log import align_training_log
 from loopedwam.data.windows import Windows  # noqa: E402
 
 from .model import ACTION_GEAR_DEPTHS, load_wam_skip  # noqa: E402
@@ -47,8 +49,9 @@ def compute_wam_gear_errors(
     exec_prefix: int = 10,
     prefix_weight: float = 2.0,
     gripper_weight: float = 5.0,
+    gears: Sequence[int] = tuple(range(7)),
 ) -> torch.Tensor:
-    """Contact- & executed-prefix-weighted RMS velocity discrepancy `[B, 7]` against Gear-6 full30 reference.
+    """Weighted RMS velocity discrepancy against Gear-6 full30 in the requested gear order.
 
     Normalizing by active weighted element count prevents trajectory-tail padding from shrinking errors
     on final placement/insertion frames.
@@ -66,7 +69,7 @@ def compute_wam_gear_errors(
     denom = weights.sum(dim=(1, 2)).clamp_min(1.0)
 
     cols = []
-    for g in range(7):
+    for g in gears:
         diff_sq = (predictions[g].float() - ref).square()
         rms = ((diff_sq * weights).sum(dim=(1, 2)) / denom).sqrt()
         cols.append(rms)
@@ -149,18 +152,25 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
     np.random.seed(seed)
 
     policy, payload = load_wam_skip(cfg["checkpoint"], cfg["vae"], device=str(device), use_ema=True)
+    if (cfg.get("action_horizon", 32), cfg.get("exec_prefix", 10)) != (policy.action_horizon, policy.end_prefix):
+        raise ValueError("Router and student prediction/execution horizons must match")
     backbone_id = payload.get("identity", str(Path(cfg["checkpoint"]).resolve()))
     windows = Windows(cfg["data"], cfg.get("text"))
-    cache = LatentCache(cfg.get("latents") or Path(cfg["data"]) / "latents", len(windows), windows.latent_shape)
+    cache = observation_cache(cfg, windows)
 
-    # Episode-disjoint train / val split (90% / 10% by episode index)
-    num_eps = len(windows.episode_starts)
-    val_eps = set(range(max(1, num_eps - max(1, num_eps // 10)), num_eps))
+    # The upstream index is ordered by suite and task. Hold out entire episodes
+    # per instruction so validation covers all 40 tasks instead of only LIBERO-10.
+    rng = np.random.default_rng(seed)
+    prompts = windows.prompt_id[windows.episode_starts]
+    val_eps = set()
+    for task in np.unique(prompts):
+        group = np.flatnonzero(prompts == task)
+        if len(group) >= 2:
+            val_eps.update(rng.choice(group, size=max(1, len(group) // 10), replace=False).tolist())
     train_indices, val_indices = [], []
     for idx in range(len(windows)):
         (val_indices if int(windows.episode_of[idx]) in val_eps else train_indices).append(idx)
 
-    rng = np.random.default_rng(seed)
     max_train = int(cfg.get("max_train_windows", 0))
     max_val = int(cfg.get("max_val_windows", 0))
     if max_train and len(train_indices) > max_train:
@@ -196,9 +206,9 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
             batch = windows.batch(chunk_idx)
             contacts = compute_window_contacts(windows, chunk_idx).to(device)
             sample = {
-                "action": batch["action"].to(device),
+                "action": batch["action"][:, :policy.action_horizon].to(device),
                 "proprio": batch["proprio"][:, None].to(device),
-                "action_is_pad": batch["action_is_pad"].to(device),
+                "action_is_pad": batch["action_is_pad"][:, :policy.action_horizon].to(device),
                 "context": batch["context"].to(device),
                 "context_mask": batch["context_mask"].to(device),
                 "first_frame_latents": cache.read(chunk_idx, frames=1).to(device),
@@ -244,13 +254,14 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
                         video_mode="fast12", native_timestep=nat_vec,
                     )
                     fast_video_err = compute_wam_gear_errors(
-                        {g: v_fast3 for g in range(7)},
+                        {3: v_fast3},
                         preds[6],
                         sample["action_is_pad"],
                         exec_prefix=int(cfg.get("exec_prefix", 10)),
                         prefix_weight=float(cfg.get("prefix_weight", 2.0)),
                         gripper_weight=float(cfg.get("gripper_weight", 5.0)),
-                    )[:, 3]
+                        gears=(3,),
+                    )[:, 0]
 
                     d_tensor = tau.new_full(tau.shape, d_val)
                     joint_feat = wam_joint_features(
@@ -273,9 +284,11 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
 
             if (b_idx + 1) % shard_batches == 0:
                 flush_buf()
+                print(f"Oracle {split} {b_idx+1}/{num_batches}", flush=True)
         flush_buf()
 
     manifest = {
+        "validation_episodes": sorted(val_eps),
         "backbone_identity": backbone_id,
         "checkpoint": str(Path(cfg["checkpoint"]).resolve()),
         "files": manifest_files,
@@ -287,6 +300,8 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
 
 
 def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+    random.seed(int(cfg.get("seed", 42)))
+    torch.manual_seed(int(cfg.get("seed", 42)))
     out_dir = Path(cfg["output"])
     manifest = json.loads((out_dir / "labels_manifest.json").read_text())
     shards_dir = out_dir / "shards"
@@ -303,7 +318,10 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
 
     epsilon = list(cfg.get("epsilon", [0.08, 0.16]))
     contact_weight = float(cfg.get("contact_weight", 25.0))
-    if cfg.get("target_depth") is not None:
+    # A 12-layer average forces G3 at either endpoint of the restricted gear sets.
+    calibrate = cfg.get("target_depth") is not None and family in cfg.get("calibrate_families", ("joint", "state"))
+    label_mode = "target_depth" if calibrate else "fixed"
+    if calibrate:
         epsilon = calibrate_epsilon_for_target_depth(
             shards_dir, files["train"], router.gears.cpu().tolist(), epsilon, contact_weight, float(cfg["target_depth"])
         )
@@ -315,8 +333,34 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
     tag = str(cfg.get("tag", ""))
     name = f"{family}{tag}"
     log_path = out_dir / f"{name}_train.jsonl"
+    align_training_log(log_path)
     best_loss = float("inf")
     save_path = out_dir / f"{name}.pt"
+    # Keep immutable features and targets resident for this family only. On a
+    # smaller device retain the original streaming path with identical shuffling.
+    shard_bytes = sum((shards_dir / fn).stat().st_size for split in files.values() for fn in split)
+    resident = (device.type == "cuda" and shard_bytes * 2 + 2**30 < torch.cuda.mem_get_info(device)[0]
+                and os.getenv("WAM_STREAM_SHARDS") != "1")
+    cached = {}
+
+    def features(fname):
+        if fname in cached:
+            return cached[fname]
+        rows = torch.load(shards_dir / fname, map_location="cpu", weights_only=True)
+        x = rows[feat_key].to(device)
+        tau = rows["tau"].to(device)
+        contact = rows["contact"].to(device)
+        oracle_idx, penalized = choose_oracle_gears(
+            rows["errors"].to(device), tau, contact, router.gears, epsilon=epsilon, contact_weight=contact_weight
+        )
+        vg_inputs = vg_targets = None
+        if video_gate is not None:
+            vg_inputs = rows["video_gate"].to(device)
+            vg_targets = encode_error_target(rows["fast_video_err"].to(device) * (1.0 + contact_weight * contact))
+        result = x, tau, oracle_idx, encode_error_target(penalized), vg_inputs, vg_targets
+        if resident:
+            cached[fname] = result
+        return result
 
     for ep in range(1, epochs + 1):
         stats = {}
@@ -331,16 +375,10 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
 
             tot_reg, tot_ce, tot_vid, correct, count = 0.0, 0.0, 0.0, 0, 0
             hist = torch.zeros(7, dtype=torch.long)
+            oracle_hist, class_hist, balanced_hist = (torch.zeros_like(hist) for _ in range(3))
+            class_correct = fast_count = 0
             for fname in shard_names:
-                rows = torch.load(shards_dir / fname, map_location="cpu", weights_only=True)
-                x = rows[feat_key].to(device)
-                tau = rows["tau"].to(device)
-                contact = rows["contact"].to(device)
-                err = rows["errors"].to(device)
-                oracle_idx, penalized = choose_oracle_gears(
-                    err, tau, contact, router.gears, epsilon=epsilon, contact_weight=contact_weight
-                )
-                target_log_err = encode_error_target(penalized)
+                x, tau, oracle_idx, target_log_err, vg_inputs, vg_targets = features(fname)
                 order = torch.randperm(len(x), device=device) if training else torch.arange(len(x), device=device)
 
                 for idx in order.split(batch_size):
@@ -351,12 +389,8 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
                         loss = reg_loss + 0.5 * ce_loss
                         v_loss = torch.zeros((), device=device)
                         if video_gate is not None:
-                            vg_in = rows["video_gate"].to(device)[idx]
-                            vg_target = encode_error_target(
-                                rows["fast_video_err"].to(device)[idx] * (1.0 + contact_weight * contact[idx])
-                            )
-                            vg_pred = video_gate(vg_in)
-                            v_loss = F.smooth_l1_loss(encode_error_target(vg_pred), vg_target)
+                            vg_pred = video_gate(vg_inputs[idx])
+                            v_loss = F.smooth_l1_loss(encode_error_target(vg_pred), vg_targets[idx])
                             loss = loss + 0.5 * v_loss
                     if training:
                         opt.zero_grad(set_to_none=True)
@@ -367,12 +401,25 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
                     tot_reg += float(reg_loss.detach()) * n
                     tot_ce += float(ce_loss.detach()) * n
                     tot_vid += float(v_loss.detach()) * n
-                    chosen_g = router.select_gear(
-                        x[idx], tau[idx], decision_mode="error_threshold", epsilon=tuple(epsilon)
-                    )
-                    oracle_g = router.gears[oracle_idx[idx]]
-                    correct += int((chosen_g == oracle_g).sum().item())
-                    hist += torch.bincount(chosen_g.detach().cpu(), minlength=7)
+                    with torch.no_grad():
+                        # Keep the original post-update threshold metric separate from CE accuracy.
+                        chosen_g = router.select_gear(x[idx], tau[idx], epsilon=tuple(epsilon))
+                        oracle_g = router.gears[oracle_idx[idx]]
+                        class_g = router.gears[logits.argmax(dim=1)]
+                        chosen, oracle, predicted = torch.stack((chosen_g, oracle_g, class_g)).cpu()
+                        correct += int((chosen == oracle).sum())
+                        class_correct += int((predicted == oracle).sum())
+                        hist += torch.bincount(chosen, minlength=7)
+                        oracle_hist += torch.bincount(oracle, minlength=7)
+                        class_hist += torch.bincount(predicted, minlength=7)
+                        if video_gate is not None:
+                            fast_count += int((vg_pred <= 0.12).sum())
+                        if not training:
+                            # Offline full30 features only. State does not receive tau at deployment.
+                            balanced = router.select_gear(
+                                x[idx], None if family == "state" else tau[idx], epsilon=(0.08, 0.16)
+                            )
+                            balanced_hist += torch.bincount(balanced.cpu(), minlength=7)
                     count += n
 
             depths_vec = torch.tensor(ACTION_GEAR_DEPTHS, dtype=torch.float32)
@@ -381,12 +428,23 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
                 "ce_loss": round(tot_ce / max(1, count), 6),
                 "video_gate_loss": round(tot_vid / max(1, count), 6),
                 "agreement_acc": round(correct / max(1, count), 4),
+                "class_acc": round(class_correct / max(1, count), 4),
+                "class_gear_histogram": class_hist.tolist(),
+                "oracle_gear_histogram": oracle_hist.tolist(),
                 "mean_selected_depth": round(float((hist.float() * depths_vec).sum() / max(1, count)), 2),
                 "gear_histogram": hist.tolist(),
                 "samples": count,
             }
+            if video_gate is not None:
+                stats[split]["gate_fast12_fraction_at_0_12"] = round(fast_count / max(1, count), 4)
+            if not training:
+                stats[split]["balanced_full30_gear_histogram"] = balanced_hist.tolist()
+            stats[split]["single_gear"] = [
+                key for key, bins in stats[split].items()
+                if key.endswith("gear_histogram") and count and max(bins) == count
+            ]
 
-        row = {"epoch": ep, "family": family, "epsilon": epsilon, **stats}
+        row = {"epoch": ep, "family": family, "label_mode": label_mode, "epsilon": epsilon, **stats}
         with log_path.open("a") as f:
             f.write(json.dumps(row) + "\n")
         print(json.dumps(row), flush=True)
@@ -398,7 +456,7 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
                 save_path,
                 router,
                 manifest["backbone_identity"],
-                dict(cfg, calibrated_epsilon=epsilon, family=family),
+                dict(cfg, calibrated_epsilon=epsilon, family=family, label_mode=label_mode),
                 row,
                 video_gate=video_gate,
             )
@@ -412,6 +470,7 @@ def main():
     p.add_argument("--family", choices=("joint", "state", "skip", "loop", "all"))
     p.add_argument("--target-depth", type=float)
     p.add_argument("--tag", type=str)
+    p.add_argument("--pending", action="store_true", help="Reuse complete extraction and family outputs")
     args = p.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
@@ -424,13 +483,22 @@ def main():
 
     device = torch.device(cfg.get("device", "cuda" if torch.cuda.is_available() else "cpu"))
     op = cfg.get("operation", "both")
-    if op in ("extract", "both"):
-        extract_oracle_shards(cfg, device)
+    out_dir = Path(cfg["output"])
+    if op in ("extract", "both") and not (args.pending and (out_dir / "labels_manifest.json").is_file()):
+        extract_oracle_shards(dict(cfg, operation="extract"), device)
     if op in ("fit", "both"):
         fam = args.family or cfg.get("family", "all")
         families = ("joint", "state", "skip", "loop") if fam == "all" else (fam,)
         for f_name in families:
-            fit_router_and_gate(cfg, f_name, device)
+            name = f_name + str(cfg.get("tag", ""))
+            log = out_dir / f"{name}_train.jsonl"
+            if args.pending and log.is_file() and (out_dir / f"{name}.pt").is_file():
+                lines = log.read_text().splitlines()
+                if len(lines) == int(cfg.get("epochs", 15)) and all(
+                    json.loads(line)["epoch"] == i for i, line in enumerate(lines, 1)
+                ):
+                    continue
+            fit_router_and_gate(dict(cfg, operation="fit"), f_name, device)
 
 
 if __name__ == "__main__":

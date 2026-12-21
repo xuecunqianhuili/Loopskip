@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -22,12 +23,11 @@ def profile(args) -> None:
     images = [torch.from_numpy(rng.uniform(-1.0, 1.0, size=(3, 224, 448)).astype(np.float32)) for _ in range(total_obs)]
     states = [rng.normal(size=(8,)).astype(np.float32) for _ in range(total_obs)]
     contacts = [float(0.05 if (i % 5 == 0) else 0.001) for i in range(total_obs)]
-    instructions = [
-        "pick up the black bowl between the plate and the ramekin and place it on the plate",
-        "put both the alphabet soup and the tomato sauce in the basket",
-        "turn on the stove and put the moka pot on it",
-        "open the middle drawer of the cabinet",
-    ]
+    from loopedwam.data.text import DEFAULT_PROMPT, prompt_path
+    prompts = json.loads(Path(args.prompts).read_text())
+    if not prompts or not args.text_cache or not all(prompt_path(args.text_cache, p).is_file() for p in prompts):
+        raise ValueError("Precompute all LIBERO text embeddings before timing")
+    instructions = [p.removeprefix(DEFAULT_PROMPT.format(task="")) for p in prompts]
 
     for steps in args.steps:
         for mode in args.modes:
@@ -46,6 +46,7 @@ def profile(args) -> None:
                 video_threshold=args.video_threshold,
                 cost_lambda=args.cost_lambda,
                 backend=args.backend,
+                seed=args.seed,
                 device=str(device),
                 text_cache=args.text_cache,
             )
@@ -57,11 +58,13 @@ def profile(args) -> None:
                     policy.infer_with_telemetry(images[0], states[0], instructions[0], contacts[0], sync_timing=True)
                 policy.mode = "router"
 
-            if device.type == "cuda":
-                torch.cuda.reset_peak_memory_stats(device)
+            for prompt in prompts:
+                policy.text(prompt)
 
             records = []
             for idx in range(total_obs):
+                if idx == args.warmup and device.type == "cuda":
+                    torch.cuda.reset_peak_memory_stats(device)
                 _, telem = policy.infer_with_telemetry(
                     images[idx],
                     states[idx],
@@ -76,7 +79,10 @@ def profile(args) -> None:
             gears = [g for r in records for g in r["action_gears"]]
             hist = np.bincount(gears, minlength=7).tolist()
             row = {
-                "tag": args.tag or mode,
+                "tag": re.sub(r"_n\d+$", f"_n{steps}", args.tag or mode),
+                "action_horizon": policy.action_horizon,
+                "executed_actions": policy.exec_prefix,
+                "stimulus": "synthetic_images_and_state_cached_libero_prompts",
                 "mode": mode,
                 "router_family": policy.router.family if policy.router is not None else None,
                 "steps": steps,
@@ -86,6 +92,7 @@ def profile(args) -> None:
                 "video_threshold": args.video_threshold if mode == "router" else None,
                 "backend": args.backend,
                 "batch_size": 1,
+                "warmup": args.warmup,
                 "runs": args.runs,
                 "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
                 "torch_version": torch.__version__,
@@ -106,6 +113,7 @@ def profile(args) -> None:
             with out.open("a") as f:
                 f.write(json.dumps(row) + "\n")
             print(json.dumps(row), flush=True)
+            del policy
 
 
 def main():
@@ -115,7 +123,8 @@ def main():
     p.add_argument("--dataset-stats")
     p.add_argument("--vae", default="checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth")
     p.add_argument("--wan", default="checkpoints/Wan2.1-T2V-1.3B")
-    p.add_argument("--text-cache")
+    p.add_argument("--text-cache", default="data/prepared/libero/text")
+    p.add_argument("--prompts", default="data/prepared/libero/prompts.json")
     p.add_argument("--modes", nargs="+", default=["0", "1", "2", "3", "4", "5", "6", "router"])
     p.add_argument("--steps", type=int, nargs="+", default=[2, 5, 10])
     p.add_argument("--video-mode", default="auto", choices=("auto", "full30", "fast12"))
@@ -129,10 +138,12 @@ def main():
     p.add_argument("--runs", type=int, default=100)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--tag", default="")
-    p.add_argument("--output", default="results/libero/latency_3090/latency_breakdown.jsonl")
+    p.add_argument("--output", default="outputs/wam_libero/latency_debug.jsonl")
     args = p.parse_args()
     if "router" in args.modes and not args.router:
         args.modes = [m for m in args.modes if m != "router"]
+    if not args.modes or args.runs <= 0 or args.warmup < 0:
+        p.error("Supply valid modes, router weights if needed, and a positive number of runs")
     profile(args)
 
 

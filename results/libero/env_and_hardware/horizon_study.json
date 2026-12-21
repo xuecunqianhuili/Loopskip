@@ -1,0 +1,84 @@
+{
+  "base_commit": "90abcd412fb41598a4292b3224ef90a0bcf3a873",
+  "uncommitted_changes": true,
+  "source_sha256": {
+    "data/prepared/libero/dataset_stats.json": "8e0fc69f64b2e0152daec9859a92e7cb7c46a3fcf4c25cf48900604820430e53",
+    "data/prepared/libero/prompts.json": "215090275cfd35ae3749308d9a4b68eb88c77cdbe37ce6af5393642726e81b6b",
+    "data/prepared/libero/windows.npz": "ee5a97904a6986b2fa6e408987e805e0274a657489bde7743d81e31f1edc3e19",
+    "loopskip/wam/__init__.py": "f16a788769bbf7a8be2c9398e991a2287f25f0dff156f75c3781fab0d3f92ca6",
+    "loopskip/wam/collect_results.py": "865d8c249606c5f6dc0988b2712a735e0770dcee3c457eff03c99567baa5b836",
+    "loopskip/wam/eval_libero.py": "359abad5848e9c0cb060facd988592d3be15efecb123530f7511ffe9ba97040e",
+    "loopskip/wam/latency_profiler.py": "3305d04713afa748cdaed221c4c281bbe3461330fa92acff854810d620216726",
+    "loopskip/wam/model.py": "4f118ca5ff7e62ba180447fee1cb97998974791311b3c28ade912f549bc6ba32",
+    "loopskip/wam/observations.py": "7546d84fe45079f7613c9af89347988da29176d72b8b0918576c29e56f7edeb5",
+    "loopskip/wam/policy.py": "8cd1402613fa0aed71bb56971d92dea058a93dd182f769350eec1f61c1f7a188",
+    "loopskip/wam/router.py": "ba0a8f086f018e3271a059f0efbebf2f09e9aac4842bc4fbad466ab165fee115",
+    "loopskip/wam/stage2.py": "763fd7bed682eb16078fbb739edda2615e5035587a8e178c3dc09f64974c0090",
+    "loopskip/wam/train.py": "8c2149b9a153e7690a51fc5854e9b222d26a846dcc25f9191209e427d6eca04f",
+    "results/libero/oracle_and_router_fit/h8_e8_stage2_wam_router.yaml": "3b8bb8f77e3f8ac8600cbc7ceca6e9869593cf39f2a92792d248f28a58ff5a21",
+    "results/libero/oracle_and_router_fit/stage2_wam_router.yaml": "65662c21c0c26c04e8864477345af8ae56762cbf94ee24646bcedc2f20706ba9",
+    "results/libero/training_logs/h8_e8_stage1_wam_skip.yaml": "161a724673b28d4f0238036f62232da31419eb52a160040dc8aa7d7170189840",
+    "results/libero/training_logs/stage1_wam_skip.yaml": "ba607aceb9ed4d5c703fcc7c5d3d1ef81bcfb51c155a0d5b8d0b7153ed174f70",
+    "scripts/wam_libero/01_prepare_data_and_teacher.sh": "d0403d15dc5b243be4f4d02ab33098fef10622c4889ed367933eb681998031fe",
+    "scripts/wam_libero/02_train_stage1_a800.sh": "482d7da74edc594e28061f70b758a7dcda92bc6f0b4a032eb9e3524b7b77e247",
+    "scripts/wam_libero/03_train_stage2_routers.sh": "4d36a48ea256bdb7e711b48f5cac610e10b8034e1dc2c8ce788276182411cd1b",
+    "scripts/wam_libero/04_eval_all_libero.sh": "becc060c6bab1cefcfea043a1741c33530a9b94372bb5299268a41228919f126",
+    "scripts/wam_libero/05_profile_latency_3090.sh": "b2c662c161b611d7ecb591237e0c9309e2232fd25490c6b688eceb387c705960",
+    "scripts/wam_libero/06_horizon_study.sh": "3e34aad3808d00dff9636e9c752d2868cf1ea01d891332eb5457874771e775ea"
+  },
+  "loopedwam_commit": "51aac2536c4857275a66f0229ad02a1351a5c341",
+  "libero_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+  "dataset": "yuanty/LIBERO-fastwam@ee018b997c430bb12b5bf3c892d744798c5a2f91",
+  "weights": "anhdao69/LoopedWAM@79fd79721b80dead1a38fca88183164d81d02d54",
+  "verified_policy_sha256": {
+    "LoopedWAM": "d6ff6e142c674165008b82ab665b277d274811014cdf0ae49cbbef50cacf37ab",
+    "LoopedWAM-E": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8"
+  },
+  "python": "3.10.22",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "simulation": {
+    "torch": "2.11.0+cu128",
+    "robosuite": "1.4.0",
+    "mujoco": "3.3.2"
+  },
+  "gpus": [
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB",
+    "NVIDIA A800-SXM4-80GB"
+  ],
+  "shared_gpu": true,
+  "stage1_gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stage2_gpu": 4,
+  "rollout_gpus": [
+    4,
+    5,
+    7
+  ],
+  "num_windows": 277713,
+  "latent_frames": 1,
+  "primary": "joint2d_dual_balanced_n2",
+  "horizons": [
+    [
+      8,
+      8
+    ],
+    [
+      32,
+      10
+    ]
+  ],
+  "seed": 42,
+  "trials_per_task": 50,
+  "threshold_percent": 98.5
+}

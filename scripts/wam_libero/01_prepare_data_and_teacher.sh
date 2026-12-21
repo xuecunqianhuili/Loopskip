@@ -15,9 +15,13 @@ echo "[3/4] Indexing LIBERO training windows and normalization statistics..."
 PYTHONPATH=third_git/LoopedWAM/src python third_git/LoopedWAM/scripts/prepare_data.py \
   --benchmark libero --root data/libero/lerobot_v30 --out data/prepared/libero
 
-echo "[4/4] Precomputing frozen T5 instruction embeddings and Wan2.1 VAE video latents (~42 GB)..."
+echo "[4/4] Precomputing frozen T5 instruction embeddings and Wan2.1 VAE latents..."
 PYTHONPATH=third_git/LoopedWAM/src python third_git/LoopedWAM/scripts/precompute_text_embeds.py \
   --data data/prepared/libero --wan checkpoints/Wan2.1-T2V-1.3B
-PYTHONPATH=third_git/LoopedWAM/src torchrun --standalone --nproc_per_node="${GPUS:-4}" \
-  third_git/LoopedWAM/scripts/precompute_latents.py \
-  --data data/prepared/libero --vae checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
+if [[ "${OBS_ONLY:-0}" == 1 ]]; then
+  torchrun --standalone --nproc_per_node="${GPUS:-4}" -m loopskip.wam.observations
+else
+  PYTHONPATH=third_git/LoopedWAM/src torchrun --standalone --nproc_per_node="${GPUS:-4}" \
+    third_git/LoopedWAM/scripts/precompute_latents.py \
+    --data data/prepared/libero --vae checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
+fi
