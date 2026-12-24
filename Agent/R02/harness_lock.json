@@ -1,0 +1,51 @@
+{
+  "shards": 2,
+  "batch": 2,
+  "wait_ms": 1500.0,
+  "threads": 6,
+  "source": "cal1500",
+  "calibration": [
+    {
+      "name": "cal1500",
+      "planned": 2,
+      "valid": 2,
+      "distribution": {
+        "2": 10,
+        "1": 24
+      },
+      "wall_s": 312.72511625289917,
+      "avg_batch": 1.2941176470588236,
+      "episodes_h": 23.023414576581043,
+      "errors": 0
+    },
+    {
+      "name": "cal200",
+      "planned": 2,
+      "valid": 2,
+      "distribution": {
+        "1": 44
+      },
+      "wall_s": 298.40254855155945,
+      "avg_batch": 1.0,
+      "episodes_h": 24.12848025242636,
+      "errors": 0
+    }
+  ],
+  "mode": "sync",
+  "precision": "CPU FP32",
+  "deadline": "2026-12-16T07:35:00+08:00",
+  "fingerprint": {
+    "/home/jmguo/code/LooSkip/Agent/R02/work/r02_bench.py": "bd590666541bd0e0ba39c03ec12af7a5583f3ded324edf1d0f0d559f1cacd08b",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/r02_infer.py": "3d737e0c7fdead864162a69b0a382b529ff3fb367d502b3df55e107964188ba6",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/batched.py": "df7746babbc6d242901d95cd2ee60dad8ca1aeb7e5c0be86d61a8a31bb0b3d74",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/harness.py": "5cc3510e7330c6d2c3377015ebad6524d7adc0e8d411ed3985044783b6985deb",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/eval_libero.py": "a640490ea1e5761565fddd73ed2d011a66c59a3028dc765848537c0ee2adccc3",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/policy.py": "99d843a18b3f93d5c53b229ab34b4a2fe00e80d7c6aa0fdf620e5e16f01e1e72",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/model.py": "937ec3dc81fef55b46590088202a79e17d46707845beeb07ce810cd0d9de2b44",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/router.py": "ba0a8f086f018e3271a059f0efbebf2f09e9aac4842bc4fbad466ab165fee115",
+    "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/rendering.py": "bfba3a30ab05fdc0e805b879d1310ba9dd91eea1f86bbb5abdd6d115623b26a1",
+    "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/orchestrator.py": "f62db2a83576935364d7a5114d711c7dd76cd5e2d1fe21407b71bb16fb8cb7e3",
+    "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/recording.py": "8193feef1a9051ba71cd6d8678b05d20068cd610825e0163ed91e26291d782a3",
+    "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/model_servers/predict.py": "f40273a9ddccc368d0c2105bc82ebdd4ceea8f3ac354bca27e005867d26bbf7b"
+  }
+}

@@ -1,0 +1,102 @@
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 982e6ec..51950b5 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -218,7 +218,9 @@ class Base_Task(gym.Env):
+ 
+         # declare sapien scene
+         scene_config = sapien.SceneConfig()
+-        self.scene = self.engine.create_scene(scene_config)
++        sapien.physx.set_scene_config(scene_config)
++        self.scene = sapien.Scene([sapien.physx.PhysxCpuSystem(),
++                                   sapien.render.RenderSystem("cuda:0")])
+         # set simulation timestep
+         self.scene.set_timestep(kwargs.get("timestep", 1 / 250))
+         # add ground to scene
+diff --git a/script/eval_policy.py b/script/eval_policy.py
+index eded198..a365b04 100644
+--- a/script/eval_policy.py
++++ b/script/eval_policy.py
+@@ -1,6 +1,9 @@
+ import sys
+ import os
+ import subprocess
++import json
++import time
++# STARVLA_REPRODUCTION_TIMING
+ 
+ sys.path.append("./")
+ sys.path.append(f"./policy")
+@@ -81,6 +84,10 @@ def main(usr_args):
+     args['task_name'] = task_name
+     args["task_config"] = task_config
+     args["ckpt_setting"] = ckpt_setting
++    args["policy_ckpt_path"] = usr_args["policy_ckpt_path"]
++    args["benchmark_jsonl"] = usr_args.get("benchmark_jsonl")
++    args["benchmark_resume"] = usr_args.get("benchmark_resume", False)
++    args["eval_video_log"] = bool(usr_args.get("eval_video_log", False))
+ 
+     embodiment_type = args.get("embodiment")
+     embodiment_config_path = os.path.join(CONFIGS_PATH, "_embodiment_config.yml")
+@@ -159,7 +166,7 @@ def main(usr_args):
+ 
+     st_seed = 100000 * (1 + seed)
+     suc_nums = []
+-    test_num = 100
++    test_num = int(usr_args.get("test_num", 100))
+     topk = 1
+ 
+     model = get_model(usr_args)
+@@ -215,6 +222,16 @@ def eval_policy(task_name,
+ 
+     args["eval_mode"] = True
+ 
++    # STARVLA_REPRODUCTION_RESUME_V1
++    if args.get("benchmark_resume") and args.get("benchmark_jsonl"):
++        import random
++        from episode_resume import restore_episode_boundary
++        progress = restore_episode_boundary(args["benchmark_jsonl"], task_name,
++                                            args["task_config"], test_num, random)
++        TASK_ENV.suc = progress["successes"]
++        TASK_ENV.test_num = now_id = succ_seed = progress["count"]
++        now_seed = progress["next_seed"]
++    benchmark_episode_started = time.perf_counter()
+     while succ_seed < test_num:
+         render_freq = args["render_freq"]
+         args["render_freq"] = 0
+@@ -233,7 +250,7 @@ def eval_policy(task_name,
+                 args["render_freq"] = render_freq
+                 continue
+             except Exception as e:
+-                # stack_trace = traceback.format_exc()
++                traceback.print_exc()
+                 # print(" -------------")
+                 # print("Error: ", e)
+                 # print(" -------------")
+@@ -306,6 +323,7 @@ def eval_policy(task_name,
+         else:
+             print("\033[91mFail!\033[0m")
+ 
++        benchmark_steps = int(TASK_ENV.take_action_cnt)
+         now_id += 1
+         TASK_ENV.close_env(clear_cache=((succ_seed + 1) % clear_cache_freq == 0))
+ 
+@@ -313,6 +331,18 @@ def eval_policy(task_name,
+             TASK_ENV.viewer.close()
+ 
+         TASK_ENV.test_num += 1
++        if args.get("benchmark_jsonl"):
++            row = dict(task=task_name, condition=args["task_config"],
++                       episode=TASK_ENV.test_num - 1, seed=int(now_seed),
++                       success=bool(succ), steps=benchmark_steps,
++                       wall_seconds=time.perf_counter() - benchmark_episode_started,
++                       rpc_seconds=getattr(model, "benchmark_rpc_seconds", []),
++                       python_random_state=__import__("random").getstate())
++            with open(args["benchmark_jsonl"], "a") as benchmark_file:
++                benchmark_file.write(json.dumps(row) + "\n")
++                benchmark_file.flush()
++                os.fsync(benchmark_file.fileno())
++        benchmark_episode_started = time.perf_counter()
+ 
+         print(
+             f"\033[93m{task_name}\033[0m | \033[94m{args['policy_name']}\033[0m | \033[92m{args['task_config']}\033[0m | \033[91m{args['ckpt_setting']}\033[0m\n"

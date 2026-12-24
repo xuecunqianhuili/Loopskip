@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-21T07:56:05.173709+00:00",
+  "run_id": "R08C-D3-1797839007",
+  "original_grant": "用户追加指令：卡还有些空闲，你可以直接往上挂。仅使用此次核验的共享设备，R08 优先，避开 GPU0。",
+  "devices": [
+    "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+    "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+    "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+    "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+  ],
+  "gpu0": false,
+  "preserve": {
+    "R08_priority": true,
+    "eval_start_mib": 15360,
+    "additional_start_mib": 14336,
+    "runtime_free_mib": 17408,
+    "R08_B": "waiting with no B1 lease or complete",
+    "no_service_ports": true
+  },
+  "runtime": "Only after R08 evaluation allocation confirmed, fresh controller check, all seven primary processes identified by UUID/affinity/EGL and worker path. Recheck memory, pressure, R08 state and priority heartbeat throughout.",
+  "anchors": {
+    "R08/src/devices.py": "1, 127-158",
+    "R08/src/matrix08.py": "35-61, 146-174",
+    "R08/src/pipeline08.py": "98-117",
+    "R08/src/evaluate.py": "326-360",
+    "R08/src/early08.py": "27-45"
+  },
+  "training_end_step": 65100
+}

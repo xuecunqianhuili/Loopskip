@@ -1,0 +1,215 @@
+{
+  "identity": {
+    "task": "R09-H8E8-Future",
+    "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+    "root": "/home/jmguo/code/LooSkip/Agent/R09",
+    "seed": 42,
+    "format": 1
+  },
+  "base": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep30_ema.pt",
+  "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "stats": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "future_signature": "9e444d889c6a053dc69a776672eda78c0e749efd36b1a10ac5a1c2b45a7d146d",
+  "locked": {
+    "plans/init.pt": "fc5d1232f259f5d0950a6bc138104ed85747ee217b131a296e1d3d55ccff4c1c",
+    "plans/sampler.pt": "1f0b2d069ef2acac00bb1ae6dc03229464966c426e4e3b376cb84a5b7cf76957",
+    "plans/sampler.json": "a00b02159df9d98b09f62fc6605af9fb69446be972ee3a9b10e1d7fea777fa29",
+    "checks/source_audit.json": "df23454112d50874b228c4453803fa832f622a1099fac3756a24dfe6c70dfbf0",
+    "checks/initial.json": "487fc59fdeed0ab1d3efbb70e82ed54ccf8bd2301d019b154b1688834a89e7f2",
+    "checks/inputs.json": "1a123fe0012b05b599f3133aa658abad9f4fd90e997946a17b50127922c40a91",
+    "checks/windows.json": "8cde359128376291597899ad10d325f1e12fa27e3e0d126b6b746f66fb8f9310",
+    "checks/four_suites.pt": "44e28523210ad2ed40aeef2da351bbeae90f6008300927c51ad8226b4c76d4da",
+    "checks/r08_eval_audit.json": "4ea95c57e29d41cafe1f4bd0e0d7ea51c188b74d00450d75c137f472abdac910"
+  },
+  "train_gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "train_topology": [
+    {
+      "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0"
+    },
+    {
+      "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0"
+    },
+    {
+      "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0"
+    },
+    {
+      "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pci": "0000:67:00.0",
+      "egl": 3
+    },
+    {
+      "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0"
+    },
+    {
+      "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0"
+    },
+    {
+      "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0"
+    },
+    {
+      "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pci": "0000:d3:00.0",
+      "egl": 7
+    }
+  ],
+  "world": 8,
+  "accumulation": 1,
+  "hardware": {
+    "0": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+    "1": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "2": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "3": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "4": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+    "5": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+    "6": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+    "7": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+  },
+  "code_signature": "e9a5d78bc996c3088d9c226cd0171cbf128ef8a33305ceae349bae797e44c593",
+  "sources": {
+    "/home/jmguo/code/LooSkip/Agent/R05/raw/devices.json": "c3abe7002d96401968026a0b5aa4284fa371d07123e171f935d1cc4af8927dc3",
+    "/home/jmguo/code/LooSkip/Agent/R09/env.sh": "ef977304e11fdd85131b16d1fd250b1eef7753b17fd91bd57f5f7b41c6789005",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/asset09.py": "72684faaf17f7f8236f99875a37a0bac02d47d96cf31e3c082f61172e006c449",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/common.py": "cd4a1033994a649e4b1759132890df38275474e086ac19d50636717e80774d6f",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/data08.py": "84765c28b6dbe7a96d397e8e460a87b1366281ee94f185a0c6dfec3cded30d64",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/deploy09.py": "f35509a6054b247097cf57dea59068f5091219cb940a066ebeb16133688bca08",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/future09.py": "479401d8d37f9ee5840d1502be38c031a1d7ac9606fd98ba074404f5330524a3",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/gates09.py": "6bccae1e0649547f70e20129e70d2d4aa18e86b00a16655782915fcd1e53ff86",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/inference.py": "83f1c73ed6c16b3712679c144adbda9f7f784c3d7ddab8bd6b02a22e83931d12",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/lock09.py": "8fd8b80159f40c366593acbc3c39f7c417ca317619634fcc58c50c681574c0ae",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/model08.py": "0722c5b1504ce7d2e96fd3f950bcad43f08066fb7a0d5abb6e01f69a279cd5ae",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/native08.py": "8d9082f341540e7a056f1ecb3246ef0ebd40a75d14eb99ce42e119c5bf4ed8d3",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/policy09.py": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/restart09.py": "33cb0726de979846c47b39f795e565a4b709c484c3e4e3568cc4d9b7a5606c1f",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/sampling09.py": "bf646c4511ef1df90963e7f87d84f16e117231ae449296c3f5658ef981df5f0c",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/state09.py": "812cb808cbfa3964049909054ad2d009b2ca1d676c0370ec1222e98e1013c9a8",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/train09.py": "4fb6c8d654591f2592abcb1e2f29b4cbad7695a0e3ea7761f21ec5aabddc26ea",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/scripts/precompute_latents.py": "460eb514180ffcb647c784dafe86665bc2ef6807116f86e2289910d070358490",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/scripts/prepare_data.py": "8edf1e60ed253fb4eef2a5093a52def03e08bd4844a254395ec61b0d97ed6c87",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/__init__.py": "0b41802fd9e6a93e332eb3e8400543cfa95d51e8a6dd79ee1cc9ca0b2d5f8006",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/latents.py": "85dfcb704c43edc3986cb1ba2640f0e2a296c59d9ee2191ccdb268a3d3c528c5",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/normalizer.py": "897209b7d6fced1d9ec2eaa33059315b3eb24ac10a85e6a5cfd75d87afd38a9c",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/plans.py": "c4a280b0dcb9b9d08d940d8e4bebc3d254b76a1a63ef2dd94537e3c362ceea5c",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/robocasa_gr1.py": "74f60fd2d5e9075fd5aff97d9adc6c9bd302c7f5f31ff76052a34b4c75809f40",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/text.py": "a326bbec3b6ed41b540a7dc0fe3b60d6fb9a448d98f9b43c4338551bae8f15ce",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/data/windows.py": "5aa1390b5bf92f830bfea59b0e7e2dd46a235d3f5fdf338ad5ab557f925309f7",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/action_dit.py": "cbbcc9b9d3a8cc6ac65e1450f07c73273d3162dc3340233f146172863d3185e3",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/donors.py": "224fd61e6f73d9f1de0fce47ac73cc4c726d2d4d0920b3541964dc2362a3b9a8",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/elastic.py": "9cfb9277111eb330fcfcb8655bb8f79e7f341928a24ac6d5844450bcff8e4228",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/loop_mot.py": "c2394c77032bc0d32a3a4c22129484a85df6d2b9d3fdac72ba07944a9a9752ba",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/loopedwam.py": "69139c0b404146fc2bf6e586e1e51a2c674e2b686a69e23da39a99304a823210",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/mot.py": "30ef6fd4dd6a6b64e65d2718f1b136482a4a1d2679f39888dd2182d690884e00",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/scheduler.py": "2ececce284f7b9fe876965fbf5e11ca7b69caaf693979266b0f63062a589f181",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/wan_video_dit.py": "5181d959807fa13b463e1da58bdb7285b07d9dd0d6d5910ab534dd224294fe6a",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/wan_video_text_encoder.py": "aedf7f131556a39b99a273deec3a85d67f41b5367cef41f310f33a807ae60a87",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/wan_video_vae.py": "cb2b1b53f35a1a201c640ec52d12a7c4cb4ba1df322155addd3dc409e04dc07c",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/policy.py": "4a2171d92ca8d852255cd5830e2477b9537a65c690eb7588ddcce779ef33eda6",
+    "/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/utils.py": "02dd4cf869038ed72d4f0fef9299e9798d27e9555914dd7823524d6e52d794c7"
+  },
+  "seed": 42,
+  "groups": [
+    "C",
+    "F"
+  ],
+  "horizon": 8,
+  "execution": 8,
+  "loops": [
+    4,
+    4
+  ],
+  "depth": [
+    3,
+    6,
+    4,
+    3
+  ],
+  "inference": {
+    "N": 5,
+    "d": 0.2,
+    "env_seed": 42,
+    "action_seeds": [
+      42,
+      43
+    ],
+    "episodes_per_case": 2000,
+    "slots": 4,
+    "waves": 500
+  },
+  "micro": 16,
+  "batch": 128,
+  "valid": 277713,
+  "per_epoch": 2170,
+  "steps": 6510,
+  "epochs": 3,
+  "autocast": "BF16",
+  "parameters": "FP32",
+  "tf32": true,
+  "sdpa": true,
+  "use_gradient_checkpointing": true,
+  "checkpoint_scope": "action self-attention joint KV and SDPA",
+  "checkpoint_reentrant": false,
+  "strict_determinism": true,
+  "checkpoint_every": 500,
+  "rank": 32,
+  "alpha": 32,
+  "dropout": 0,
+  "lora": "student_action.blocks.3..8.self_attn.q/k/v/o",
+  "parameters_lora": 1572864,
+  "parameters_head": 526336,
+  "optimizer": "AdamW",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "decay": 0.01,
+  "clip_separately": 1.0,
+  "warmup": 200,
+  "peaks": [
+    5e-05,
+    0.0003
+  ],
+  "floor": 0.1,
+  "ema": 0.999,
+  "FM": 0.75,
+  "SC": 0.25,
+  "sc_denominators": [
+    8,
+    5,
+    4,
+    2
+  ],
+  "lambda_rule": "0.1*median(norm_main/norm_future), 16 preselected global minibatches",
+  "gradient_recomposition_limit": 0.0001,
+  "primary": "F-C seed42 exact two-sided McNemar",
+  "alpha_test": 0.05,
+  "bootstrap": [
+    10000,
+    42
+  ]
+}

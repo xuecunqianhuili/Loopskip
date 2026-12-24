@@ -1,0 +1,69 @@
+{
+  "from_manifest": "decfd7d8dfe63abe649c61fc57ed360653e13ba7d9a9e45ac10016c27e2cb64d",
+  "archive": "/home/jmguo/code/LooSkip/Agent/R11/review/eight_gpu",
+  "new_topology": [
+    {
+      "gpu": 0,
+      "worker": 0,
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0"
+    },
+    {
+      "gpu": 1,
+      "worker": 1,
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0"
+    },
+    {
+      "gpu": 2,
+      "worker": 2,
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0"
+    },
+    {
+      "gpu": 3,
+      "worker": 3,
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "egl": 3,
+      "pci": "0000:67:00.0"
+    },
+    {
+      "gpu": 4,
+      "worker": 4,
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0"
+    },
+    {
+      "gpu": 5,
+      "worker": 5,
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0"
+    },
+    {
+      "gpu": 6,
+      "worker": 6,
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0"
+    },
+    {
+      "gpu": 3,
+      "worker": 7,
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "egl": 3,
+      "pci": "0000:67:00.0"
+    }
+  ],
+  "topology_sha256": "c9948eaef202a37afee28b5c11170a0df6cb38b20528cca30481ea1a9ba53961",
+  "old_topology": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+  "excluded": [
+    7
+  ],
+  "policy": "whole new 8 cases, same G0-G2 model, same original B1 GPU0 inputs and profiler, no formal reuse",
+  "utc": "2026-12-22T12:42:45.810060+00:00"
+}

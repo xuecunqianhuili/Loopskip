@@ -1,0 +1,307 @@
+--- a/loopskip/wam/train.py
++++ b/loopskip/wam/train.py
+@@ -27,13 +27,14 @@
+ ensure_loopedwam_path()
+ 
+ from loopedwam.data.latents import LatentCache  # noqa: E402
+-from loopedwam.data.plans import elastic_batches, elastic_noise, updates_per_epoch  # noqa: E402
++from loopedwam.data.plans import updates_per_epoch  # noqa: E402
+ from loopedwam.data.windows import Windows  # noqa: E402
+ from loopedwam.models.loopedwam import load_checkpoint  # noqa: E402
+ from loopedwam.utils import atomic_save, lr_factor  # noqa: E402
+ from .observations import observation_cache
+ from .throughput import FrozenTeacherGraph, prefetch_one
+ from .training_log import align_training_log
++from . import r04_state
+ 
+ from .model import (  # noqa: E402
+     FAST_COMPATIBLE_GEARS,
+@@ -55,6 +56,7 @@
+ 
+ def refresh_budget(policy, cfg, device, rank, world):
+     free = torch.cuda.mem_get_info(device)[0] + torch.cuda.memory_reserved(device)
++    free = min(free, int(torch.cuda.get_device_properties(device).total_memory * .40))
+     capacity = torch.tensor(free, dtype=torch.int64, device=device)
+     if world > 1:
+         dist.all_reduce(capacity, op=dist.ReduceOp.MIN)
+@@ -127,15 +129,22 @@
+     args = p.parse_args()
+ 
+     cfg = yaml.safe_load(Path(args.config).read_text())
++    if not args.resume or args.stop_after_epoch is not None:
++        raise SystemExit("R04 only resumes the complete 10-epoch schedule")
+     stop_epoch = args.stop_after_epoch if args.stop_after_epoch is not None else int(cfg["epochs"])
+     if not 1 <= stop_epoch <= int(cfg["epochs"]):
+         p.error("--stop-after-epoch must be within the configured training schedule")
+     rank, world, local = (int(os.environ.get(k, d)) for k, d in (("RANK", 0), ("WORLD_SIZE", 1), ("LOCAL_RANK", 0)))
++    if world not in (4, 8) or world * cfg["microbatch"] != 128 or torch.cuda.device_count() != world:
++        raise SystemExit("Check visible UUIDs and the R04 8x16 / 4x32 launch configuration")
++    if not torch.cuda.is_available() or not torch.backends.cuda.is_flash_attention_available():
++        raise SystemExit("R04 requires CUDA and a Flash SDPA capable build")
++    torch.backends.cuda.enable_flash_sdp(True)
+     if args.deterministic or cfg.get("deterministic", False):
+         torch.use_deterministic_algorithms(True)
+-    device = torch.device("cuda", local) if torch.cuda.is_available() else torch.device("cpu")
+-    if device.type == "cuda":
+-        torch.cuda.set_device(local)
++    device = torch.device("cuda", local)
++    torch.cuda.set_device(local)
++    torch.cuda.set_per_process_memory_fraction(.40, local)
+     if world > 1:
+         dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
+ 
+@@ -183,7 +192,9 @@
+ 
+     epoch0, micro0, update = 0, 0, 0
+     if args.resume:
+-        state = torch.load(out / "latest.pt", map_location="cpu", weights_only=False)
++        state = torch.load(out / "latest.pt", map_location="cpu", weights_only=True, mmap=True)
++        r04_state.check_state(state)
++        saved_rng = state.get("rank_rng")
+         if (state.get("action_horizon", 32), state.get("end_prefix", 10)) != (policy.action_horizon, policy.end_prefix):
+             raise ValueError("Cannot resume a different prediction/execution horizon")
+         policy.load_trainable_state_dict(state)
+@@ -214,8 +225,14 @@
+     policy.compact_kv = policy.dense_first_frame and os.getenv("WAM_COMPACT_KV", "1") == "1"
+     if policy.compact_kv and os.getenv("WAM_TEACHER_GRAPH", "0") == "1":
+         policy.teacher_graph = FrozenTeacherGraph()
++    if not all([policy.teacher_graph is not None, policy.teacher_block is not None, prefetch, adaptive]):
++        raise RuntimeError("Missing an expected throughput feature")
++    restored = r04_state.restore_rng(saved_rng, device, rank, world)
+     if rank == 0:
+         print(json.dumps(dict(resumed=args.resume, start_update=update, identity=identity,
++                              rng=restored, microbatch=cfg["microbatch"], virtual_rank_width=32,
++                              memory_fraction=.40, gpu_name=torch.cuda.get_device_name(device),
++                              flash_sdp_enabled=torch.backends.cuda.flash_sdp_enabled(),
+                               dense_first_frame=policy.dense_first_frame, compile_teacher=policy.teacher_block is not None,
+                               emulate_precision_casts=policy.teacher_block is not None,
+                               compact_kv=policy.compact_kv, teacher_graph=policy.teacher_graph is not None,
+@@ -228,14 +245,18 @@
+     sequence = balanced_gear_step_sequence(seed, total)
+     accumulation = cfg["global_batch"] // (world * cfg["microbatch"])
+     micros_per_epoch = math.ceil(size / (cfg["microbatch"] * world))
++    if (size, total, warmup, accumulation, micros_per_epoch) != (277713, 21700, 651, 1, 2170):
++        raise RuntimeError("Unexpected dataset, LR schedule or gradient accumulation")
+     normalizer = windows.normalizer["action"]
+     scale, offset = normalizer.scale.to(device), normalizer.offset.to(device)
+     config_meta = dict(cfg, schedules=list(WAM_SKIP_SCHEDULES), identity=identity)
+ 
+     def save_ckpt(name: str, ep: int, next_micro: int, *, missing_only: bool = False):
++        rng = r04_state.rng_by_rank(device, world) if name == "latest.pt" else None
+         if rank == 0 and (not missing_only or not (out / name).is_file()):
+-            ema_state = ema.state_dict() if ema is not None else None
++            ema_state = ema.state_dict() if ema is not None and name != "final.pt" else None
+             if name == "latest.pt":
++                r04_state.link_checkpoint(out / name, out / "previous.pt")
+                 atomic_save(
+                     dict(
+                         **policy.trainable_state_dict(),
+@@ -247,9 +268,17 @@
+                         next_micro=next_micro,
+                         update=update,
+                         identity=identity,
++                        rank_rng=rng,
++                        lr_schedule=[update, total, warmup],
++                        sampler=dict(seed=seed, epoch=ep, next_micro=next_micro, original_group=32),
++                        world_size=world,
+                     ),
+                     out / name,
+                 )
++                if next_micro == 0:
++                    r04_state.link_checkpoint(out / name, out / f"resume_{update}.pt", immutable=True)
++            elif name == "final.pt":
++                r04_state.link_checkpoint(out / "epoch_10.pt", out / name, immutable=True)
+             else:
+                 payload = wam_skip_payload(
+                     policy,
+@@ -262,12 +291,15 @@
+                 )
+                 payload["identity"] = identity
+                 atomic_save(payload, out / name)
++            r04_state.event(out / name, dict(epoch=ep, next_micro=next_micro, update=update, world_size=world))
+         if world > 1:
+             dist.barrier()
+ 
+     # latest.pt is committed before the epoch export. Recover an interrupted export
+     # even when the restored epoch already equals the requested epoch count.
+     if args.resume and epoch0 and micro0 == 0:
++        if rank == 0:
++            r04_state.link_checkpoint(out / "latest.pt", out / f"resume_{update}.pt", immutable=True)
+         if epoch0 in cfg.get("save_epochs", [epochs]) or epoch0 == epochs:
+             save_ckpt(f"epoch_{epoch0:02d}.pt", epoch0, 0, missing_only=True)
+         if epoch0 == epochs:
+@@ -279,16 +311,16 @@
+     for epoch in range(epoch0, stop_epoch):
+         start = micro0 if epoch == epoch0 else 0
+         logs, started = {}, time.time()
+-        def prepare(indices):
++        def prepare(shard):
++            indices, first = shard
+             batch = make_batch(windows, cache, indices)
+-            noise = elastic_noise(indices, epoch, seed, windows.action_dim)
+-            fast = bool(int(noise[2][0].item() * 1000) % 2)
++            noise, fast = r04_state.draws(indices, first, epoch, seed, windows.action_dim)
+             if prefetch:
+                 batch = {k: v.pin_memory() for k, v in batch.items()}
+                 noise = tuple(t.pin_memory() for t in noise)
+             return batch, noise, fast
+ 
+-        indices = elastic_batches(size, cfg["microbatch"], world, rank, seed, epoch, start)
++        indices = r04_state.slices(size, world, rank, seed, epoch, start)
+         batches = prefetch_one(indices, prepare) if prefetch else map(prepare, indices)
+         for micro, (batch, noise, fast) in enumerate(batches, start):
+             group = micro // accumulation
+@@ -330,8 +362,11 @@
+             if world > 1:
+                 dist.all_reduce(reduced)
+             if rank == 0:
++                if update == start_update + 1:
++                    r04_state.teacher_evidence(out, update)
+                 record = dict(
+                     update=update,
++                    world_size=world, microbatch=cfg["microbatch"], unix_time=time.time(),
+                     of=total,
+                     epoch=epoch + 1,
+                     schedule=sched_name,
+@@ -341,6 +376,7 @@
+                     lr_cond=opt.param_groups[0]["lr"],
+                     activation_budget=policy.activation_budget,
+                     peak_mib=round(torch.cuda.max_memory_allocated(device) / 2**20) if device.type == "cuda" else None,
++                    reserved_mib=round(torch.cuda.memory_reserved(device) / 2**20),
+                     dense_first_frame=policy.dense_first_frame,
+                     compile_teacher=policy.teacher_block is not None,
+                     compact_kv=policy.compact_kv, prefetch=prefetch, video_mode=video_mode,
+@@ -351,7 +387,7 @@
+                     seconds=round(time.time() - started, 3),
+                     **{k: float(v) / count for k, v in zip(logs, reduced)},
+                 )
+-                log_file.write(json.dumps(record) + "\n")
++                log_file.write(json.dumps(record, allow_nan=False) + "\n")
+                 log_file.flush()
+                 if update <= start_update + 10 or update % int(cfg.get("log_every", 50)) == 0:
+                     print(json.dumps(record), flush=True)
+--- /dev/null
++++ b/loopskip/wam/r04_state.py
+@@ -0,0 +1,122 @@
++"""Checkpoint and sampler adapter for the 05 run. No change to forward, loss or optimizer."""
++from pathlib import Path
++import json
++import math
++import os
++import random
++import time
++
++import numpy as np
++import torch
++import torch.distributed as dist
++from loopedwam.data.plans import elastic_batches, elastic_noise
++from loopedwam.utils import lr_factor
++
++IDENTITY = "b1e2b44825b941028bacb659a07b904e"
++UPDATES = 21700
++PER_EPOCH = 2170
++WARMUP = math.ceil(.03 * UPDATES)
++MODULES = {"student_action", "step_condition", "gear_condition", "coda_gear_condition", "video_mode_condition"}
++
++
++def check_state(state):
++    update = state["update"]
++    if (state["identity"], state["action_horizon"], state["end_prefix"]) != (IDENTITY, 32, 10):
++        raise ValueError("Wrong source run or horizon")
++    if not 4340 <= update <= UPDATES or (state["epoch"], state["next_micro"]) != divmod(update, PER_EPOCH):
++        raise ValueError("Wrong training position")
++    if not MODULES <= state.keys() or set(state["ema_trainable"]) != MODULES:
++        raise ValueError("Incomplete weights or EMA")
++    opt = state["optimizer"]
++    for group, base in zip(opt["param_groups"], [.001, .00003], strict=True):
++        if group["base_lr"] != base or group["lr"] != base * lr_factor(update - 1, UPDATES, WARMUP):
++            raise ValueError("Stored LR does not match the original 10-epoch schedule")
++        if any(opt["state"][k]["step"].item() != update for k in group["params"]):
++            raise ValueError("Optimizer step mismatch")
++    if update > 4340:
++        if state["lr_schedule"] != [update, UPDATES, WARMUP] or not state["rank_rng"]:
++            raise ValueError("Missing R04 random state or scheduler metadata")
++
++
++def slices(size, world, rank, seed, epoch, start):
++    # The original 4 x 32 draw decides the video path once per group of 32.
++    # Keep that draw for BOTH ranks even when splitting a group across two GPUs.
++    if world not in (4, 8):
++        raise ValueError("Only 4x32 and 8x16 are supported")
++    parts = world // 4
++    group, part = divmod(rank, parts)
++    width = 32 // parts
++    for ids in elastic_batches(size, 32, 4, group, seed, epoch, start):
++        yield ids[part * width:(part + 1) * width], ids[0]
++
++
++def draws(ids, first, epoch, seed, dim):
++    values = elastic_noise(ids, epoch, seed, dim)
++    tau = values[2][0] if first == ids[0] else elastic_noise([first], epoch, seed, dim)[2][0]
++    return values, bool(int(tau.item() * 1000) % 2)
++
++
++def rng_by_rank(device, world):
++    np_name, keys, i, present, cached = np.random.get_state()
++    own = dict(python=random.getstate(), numpy=(np_name, keys.tolist(), i, present, cached),
++               cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state(device))
++    # Convert torch RNG snapshots to bytes before NCCL object gathering.
++    own.update(cpu=bytes(own["cpu"].tolist()), gpu=bytes(own["gpu"].tolist()))
++    rng = [None] * world
++    dist.all_gather_object(rng, own)
++    return rng
++
++
++def restore_rng(rng, device, rank, world):
++    if not rng:
++        # Legacy 05 does not serialize global generators. All training draws are
++        # reconstructed by update/epoch/window, including the per-32 fast bit.
++        return "legacy keyed generators"
++    if len(rng) != world:
++        rank = rank * len(rng) // world
++    state = rng[rank]
++    random.setstate(state["python"])
++    np.random.set_state(state["numpy"])
++    torch.set_rng_state(torch.tensor(list(state["cpu"]), dtype=torch.uint8))
++    torch.cuda.set_rng_state(torch.tensor(list(state["gpu"]), dtype=torch.uint8), device)
++    return f"restored {len(rng)}-rank snapshots to {world} ranks"
++
++
++def link_checkpoint(source, target, immutable=False):
++    if target.exists() and target.samefile(source):
++        return
++    if immutable:
++        # Refuse to silently replace an existing epoch with a different trajectory.
++        os.link(source, target)
++    else:
++        tmp = target.with_suffix(".pt.linktmp")
++        tmp.unlink(missing_ok=True)
++        os.link(source, tmp)
++        tmp.replace(target)
++
++
++def event(path, state):
++    with (path.parent.parent / "checkpoint_events.jsonl").open("a") as log:
++        print(json.dumps(dict(unix_time=time.time(), path=path.name, bytes=path.stat().st_size, **state)), file=log)
++
++
++def teacher_evidence(out, update):
++    """Read operators actually emitted for the sole compiled function on rank 0."""
++    import hashlib
++    import re
++    record = dict(update=update, compiled_function="dense_action_block", modules=[])
++    try:
++        from torch._inductor.codecache import PyCodeCache
++        for m in PyCodeCache.modules:
++            path = Path(m.__file__)
++            source = path.read_bytes()
++            calls = [line.strip()[:380] for line in source.decode().splitlines() if
++                     not line.lstrip().startswith('#') and re.search('scaled_dot_product|flash_attention|efficient_attention', line)]
++            if calls:
++                record["modules"].append(dict(path=str(path), sha256=hashlib.sha256(source).hexdigest(), calls=calls))
++    except Exception as exc:
++        # Runtime diagnostics may vary by torch build. Never retry training for this.
++        record["diagnostic"] = str(exc)
++    with (out.parent / "compiled_sdpa.jsonl").open("a") as log:
++        print(json.dumps(record), file=log)
++    print(json.dumps(dict(compiled_sdpa=record)), flush=True)

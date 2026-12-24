@@ -1,0 +1,178 @@
+{
+  "batches": {
+    "dev": 843,
+    "train": 7650
+  },
+  "boundaries": {
+    "libero_10-0-000-000": 21921,
+    "libero_10-0-000-001": 24023,
+    "libero_10-0-000-002": 20886,
+    "libero_10-0-000-003": 22827,
+    "libero_10-0-000-004": 14623,
+    "libero_10-1-000-000": 34455,
+    "libero_10-1-000-001": 36071,
+    "libero_10-1-000-002": 33754,
+    "libero_goal-0-000-000": 26358,
+    "libero_goal-0-000-001": 26460,
+    "libero_goal-0-000-002": 77,
+    "libero_goal-1-000-000": 27385,
+    "libero_goal-1-000-001": 25510,
+    "libero_object-0-000-000": 17212,
+    "libero_object-0-000-001": 16951,
+    "libero_object-0-000-002": 17161,
+    "libero_object-0-000-003": 15985,
+    "libero_object-1-000-000": 28028,
+    "libero_object-1-000-001": 26131,
+    "libero_object-1-000-002": 13150,
+    "libero_spatial-0-000-000": 24862,
+    "libero_spatial-0-000-001": 24827,
+    "libero_spatial-0-000-002": 3540,
+    "libero_spatial-1-000-000": 21006,
+    "libero_spatial-1-000-001": 21920,
+    "libero_spatial-1-000-002": 10303
+  },
+  "counts": {
+    "dev": 3372,
+    "train": 30598
+  },
+  "episodes": 1712,
+  "excluded": 1488,
+  "files": {
+    "plans/batches.npz": "185d43bcdd95967887b5bd2a72173f52aec42e62adc0994dfcc2686c23eeedcc",
+    "plans/episodes.parquet": "b28ced43321f7a3a607f2c3fc0b08ea86ade78fe6e5f2d81c7d11ef493176a15",
+    "plans/ground_truth.npz": "dac0f5a488a8ee5a8372d3a76907219b26fe9f49f7cf2d06041d3445f9196a65",
+    "plans/key_vectors.json": "35e7235152ad77d3db3fd5e975157517dde36c2ca1cce69d29b607bf1c69dc77",
+    "plans/observation.npz": "29757ff6c87bb64974dfb34b86b0227ab00b0092d5fecbd9004497d554efccde",
+    "plans/split.json": "efa721ebfcac64ab58c555b9278c8d4d3e1d4ccfb2ffef4cceac8d1cadd25aae",
+    "plans/text.json": "bba759358dd2c56e84e14856db231b207eabbc8b45dc63a6fd827c705c602913",
+    "plans/windows.parquet": "f0df5fd14251a798b8eb2a5be9a86cb3ca6a380a97f6381f37020410b2c2d824"
+  },
+  "frames": 277713,
+  "index_signature": "d29c70482752afbfb2264bf6c9390b2211370762efb70a0203420de55ec492ec",
+  "source": {
+    "libero_10_no_noops_lerobot/data/chunk-000/file-000.parquet": "5862ce014b9d7ac1463212f4656fb12af28d2528f9a06fe648c372bdd0ccf241",
+    "libero_10_no_noops_lerobot/meta/episodes/chunk-000/file-000.parquet": "6e8f814aa76b9c8b3ab56c34cdf35be6099a62d6b34c9285215036d5085eb56c",
+    "libero_10_no_noops_lerobot/meta/info.json": "465dcfee2a1fee7ae517089bdf35a974d4855b3c7e49a9b438448872d9f78805",
+    "libero_10_no_noops_lerobot/meta/tasks.parquet": "d035576e6cf01b707297557ceffd19cf083aa5336f0c974bcf9524d7597092a1",
+    "libero_goal_no_noops_lerobot/data/chunk-000/file-000.parquet": "3b3d1c4e8053bf709487ca21e78994bea2a9ec40ebb464722d4eb0867d588f9e",
+    "libero_goal_no_noops_lerobot/meta/episodes/chunk-000/file-000.parquet": "1ff238b082b26289a14cc5ece114f862d5e018cd9addf2b193decd5967b6b89d",
+    "libero_goal_no_noops_lerobot/meta/info.json": "587ae25da9d11802f410458c5029a2ed6614ab2f2c11c300a6ffa962c05cb831",
+    "libero_goal_no_noops_lerobot/meta/tasks.parquet": "2c880c06e5ce74a0dfa39c1f6374df2ddb49c002e20b3f34927890a7f3f92ada",
+    "libero_object_no_noops_lerobot/data/chunk-000/file-000.parquet": "5ee49509de372fbc9782e1faa638ca70448025081a83e3babbb41f984c42c3fa",
+    "libero_object_no_noops_lerobot/meta/episodes/chunk-000/file-000.parquet": "558c303ddee922225a85a632fa09492724c854f2133afaac34b3ed07a2a6b408",
+    "libero_object_no_noops_lerobot/meta/info.json": "a8ad85b7ed2281acc0dcbfdbb46fb9ea1e1f002404e063542b088f9235976ab2",
+    "libero_object_no_noops_lerobot/meta/tasks.parquet": "3f2fdb6c59eb827ec428b6c15d6192dec137d64b781191e1dedbeac66df9fb94",
+    "libero_spatial_no_noops_lerobot/data/chunk-000/file-000.parquet": "74768a1072da90d20e3f32173933a2b5e1d5fd80c333aae8d49cd180d8e6f46d",
+    "libero_spatial_no_noops_lerobot/meta/episodes/chunk-000/file-000.parquet": "8008f2a8f9cca83f9775ecfd479b3c909aceabf6ee5e5ab8d0a3bc9d9608cce1",
+    "libero_spatial_no_noops_lerobot/meta/info.json": "d8621561177654f58191b27bc28fb513963884cd4398404a291f03169a78513f",
+    "libero_spatial_no_noops_lerobot/meta/tasks.parquet": "79bdb6776ca78bcf87dc0457267ae0a325dc371597ac5436f34ff5ea4e38ed73"
+  },
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "summaries": {
+    "libero_10": {
+      "data_files": 1,
+      "episodes": 388,
+      "frames": 104280,
+      "tasks": {
+        "0": "turn on the stove and put the moka pot on it",
+        "1": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "2": "put the yellow and white mug in the microwave and close it",
+        "3": "put both moka pots on the stove",
+        "4": "put both the alphabet soup and the cream cheese box in the basket",
+        "5": "put both the alphabet soup and the tomato sauce in the basket",
+        "6": "put both the cream cheese box and the butter in the basket",
+        "7": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "8": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "9": "pick up the book and place it in the back compartment of the caddy"
+      },
+      "windows": 12867
+    },
+    "libero_goal": {
+      "data_files": 1,
+      "episodes": 433,
+      "frames": 52895,
+      "tasks": {
+        "0": "open the middle drawer of the cabinet",
+        "1": "open the top drawer and put the bowl inside",
+        "2": "push the plate to the front of the stove",
+        "3": "put the bowl on the plate",
+        "4": "put the bowl on the stove",
+        "5": "put the bowl on top of the cabinet",
+        "6": "put the cream cheese in the bowl",
+        "7": "put the wine bottle on the rack",
+        "8": "put the wine bottle on top of the cabinet",
+        "9": "turn on the stove"
+      },
+      "windows": 6432
+    },
+    "libero_object": {
+      "data_files": 1,
+      "episodes": 457,
+      "frames": 67309,
+      "tasks": {
+        "0": "pick up the alphabet soup and place it in the basket",
+        "1": "pick up the bbq sauce and place it in the basket",
+        "2": "pick up the butter and place it in the basket",
+        "3": "pick up the chocolate pudding and place it in the basket",
+        "4": "pick up the cream cheese and place it in the basket",
+        "5": "pick up the ketchup and place it in the basket",
+        "6": "pick up the milk and place it in the basket",
+        "7": "pick up the orange juice and place it in the basket",
+        "8": "pick up the salad dressing and place it in the basket",
+        "9": "pick up the tomato sauce and place it in the basket"
+      },
+      "windows": 8208
+    },
+    "libero_spatial": {
+      "data_files": 1,
+      "episodes": 434,
+      "frames": 53229,
+      "tasks": {
+        "0": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "1": "pick up the black bowl from table center and place it on the plate",
+        "2": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+        "3": "pick up the black bowl next to the cookie box and place it on the plate",
+        "4": "pick up the black bowl next to the plate and place it on the plate",
+        "5": "pick up the black bowl next to the ramekin and place it on the plate",
+        "6": "pick up the black bowl on the cookie box and place it on the plate",
+        "7": "pick up the black bowl on the ramekin and place it on the plate",
+        "8": "pick up the black bowl on the stove and place it on the plate",
+        "9": "pick up the black bowl on the wooden cabinet and place it on the plate"
+      },
+      "windows": 6463
+    }
+  },
+  "trajectories": {
+    "dev": 170,
+    "train": 1542
+  },
+  "views": {
+    "libero_10-0-000-000": 2701,
+    "libero_10-0-000-001": 2975,
+    "libero_10-0-000-002": 2580,
+    "libero_10-0-000-003": 2813,
+    "libero_10-0-000-004": 1798,
+    "libero_10-1-000-000": 4252,
+    "libero_10-1-000-001": 4460,
+    "libero_10-1-000-002": 4155,
+    "libero_goal-0-000-000": 3215,
+    "libero_goal-0-000-001": 3208,
+    "libero_goal-0-000-002": 9,
+    "libero_goal-1-000-000": 3338,
+    "libero_goal-1-000-001": 3094,
+    "libero_object-0-000-000": 2102,
+    "libero_object-0-000-001": 2071,
+    "libero_object-0-000-002": 2086,
+    "libero_object-0-000-003": 1949,
+    "libero_object-1-000-000": 3424,
+    "libero_object-1-000-001": 3180,
+    "libero_object-1-000-002": 1604,
+    "libero_spatial-0-000-000": 3015,
+    "libero_spatial-0-000-001": 3015,
+    "libero_spatial-0-000-002": 433,
+    "libero_spatial-1-000-000": 2547,
+    "libero_spatial-1-000-001": 2658,
+    "libero_spatial-1-000-002": 1258
+  },
+  "windows": 33970
+}

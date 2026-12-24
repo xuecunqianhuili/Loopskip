@@ -1,0 +1,4 @@
+# metric_direction: lower_is_better
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-12-15T10:24:44Z	54ccd2c	0.013626282349662478	0	pass	36	baseline	Development best fixed C. A is a co-control.
+1	2026-12-15T10:30:38Z	fe8c77b	0.01408943270528915	0.0004631503556266729	fail	0.016026408997153747	discard	State-only A/C. Grouped CV and test reject. See hypothesis.md and rejected.diff.

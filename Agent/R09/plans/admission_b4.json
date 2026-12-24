@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-22T02:45:22.518307+00:00",
+  "previous_min_GiB": 15,
+  "new_min_GiB": 12,
+  "allocator_headroom_gib": 5,
+  "rule": "Observed B4 peak reserved + R08 6.5 GiB, rounded up",
+  "case": "F_43",
+  "peaks": {
+    "B0_42": {
+      "n": 500,
+      "max_gib": 4.9921875,
+      "min_gib": 4.9921875
+    },
+    "C_42": {
+      "n": 500,
+      "max_gib": 4.9921875,
+      "min_gib": 4.9921875
+    },
+    "F_42": {
+      "n": 500,
+      "max_gib": 4.9921875,
+      "min_gib": 4.9921875
+    },
+    "B0_43": {
+      "n": 500,
+      "max_gib": 4.9921875,
+      "min_gib": 4.9921875
+    },
+    "C_43": {
+      "n": 500,
+      "max_gib": 4.9921875,
+      "min_gib": 4.9921875
+    }
+  },
+  "unchanged_wave_plan": "d24349c51fe5147d3f980bee0077eeb7b59a5ce0be5d92b850a8c141be3e46a3",
+  "prior": "7b349b833653952637d4fec5885d4f4152e53338b08156d5b83bce8f4da4e7f1",
+  "current": "e0b69987c72f31406d01fc22b65a3092e2f6a2a4f42b3e79b781d033e17925ff",
+  "note": "Only admission for newly launched B4 workers. The live supervisor reports 15 GiB until restart. No change to B1 exclusive admission, models, hardware, protocol or signed worker files."
+}

@@ -1,0 +1,989 @@
+{
+  "base": "ep6",
+  "sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+  "groups": [
+    "4-9",
+    "10-15",
+    "16-21",
+    "22-27"
+  ],
+  "method": "All block parameters, CPU float64; ratio ||W_i-W_j||_F / ||W_i||_F. Delta relative to P0.",
+  "p2_locked_base_tensor_equal": true,
+  "video": {
+    "by_offset": [
+      {
+        "layers": [
+          4,
+          10,
+          16,
+          22
+        ],
+        "weight_norms": [
+          229.16873250782385,
+          229.16891795407304,
+          229.172913244727,
+          229.17626135215542
+        ],
+        "update_norms": [
+          3.0508788668894185,
+          3.1746622042389205,
+          3.4388506716087734,
+          3.6529295990064052
+        ],
+        "relative_update": [
+          0.013312805955259455,
+          0.013852935348218312,
+          0.0150054848233156,
+          0.015939389086172685
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.019200225184856295,
+            "symmetric_relative_difference": 0.01920021741632639,
+            "difference_fro": 4.400091269478315,
+            "cosine": 0.9998156758259116,
+            "delta_cosine": 0.0013184020340026822
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.020057432079060442,
+            "symmetric_relative_difference": 0.020057249126349833,
+            "difference_fro": 4.596536286920047,
+            "cosine": 0.9997988535451272,
+            "delta_cosine": 0.0002578256874642372
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.02076780651799855,
+            "symmetric_relative_difference": 0.020767465382861314,
+            "difference_fro": 4.75933189669745,
+            "cosine": 0.9997843567303649,
+            "delta_cosine": 2.316865071243569e-05
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.020375235301153295,
+            "symmetric_relative_difference": 0.020375057693565183,
+            "difference_fro": 4.669370627024932,
+            "cosine": 0.9997924286639442,
+            "delta_cosine": 0.0046326942667307
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.02110890032121787,
+            "symmetric_relative_difference": 0.0211085621240138,
+            "difference_fro": 4.837503845813885,
+            "cosine": 0.9997772148158516,
+            "delta_cosine": 0.0009024591443752706
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.021774123603922203,
+            "symmetric_relative_difference": 0.021773964550281383,
+            "difference_fro": 4.990039339661625,
+            "cosine": 0.999762947340587,
+            "delta_cosine": 0.010710817102971913
+          }
+        }
+      },
+      {
+        "layers": [
+          5,
+          11,
+          17,
+          23
+        ],
+        "weight_norms": [
+          230.49285858007534,
+          230.49935804092237,
+          230.50065716002155,
+          230.50525185504526
+        ],
+        "update_norms": [
+          3.0136106601606527,
+          3.3581150474892976,
+          3.497834225161399,
+          3.781433237035255
+        ],
+        "relative_update": [
+          0.013074637881302064,
+          0.014568869414782078,
+          0.015174942528398438,
+          0.016404976487968414
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.01955621871352427,
+            "symmetric_relative_difference": 0.019555942993298936,
+            "difference_fro": 4.507568754297373,
+            "cosine": 0.999808782944339,
+            "delta_cosine": 0.0020064032911225283
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.020027401066778274,
+            "symmetric_relative_difference": 0.020027062265291915,
+            "difference_fro": 4.6161729218113745,
+            "cosine": 0.9997994589608172,
+            "delta_cosine": 0.00036243969142060636
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.020974774605402584,
+            "symmetric_relative_difference": 0.020974210728581327,
+            "difference_fro": 4.834535756872013,
+            "cosine": 0.999780042687451,
+            "delta_cosine": 0.0003663883413154112
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.020939212828483232,
+            "symmetric_relative_difference": 0.020939153820825073,
+            "difference_fro": 4.826475114847631,
+            "cosine": 0.9997807759345152,
+            "delta_cosine": 0.009233633092246025
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.021858986691290928,
+            "symmetric_relative_difference": 0.021858707230301366,
+            "difference_fro": 5.0384823997676245,
+            "cosine": 0.99976109878597,
+            "delta_cosine": 0.007476051784213197
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.02218131909133297,
+            "symmetric_relative_difference": 0.022181098017384774,
+            "difference_fro": 5.1128086272283815,
+            "cosine": 0.9997539996440169,
+            "delta_cosine": 0.014866360095155937
+          }
+        }
+      },
+      {
+        "layers": [
+          6,
+          12,
+          18,
+          24
+        ],
+        "weight_norms": [
+          231.54660411165577,
+          231.54937359124025,
+          231.55264107846602,
+          231.55773763758788
+        ],
+        "update_norms": [
+          3.0796061240045502,
+          3.197205460580657,
+          3.4783393559029374,
+          3.7483956640484215
+        ],
+        "relative_update": [
+          0.01330015672576874,
+          0.013807877823175465,
+          0.015021808171577866,
+          0.01618773659775107
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.019153809779537182,
+            "symmetric_relative_difference": 0.019153695232903865,
+            "difference_fro": 4.434999610252457,
+            "cosine": 0.9998165680509855,
+            "delta_cosine": 0.0018725671946931421
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.02005897402330649,
+            "symmetric_relative_difference": 0.020058712534302386,
+            "difference_fro": 4.644587317060535,
+            "cosine": 0.9997988243655747,
+            "delta_cosine": 0.0004960461247895228
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.02095424545633235,
+            "symmetric_relative_difference": 0.020953741693758465,
+            "difference_fro": 4.851884377135848,
+            "cosine": 0.9997804715103362,
+            "delta_cosine": -0.0002745281186810383
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.020343327935133576,
+            "symmetric_relative_difference": 0.020343184399666116,
+            "difference_fro": 4.710484840141358,
+            "cosine": 0.9997930775237952,
+            "delta_cosine": 0.005948224630660921
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.021270625735404634,
+            "symmetric_relative_difference": 0.02127024157265874,
+            "difference_fro": 4.925200064926657,
+            "cosine": 0.9997737890640261,
+            "delta_cosine": 0.0006256943620756193
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.021960675057470225,
+            "symmetric_relative_difference": 0.021960433378846875,
+            "difference_fro": 5.085052309423224,
+            "cosine": 0.999758869925101,
+            "delta_cosine": 0.01118091127732174
+          }
+        }
+      },
+      {
+        "layers": [
+          7,
+          13,
+          19,
+          25
+        ],
+        "weight_norms": [
+          231.60430853272962,
+          231.6063626174172,
+          231.60994352338867,
+          231.61292626596543
+        ],
+        "update_norms": [
+          3.0467766507843512,
+          3.2698884828155306,
+          3.5516726401504957,
+          3.717483303062245
+        ],
+        "relative_update": [
+          0.01315509486885815,
+          0.01411830161253795,
+          0.015334715712634494,
+          0.016050413778691222
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.019275941710797113,
+            "symmetric_relative_difference": 0.019275856232592113,
+            "difference_fro": 4.4643911512463665,
+            "cosine": 0.999814220722576,
+            "delta_cosine": 0.0022198126105265805
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.020197920485312375,
+            "symmetric_relative_difference": 0.02019767477807698,
+            "difference_fro": 4.677925407799827,
+            "cosine": 0.9997960272627235,
+            "delta_cosine": 0.0006579881673503964
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.020752653112087988,
+            "symmetric_relative_difference": 0.020752267027946424,
+            "difference_fro": 4.8064038742447375,
+            "cosine": 0.9997846723987499,
+            "delta_cosine": 4.466870312364575e-05
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.020771399837097235,
+            "symmetric_relative_difference": 0.020771239263238487,
+            "difference_fro": 4.810788362742103,
+            "cosine": 0.9997842779292443,
+            "delta_cosine": 0.00701181950149557
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.02136318404513813,
+            "symmetric_relative_difference": 0.021362881336603943,
+            "difference_fro": 4.947849350620883,
+            "cosine": 0.9997718140520103,
+            "delta_cosine": 0.0012602919376518173
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.02207314233119249,
+            "symmetric_relative_difference": 0.022073000199821766,
+            "difference_fro": 5.112359248711212,
+            "cosine": 0.9997563914140032,
+            "delta_cosine": 0.011279147270258229
+          }
+        }
+      },
+      {
+        "layers": [
+          8,
+          14,
+          20,
+          26
+        ],
+        "weight_norms": [
+          229.70763607089347,
+          229.70914788646422,
+          229.71475165531515,
+          229.71688064264563
+        ],
+        "update_norms": [
+          3.0902753652796515,
+          3.3300947613723677,
+          3.6216443705371684,
+          3.7534315827420506
+        ],
+        "relative_update": [
+          0.013453080699180222,
+          0.014497005417556538,
+          0.01576583281848356,
+          0.016339380772721703
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.0197520995196329,
+            "symmetric_relative_difference": 0.01975203452085042,
+            "difference_fro": 4.537208088091904,
+            "cosine": 0.9998049285878,
+            "delta_cosine": 0.0025787670542500455
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.020722336808045055,
+            "symmetric_relative_difference": 0.020722015858215637,
+            "difference_fro": 4.760079002040894,
+            "cosine": 0.9997852995090983,
+            "delta_cosine": 0.0003465760600571242
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.021165816747233165,
+            "symmetric_relative_difference": 0.02116539084721152,
+            "difference_fro": 4.861949730516658,
+            "cosine": 0.9997760139248479,
+            "delta_cosine": -2.1756036007540275e-05
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.021330470392453272,
+            "symmetric_relative_difference": 0.02133021021655541,
+            "difference_fro": 4.899804177867895,
+            "cosine": 0.9997725113635775,
+            "delta_cosine": 0.008198640768575054
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.021834011052276923,
+            "symmetric_relative_difference": 0.02183364355659003,
+            "difference_fro": 5.015472073762174,
+            "cosine": 0.9997616465710423,
+            "delta_cosine": 0.0009128381055625981
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.02259972237692074,
+            "symmetric_relative_difference": 0.022599617650734666,
+            "difference_fro": 5.191489613293417,
+            "cosine": 0.9997446286839623,
+            "delta_cosine": 0.009305566331519037
+          }
+        }
+      },
+      {
+        "layers": [
+          9,
+          15,
+          21,
+          27
+        ],
+        "weight_norms": [
+          225.57880137439815,
+          225.58309246428738,
+          225.5876659077311,
+          225.59030590457266
+        ],
+        "update_norms": [
+          3.137104601900483,
+          3.389724682719936,
+          3.669529167972484,
+          3.647168643881068
+        ],
+        "relative_update": [
+          0.013906912275386023,
+          0.01502650152407398,
+          0.016266532805359047,
+          0.016167222386869157
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.02044157926724435,
+            "symmetric_relative_difference": 0.020441384843346164,
+            "difference_fro": 4.611186949304728,
+            "cosine": 0.9997910750737503,
+            "delta_cosine": 0.003226167803217774
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.02139518304145981,
+            "symmetric_relative_difference": 0.02139476266821182,
+            "difference_fro": 4.826299745678354,
+            "cosine": 0.9997711328371883,
+            "delta_cosine": 0.0005950626967466864
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.021325018470305396,
+            "symmetric_relative_difference": 0.02132447469566634,
+            "difference_fro": 4.810472105818393,
+            "cosine": 0.9997726346897662,
+            "delta_cosine": 0.00011460507640223536
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.02203834929102543,
+            "symmetric_relative_difference": 0.02203812589191943,
+            "difference_fro": 4.971478985877652,
+            "cosine": 0.9997571607090724,
+            "delta_cosine": 0.009650307341038665
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.022058126858927062,
+            "symmetric_relative_difference": 0.02205777418968398,
+            "difference_fro": 4.975940470806324,
+            "cosine": 0.9997567278100802,
+            "delta_cosine": 0.001297793350999216
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.02285341951563114,
+            "symmetric_relative_difference": 0.022853285792446252,
+            "difference_fro": 5.155449566541419,
+            "cosine": 0.9997388637327123,
+            "delta_cosine": 0.007046913156060469
+          }
+        }
+      }
+    ],
+    "aggregate": {
+      "weight_norms": [
+        562.6286920527684,
+        562.6357532696985,
+        562.6448531563746,
+        562.6533522016349
+      ],
+      "update_norms": [
+        7.519824467815515,
+        8.052917159314012,
+        8.680755363860671,
+        9.105128879235613
+      ],
+      "relative_update": [
+        0.013365518989760725,
+        0.014312842922824101,
+        0.015428480888366092,
+        0.01618248401721538
+      ],
+      "pairs": {
+        "4-9/10-15": {
+          "relative_difference": 0.019561444414031254,
+          "symmetric_relative_difference": 0.019561321662794378,
+          "difference_fro": 11.005829885329337,
+          "cosine": 0.9998086774261508,
+          "delta_cosine": 0.0022205975608765266
+        },
+        "4-9/16-21": {
+          "relative_difference": 0.020408361568391268,
+          "symmetric_relative_difference": 0.020408068464863562,
+          "difference_fro": 11.482329776163965,
+          "cosine": 0.999791755783255,
+          "delta_cosine": 0.00045479983135143423
+        },
+        "4-9/22-27": {
+          "relative_difference": 0.0209884484306465,
+          "symmetric_relative_difference": 0.02098798847639288,
+          "difference_fro": 11.808703288751621,
+          "cosine": 0.9997797531302552,
+          "delta_cosine": 4.1322166794246615e-05
+        },
+        "10-15/16-21": {
+          "relative_difference": 0.020966232469363827,
+          "symmetric_relative_difference": 0.020966062920241228,
+          "difference_fro": 11.796351998628127,
+          "cosine": 0.9997802122335903,
+          "delta_cosine": 0.007517787816923359
+        },
+        "10-15/22-27": {
+          "relative_difference": 0.0215815456501361,
+          "symmetric_relative_difference": 0.021581208126071276,
+          "difference_fro": 12.142549193588708,
+          "cosine": 0.9997671262170392,
+          "delta_cosine": 0.0021231155740163744
+        },
+        "16-21/22-27": {
+          "relative_difference": 0.022238919810497824,
+          "symmetric_relative_difference": 0.022238751846499382,
+          "difference_fro": 12.512613771133937,
+          "cosine": 0.999752719072228,
+          "delta_cosine": 0.010712266838840108
+        }
+      }
+    }
+  },
+  "action": {
+    "by_offset": [
+      {
+        "layers": [
+          4,
+          10,
+          16,
+          22
+        ],
+        "weight_norms": [
+          159.55019298470717,
+          159.52799220820324,
+          159.52857264184937,
+          159.53531535857752
+        ],
+        "update_norms": [
+          3.679089069358424,
+          2.7634035611844885,
+          2.8841398255648065,
+          3.1011487294041276
+        ],
+        "relative_update": [
+          0.023059132681281454,
+          0.017322374104589207,
+          0.01807914267521131,
+          0.019438634777722223
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.0286100531621812,
+            "symmetric_relative_difference": 0.028612043788383473,
+            "difference_fro": 4.564739503328742,
+            "cosine": 0.9995906851553009,
+            "delta_cosine": 0.016487421341671974
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.029228990516278627,
+            "symmetric_relative_difference": 0.02923097103289216,
+            "difference_fro": 4.663491077620431,
+            "cosine": 0.9995727843467422,
+            "delta_cosine": 0.00498585476277456
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.030099163802824562,
+            "symmetric_relative_difference": 0.03010056720126844,
+            "difference_fro": 4.802327393418971,
+            "cosine": 0.9995469822740327,
+            "delta_cosine": 0.003964775080256191
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.02457331527741917,
+            "symmetric_relative_difference": 0.02457327057318627,
+            "difference_fro": 3.9201316481058472,
+            "cosine": 0.9996980771932873,
+            "delta_cosine": 0.03683980695307824
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.025856180233991083,
+            "symmetric_relative_difference": 0.025855586782185542,
+            "difference_fro": 4.124784518902028,
+            "cosine": 0.9996657453694904,
+            "delta_cosine": 0.013983841027551316
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.025717178971721134,
+            "symmetric_relative_difference": 0.025716635495447646,
+            "difference_fro": 4.102624853733656,
+            "cosine": 0.9996693282224411,
+            "delta_cosine": 0.06170825119950267
+          }
+        }
+      },
+      {
+        "layers": [
+          5,
+          11,
+          17,
+          23
+        ],
+        "weight_norms": [
+          161.5068314635405,
+          161.4973967998192,
+          161.49690957002562,
+          161.50346670967448
+        ],
+        "update_norms": [
+          3.532301242520393,
+          2.8146734593218774,
+          2.8968095438263033,
+          3.162726441480818
+        ],
+        "relative_update": [
+          0.0218709091777198,
+          0.017428599563191403,
+          0.01793724444349343,
+          0.019583025094849944
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.027629910401518954,
+            "symmetric_relative_difference": 0.027630717446413353,
+            "difference_fro": 4.462419282570846,
+            "cosine": 0.9996182734327157,
+            "delta_cosine": 0.024458834557514603
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.02816816631262083,
+            "symmetric_relative_difference": 0.028169031570545608,
+            "difference_fro": 4.549351289289431,
+            "cosine": 0.9996032547169537,
+            "delta_cosine": 0.008407625841335099
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.029299774956135345,
+            "symmetric_relative_difference": 0.02930008016786269,
+            "difference_fro": 4.732113815760216,
+            "cosine": 0.9995707528680542,
+            "delta_cosine": 0.0038977696524023497
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.024531259413575666,
+            "symmetric_relative_difference": 0.024531296418439916,
+            "difference_fro": 3.9617345355135294,
+            "cosine": 0.9996991077525655,
+            "delta_cosine": 0.03793132719279474
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.026017280623188758,
+            "symmetric_relative_difference": 0.02601679170019844,
+            "difference_fro": 4.201723092455362,
+            "cosine": 0.9996615639809916,
+            "delta_cosine": 0.015207088176525269
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.025695194238862802,
+            "symmetric_relative_difference": 0.02569467260796296,
+            "difference_fro": 4.149694460377869,
+            "cosine": 0.9996698927238875,
+            "delta_cosine": 0.06409100250343511
+          }
+        }
+      },
+      {
+        "layers": [
+          6,
+          12,
+          18,
+          24
+        ],
+        "weight_norms": [
+          162.9875945166807,
+          162.96346784575297,
+          162.9656363534053,
+          162.9714844940623
+        ],
+        "update_norms": [
+          3.690331340819995,
+          2.7780420354692192,
+          2.9070811947373296,
+          3.1929158201468226
+        ],
+        "relative_update": [
+          0.022641792780384362,
+          0.01704702331260324,
+          0.01783861469072577,
+          0.019591868050162806
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.0279333117267203,
+            "symmetric_relative_difference": 0.02793537933102589,
+            "difference_fro": 4.552783285222731,
+            "cosine": 0.9996098182463936,
+            "delta_cosine": 0.029664139102497166
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.028694295000503654,
+            "symmetric_relative_difference": 0.028696228020197955,
+            "difference_fro": 4.676814118484108,
+            "cosine": 0.9995882723231924,
+            "delta_cosine": 0.00918505189417131
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.02987464571242709,
+            "symmetric_relative_difference": 0.02987612222052008,
+            "difference_fro": 4.86919664170656,
+            "cosine": 0.9995537135447975,
+            "delta_cosine": 0.004420845073810291
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.024141498656807564,
+            "symmetric_relative_difference": 0.024141338035912095,
+            "difference_fro": 3.934182340106948,
+            "cosine": 0.9997085979874383,
+            "delta_cosine": 0.042771698381213946
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.025758982047148198,
+            "symmetric_relative_difference": 0.025758348483001747,
+            "difference_fro": 4.1977730425797635,
+            "cosine": 0.9996682549514257,
+            "delta_cosine": 0.01639958767031423
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.025498607073460137,
+            "symmetric_relative_difference": 0.025498149563617945,
+            "difference_fro": 4.155396727851873,
+            "cosine": 0.9996749228281812,
+            "delta_cosine": 0.0742566692716835
+          }
+        }
+      },
+      {
+        "layers": [
+          7,
+          13,
+          19,
+          25
+        ],
+        "weight_norms": [
+          162.74210891817387,
+          162.73557569223345,
+          162.742756023735,
+          162.7483463635687
+        ],
+        "update_norms": [
+          2.995229915427412,
+          2.7970587872203594,
+          2.9625195904352206,
+          3.250421667613297
+        ],
+        "relative_update": [
+          0.018404762819765365,
+          0.017187752434109273,
+          0.018203695591852677,
+          0.019972071853511044
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.024834945505081394,
+            "symmetric_relative_difference": 0.024835444010256634,
+            "difference_fro": 4.041691406364869,
+            "cosine": 0.9996916011661121,
+            "delta_cosine": 0.027433741983116367
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.02578591769214494,
+            "symmetric_relative_difference": 0.025785866426440957,
+            "difference_fro": 4.1964546256101185,
+            "cosine": 0.9996675445542231,
+            "delta_cosine": 0.007758735181351036
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.02712899772884389,
+            "symmetric_relative_difference": 0.027128477849875998,
+            "difference_fro": 4.415030303228404,
+            "cosine": 0.9996320235790979,
+            "delta_cosine": 0.0022674492876782358
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.024486463959012845,
+            "symmetric_relative_difference": 0.024485923766590204,
+            "difference_fro": 3.984818809037081,
+            "cosine": 0.9997002207418656,
+            "delta_cosine": 0.04352217719588136
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.02614397448789818,
+            "symmetric_relative_difference": 0.026142948704186736,
+            "difference_fro": 4.254554739171175,
+            "cosine": 0.9996582761949189,
+            "delta_cosine": 0.0158136191587562
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.026011828136405554,
+            "symmetric_relative_difference": 0.02601138138084784,
+            "difference_fro": 4.233236600134375,
+            "cosine": 0.9996617046091982,
+            "delta_cosine": 0.073808629737662
+          }
+        }
+      },
+      {
+        "layers": [
+          8,
+          14,
+          20,
+          26
+        ],
+        "weight_norms": [
+          162.64516429395465,
+          162.6474180124072,
+          162.65402662250574,
+          162.65933899377134
+        ],
+        "update_norms": [
+          2.7936656684398242,
+          2.8780051584090196,
+          3.012313216500391,
+          3.2750489417940694
+        ],
+        "relative_update": [
+          0.017176444689070057,
+          0.017694748515402054,
+          0.018519758035203726,
+          0.02013440459093148
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.02429735713262624,
+            "symmetric_relative_difference": 0.024297188793705845,
+            "difference_fro": 3.9518476427448856,
+            "cosine": 0.9997048234043496,
+            "delta_cosine": 0.029251927282243715
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.02515425305632421,
+            "symmetric_relative_difference": 0.02515356776333466,
+            "difference_fro": 4.091217621037562,
+            "cosine": 0.9996836504985831,
+            "delta_cosine": 0.008350002684053712
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.026419840694999364,
+            "symmetric_relative_difference": 0.02641868948649388,
+            "difference_fro": 4.29705933045828,
+            "cosine": 0.9996510302195692,
+            "delta_cosine": 0.0035955695301440878
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.024895839655368956,
+            "symmetric_relative_difference": 0.024895333887872156,
+            "difference_fro": 4.049244039196658,
+            "cosine": 0.9996901120006048,
+            "delta_cosine": 0.055399534425067246
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.026522405420106133,
+            "symmetric_relative_difference": 0.026521433497162832,
+            "difference_fro": 4.313800761058537,
+            "cosine": 0.9996483094679203,
+            "delta_cosine": 0.021217849688724394
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.02628096071258988,
+            "symmetric_relative_difference": 0.026280531544177883,
+            "difference_fro": 4.274704083410621,
+            "cosine": 0.9996546673641249,
+            "delta_cosine": 0.07738511128167007
+          }
+        }
+      },
+      {
+        "layers": [
+          9,
+          15,
+          21,
+          27
+        ],
+        "weight_norms": [
+          158.32103915867924,
+          158.31929967472425,
+          158.32487319474717,
+          158.33203217771984
+        ],
+        "update_norms": [
+          2.8263242387686347,
+          2.8091353074750636,
+          3.0332946289940836,
+          3.2884090576367893
+        ],
+        "relative_update": [
+          0.017851855026898327,
+          0.017743479874194664,
+          0.019158673983354378,
+          0.020769069987971314
+        ],
+        "pairs": {
+          "4-9/10-15": {
+            "relative_difference": 0.02474279985805992,
+            "symmetric_relative_difference": 0.024742935784213594,
+            "difference_fro": 3.917305785223268,
+            "cosine": 0.9996938936247386,
+            "delta_cosine": 0.033633316526176266
+          },
+          "4-9/16-21": {
+            "relative_difference": 0.02604862769788367,
+            "symmetric_relative_difference": 0.026048312293912804,
+            "difference_fro": 4.124045805786497,
+            "cosine": 0.9996607430064905,
+            "delta_cosine": 0.010569790829599416
+          },
+          "4-9/22-27": {
+            "relative_difference": 0.027362279368855078,
+            "symmetric_relative_difference": 0.027361329452099726,
+            "difference_fro": 4.332024503427226,
+            "cosine": 0.9996256812352976,
+            "delta_cosine": 0.0018994036999845432
+          },
+          "10-15/16-21": {
+            "relative_difference": 0.025348782461701594,
+            "symmetric_relative_difference": 0.0253483362764921,
+            "difference_fro": 4.013201486943529,
+            "cosine": 0.999678731543557,
+            "delta_cosine": 0.05787694088259428
+          },
+          "10-15/22-27": {
+            "relative_difference": 0.027038085668685354,
+            "symmetric_relative_difference": 0.027036998471278804,
+            "difference_fro": 4.280650787611464,
+            "cosine": 0.9996345035899057,
+            "delta_cosine": 0.02061708226674224
+          },
+          "16-21/22-27": {
+            "relative_difference": 0.027180644386233133,
+            "symmetric_relative_difference": 0.02718002988591103,
+            "difference_fro": 4.303372075801877,
+            "cosine": 0.999630624009756,
+            "delta_cosine": 0.0749645194808452
+          }
+        }
+      }
+    ],
+    "aggregate": {
+      "weight_norms": [
+        395.10716467916654,
+        395.08193093951166,
+        395.0907723659636,
+        395.10594602396884
+      ],
+      "update_norms": [
+        8.024678976081459,
+        6.87560878774459,
+        7.225809206151746,
+        7.86889408613782
+      ],
+      "relative_update": [
+        0.020310132777768355,
+        0.017402994795014476,
+        0.018288984991678428,
+        0.019915909050025934
+      ],
+      "pairs": {
+        "4-9/10-15": {
+          "relative_difference": 0.02639676360484384,
+          "symmetric_relative_difference": 0.026397606553783814,
+          "difference_fro": 10.429550424616064,
+          "cosine": 0.9996515852232959,
+          "delta_cosine": 0.026225376004620424
+        },
+        "4-9/16-21": {
+          "relative_difference": 0.0272208582620735,
+          "symmetric_relative_difference": 0.027221422946962393,
+          "difference_fro": 10.755156128061325,
+          "cosine": 0.999629497926886,
+          "delta_cosine": 0.008057353189428854
+        },
+        "4-9/22-27": {
+          "relative_difference": 0.028397310871827938,
+          "symmetric_relative_difference": 0.028397354665748876,
+          "difference_fro": 11.219980983080807,
+          "cosine": 0.99959679512875,
+          "delta_cosine": 0.0033810371983417175
+        },
+        "10-15/16-21": {
+          "relative_difference": 0.02466011776982659,
+          "symmetric_relative_difference": 0.02465984184202417,
+          "difference_fro": 9.742766945698854,
+          "cosine": 0.9996959463505234,
+          "delta_cosine": 0.04594040174301048
+        },
+        "10-15/22-27": {
+          "relative_difference": 0.026221689156456146,
+          "symmetric_relative_difference": 0.026220892237017037,
+          "difference_fro": 10.359715584428349,
+          "cosine": 0.9996562342521307,
+          "delta_cosine": 0.01727970941444682
+        },
+        "16-21/22-27": {
+          "relative_difference": 0.026062734665615588,
+          "symmetric_relative_difference": 0.026062234199069355,
+          "difference_fro": 10.297145969007236,
+          "cosine": 0.9996603807116147,
+          "delta_cosine": 0.07123392580866934
+        }
+      }
+    }
+  },
+  "delta_W_loop_fro": 17.13769274425605
+}

@@ -1,0 +1,384 @@
+{
+  "config": {
+    "case": "P2_N5",
+    "name": "P2",
+    "K": 2,
+    "N": 5,
+    "H": 32,
+    "E": 10,
+    "visual": 30,
+    "action": 180,
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "harness": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "seed": 42,
+    "settling": 30,
+    "horizon_limits": {
+      "libero_spatial": 400,
+      "libero_object": 400,
+      "libero_goal": 400,
+      "libero_10": 700
+    },
+    "episodes": 50,
+    "init_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "overlap": false,
+    "gpu_graph": false,
+    "wait_ms": 15,
+    "batch": 4,
+    "envs": 4,
+    "weight": "/home/jmguo/code/LooSkip/Agent/R06/weights/P2_merged.pt",
+    "weight_type": "EMA",
+    "amp": "bf16",
+    "weights": "fp32",
+    "sha256": "8579733c96a99e3c6b55b6174d6d47b791502ab647c3a2fb226328856e08f81b",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "normalization": "official min/max",
+    "noise": "CPU torch.Generator manual_seed(42) at every replan, one [1,32,7] fp32 draw replicated across sessions",
+    "noise_sha256": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5",
+    "code": {
+      "src/common.py": "e203aec56f616436406c2d8e671b96740a729173303fb98caac8b57e07bddee7",
+      "src/model06.py": "d3e9c0a30a638b0d6444bb7385ccdc3137431639d46aefc8f16eb44b824d83af",
+      "src/inference.py": "6d076d41eb86aed1bf67d0170ee31c660d1110bb22072c64e3edac09c12e7447",
+      "src/devices.py": "7f671e8f257efee45ed27c1a287a0a166fe30b5636fdda3c40333471801a610b",
+      "src/evaluate.py": "a1635803508072ca315340dcc1b4aa65ac172d336492a223e6cd048b9d33af0f",
+      "src/fullbench.py": "b5e7606d7ad9c3baf160f9928d72095c37a0b5fb7c6fa20b2d8ffd55335ee3d6",
+      "src/adapter/harness.py": "21efb8e3e8ac69cda44567267666250f9b122e0e5d8f80fc421672177d2f992a",
+      "src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "src/adapter/rendering.py": "35c0f2db1b6c6883051d4b20b4e2a9a819db6f9986b65c5c8cd1dd6d78e2d7f8"
+    }
+  },
+  "id": "607e61e4c897c608f8efc80622b7b948c8bd6d1659eac01a8a793bd2cc144b01",
+  "jobs": [
+    {
+      "suite": "libero_10",
+      "task": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "46cea91eb556cad93db59762f2719c93"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 0,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "3184d6113cf927e51b90ebf779020ed2"
+    },
+    {
+      "suite": "libero_object",
+      "task": 0,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "3fe64fce6315b438b3337326e53152b9"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 0,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "c16c147da913ba47d0b52972d2e7a395"
+    },
+    {
+      "suite": "libero_10",
+      "task": 1,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "d07d7ec2377fcea9d19c305d549739b4"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "3b7edbd34f6cbce83ee8d6ad9632e06b"
+    },
+    {
+      "suite": "libero_object",
+      "task": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "0ffd57092307ca6b7c2cd7ae7fdf1975"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "929d96eb2b9b683bce0251450f2139ac"
+    },
+    {
+      "suite": "libero_10",
+      "task": 2,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "9acad57416797b0ff135ee5e901a2c1b"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "a4d05e722afcb8e9d58910ae39aab9a3"
+    },
+    {
+      "suite": "libero_object",
+      "task": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "db08922a3915080d72c5cda1786a02d2"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "278f2fb02d90af2f117af12497d49d2e"
+    },
+    {
+      "suite": "libero_10",
+      "task": 3,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "eb9d5c7b87b41b9cb9432be3abad44ec"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "e17ec81ae04398f7b1399b69dca45ce8"
+    },
+    {
+      "suite": "libero_object",
+      "task": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "2f4ed1204bdf2f9710c6946699da784b"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "8061c335b17bd9a7b17835a6c7ba1407"
+    },
+    {
+      "suite": "libero_10",
+      "task": 4,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "5d787081a751a7fb4a90cd423db7a40e"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 4,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "f72582216d4cb73360e7e2c665c7d846"
+    },
+    {
+      "suite": "libero_object",
+      "task": 4,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "de0bd661f873098ee25cb6f3297e9a2a"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 4,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "766ddd316458606d20947b93a862ca14"
+    },
+    {
+      "suite": "libero_10",
+      "task": 5,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "3d0fb2fa98bfd93c75738b8e8d3799de"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 5,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "9d1605aedb5e69f8bfef4cccb895e5eb"
+    },
+    {
+      "suite": "libero_object",
+      "task": 5,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "2fc6b60aaaa204c08eec35c57ae2b1ed"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 5,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "a293097cb92a60fb6b5b8534c28e2100"
+    },
+    {
+      "suite": "libero_10",
+      "task": 6,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "bf733b67b149dbc7ca3b2071bacada45"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 6,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "90255296659a71ce1724001c6542607a"
+    },
+    {
+      "suite": "libero_object",
+      "task": 6,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "eb46eebd3ead203d7ac8414041aa1517"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 6,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "90323c63ec697f965505805d41831442"
+    },
+    {
+      "suite": "libero_10",
+      "task": 7,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "e99b0750c08664155b279ca5b43ad8ef"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 7,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "f6e8094f6d34a1c7f05a2fec7b5fd64e"
+    },
+    {
+      "suite": "libero_object",
+      "task": 7,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "8b489f92761940942b811daf717127f8"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 7,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "7094f1b2dfa65cdcdca7ab6abec2b9d5"
+    },
+    {
+      "suite": "libero_10",
+      "task": 8,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "181e0dc34243dda7ea59c067610ba236"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 8,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "7baaaf008b79466fde10963d0f8d64c0"
+    },
+    {
+      "suite": "libero_object",
+      "task": 8,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "c0b7911dc335b5a93c99e57eca6f9841"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 8,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "8bffe1dfbe35dc7c54d5baafa78081fe"
+    },
+    {
+      "suite": "libero_10",
+      "task": 9,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "afb70da4c2135d7cc0f2781f0b7370f4"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 9,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "4346e0fa90c4e180fa3eae511403e802"
+    },
+    {
+      "suite": "libero_object",
+      "task": 9,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "5caf38907209e313023b9f3529feb145"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 9,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "673473668c77ec19e3ea30e33a19a9ae"
+    }
+  ]
+}

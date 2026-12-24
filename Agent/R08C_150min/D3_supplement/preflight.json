@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-21T07:45:51.384685+00:00",
+  "noise": {
+    "42": {
+      "sha256": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5",
+      "b4": "fb26871eec70ea2480e460dddf07f5526d35fb6d416d9dc3beb94004da1f6cc4",
+      "reference": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566"
+    },
+    "43": {
+      "sha256": "120a9590914ccc63d33cb60ce8db742ae67fe4efaf3ac4f6ccaa4e127c642f23",
+      "b4": "f3de27f8d8df978a46d456861e70898d4443e72e644610f3f6a453093b068d27",
+      "reference": "3405ed2a4634e91ea5f53fdbbf062baea05ee9c47615133356d519396643491b"
+    }
+  },
+  "files": {
+    "E": {
+      "path": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      "resolved": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+      "size": 2761409574,
+      "sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8"
+    },
+    "stats": {
+      "path": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      "resolved": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+      "size": 973,
+      "sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4"
+    },
+    "VAE": {
+      "path": "/home/jmguo/code/LooSkip/checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth",
+      "resolved": "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      "size": 507609880,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+    },
+    "text": {
+      "path": "/home/jmguo/code/LooSkip/checkpoints/Wan2.1-T2V-1.3B/models_t5_umt5-xxl-enc-bf16.pth",
+      "resolved": "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/models_t5_umt5-xxl-enc-bf16.pth",
+      "size": 11361920418,
+      "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+    }
+  },
+  "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+  "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "1.26.4",
+    "torchvision": "0.26.0+cu128",
+    "scipy": "1.15.3",
+    "mujoco": "3.3.2",
+    "robosuite": "1.4.0",
+    "PyOpenGL": "3.1.10",
+    "vla-eval": null,
+    "libero": null,
+    "transformers": "4.49.0",
+    "triton": "3.6.0",
+    "einops": "0.8.1",
+    "safetensors": "0.5.3",
+    "vla_eval_import": "0.8.1.dev3+ga7d3f9d7f",
+    "torch_import": "2.11.0+cu128",
+    "cuda_build": "12.8"
+  },
+  "harness": {
+    "root": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "changes": [],
+    "untracked": []
+  },
+  "historical_structure_noise": "A0,A1 matched by reference hash, no per-episode historical noise field"
+}

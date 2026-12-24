@@ -1,0 +1,735 @@
+{
+  "updated": "2026-12-16T15:30:58+08:00",
+  "phase": "\u5df2\u5b8c\u6574\u8bc4\u6d4b\u7684\u52a8\u6001\u5b66\u751f\u5747\u672a\u8fbe\u6807",
+  "configs": {
+    "j32": {
+      "plan": "Agent/FullEval/plans/j32.json",
+      "sha256": "ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad",
+      "historical_sources": [
+        "experiments/2026-12-15/05-ten-hour/source/iteration.py"
+      ],
+      "student_sha256": "c6eebce36a8f9e53bcb1008b46a480a07af4cc47a3503ed7ed814e96465e49aa",
+      "router_sha256": "73c4923781d8d6b015bcfc8d9ec514afb29fd47f94a8d95e4647f28bc8a13a29",
+      "H": 32,
+      "E": 10,
+      "N": 2,
+      "epsilon": [
+        0.08,
+        0.16
+      ],
+      "video_mode": "auto"
+    },
+    "j8": {
+      "plan": "Agent/FullEval/plans/j8.json",
+      "sha256": "1f909c893a49c2022883164d962b6dd08d2eaa4464a3a2429897312b210f78ab",
+      "historical_sources": [
+        "outputs/wam_runs/plans/eval.yI402Ou9.jsonl#1"
+      ],
+      "student_sha256": "617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b",
+      "router_sha256": "ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142",
+      "H": 8,
+      "E": 8,
+      "N": 2,
+      "epsilon": [
+        0.08,
+        0.16
+      ],
+      "video_mode": "auto"
+    },
+    "act8": {
+      "plan": "Agent/FullEval/plans/act8.json",
+      "sha256": "94bd907205a349aa1b8cf6b4c711e148390c679f79938feeee353509155971db",
+      "historical_sources": [
+        "Agent/R02/raw/bench/jointfull_ext20t01/plan.json",
+        "Agent/R02/raw/bench/jointfull_ext24t01/plan.json",
+        "Agent/R02/raw/bench/jointfull_main00/plan.json",
+        "Agent/R02/work/r02_infer.py"
+      ],
+      "student_sha256": "617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b",
+      "router_sha256": "ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142",
+      "H": 8,
+      "E": 8,
+      "N": 2,
+      "epsilon": [
+        0.08,
+        0.16
+      ],
+      "video_mode": "full30"
+    },
+    "fast8": {
+      "plan": "Agent/FullEval/plans/fast8.json",
+      "sha256": "65a3548c149cec9c854bf6c582f82d58e8cc2c3c7d7669a0389150993570a20c",
+      "historical_sources": [
+        "outputs/wam_runs/plans/eval.yI402Ou9.jsonl#4"
+      ],
+      "student_sha256": "617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b",
+      "router_sha256": "ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142",
+      "H": 8,
+      "E": 8,
+      "N": 2,
+      "epsilon": [
+        0.14,
+        0.28
+      ],
+      "video_mode": "auto"
+    }
+  },
+  "runs": {
+    "j32": {
+      "name": "j32",
+      "evidence": "verification/j32/20261216T040705_224920Z/summary.json",
+      "start": "2026-12-16T11:25:16+08:00",
+      "finish": "2026-12-16T12:06:46+08:00",
+      "duration": 2490.57,
+      "throughput": 2890.9,
+      "episodes": 2000,
+      "success": 1881,
+      "fail": 119,
+      "missing": 0,
+      "complete": true,
+      "passed": false,
+      "suites": {
+        "libero_spatial": [
+          483,
+          500
+        ],
+        "libero_10": [
+          423,
+          500
+        ],
+        "libero_object": [
+          495,
+          500
+        ],
+        "libero_goal": [
+          480,
+          500
+        ]
+      },
+      "devices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "peak_mib": 4317.99,
+      "calls": 31553,
+      "requests": 35392,
+      "mean_batch": 1.1217,
+      "batches": {
+        "3": 255,
+        "2": 3329,
+        "1": 27969
+      },
+      "duplicates": 0,
+      "errors": 0,
+      "retries": 0,
+      "hash_match": 2000,
+      "route_counts": {
+        "0/0": 3366,
+        "0/5": 908,
+        "3/5": 2507,
+        "4/5": 686,
+        "0/3": 984,
+        "2/4": 1707,
+        "2/5": 2515,
+        "1/4": 2344,
+        "2/3": 567,
+        "3/4": 1114,
+        "1/5": 2169,
+        "0/4": 976,
+        "4/4": 130,
+        "1/3": 1258,
+        "0/1": 6134,
+        "0/2": 3736,
+        "1/2": 2068,
+        "1/1": 735,
+        "2/2": 712,
+        "2/1": 135,
+        "4/6": 30,
+        "3/3": 155,
+        "1/6": 53,
+        "3/6": 20,
+        "2/6": 50,
+        "3/2": 114,
+        "4/3": 13,
+        "5/6": 3,
+        "5/5": 31,
+        "1/0": 140,
+        "4/2": 4,
+        "3/1": 9,
+        "2/0": 17,
+        "5/4": 2
+      },
+      "vision_counts": {
+        "full30": 34880,
+        "fast12": 512
+      },
+      "plan_sha": "ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad"
+    },
+    "j8": {
+      "name": "j8",
+      "evidence": "verification/j8/20261216T043259_598857Z/summary.json",
+      "start": "2026-12-16T11:57:23+08:00",
+      "finish": "2026-12-16T12:32:38+08:00",
+      "duration": 2115.26,
+      "throughput": 3403.83,
+      "episodes": 2000,
+      "success": 1784,
+      "fail": 216,
+      "missing": 0,
+      "complete": true,
+      "passed": false,
+      "suites": {
+        "libero_spatial": [
+          460,
+          500
+        ],
+        "libero_10": [
+          373,
+          500
+        ],
+        "libero_object": [
+          492,
+          500
+        ],
+        "libero_goal": [
+          459,
+          500
+        ]
+      },
+      "devices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "peak_mib": 4317.99,
+      "calls": 43976,
+      "requests": 49172,
+      "mean_batch": 1.1182,
+      "batches": {
+        "1": 39040,
+        "2": 4676,
+        "3": 260
+      },
+      "duplicates": 0,
+      "errors": 0,
+      "retries": 0,
+      "hash_match": 2000,
+      "route_counts": {
+        "0/0": 20697,
+        "0/1": 13746,
+        "1/4": 914,
+        "0/2": 7769,
+        "0/3": 2878,
+        "0/4": 1850,
+        "1/2": 371,
+        "1/3": 602,
+        "3/4": 36,
+        "2/4": 137,
+        "1/1": 14,
+        "2/2": 24,
+        "2/3": 63,
+        "3/3": 8,
+        "2/5": 23,
+        "0/5": 17,
+        "3/5": 10,
+        "1/5": 13
+      },
+      "vision_counts": {
+        "full30": 45311,
+        "fast12": 3861
+      },
+      "plan_sha": "1f909c893a49c2022883164d962b6dd08d2eaa4464a3a2429897312b210f78ab"
+    },
+    "act8": {
+      "name": "act8",
+      "evidence": "verification/act8/20261216T045634_458613Z/summary.json",
+      "start": "2026-12-16T12:33:29+08:00",
+      "finish": "2026-12-16T12:56:18+08:00",
+      "duration": 1369.93,
+      "throughput": 2627.88,
+      "episodes": 1000,
+      "success": 893,
+      "fail": 107,
+      "missing": 1000,
+      "complete": false,
+      "passed": null,
+      "suites": {
+        "libero_spatial": [
+          236,
+          250
+        ],
+        "libero_10": [
+          194,
+          250
+        ],
+        "libero_object": [
+          244,
+          250
+        ],
+        "libero_goal": [
+          219,
+          250
+        ]
+      },
+      "devices": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "peak_mib": 4317.99,
+      "calls": 21756,
+      "requests": 24034,
+      "mean_batch": 1.1047,
+      "batches": {
+        "1": 19581,
+        "2": 2072,
+        "3": 103
+      },
+      "duplicates": 0,
+      "errors": 0,
+      "retries": 0,
+      "hash_match": 1000,
+      "route_counts": {
+        "0/0": 9947,
+        "0/1": 6499,
+        "1/4": 376,
+        "0/2": 4079,
+        "0/3": 1581,
+        "0/4": 870,
+        "2/4": 92,
+        "1/2": 119,
+        "1/3": 371,
+        "3/4": 17,
+        "1/1": 5,
+        "2/2": 13,
+        "2/3": 39,
+        "3/3": 3,
+        "2/5": 13,
+        "3/5": 9,
+        "1/5": 1
+      },
+      "vision_counts": {
+        "full30": 24034
+      },
+      "plan_sha": "94bd907205a349aa1b8cf6b4c711e148390c679f79938feeee353509155971db"
+    },
+    "fast8": {
+      "name": "fast8",
+      "evidence": "verification/fast8/20261216T051919_344747Z/summary.json",
+      "start": "2026-12-16T12:56:51+08:00",
+      "finish": "2026-12-16T13:19:12+08:00",
+      "duration": 1341.01,
+      "throughput": 2684.55,
+      "episodes": 1000,
+      "success": 870,
+      "fail": 130,
+      "missing": 1000,
+      "complete": false,
+      "passed": null,
+      "suites": {
+        "libero_spatial": [
+          225,
+          250
+        ],
+        "libero_10": [
+          197,
+          250
+        ],
+        "libero_object": [
+          244,
+          250
+        ],
+        "libero_goal": [
+          204,
+          250
+        ]
+      },
+      "devices": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "peak_mib": 4317.99,
+      "calls": 22530,
+      "requests": 24782,
+      "mean_batch": 1.1,
+      "batches": {
+        "1": 20416,
+        "3": 138,
+        "2": 1976
+      },
+      "duplicates": 0,
+      "errors": 0,
+      "retries": 0,
+      "hash_match": 1000,
+      "route_counts": {
+        "0/0": 20688,
+        "0/3": 327,
+        "0/1": 2470,
+        "0/2": 1242,
+        "0/4": 46,
+        "1/3": 5,
+        "1/2": 1,
+        "1/4": 3
+      },
+      "vision_counts": {
+        "full30": 22943,
+        "fast12": 1839
+      },
+      "plan_sha": "65a3548c149cec9c854bf6c582f82d58e8cc2c3c7d7669a0389150993570a20c"
+    }
+  },
+  "devices": [
+    {
+      "physical": 0,
+      "pci": "0000:3d:00.0",
+      "visible": "0",
+      "memory": [
+        56834260992,
+        85095874560
+      ],
+      "torch": "2.11.0+cu128",
+      "gl_uuid": "cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "gl": "NVIDIA A800-SXM4-80GB/PCIe/SSE2",
+      "egl": 0,
+      "cuda_uuid": "cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "cameras": [
+        "b66563ae5f173e3f093e6b9595205bcc479090b3bf49c6162a1110ff4530c1c9",
+        "ed28b8bae4a386eea5f88c84e9cc3559e4f1d8735312d31ee7a942d4169e4f67"
+      ],
+      "stable": "fbca79a846e4c84ef5c18e5035dd8cd4b167769850b3e2556c6fdf46ee2d7237",
+      "inference": {
+        "video_mode": "full30",
+        "video_gate_used": true,
+        "video_depth": 30,
+        "action_gears": [
+          0,
+          0
+        ],
+        "action_depths": [
+          4,
+          4
+        ],
+        "mean_action_depth": 4.0,
+        "total_action_blocks": 8,
+        "vae_ms": 345.265,
+        "video_prefill_ms": 214.433,
+        "router_ms": 104.184,
+        "action_denoise_ms": 44.294,
+        "total_ms": 717.451,
+        "inference_batch": 2
+      },
+      "peak": 4008683008,
+      "duration": 172.05955696105957
+    },
+    {
+      "physical": 1,
+      "pci": "0000:42:00.0",
+      "visible": "1",
+      "memory": [
+        56767152128,
+        85095874560
+      ],
+      "torch": "2.11.0+cu128",
+      "gl_uuid": "b52291c1-4c9f-6409-5d80-880108141b1e",
+      "gl": "NVIDIA A800-SXM4-80GB/PCIe/SSE2",
+      "egl": 1,
+      "cuda_uuid": "b52291c1-4c9f-6409-5d80-880108141b1e",
+      "cameras": [
+        "b66563ae5f173e3f093e6b9595205bcc479090b3bf49c6162a1110ff4530c1c9",
+        "c24511e6545d6dcf1bec8a7878dd311d6401ef7d05667eb534a4c2dc147ee33d"
+      ],
+      "stable": "fbca79a846e4c84ef5c18e5035dd8cd4b167769850b3e2556c6fdf46ee2d7237",
+      "inference": {
+        "video_mode": "full30",
+        "video_gate_used": true,
+        "video_depth": 30,
+        "action_gears": [
+          0,
+          0
+        ],
+        "action_depths": [
+          4,
+          4
+        ],
+        "mean_action_depth": 4.0,
+        "total_action_blocks": 8,
+        "vae_ms": 18195.536,
+        "video_prefill_ms": 325.444,
+        "router_ms": 179.552,
+        "action_denoise_ms": 76.332,
+        "total_ms": 18788.579,
+        "inference_batch": 2
+      },
+      "peak": 4008683008,
+      "duration": 237.15007257461548
+    },
+    {
+      "physical": 2,
+      "pci": "0000:61:00.0",
+      "visible": "2",
+      "memory": [
+        56836227072,
+        85095874560
+      ],
+      "torch": "2.11.0+cu128",
+      "gl_uuid": "e846c8a6-3b0e-d274-498f-784b1717edce",
+      "gl": "NVIDIA A800-SXM4-80GB/PCIe/SSE2",
+      "egl": 2,
+      "cuda_uuid": "e846c8a6-3b0e-d274-498f-784b1717edce",
+      "cameras": [
+        "b66563ae5f173e3f093e6b9595205bcc479090b3bf49c6162a1110ff4530c1c9",
+        "c24511e6545d6dcf1bec8a7878dd311d6401ef7d05667eb534a4c2dc147ee33d"
+      ],
+      "stable": "fbca79a846e4c84ef5c18e5035dd8cd4b167769850b3e2556c6fdf46ee2d7237",
+      "inference": {
+        "video_mode": "full30",
+        "video_gate_used": true,
+        "video_depth": 30,
+        "action_gears": [
+          0,
+          0
+        ],
+        "action_depths": [
+          4,
+          4
+        ],
+        "mean_action_depth": 4.0,
+        "total_action_blocks": 8,
+        "vae_ms": 262.992,
+        "video_prefill_ms": 168.295,
+        "router_ms": 80.316,
+        "action_denoise_ms": 43.801,
+        "total_ms": 564.392,
+        "inference_batch": 2
+      },
+      "peak": 4008683008,
+      "duration": 234.5777244567871
+    },
+    {
+      "physical": 4,
+      "pci": "0000:ad:00.0",
+      "visible": "3",
+      "memory": [
+        56838324224,
+        85095874560
+      ],
+      "torch": "2.11.0+cu128",
+      "gl_uuid": "4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "gl": "NVIDIA A800-SXM4-80GB/PCIe/SSE2",
+      "egl": 3,
+      "cuda_uuid": "4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "cameras": [
+        "b66563ae5f173e3f093e6b9595205bcc479090b3bf49c6162a1110ff4530c1c9",
+        "ed28b8bae4a386eea5f88c84e9cc3559e4f1d8735312d31ee7a942d4169e4f67"
+      ],
+      "stable": "fbca79a846e4c84ef5c18e5035dd8cd4b167769850b3e2556c6fdf46ee2d7237",
+      "inference": {
+        "video_mode": "full30",
+        "video_gate_used": true,
+        "video_depth": 30,
+        "action_gears": [
+          0,
+          0
+        ],
+        "action_depths": [
+          4,
+          4
+        ],
+        "mean_action_depth": 4.0,
+        "total_action_blocks": 8,
+        "vae_ms": 268.256,
+        "video_prefill_ms": 164.336,
+        "router_ms": 82.353,
+        "action_denoise_ms": 43.121,
+        "total_ms": 568.665,
+        "inference_batch": 2
+      },
+      "peak": 4008683008,
+      "duration": 342.1299226284027
+    },
+    {
+      "physical": 5,
+      "pci": "0000:b1:00.0",
+      "visible": "4",
+      "memory": [
+        56676777984,
+        85095874560
+      ],
+      "torch": "2.11.0+cu128",
+      "gl_uuid": "08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "gl": "NVIDIA A800-SXM4-80GB/PCIe/SSE2",
+      "egl": 4,
+      "cuda_uuid": "08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "cameras": [
+        "b66563ae5f173e3f093e6b9595205bcc479090b3bf49c6162a1110ff4530c1c9",
+        "c24511e6545d6dcf1bec8a7878dd311d6401ef7d05667eb534a4c2dc147ee33d"
+      ],
+      "stable": "fbca79a846e4c84ef5c18e5035dd8cd4b167769850b3e2556c6fdf46ee2d7237",
+      "inference": {
+        "video_mode": "full30",
+        "video_gate_used": true,
+        "video_depth": 30,
+        "action_gears": [
+          0,
+          0
+        ],
+        "action_depths": [
+          4,
+          4
+        ],
+        "mean_action_depth": 4.0,
+        "total_action_blocks": 8,
+        "vae_ms": 249.996,
+        "video_prefill_ms": 159.127,
+        "router_ms": 78.348,
+        "action_denoise_ms": 42.279,
+        "total_ms": 538.185,
+        "inference_batch": 2
+      },
+      "peak": 4008683008,
+      "duration": 242.41556692123413
+    },
+    {
+      "physical": 6,
+      "pci": "0000:d0:00.0",
+      "visible": "5",
+      "memory": [
+        56886689792,
+        85095874560
+      ],
+      "torch": "2.11.0+cu128",
+      "gl_uuid": "4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "gl": "NVIDIA A800-SXM4-80GB/PCIe/SSE2",
+      "egl": 5,
+      "cuda_uuid": "4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "cameras": [
+        "b66563ae5f173e3f093e6b9595205bcc479090b3bf49c6162a1110ff4530c1c9",
+        "ed28b8bae4a386eea5f88c84e9cc3559e4f1d8735312d31ee7a942d4169e4f67"
+      ],
+      "stable": "fbca79a846e4c84ef5c18e5035dd8cd4b167769850b3e2556c6fdf46ee2d7237",
+      "inference": {
+        "video_mode": "full30",
+        "video_gate_used": true,
+        "video_depth": 30,
+        "action_gears": [
+          0,
+          0
+        ],
+        "action_depths": [
+          4,
+          4
+        ],
+        "mean_action_depth": 4.0,
+        "total_action_blocks": 8,
+        "vae_ms": 10258.373,
+        "video_prefill_ms": 391.246,
+        "router_ms": 164.891,
+        "action_denoise_ms": 96.715,
+        "total_ms": 10923.496,
+        "inference_batch": 2
+      },
+      "peak": 4008683008,
+      "duration": 403.938898563385
+    }
+  ],
+  "sources": {
+    "harness": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "base": "3c0133d8b0f1c9d96cd5f7c0d275aa28a0d0f3b1",
+    "parent": "90abcd412fb41598a4292b3224ef90a0bcf3a873"
+  },
+  "files": {
+    "PLAN.md": "1ffe4f1fba952c81f81f6cf79c621961a49acdb56b88abc155e9890c73a283a1",
+    "adjudicate.py": "a92218f6e250666a3a0dd204c156f856346c40d8ada355d4c603bb5afa697aa5",
+    "checks.sh": "779c8e455601cd2dccce078889fe99beb657367b58bcddc947253ba932d596e2",
+    "complete.py": "59d3ab2ed74fe93a5ba45ea0f7a7e5bf3959fb211b32dce00d8563932ca85e5b",
+    "detect.sh": "05db78d93fb512146ad225245f5c0f49a2943fedc11796d762ddf60262ef2de6",
+    "devices.py": "0d34607de221377c4f6382af6f360cf2998217d1dc8ad0f9a74186ee2781cf0b",
+    "env.sh": "c328824fac5dfe776d0170e80f7c866065246106491127ede951b217ea1766c4",
+    "evaluator.py": "333a98df732155653d1153bacebdf882af349a99fe36e37519aaef009f2d03e2",
+    "expand.py": "adc0ad2b6a12d7c939a90d14bfd48a8af21eddfc370aadf7fdd7112e1b87fda1",
+    "expand_check.sh": "6969f7758dc86a3a586740b89ce61c4eac809c665ac62c35796c233c788e8e01",
+    "finish.sh": "e3e4786fd6201d92171da146ef4b71b9fb7dca27b630c182174c38523d4be6ec",
+    "freeze.py": "cde1d995d26fc4e9fa2ea79f1b03316229dd1fb0c73d9b14abd65df5d4c7e5fb",
+    "fullbench.py": "d157ad721d0ec42d2241af0d0ff46e9f1e45600af0277c1839d05533f3f197f5",
+    "history/history.md": "d82d52ec1a4732df672a117e0db8678e886c4f88ae3ab20f0ba97f292e3dd5ae",
+    "monitor.py": "72244e40678fd6e707cbb5f0ca99354a39f591da75ee48cfc182caaca010a5ac",
+    "one.sh": "5861348c631e127dccbbff5f0df825ae9066a6a58079e6097f9657cc9240bdd4",
+    "pipeline.py": "b857ba88dcdf0d070211552beaa6070c9e6bd9e5343ac09bf3d3b93a95851d6c",
+    "plans/act8.json": "94bd907205a349aa1b8cf6b4c711e148390c679f79938feeee353509155971db",
+    "plans/fast8.json": "65a3548c149cec9c854bf6c582f82d58e8cc2c3c7d7669a0389150993570a20c",
+    "plans/j32.json": "ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad",
+    "plans/j8.json": "1f909c893a49c2022883164d962b6dd08d2eaa4464a3a2429897312b210f78ab",
+    "precheck.py": "5205d5e666c70165a2f46b5d32c27692bbff64aadbfbdea2b37204a1025d60b9",
+    "progress.py": "6eaac1b34f949a73171be13b3c8e2289a00bf9ca63f45828cd347fd28e8b2123",
+    "raw/plan.sha256": "9c75845dca43949b54d9f380e179005826f90f5a5dbe716c3639620bbb2caf4d",
+    "raw/pre32.json": "625930225c5d9a16cd337c0dff9344e77d1471d5344830d6c4ff842c311cdd4e",
+    "raw/pre8.json": "193080a6343561a11333f0a26aca36f24727197e3f53537e9d9dce6485387052",
+    "raw/weights.sha256": "d5db32fa883b0c0e471c3bd8352b2974863fea35453fb744561d66f652cf0adc",
+    "report.py": "b1cf752042d11f8a45c6bad037851b8def7e0129fbd0fbf9e31a00f4f5c4b713",
+    "reproduce.sh": "7c4d8335ade72b743b93bd6fe0e60b985384bf8f1dac4cd3a1948213993c6525",
+    "resident.sh": "561178aea359ba25c85490c29268b28c8f621f27f30d1d407cffbfcc082d13aa",
+    "retry_queue.sh": "a7a55c2462daba5afebdb4b40424b2a156ab61744e6a0ad758583b8712522445",
+    "retry_smoke.sh": "34e483a743f5200fcde5072a42a2da3a5b28615312337ea97d4dc41cb5940d7b",
+    "return_audit.py": "f2ecb9b5383f7e0c950d59bd900b0f0c605bde8147c5c69876e0e98f86825c40",
+    "smoke.py": "6727b9d3f9a1b5d1bbc4ab96fca68537db10e2b39d4427e33c4fe0b4fd75f5f9",
+    "start.sh": "c8a47de0bfadba14994ca58269f3148d11e00bd9fff39bc5802a9bdd3c0dec84",
+    "validate.sh": "8b2232bdef11a4c8e41775fbe4cdd9b1aa4ba604763a55a4d3e270addf8d4b12",
+    "verify.py": "e97aa46e8b92d4bea87be90850ab69809f85a1854f22fea7c257189647d4c831",
+    "watch_report.sh": "159279f34f037c0a8287ef58d26d03efcab756eb1fc7bb80a5914ec7d8bad7f9"
+  },
+  "return_audit": {
+    "j32": {
+      "summary": "verification/j32/20261216T072922_240965Z/summary.json",
+      "summary_sha256": "30f4df220bf2078b11236363d0e538e74a29332611bb5e1ae635355955a5ea2a",
+      "episodes_sha256": "099f731d9e54170fdffa3ea85045c5610dbf2453bf466de440641c9a81c5d5ed",
+      "db": 40,
+      "verified": 2000,
+      "state_match": 2000
+    },
+    "j8": {
+      "summary": "verification/j8/20261216T072922_234907Z/summary.json",
+      "summary_sha256": "650938bf831bd8361f9bb0957b2533949b7f0baea2a7d28e54b200b73bf54a17",
+      "episodes_sha256": "0c0a153f3a094161bdfa1508e049e8367617bb1322e58cfcf62bd8f2acf21bf7",
+      "db": 40,
+      "verified": 2000,
+      "state_match": 2000
+    },
+    "act8": {
+      "summary": "verification/act8/20261216T072922_241125Z/summary.json",
+      "summary_sha256": "ecec6c1bb599074b16b1687a958c368c8ab48744fa405ea781b1a9f69058d2d5",
+      "episodes_sha256": "1ad2401ced7168fff28dc542552fc929f41fc75ed361df774cd61582eacc5620",
+      "db": 20,
+      "verified": 1000,
+      "state_match": 1000
+    },
+    "fast8": {
+      "summary": "verification/fast8/20261216T072922_241101Z/summary.json",
+      "summary_sha256": "d2b12dd0c9eb35c2ac1d780d153f489411d41e5fd560eaa40d99f6437fe6904c",
+      "episodes_sha256": "e1a342b9b1847aba331ffcff8303585ec610a2d422727ea610ee1782250683b8",
+      "db": 20,
+      "verified": 1000,
+      "state_match": 1000
+    },
+    "pilot": {
+      "00": 5,
+      "01": 2,
+      "10": 2,
+      "11": 191,
+      "file": "raw/05_against_j32.csv",
+      "sha256": "441c9b5a78b869055ea716bbb02f75593ea0b81af14729fd151aa163f16d336f"
+    },
+    "hash_log": "logs/hashes_1797406161.log"
+  }
+}

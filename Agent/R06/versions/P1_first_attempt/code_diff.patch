@@ -1,0 +1,4162 @@
+diff --git a/Agent/R06/env.sh b/Agent/R06/env.sh
+new file mode 100644
+index 0000000..d49e680
+--- /dev/null
++++ b/Agent/R06/env.sh
+@@ -0,0 +1,25 @@
++#!/usr/bin/env bash
++# Source before each stage. Only the resource checker can grant a GPU mapping.
++export R06ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++export PROJECT="$(realpath "$R06ROOT/../..")"
++export CUDA_VISIBLE_DEVICES="" CUDA_DEVICE_ORDER=PCI_BUS_ID
++export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1
++export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=disabled
++export WAM_HARNESS_ROOT=/home/shared/RoboSIM/vla-evaluation-harness
++export PYTORCH_NVML_BASED_CUDA_CHECK=0 PYTORCH_ALLOC_CONF=expandable_segments:True
++export PYTHONPATH="$R06ROOT/src:$PROJECT/third_git/LoopedWAM/src:$PROJECT/outputs/wam_runs/harness_deps:$WAM_HARNESS_ROOT/src:$PROJECT/simulator/LIBERO"
++export LIBERO_CONFIG_PATH="$R06ROOT/libero_config" MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
++export WAM_REUSE_ASSETS=1 WAM_FAST_RENDER=1 WAM_EVAL_GRAPHS=0
++export WAM_MAX_BATCH=4 WAM_BATCH_WAIT_MS=15 WAM_ENVS_PER_GPU=4 WAM_HARNESS_RECORDINGS="$R06ROOT/recordings"
++export NO_PROXY="${NO_PROXY:-},127.0.0.1,localhost,::1" no_proxy="${no_proxy:-},127.0.0.1,localhost,::1"
++export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=1
++export TORCHINDUCTOR_COMPILE_THREADS=1
++export EASY=/home/jmguo/miniconda3/envs/easywam/bin/python TRAIN=/home/jmguo/miniconda3/envs/loopskip/bin/python
++export XDG_CACHE_HOME="$R06ROOT/runtime/cache" TMPDIR="$R06ROOT/runtime/tmp" MPLCONFIGDIR="$R06ROOT/runtime/mpl"
++export NUMBA_CACHE_DIR="$R06ROOT/runtime/numba" XDG_CONFIG_HOME="$R06ROOT/runtime/etc" CUDA_CACHE_PATH="$R06ROOT/runtime/cuda"
++mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$MPLCONFIGDIR" "$NUMBA_CACHE_DIR" "$XDG_CONFIG_HOME" "$CUDA_CACHE_PATH" "$LIBERO_CONFIG_PATH" "$R06ROOT/logs" "$R06ROOT/checks"
++cd "$R06ROOT"
++if [[ ! -e "$LIBERO_CONFIG_PATH/config.yaml" ]]; then
++    base="$PROJECT/simulator/LIBERO/libero/libero"
++    printf '%s\n' "assets: $base/assets" "bddl_files: $base/bddl_files" "benchmark_root: $base" "datasets: $PROJECT/simulator/datasets/libero_hdf5" "init_states: $base/init_files" > "$LIBERO_CONFIG_PATH/config.yaml"
++fi
+diff --git a/Agent/R06/reproduce_commands.sh b/Agent/R06/reproduce_commands.sh
+new file mode 100755
+index 0000000..efa5af2
+--- /dev/null
++++ b/Agent/R06/reproduce_commands.sh
+@@ -0,0 +1,73 @@
++#!/usr/bin/env bash
++# R06 归档。默认仅显示用法，verify 全程只读验算，replay 才申请 GPU。
++set -euo pipefail
++here="$(cd "$(dirname "$0")" && pwd)"
++cd "$here"
++source ./env.sh
++case "${1:-help}" in
++  help)
++    printf '%s\n' 'bash reproduce_commands.sh verify    离线复核完整归档' \
++      'bash reproduce_commands.sh inspect   查询控制器、健康状态、最新训练与评测记录' \
++      'bash reproduce_commands.sh replay    在 Agent 目录下新建独立副本，从头执行两个阶段及所有门禁' ;;
++  verify)
++    exec "$TRAIN" src/report.py verify ;;
++  inspect)
++    for f in logs/state.json logs/last_health.json training/P1/live.json training/P2/live.json; do
++      if test -f "$f"; then cat "$f"; fi
++    done ;;
++  replay)
++    dest="$(mktemp -d "$PROJECT/Agent/R06_replay_$(date -u +%Y%m%dT%H%M%SZ)_XXXXXXXX")"
++    cp -a src env.sh reproduce_commands.sh "$dest/"
++    printf '%s\n' "$dest"
++    tmux new-session -d -s "r06_untie_loop_$(basename "$dest")" -n pipeline -c "$dest" \
++        'bash reproduce_commands.sh fresh > logs_replay_start.txt 2>&1' ;;
++  fresh)
++    test -n "$TMUX"
++    test ! -e checks/gate0.json && test ! -e weights/P0_untied.pt || exit 2
++    mkdir -p raw checks plans results recordings logs review training work versions variants weights autoresearch
++    git -C "$PROJECT" status --short > raw/baseline_git.txt
++    { date -u; df -h . /dev/shm; tmux list-sessions; nvidia-smi; } >raw/before.log
++    "$TRAIN" src/precheck.py >logs/precheck.log 2>&1
++    "$TRAIN" src/cache_check.py >logs/caches.log 2>&1
++    "$EASY" src/check_tasks.py >>logs/caches.log 2>&1
++    "$TRAIN" src/bench_inputs.py >>logs/caches.log 2>&1
++    "$TRAIN" src/data06.py >logs/inputs.log 2>&1
++    "$TRAIN" src/check_contract.py > logs/contract.log 2>&1
++    "$TRAIN" src/history.py >logs/history.log 2>&1
++    "$EASY" src/audit.py >logs/audit.log 2>&1
++    "$TRAIN" src/launch_one.py 0 "$EASY" src/step0.py >logs/step0.log 2>&1
++    "$TRAIN" src/round06.py Step0 >logs/gate1.log 2>&1
++    "$TRAIN" src/check_step0.py >logs/verify1.log 2>&1
++    # 只在检查完成后进入 8 卡 DDP。dispatch 根据容量测试写入独立的 config.json。
++    "$TRAIN" src/watch06.py >>logs/watch.log 2>&1 &
++    "$TRAIN" src/live_summary.py >>logs/live_summary.log 2>&1 &
++    exec "$TRAIN" src/control.py >>logs/controller.log 2>&1 ;;
++  *) exit 2 ;;
++esac
++# control.py 逐阶段调用以下命令。以下仅用于查看对应脚本及参数，不会执行。
++: <<'STAGES'
++环境由 env.sh 和 devices.env_for 生成，物理 UUID、PCI、EGL 见 checks/health.json。
++训练进程只暴露授权的 0–7 卡 UUID，OMP_NUM_THREADS=1 MKL_NUM_THREADS=1，自动分配 NCCL RAS 端口。
++仿真进程只暴露所分配的一张卡，MUJOCO_EGL_DEVICE_ID 与其 EGL 设备一致，WAM_EVAL_GRAPHS=0。
++"$TRAIN" src/launch_one.py 3 "$TRAIN" src/capacity.py P1
++"$TRAIN" src/dispatch.py dry P1
++"$TRAIN" src/dispatch.py full P1
++# dispatch 内部运行 "$TRAIN" -m torch.distributed.run --standalone --nproc_per_node=8 src/train06.py <配置文件>
++"$TRAIN" src/launch_one.py 0 "$TRAIN" src/merge06.py ep6
++"$TRAIN" src/launch_one.py 0 "$TRAIN" src/merge06.py ep3
++for setting in P1_N5 P1_N2 P1_N6; do "$TRAIN" src/round06.py "$setting"; done
++# round06 先运行 "$EASY" src/evaluate.py <设置> --plan，再按八张独立 UUID 并发运行 "$EASY" src/evaluate.py <设置>。
++# P1_N5 < 1921 才执行以下三组。
++for setting in P1_ep3_N5 P1_ep3_N2 P1_ep3_N6; do "$TRAIN" src/round06.py "$setting"; done
++# control.py 选择总分更高的单一 N5 权重，平局保留 ep6，生成 checks/base.json。
++"$TRAIN" src/launch_one.py 0 "$TRAIN" src/gate2.py
++"$TRAIN" src/launch_one.py <空闲显存最少的授权物理卡> "$TRAIN" src/capacity.py P2
++"$TRAIN" src/dispatch.py dry P2
++"$TRAIN" src/dispatch.py full P2
++"$TRAIN" src/launch_one.py 0 "$TRAIN" src/merge06.py P2
++"$TRAIN" src/launch_one.py 0 "$EASY" src/inference.py
++for setting in P2_N5 P2_N2; do "$TRAIN" src/round06.py "$setting"; done
++"$TRAIN" src/launch_one.py 0 "$TRAIN" src/probe06.py
++"$TRAIN" src/report.py final
++"$TRAIN" src/report.py verify
++STAGES
+diff --git a/Agent/R06/src/adapter/__init__.py b/Agent/R06/src/adapter/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/Agent/R06/src/adapter/eval_libero.py b/Agent/R06/src/adapter/eval_libero.py
+new file mode 100644
+index 0000000..eb6a2fc
+--- /dev/null
++++ b/Agent/R06/src/adapter/eval_libero.py
+@@ -0,0 +1,72 @@
++"""R05 LIBERO observation convention, task limits and command conversion."""
++
++from typing import List
++import math
++import numpy as np
++
++SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
++MAX_STEPS = {"libero_spatial": 400, "libero_object": 400, "libero_goal": 400, "libero_10": 700}
++SETTLING_STEPS = 30
++NOOP = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0]
++RESOLUTION = 256
++
++
++def wilson_ci95(successes: int, total: int):
++    if total <= 0:
++        return [None, None]
++    z = 1.96
++    p = successes / total
++    denom = 1.0 + z * z / total
++    center = (p + z * z / (2.0 * total)) / denom
++    half = z * math.sqrt(p * (1.0 - p) / total + z * z / (4.0 * total * total)) / denom
++    return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
++
++
++def quat2axisangle(quat):
++    quat = np.array(quat, dtype=np.float64, copy=True)
++    quat[3] = np.clip(quat[3], -1.0, 1.0)
++    den = np.sqrt(1.0 - quat[3] * quat[3])
++    if math.isclose(den, 0.0):
++        return np.zeros(3)
++    return (quat[:3] * 2.0 * math.acos(quat[3])) / den
++
++
++def camera_images(obs):
++    return (
++        np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]),
++        np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1]),
++    )
++
++
++def format_views(views):
++    import torch
++    from torchvision.transforms.functional import resize
++
++    views = [
++        resize(torch.from_numpy(view).permute(2, 0, 1).float() / 255.0, [224, 224], antialias=True)
++        for view in views
++    ]
++    return (torch.cat(views, dim=-1) * 2.0 - 1.0).contiguous()
++
++
++def observation_state(obs):
++    return np.concatenate(
++        [obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"]]
++    )
++
++
++def format_observation(obs):
++    return format_views(camera_images(obs)), observation_state(obs)
++
++
++def to_libero_actions(chunk: np.ndarray) -> np.ndarray:
++    actions = np.array(chunk, dtype=np.float32, copy=True)
++    actions[:, -1] = np.sign(-(2.0 * actions[:, -1] - 1.0))
++    return actions
++
++
++def action_diff_mse(actions: List[List[float]], order: int):
++    if len(actions) <= order:
++        return None
++    arr = np.asarray(actions, dtype=np.float64)
++    return float(np.mean(np.diff(arr[:, :-1], n=order, axis=0) ** 2))
+diff --git a/Agent/R06/src/adapter/harness.py b/Agent/R06/src/adapter/harness.py
+new file mode 100644
+index 0000000..e146604
+--- /dev/null
++++ b/Agent/R06/src/adapter/harness.py
+@@ -0,0 +1,253 @@
++"""LoopedWAM's paired LIBERO protocol on vla-evaluation-harness (sync mode)."""
++
++from __future__ import annotations
++
++from contextlib import nullcontext
++import hashlib
++import time
++import os
++import random
++from pathlib import Path
++
++import numpy as np
++import torch
++
++from .rendering import BoundaryCameras, EGLLease
++from vla_eval.benchmarks.base import StepResult
++from vla_eval.benchmarks.libero.benchmark import LIBEROBenchmark
++from vla_eval.model_servers.predict import PredictModelServer
++from vla_eval.specs import (
++    GRIPPER_CLOSE_POS,
++    IMAGE_RGB,
++    LANGUAGE,
++    POSITION_DELTA,
++    ROTATION_AA,
++    STATE_EEF_POS_AA_GRIP,
++)
++
++from .eval_libero import (
++    NOOP,
++    RESOLUTION,
++    SETTLING_STEPS,
++    action_diff_mse,
++    camera_images,
++    format_views,
++    observation_state,
++    to_libero_actions,
++)
++
++
++class WAMBenchmark(LIBEROBenchmark):
++    """Keep the official raw pixels, seed, settling, gripper and physical-step limits."""
++
++    def __init__(self, *, suite, task_id, seed, prefix, max_steps, videos, video_root, fast_render=False):
++        super().__init__(
++            suite=suite,
++            seed=seed,
++            num_steps_wait=SETTLING_STEPS,
++            send_wrist_image=True,
++            send_state=True,
++            max_steps=max_steps,
++        )
++        self.task_id, self.prefix = task_id, prefix
++        self.videos, self.video_root = videos, Path(video_root)
++        reuse = os.getenv("WAM_REUSE_ASSETS") == "1"
++        self.egl = EGLLease(reuse) if fast_render and os.getenv("MUJOCO_GL") == "egl" else None
++        self.fast_render = fast_render
++        self.cameras = None
++
++    def cleanup(self):
++        self._restore_cameras()
++        super().cleanup()
++        if self.egl:
++            self.egl.close()
++
++    def _restore_cameras(self):
++        if self.cameras:
++            self.cameras.enable(True)
++            self.cameras = None
++
++    def get_tasks(self):
++        from libero.libero import benchmark, get_libero_path
++
++        random.seed(self.seed)
++        np.random.seed(self.seed)
++        torch.manual_seed(self.seed)
++        task = benchmark.get_benchmark_dict()[self.suite]().get_task(self.task_id)
++        # Scope the numpy-compatible load to the trusted LIBERO init states.
++        self.initial_states = torch.load(
++            Path(get_libero_path("init_states")) / task.problem_folder / task.init_states_file,
++            map_location="cpu",
++            weights_only=False,
++        )
++        return [dict(name=task.language, suite=self.suite, task_id=self.task_id, task_obj=task)]
++
++    def reset(self, task):
++        from libero.libero import get_libero_path
++        from libero.libero.envs import OffScreenRenderEnv
++
++        self.task_name = task["task_obj"].name
++        self.episode = task["episode_idx"]
++        obj = task["task_obj"]
++        self._restore_cameras()
++        with self.egl.acquire() if self.egl else nullcontext():
++            if self._env is None:
++                self._env = OffScreenRenderEnv(
++                    bddl_file_name=str(
++                        Path(get_libero_path("bddl_files")) / obj.problem_folder / obj.bddl_file
++                    ),
++                    camera_heights=RESOLUTION,
++                    camera_widths=RESOLUTION,
++                )
++                self._env.seed(self.env_seed)
++            self._env.reset()
++        obs = self._env.set_init_state(self.initial_states[self.episode])
++        if self.fast_render and self.episode >= self.videos:
++            self.cameras = BoundaryCameras(self._env, obs)
++        for i in range(self.num_steps_wait):
++            if self.cameras:
++                self.cameras.enable(i + 1 == self.num_steps_wait)
++            obs, _, _, _ = self._env.step(NOOP)
++        state = np.asarray(self._env.get_sim_state(), dtype=np.float64)
++        self.initial_hash = hashlib.sha256(state.tobytes()).hexdigest()
++        self.actions, self.frames = [], []
++        self.prev_grip = obs["robot0_gripper_qpos"].copy()
++        return obs
++
++    def make_obs(self, raw_obs, task):
++        step = len(self.actions)
++        # PredictModelServer holds the execution prefix. Intermediate steps only
++        # consume the buffer, so they need no image encoding or inference.
++        if step % self.prefix:
++            return {"physical_step": step}
++        agent, wrist = camera_images(raw_obs)
++        return {
++            "physical_step": step,
++            "images": {"agentview": agent, "wrist": wrist},
++            "states": observation_state(raw_obs),
++            "task_description": task["name"],
++            "contact_delta": float(np.linalg.norm(raw_obs["robot0_gripper_qpos"] - self.prev_grip)),
++        }
++
++    def step(self, action):
++        cmd = np.asarray(action["actions"], dtype=np.float32)
++        if cmd.shape != (7,) or not np.isfinite(cmd).all():
++            raise ValueError("Expected a finite 7-D LIBERO command")
++        prev_obs = self._last_result.obs
++        if self.episode < self.videos:
++            self.frames.append(np.concatenate(camera_images(prev_obs), axis=1))
++        self.prev_grip = prev_obs["robot0_gripper_qpos"].copy()
++        # The server already applied the official gripper conversion, including sign(0).
++        self.actions.append(cmd.tolist())
++        if self.cameras:
++            self.cameras.enable(len(self.actions) % self.prefix == 0)
++        obs, reward, done, info = self._env.step(cmd.tolist())
++        self._recorder.record_step(
++            action=cmd,
++            reward=float(reward),
++            done=bool(done),
++            success=bool(done),
++            state=observation_state(obs),
++        )
++        return StepResult(obs=obs, reward=reward, done=bool(done), info=info)
++
++    def get_step_result(self, step_result):
++        if self.frames:
++            import imageio.v2 as imageio
++
++            path = (
++                self.video_root
++                / self.suite
++                / (f"task{self.task_id:02d}_ep{self.episode:03d}_succ{int(step_result.done)}.mp4")
++            )
++            path.parent.mkdir(parents=True, exist_ok=True)
++            imageio.mimwrite(path, self.frames, fps=20)
++        return {
++            "task_name": self.task_name,
++            "success": step_result.done,
++            "initial_state_sha256": self.initial_hash,
++            "action_sha256": hashlib.sha256(np.asarray(self.actions, dtype="<f4").tobytes()).hexdigest(),
++            "jerk_2nd_mse": action_diff_mse(self.actions, 2),
++            "jerk_3rd_mse": action_diff_mse(self.actions, 3),
++        }
++
++
++class WAMServer(PredictModelServer):
++    """One resident policy per GPU, with isolated traces and action buffers per session."""
++
++    def __init__(self, policy, official, batch_size=1, wait_ms=10):
++        super().__init__(
++            chunk_size=10 if official else policy.exec_prefix,
++            max_batch_size=batch_size,
++            max_wait_time=wait_ms / 1000,
++        )
++        self.sessions = {}
++        self.calls = self.requests = 0
++        self.started = None
++        self.policy, self.official = policy, official
++        self.query_graphs = None
++        assert os.environ.get("WAM_EVAL_GRAPHS") == "0" and not official
++        self.traces = {}
++
++    def get_action_spec(self):
++        return {"position": POSITION_DELTA, "rotation": ROTATION_AA, "gripper": GRIPPER_CLOSE_POS}
++
++    def get_observation_spec(self):
++        return {
++            "agentview": IMAGE_RGB,
++            "wrist": IMAGE_RGB,
++            "language": LANGUAGE,
++            "state": STATE_EEF_POS_AA_GRIP,
++        }
++
++    async def on_episode_start(self, config, ctx):
++        await super().on_episode_start(config, ctx)
++        task = config["task"]
++        key = (task["suite"], task["task_id"], task["episode_idx"])
++        self.sessions[ctx.session_id] = key
++        self.traces[key] = []
++        if not self.official and self.max_batch_size == 1:
++            self.policy.reset_episode(key[-1])
++
++    def predict(self, obs, ctx):
++        return self.predict_batch([obs], [ctx])[0]
++
++    def predict_batch(self, obs_batch, ctx_batch):
++        if self.started is None:
++            self.started = time.monotonic()
++        inputs, traces = [], []
++        for obs, ctx in zip(obs_batch, ctx_batch):
++            trace = self.traces[self.sessions[ctx.session_id]]
++            if obs["physical_step"] != self.chunk_size * len(trace):
++                raise ValueError("Prediction did not occur at a replanning boundary")
++            views = obs["images"]
++            image = format_views((views["agentview"], views["wrist"]))
++            inputs.append((image, obs["states"], obs["task_description"], float(obs["contact_delta"])))
++            traces.append(trace)
++        outputs = self.policy.predict_many(inputs)
++        self.calls += 1
++        self.requests += len(inputs)
++        if self.calls in (1, 10) or self.calls % 100 == 0:
++            elapsed = max(1e-6, time.monotonic() - self.started)
++            print(
++                f"harness gpu={os.getenv('CUDA_VISIBLE_DEVICES')} calls={self.calls} requests={self.requests} "
++                f"mean_batch={self.requests / self.calls:.2f} chunks_per_s={self.requests / elapsed:.2f}",
++                flush=True,
++            )
++        return [
++            self._record(obs, trace, raw, telemetry)
++            for obs, trace, (raw, telemetry) in zip(obs_batch, traces, outputs)
++        ]
++
++    def _record(self, obs, trace, raw, telemetry):
++        step, delta = obs["physical_step"], obs["contact_delta"]
++        cmd = to_libero_actions(raw)
++        horizon = 32 if self.official else self.policy.action_horizon
++        if cmd.shape != (horizon, 7) or not np.isfinite(raw).all():
++            raise ValueError(f"Invalid action chunk, expected ({horizon}, 7)")
++        trace.append(
++            dict(
++                physical_step=step, contact_delta=round(delta, 5), gripper_cmd=float(cmd[0, -1]), **telemetry
++            )
++        )
++        return {"actions": cmd}
+diff --git a/Agent/R06/src/adapter/rendering.py b/Agent/R06/src/adapter/rendering.py
+new file mode 100644
+index 0000000..db5f7a5
+--- /dev/null
++++ b/Agent/R06/src/adapter/rendering.py
+@@ -0,0 +1,123 @@
++"""Scoped offscreen rendering optimizations for a single LIBERO simulator process."""
++
++from contextlib import contextmanager
++from functools import wraps
++from hashlib import blake2b
++from unittest.mock import patch
++
++
++def asset_signature(model):
++    """Hash compiled texture/mesh content and frame buffer settings, excluding poses."""
++    digest = blake2b(digest_size=20)
++    for name in sorted(dir(model)):
++        if name.startswith(("mesh_", "tex_", "skin_", "hfield_")):
++            value = getattr(model, name)
++            if hasattr(value, "tobytes"):
++                digest.update(name.encode())
++                digest.update(value.tobytes())
++    vis = model.vis
++    digest.update(
++        str(
++            (
++                vis.global_.offwidth,
++                vis.global_.offheight,
++                vis.quality.offsamples,
++                vis.quality.shadowsize,
++                vis.quality.numslices,
++                vis.quality.numstacks,
++                vis.quality.numquads,
++            )
++        ).encode()
++    )
++    return digest.digest()
++
++
++class EGLLease:
++    """Keep task-local GL assets across hard resets, rebuilding physics and scene each time."""
++
++    def __init__(self, reuse_assets=False):
++        self.context = None
++        self.device = None
++        self.reuse_assets = reuse_assets
++        self.con = self.signature = None
++
++    @contextmanager
++    def acquire(self):
++        from contextlib import nullcontext
++        from robosuite.environments import base
++        from robosuite.utils import binding_utils
++
++        create = binding_utils.GLContext
++        owner = self
++
++        class TaskRenderer(binding_utils.MjRenderContextOffscreen):
++            def _set_mujoco_context_and_buffers(self):
++                signature = asset_signature(self.model._model)
++                if owner.con is None or signature != owner.signature:
++                    if owner.con is not None:
++                        owner.con.free()
++                    super()._set_mujoco_context_and_buffers()
++                    owner.con, owner.signature = self.con, signature
++                else:
++                    self.con = owner.con
++
++            def __del__(self):
++                # The lease owns both GL objects, including when MjSim is destroyed.
++                pass
++
++        def borrow(**kwargs):
++            if self.context is None:
++                self.context = create(**kwargs)
++                self.device = kwargs["device_id"]
++            if kwargs["device_id"] != self.device:
++                raise RuntimeError("Cannot move a live EGL context to another GPU")
++            return self
++
++        # robosuite constructs the context inside _reset_internal. This patch is
++        # bounded to a hard reset in a dedicated single-environment child.
++        rendering = (
++            patch.object(base, "MjRenderContextOffscreen", TaskRenderer)
++            if self.reuse_assets
++            else nullcontext()
++        )
++        with patch.object(binding_utils, "GLContext", borrow), rendering:
++            yield
++
++    def make_current(self):
++        self.context.make_current()
++
++    def free(self):
++        # Called on each hard reset by MjRenderContext.__del__. The owning
++        # benchmark releases the actual EGL context after closing the environment.
++        pass
++
++    def close(self):
++        if self.con is not None:
++            self.context.make_current()
++            self.con.free()
++            self.con = None
++        if self.context is not None:
++            self.context.free()
++            self.context = None
++
++
++class BoundaryCameras:
++    """Keep sensor clocks intact while skipping renders whose pixels are never read."""
++
++    def __init__(self, env, raw_obs):
++        self.sensors = []
++        for name in ("agentview_image", "robot0_eye_in_hand_image"):
++            observable = env.env._observables[name]
++
++            @wraps(observable._sensor)
++            def cached(cache, frame=raw_obs[name]):
++                return frame
++
++            self.sensors.append((observable, observable._sensor, cached))
++        self.active = True
++
++    def enable(self, active):
++        if active != self.active:
++            for observable, real, cached in self.sensors:
++                observable._sensor = real if active else cached
++            self.active = active
+diff --git a/Agent/R06/src/archive06.py b/Agent/R06/src/archive06.py
+new file mode 100644
+index 0000000..1894ee3
+--- /dev/null
++++ b/Agent/R06/src/archive06.py
+@@ -0,0 +1,96 @@
++"""Content-addressed archive, training summaries and independent timer validation."""
++from common import *
++from evidence import file_text,record_json
++import math,subprocess,csv,statistics
++import numpy as np
++
++def archives(final,verify):
++    hashes={str(path):sha for path,sha in [(OFFICIAL_MODEL,OFFICIAL_SHA),(STATS,OFFICIAL_STATS_SHA)]}
++    hashes.update(read(C/'cache_hashes.json'))
++    cfg=read(R05/'results/C/libero_10/task00.json')['run_config']
++    for name in ['checkpoint','router','dataset_stats','vae']:
++        p=Path(cfg[name][0])
++        if p.exists(): hashes[str(p)]=digest(p)
++    for p in STORE.glob('*.pt'):
++        if p.stem.endswith('_ema'): h=read(p.with_suffix('.json'))
++        else:
++            matches=[x for x in [read(t) for t in C.glob('*_export.json')] if x['path']==str(p)]
++            if not matches and not final: continue
++            h,=matches
++        assert h['path']==str(p)
++        hashes[str(p)]=h['sha256']
++    if final:
++        assert {p.name for p in STORE.glob('*.pt')}=={'P0_untied.pt','P1_ep3_ema.pt','P1_ep6_ema.pt','P2_ep3_ema.pt','P2_ep6_ema.pt','P1_ep3_merged.pt','P1_ep6_merged.pt','P2_merged.pt'}
++        for p in (OUT/'training').glob('P?/restart.pt'): hashes[str(p)]=digest(p)
++        for p,h in hashes.items(): assert digest(p)==h,p
++    files=[OUT/'env.sh',OUT/'reproduce_commands.sh',*sorted((OUT/'src').rglob('*.py'))]
++    if not final: files=[p for p in files if p.exists()]
++    code={str(f.relative_to(OUT)):digest(f) for f in files}
++    patches=[]
++    for p in files:
++        r=subprocess.run(['git','diff','--no-index','--no-ext-diff','--','/dev/null',str(p.relative_to(ROOT))],
++                         capture_output=True,cwd=ROOT)
++        assert r.returncode==1 and b'diff --git' in r.stdout
++        patches.append(r.stdout.decode())
++    file_text(OUT/'code_diff.patch',''.join(patches),verify)
++    info=dict(start=read(C/'gate0.json')['repo'],code=code,assets=hashes,patch_sha256=digest(OUT/'code_diff.patch'),
++              harness=COMMIT,initial_inventory='raw/before.log',artifacts_root=str(OUT))
++    record_json(OUT/'manifest.json',info,verify)
++    file_text(OUT/'weights.sha256',''.join(f'{h}  {p}\n' for p,h in sorted(hashes.items())),verify)
++    return info
++
++def cost(stage,final):
++    here=OUT/'training'/stage
++    if not (here/'model.json').exists(): assert not final;return {}
++    model=read(here/'model.json')
++    dry=read(C/f'{stage}_dry.json')
++    curve=OUT/f'train_metrics_{stage.lower()}.csv'
++    hist=list(csv.DictReader(curve.open()))
++    last=hist[-1]; seen=[int(r['step']) for r in hist]
++    assert seen==sorted(set(seen))
++    assert all(math.isfinite(float(r['grad_norm'])) and math.isfinite(float(r['loss_fm' if stage=='P1' else 'loss_k2'])) for r in hist)
++    check=read(here/'checks.json')
++    assert not check['find_unused_parameters'] and check['gradient_as_bucket_view'] and check['adamw_fused'] and check['tf32']
++    assert check['no_sync_microbatches']==model['config']['accum']-1
++    assert dry['step']==50 and dry['minimum_free_gib']>=4 and dry['max_data_wait']<.05
++    by_epoch=[]
++    for epoch in range(6):
++        group=[r for r in hist if epoch*PER_EPOCH<int(r['step'])<=(epoch+1)*PER_EPOCH]
++        if not group: break
++        avgs={k:statistics.fmean(float(r[k]) for r in group) for k in ['grad_norm','loss_fm','loss_k2','delta2_batch','beta2_mean','beta2_std','norm_B_re','norm_e2','norm_loop_lora'] if k in last}
++        by_epoch.append(dict(epoch=epoch+1,logged=len(group),through_step=int(group[-1]['step']),**avgs))
++    duration=read(here/'done.json') if (here/'done.json').exists() else None
++    if final:
++        assert duration and duration['step']==int(last['step'])==STEPS
++        assert all(e*PER_EPOCH in seen for e in range(1,7)) and len(by_epoch)==6
++        assert len(check['zero_B'])==(8 if stage=='P1' else 0)
++        assert math.isclose(float(last['lr']),1e-6 if stage=='P1' else 2e-6)
++    elapsed=duration['elapsed'] if duration else float(last['seconds'])
++    return dict(stage=stage,params=model['params'],config=model['config'],started_utc=model['utc'],ended_utc=duration['ended'] if duration else None,
++          through_step=int(last['step']),elapsed=elapsed,hours=elapsed/3600,gpu_hours=8*elapsed/3600,dry=dry,
++          avg_sec_step=elapsed/int(last['step']),time_per_step=float(last['sec_step']),last_record_utc=last['utc'],
++          logged_epoch_means=by_epoch,metrics_path=str(curve),metrics_sha256=digest(curve),completed=bool(duration),
++          runtime=duration)
++
++def timing(final):
++    f=OUT/'latency_benchmark.json'
++    if not f.exists():
++        assert not final
++        return {}
++    x=read(f)
++    p=x['protocol']
++    assert p['warmup']==25 and p['iterations']==100 and p['cuda_graph']==False and p['amp']=='bf16' and p['weights']=='fp32'
++    assert p['uuid']==read(C/'health_0.json')['visible'] and x['normalization']==OFFICIAL_STATS_SHA
++    assert x['weight_sha256']=={OFFICIAL:OFFICIAL_SHA,base():read(C/'base.json')['sha256'],'P2':read(C/'P2_export.json')['sha256']}
++    for batch in (1,4):
++        assert set(x[f'batch{batch}'])=={'B0_N2','B0_N5','P1_N2','P1_N5','P1_N6','P2_N2','P2_N4','P2_N5'}
++        for case,r in x[f'batch{batch}'].items():
++            a=np.array(read(LOG/f'timing_{batch}_{case}.json'))
++            assert a.shape==(100,5) and (a>0).all()
++            assert abs(r['requests_per_s']-100*batch/r['wall_seconds'])<1.e-9
++            assert (r['K'],r['N'])==TIMING_CASES[case][1:]
++            for key,values in zip(('vae','prefill','vis','act','total','act_per_step'),list(a.T)+[a[:,3]/r['N']]):
++                for name,v in zip(['mean','p50','p95','max'],[values.mean(),np.median(values),np.percentile(values,95),values.max()]):
++                    assert abs(r[key+'_ms'][name]-v)<1.e-8
++    return x
++
+diff --git a/Agent/R06/src/audit.py b/Agent/R06/src/audit.py
+new file mode 100644
+index 0000000..c02b4d7
+--- /dev/null
++++ b/Agent/R06/src/audit.py
+@@ -0,0 +1,81 @@
++from common import *
++from evaluate import verify_harness
++from devices import now
++import subprocess,torch
++from loopedwam.models.elastic import load_elastic
++from loopedwam.models.scheduler import WanContinuousFlowMatchScheduler
++
++def main():
++    assert digest(OFFICIAL_MODEL)==OFFICIAL_SHA and digest(STATS)==OFFICIAL_STATS_SHA
++    assert read(C/'health.json')['status']=='PASS'
++    ver=verify_harness()
++    data=read(C/'inputs.json'); hist=read(C/'history.json'); hashes=read(C/'cache_hashes.json')
++    assert len(hashes)>=51 and data['size']==SIZE and data['tasks']==40 and data['episodes']==1712
++    net,payload=load_elastic(OFFICIAL_MODEL,VAE,device='cpu')
++    inds=[0,1,2]+list(range(3,9))*4+[9,10,11]
++    for m in [net.parent.mot,net.student]:
++        assert [j for _,j in m.virtual_schedule()]==inds and m.num_layers==12
++        assert not [k for k in m.state_dict() if any(q in k for q in ('round','loop','iter'))]
++    assert set(net.student.state_dict())==set(payload['mot'])
++    assert [x.hidden_dim for x in (net.parent.video_expert,net.student_action)]==[1536,512]
++    assert net.step_condition.net[-1].out_features==3072
++    fm=net.parent.train_action_scheduler
++    assert fm.shift==1 and fm.num_train_timesteps==1000
++    cfg=dict(utc=now(),repo=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
++      official=str(OFFICIAL_MODEL),stats_path=str(STATS),**meta(),harness=ver,format=payload['format_version'],
++      virtual_schedule=inds,round_specific=[],step_condition={k:list(v.shape) for k,v in net.step_condition.state_dict().items()},
++      video=sum(x.numel() for x in net.parent.video_expert.parameters()),action=sum(x.numel() for x in net.student_action.parameters()),
++      vae=sum(x.numel() for x in net.parent.vae.parameters()),weight_norm=fm._weight_norm_const,
++      codes={str(p.relative_to(UP)):digest(p) for p in (UP/'src/loopedwam').rglob('*.py')},
++      R05=sorted(p.name for p in R05.iterdir()),status='PASS')
++    save(C/'gate0.json',cfg)
++    cards=[]
++    for i in range(8):
++        d=read(C/f'health_{i}.json')
++        assert d['cuda_uuid']==d['visible']==d['gl_uuid'] and d['bf16']
++        cards.append(f"|{i}|{d['visible']}|{d['pci']}|{d['egl']}|{d['available_mib']}|通过|")
++    table='\n'.join(cards)
++    (OUT/'audit_architecture.md').write_text(f"""# R06 架构与数据审计
++
++Gate 0 通过。UTC {cfg['utc']}。仓库起点 `{cfg['repo']}`，工作区原有差异见 `raw/baseline_git.txt`。开工前没有 R06 目录。进程、持久会话和磁盘快照见 `raw/before.log`。本次所有写入均隔离在 Agent/R06，历史结果只读。
++
++## 归档与基线
++
++R05 使用 plans 记录评测计划，recordings 保留逐任务原始 SQLite 和轨迹，results 保存任务及套件 JSON，logs、raw、variants、versions、work 保存日志、环境、配置与复现记录。RETURN.md 首屏给结论、四套件、配对和成本。R05 的 tasks.csv、paired.csv、pair_summary.csv、runs.csv、audit.json、manifest.json 与 reproduce.sh 在本轮由明细 CSV、summary_metrics.json、manifest、checks 和 reproduce_commands.sh 对应，新增 training、weights、src、review。原始完整目录名清单见 checks/gate0.json。
++B0_N2 1922、B0_N5 1921、R05 C 1927，分母均为 2000。三组稳定 30 步后的初态哈希逐局匹配数为 {hist['B0_N2']['match_B0_N5']} 和 {hist['R05 C']['match_B0_N5']}。B0_N2 仅有逐局 JSON，后两组每组对照 40 个 SQLite。R05 C 含旧策略，仅供跨代参考。详见 checks/history.json。
++
++## 初始化与执行图
++
++- `{OFFICIAL_MODEL}`，SHA256 `{OFFICIAL_SHA}`。
++- `{STATS}`，SHA256 `{OFFICIAL_STATS_SHA}`。归一化固定为官方 min/max。VAE、UMT5、文本、干净观测 latent 与数据文件散列见 checks/cache_hashes.json。仅使用冻结的 Wan VAE 编码观测，不加载裸 Wan DiT。
++- 原生 elastic.load_elastic 返回的 parent.video_expert 和 student_action 分别为 1536/6144、512/2048 隐层/FFN，12 头 × 128。loop_mot.virtual_schedule 在两侧都是 `{inds}`（从 0 计）。核心 4–9 轮用四次。源码中轮号只指定共享块与缓存槽，没有独立轮次参数、AdaLN 或归一化偏置。全局 StepCondition 为 32→128→3072，叠加到 6×512 时间调制，与轮次无关，保留原值并冻结。
++- 物理深拷贝后双侧各 30 块。自注意力为 Joint Attention，视觉只看当前帧。每层 K 在投影、QK-Norm 与 RoPE 后缓存，V 在投影后缓存。动作拼接同层视觉和自身 KV，文本与本体用独立 cross attention。动作两轮用相同 RoPE、t 和 d。P2 只在第二轮 16–21 加 e₂，22–30 恢复原条件。独立二轮副本沿用对应视觉槽。
++- P1 冻结基础块、步长条件、本体编码、输入输出头、VAE 和文本表示。两侧每层自注意力与交叉注意力 q/k/v/o 及 FFN 两个线性层各挂独立 LoRA，rank=alpha=64，A 用 Kaiming，B 为 0，dropout=0.05。动作 FM 对最后一层视觉自注意力 K、V 以外的八个旁路无梯度，保留挂载，以零系数连接末输出供 DDP 完成归约，不引入视频目标。P2 全冻 P1，只训二轮 LoRA、RMSNorm、A_re、B_re、e₂、b₂。
++
++## 示范、坐标与训练
++
++`{RAW}` 的 LeRobot v3.0 四套件均只有 train。40 个任务、1712 条示范、277713 帧。重新读取原始示范，动作、本体、时间戳、episode 边界、prompt ID 与缓存逐项相等。输入清单见 checks/inputs.json、task_inputs.json。训练视频按原存储方向，仿真两路相机各翻转上下及左右，agentview 在左、腕部在右，分别抗锯齿缩放 224²，再水平拼接到 224×448 并映射到 [−1,1]。本体为 xyz、轴角及两指位置，动作是平移、旋转、夹爪 7 维，二者均走官方逐列 min/max，保留原始 ±5 保护限幅。夹爪标签 0/1 归一后 −1/+1，反变换后按 sign(1−2g) 送环境。
++示范 FM 使用 elastic.py 的 anchor 约定，d=0，原生 elastic_noise 逐窗口种子生成独立标准正态 ε 与均匀 u，t=1000u，shift=1。x=(1−u)a+uε，目标 ε−a。原生权重 [exp(−2((t−500)/1000)²)−exp(−0.5)]/({fm._weight_norm_const:.12g}+1e−10)。逐样本对 7 维和非 padding Token 取均值，排除补齐空样本。无教师目标、视频损失或附加夹爪损失。推理由 1 向 0 按官方 Euler 表更新，d=1/N，每次规划重置 CPU seed 42，H=32、E=10，不衔接、不路由、不跳层。
++
++|项目|P1|P2|
++|---|---|---|
++|全局 batch、种子、步数|128，42，13020|128，42，13020|
++|峰值 LR → 终值|1e-4 → 1e-6|2e-4 → 2e-6|
++|预热与衰减|651 步线性后余弦|同左|
++|优化器|fused AdamW，β=(0.9,0.95)，eps=1e-8，wd=0.01，clip=1|同左|
++|EMA|min(0.999,(step−1)/(step+9))|同左|
++|加速|8 卡 DDP、BF16 AMP、TF32、SDPA、bucket view、非末微步 no_sync|同左|
++
++## 设备与评测
++
++8 张 A800-SXM4-80GB。用户允许显存安全时共享，不结束任何其他作业。空闲量为体检时快照。逐进程 PyTorch 分配上限按启动时空闲显存扣除 5 GiB 计算，每次启动重新采样。详见 checks/health*.json、logs/occupancy.jsonl。
++    
++|卡|UUID|PCI|EGL|空闲 MiB|CUDA、BF16、GL|
++|---|---|---|---|---|---|
++{table}
++
++独立评测框架 `{HARNESS}`，版本 `{ver}`，Git `{COMMIT}`，src 校验干净。使用 easywam 环境和已有适配器。每卡 1 常驻服务、4 个并行环境、15 ms、批上限 4，按整任务领取，CUDA Graph 关闭。固定 30 步稳定，控制上限 400/400/400/700。正式每组 40×50，Step 0 为 Long 10×5。
++""")
++    print('Gate 0 PASS',now())
++
++if __name__=='__main__': main()
+diff --git a/Agent/R06/src/behaviour.py b/Agent/R06/src/behaviour.py
+new file mode 100644
+index 0000000..8f78da3
+--- /dev/null
++++ b/Agent/R06/src/behaviour.py
+@@ -0,0 +1,25 @@
++"""Only the first 100 publicly executed commands per Long episode enter boundary statistics."""
++import numpy as np,hashlib,json,sqlite3,contextlib
++from pathlib import Path
++
++def commands(path,eid,n,sha):
++    with contextlib.closing(sqlite3.connect(Path(path).as_uri()+'?mode=ro',uri=True)) as conn:
++        data=conn.execute("select fields from step_rows where eid=? order by step_id",(eid,))
++        x=np.asarray([json.loads(fields)['action'] for fields, in data],dtype='<f4')
++    assert x.shape==(n,7) and np.isfinite(x).all() and hashlib.sha256(x.tobytes()).hexdigest()==sha
++    return x
++
++def behavior(x):
++    a=x[:,:6].astype(np.float64)
++    b=np.arange(1,len(a))%10==0
++    d=np.square(np.diff(a,axis=0)).mean(axis=1)
++    return dict(translation_l2=float(np.linalg.norm(a[:,:3],axis=-1).mean()),
++                rotation_l2=float(np.linalg.norm(a[:,3:],axis=-1).mean()),
++                second_diff_mse=float(np.square(np.diff(a,n=2,axis=0)).mean()),
++                switches=int(np.count_nonzero(np.diff(x[:,6]))),
++                boundary_mse=float(d[b].mean()),inside_mse=float(d[~b].mean()),
++                outside_fraction=float((np.abs(a)>1).mean()))
++
++def average(lst):
++    return {k:float(np.mean([x[k] for x in lst])) for k in lst[0]}
++
+diff --git a/Agent/R06/src/bench_inputs.py b/Agent/R06/src/bench_inputs.py
+new file mode 100644
+index 0000000..47fc1d5
+--- /dev/null
++++ b/Agent/R06/src/bench_inputs.py
+@@ -0,0 +1,35 @@
++"""Prepare real dual-view frames before CUDA Event timing, under the CPU training environment."""
++
++import sys
++from common import DATA, UP, ROOT, OUT, digest, save
++import numpy as np
++import torch
++import json
++from torchvision.transforms.functional import resize
++
++sys.path.insert(0, str(UP / "scripts"))
++from precompute_latents import decode_at
++
++
++def main():
++    ep = json.loads((DATA / "episodes.json").read_text())[0]
++    arr = np.load(DATA / "windows.npz")
++    assert arr["episode_lengths"][0] > 4
++    images = []
++    for key in ("observation.images.image", "observation.images.wrist_image"):
++        src = ep["videos"][key]
++        target = [src["from_timestamp"] + float(t) for t in arr["timestamps"][:4]]
++        ims = decode_at(ROOT / src["path"], target)
++        images.append(torch.stack([resize(x, [224, 224], antialias=True) for x in ims]))
++    x = torch.cat(images, dim=-1) * 2.0 - 1.0
++    assert x.shape == (4, 3, 224, 448) and x.abs().max() <= 1
++    f = OUT / "checks/bench_images.pt"
++    torch.save(x, f)
++    save(
++        OUT / "checks/bench_images.json",
++        dict(train_indices=list(range(4)), shape=list(x.shape), sha256=digest(f)),
++    )
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/Agent/R06/src/cache_check.py b/Agent/R06/src/cache_check.py
+new file mode 100644
+index 0000000..6dc4591
+--- /dev/null
++++ b/Agent/R06/src/cache_check.py
+@@ -0,0 +1,22 @@
++from common import ROOT, OUT, DATA, VAE, AUX, digest, read, save
++from pathlib import Path
++
++if __name__ == "__main__":
++    paths = read(ROOT / "Agent/R04/training/inputs.sha256.json")
++    checked = {}
++    for name, sha in paths.items():
++        if not (Path(name).is_relative_to(DATA) or Path(name) == VAE.resolve()):
++            continue
++        assert digest(name) == sha, name
++        checked[name] = sha
++    for f, h in [
++        (VAE, "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"),
++        (
++            AUX / "models_t5_umt5-xxl-enc-bf16.pth",
++            "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
++        ),
++    ]:
++        assert checked.get(str(f.resolve())) == h or digest(f) == h
++        checked[str(f)] = h
++    assert len(checked) >= 51
++    save(OUT / "checks/cache_hashes.json", checked)
+diff --git a/Agent/R06/src/capacity.py b/Agent/R06/src/capacity.py
+new file mode 100644
+index 0000000..cb82bdf
+--- /dev/null
++++ b/Agent/R06/src/capacity.py
+@@ -0,0 +1,65 @@
++"""Memory sizing on the least free card. No persistent parameter updates."""
++import os,gc,sys,time,json
++import torch
++from common import *
++from devices import require,now
++from data06 import Frames,transfer
++from model06 import load_model,counts
++
++def configure():
++    torch.backends.cuda.matmul.allow_tf32=True
++    torch.backends.cudnn.allow_tf32=True
++    torch.backends.cuda.enable_flash_sdp(True)
++    torch.backends.cuda.enable_mem_efficient_sdp(True)
++    assert torch.cuda.is_bf16_supported() and torch.backends.cuda.is_flash_attention_available()
++
++def fake(step,net,b,ps):
++    net.zero_grad(set_to_none=False)
++    with torch.autocast('cuda',dtype=torch.bfloat16):
++        loss,_=net(b)
++    (loss/len(b['action'])).backward()
++    torch.nn.utils.clip_grad_norm_(ps,1.,error_if_nonfinite=True)
++    return loss.item()
++
++def attempt(net,data,ctx,mb,ckpt,stage):
++    net.recompute=ckpt
++    batch=transfer(data[0,list(range(mb))],ctx,'cuda')
++    ps=list(net.params().values())
++    # Bound persistent overhead for DDP gradients and buckets, optimizer moments and EMA.
++    pad=torch.empty(sum(x.numel() for x in ps)*4+128*1024**2,device='cuda',dtype=torch.float32)
++    torch.cuda.synchronize()
++    start=time.time()
++    for i in range(3):
++        loss=fake(i,net,batch,ps)
++        if i==0: start=time.time()
++    return dict(micro=mb,recompute=ckpt,elapsed_per_micro=(time.time()-start)/2,loss_sum=loss,
++                peak=torch.cuda.max_memory_allocated()/2**30,reserved=torch.cuda.max_memory_reserved()/2**30,free=torch.cuda.mem_get_info()[0]/2**30)
++
++def test(stage):
++    assert os.getenv("TMUX") and read(C/'step0_parity.json')['status']=='PASS'
++    if stage=='P2': assert read(C/'p2_gate.json')['status']=='PASS'
++    idx=int(os.environ['R06_GPU'])
++    require(idx);configure()
++    gb=torch.cuda.mem_get_info()[0]/2**30
++    torch.manual_seed(SEED)
++    net=load_model('P0' if stage=='P1' else base(),'cuda').adapters(stage).train()
++    ds=Frames();ctx=ds.context('cuda')
++    log=dict(start=now(),physical=idx,free_at_entry_gib=gb,stage=stage,counts=counts(net),runs=[])
++    print(log)
++    for mb,ck in ([(16,False),(16,True),(8,False),(8,True),(4,False),(4,True),(2,True)] if stage=='P1' else [(16,False),(8,False),(4,False)]):
++        net.zero_grad(set_to_none=True)
++        gc.collect()
++        torch.cuda.empty_cache()
++        torch.cuda.reset_peak_memory_stats()
++        try:
++            r=attempt(net,ds,ctx,mb,ck,stage)
++            r['fit']=r['free']>=4
++        except torch.cuda.OutOfMemoryError as e:
++            r=dict(micro=mb,recompute=ck,fit=False,error=str(e),peak=torch.cuda.max_memory_allocated()/2**30)
++        print(r,flush=True)
++        log['runs'].append(r)
++        save(C/f'{stage}_sizing.json',log)
++        if r['fit']: break
++    assert log['runs'][-1]['fit']
++
++if __name__=='__main__': test(sys.argv[1])
+diff --git a/Agent/R06/src/check_contract.py b/Agent/R06/src/check_contract.py
+new file mode 100644
+index 0000000..749f9cd
+--- /dev/null
++++ b/Agent/R06/src/check_contract.py
+@@ -0,0 +1,56 @@
++"""Read-only CPU tests of sampling, padding, FM signs, masks and the Gram diagnostic."""
++from common import *
++from data06 import Frames,transfer
++from model06 import FM,masked_action_loss,LoRA
++from metrics06 import gram
++from train06 import Batches,lr_at
++from loopedwam.data.windows import Windows
++from loopedwam.data.plans import elastic_noise
++from probe06 import ids_for
++import numpy as np,torch
++
++def run():
++    ds=Frames();w=Windows(DATA)
++    assert read(STATS)==w.stats and w.size==SIZE
++    ids=ids_for(ds)
++    ins=[int(j) for j in w.episode_starts[::20]]
++    ends=[int(j)-1 for j in w.episode_starts[1::20]]
++    indices=ids+ins+ends+[-1,SIZE-1]
++    text=ds.context('cpu')
++    for i in range(0,len(indices),16):
++        ix=indices[i:i+16]
++        b=transfer(ds[3,ix],text,'cpu')
++        real=[max(0,x) for x in ix]
++        ref=w.batch(real)
++        for k,v in [('action','action'),('pad','action_is_pad'),('proprio','proprio'),('mask','context_mask'),('context','context')]:
++            assert torch.equal(b[k],ref[v]),k
++        assert torch.equal(b['valid'],torch.tensor(ix)>=0)
++        assert torch.equal(b['latents'].float(),ds.cache.read(real,frames=1))
++        _,noise,u=elastic_noise(ix,3,42,7)
++        assert torch.equal(noise,b['noise']) and torch.equal(u,b['u'])
++        x=u[:,None,None]*noise+(1-u[:,None,None])*b['action']
++        assert torch.allclose(FM.add_noise(b['action'],noise,b['t']),x,atol=3e-7,rtol=1e-6)
++        target=FM.training_target(b['action'],noise,b['t'])
++        assert torch.equal(target,b['noise']-b['action'])
++        masked=masked_action_loss(target.masked_fill(b['pad'].unsqueeze(-1),1e4),target,b['pad'])
++        assert masked.count_nonzero()==0
++    for mb in [16,8,4,2]:
++        per=[list(Batches(r,mb,0,PER_EPOCH)) for r in range(8)]
++        flat=np.asarray([[i for epoch,ix in shard for i in ix] for shard in per]).reshape(8,PER_EPOCH,16).transpose(1,0,2).reshape(-1)
++        assert np.array_equal(flat[:SIZE],torch.randperm(SIZE,generator=torch.Generator().manual_seed(SEED)).numpy())
++        assert (flat[SIZE:]==-1).all()
++    for stage,peak in [('P1',1e-4),('P2',2e-4)]:
++        assert lr_at(stage,WARM)==peak and lr_at(stage,STEPS)==peak*.01
++    torch.manual_seed(SEED)
++    layers=[LoRA(torch.nn.Linear(127,193)).double() for _ in range(4)]
++    for m in layers:torch.nn.init.normal_(m.B)
++    w0=torch.stack([(m.B@m.A).flatten() for m in layers])
++    gap=(gram(layers)-w0@w0.T).abs().max().item()
++    assert gap<1.e-9
++    note=dict(status='PASS',anchors=len(indices),first=len(ins),final=len(ends)+1,pad=True,
++        normalizer_equal=True,permutation=SIZE,sentinel_padding=128*PER_EPOCH-SIZE,last_valid=SIZE%128,
++        gram_max_abs=gap,probe_ids=ids,probe_label='IN_DIST_PROBE')
++    save(C/'contract.json',note)
++    print('PASS',len(indices),'windows',gap)
++
++if __name__=='__main__': run()
+diff --git a/Agent/R06/src/check_step0.py b/Agent/R06/src/check_step0.py
+new file mode 100644
+index 0000000..d7de88c
+--- /dev/null
++++ b/Agent/R06/src/check_step0.py
+@@ -0,0 +1,58 @@
++from common import *
++from devices import now
++from evaluate import directory,db_path,finish,result_path,rows
++from behaviour import commands,behavior,average
++from history import old
++
++def check():
++    numeric=read(C/'step0_parity.json')
++    case='Step0'
++    plan=read(OUT/'plans/Step0.json')
++    assert canonical(plan['config'])==plan['id']
++    hist=old('B0_N5')[1]
++    results=[]; events=[]; ref=[]; matches=wins=0; previous=[]
++    for job in plan['jobs']:
++        assert job['suite']=='libero_10' and job['count']==5
++        finish(case,job,plan['id'])
++        obj=read(result_path(case,job))
++        assert obj['errors']==0
++        for ep in obj['episodes']:
++            key=job['suite'],job['task'],ep['episode']
++            base=hist[key]
++            assert base['hash']==ep['initial_state_sha256']
++            x=commands(db_path(case,job),ep['eid'],ep['steps'],ep['action_sha256'])
++            y=commands(base['db'],base['eid'],base['steps'],base['sha'])
++            assert len(x)>=100 and len(y)>=100
++            results.append(behavior(x[:100])); ref.append(behavior(y[:100]))
++            wins+=int(ep['success']);matches+=int(base['sha']==ep['action_sha256'])
++            path=directory(case,job)/'traces'/f"{ep['eid']}.jsonl"
++            y_tr=Path(base['db']).parent/'traces'/f"{base['eid']}.jsonl"
++            batches=lambda p:[json.loads(line)['inference_batch'] for line in p.read_text().splitlines()[:10]]
++            order=[l for l in range(100) if (x[l]!=y[l]).any()]
++            previous.append(dict(task=job['task'],episode=ep['episode'],b0_batch=batches(y_tr),historical_gap10=float(abs(x[:10]-y[:10]).max()),first_diff=order[0] if order else 100,current_batch=batches(path)))
++            for event in path.read_text().splitlines()[:10]:
++                events.append(json.loads(event))
++    save(C/"step0_historical.json",previous)
++    assert len(results)==50 and len(events)==500
++    gaps={k:max(v[k] for v in events) for k in ('first','ten','pre_sign')}
++    sample=average(results); paired=average(ref)
++    ratio=sample['boundary_mse']/paired['boundary_mse']
++    data=dict(observed=sample,historical_B0_N5_same_50=paired,ratio=ratio,calls=len(events),
++              wins=wins,trials=len(results),matched_stabilized=len(results),matching_trajectory_hashes=matches,
++              maximum_absolute_error=gaps,device_ids=sorted(set(v['physical'] for v in events)),
++              wall=read(LOG/'eval_Step0_times.json'),method='BF16 comparison using identical observations; first ten replans per episode')
++    passed=max(gaps.values())<1e-3 and sample['boundary_mse']<.008 and 0.5<ratio<1.5
++    numeric.update(closed_loop=data,status='PASS' if passed else 'BLOCKED',checked_utc=now())
++    save(C/'step0_parity.json',numeric)
++    print(numeric)
++    assert passed
++    with (OUT/'audit_architecture.md').open('a') as f:
++        print(f"""
++## Gate 1 通过
++
++P0 权重 SHA256 为 `{read(C/'P0_export.json')['sha256']}`。双侧均为 30 个独立物理块，逐参数核验与对应来源数值相等且存储地址独立。FP32、eval、TF32 关闭，真实双视图示范窗口 0、1 上的最大误差依次为 {numeric['unmerged_vs_official']}。LoRA 合并误差 {numeric['merge']}，重载误差 {numeric['reload']}。主体参数 {numeric['without_adapters']['total']:,}，含 LoRA {numeric['base_and_adapters']['total']:,}，可训 {numeric['base_and_adapters']['trainable']:,}，其中视觉 76,677,120、动作 41,287,680。VAE 另计 {numeric['vae']:,}，冻结 UMT5 使用已核验文本缓存。
++
++Long 10×5 自检成功 {wins}/50，稳定哈希 50/50，实际轨迹哈希与历史相同 {matches}/50。首 100 控制步共 500 次重规划，同输入、同批 BF16 的首动作与前 10 步物理动作最大误差分别为 {gaps['first']:.8g}、{gaps['ten']:.8g}。首六维重规划边界均方 {sample['boundary_mse']:.8f}，相同 50 初态历史值 {paired['boundary_mse']:.8f}。详见 checks/step0_parity.json。
++""",file=f)
++if __name__=='__main__': check()
++
+diff --git a/Agent/R06/src/check_tasks.py b/Agent/R06/src/check_tasks.py
+new file mode 100644
+index 0000000..b5c38e1
+--- /dev/null
++++ b/Agent/R06/src/check_tasks.py
+@@ -0,0 +1,40 @@
++"""Verify the public task order, cached prompts, scene files and official initialization counts on CPU."""
++
++from common import DATA, OUT, SUITES, digest, read, save
++from pathlib import Path
++import torch
++from loopedwam.data.text import DEFAULT_PROMPT
++from libero.libero import benchmark, get_libero_path
++
++
++def main():
++    table = []
++    prompts = read(DATA / "prompts.json")
++    for suite in SUITES:
++        bench = benchmark.get_benchmark_dict()[suite]()
++        for i in range(10):
++            task = bench.get_task(i)
++            desc = DEFAULT_PROMPT.format(task=task.language)
++            prompt_idx = prompts.index(desc)
++            init = Path(get_libero_path("init_states")) / task.problem_folder / task.init_states_file
++            spec = Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file
++            states = torch.load(init, map_location="cpu", weights_only=False)
++            assert len(states) >= 50 and spec.is_file()
++            table.append(
++                dict(
++                    suite=suite,
++                    task=i,
++                    language=task.language,
++                    prompt_id=prompt_idx,
++                    bddl_sha256=digest(spec),
++                    init_sha256=digest(init),
++                    count=len(states),
++                )
++            )
++    assert len(table) == 40 and sorted(r["prompt_id"] for r in table) == list(range(40))
++    assert not torch.cuda.is_initialized()
++    save(OUT / "checks/task_inputs.json", dict(status="PASS", tasks=table, episodes_launched=0))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/Agent/R06/src/common.py b/Agent/R06/src/common.py
+new file mode 100644
+index 0000000..6c2c86b
+--- /dev/null
++++ b/Agent/R06/src/common.py
+@@ -0,0 +1,87 @@
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++
++OUT = Path(__file__).resolve().parents[1]
++ROOT = OUT.parents[1]
++UP = ROOT / "third_git/LoopedWAM"
++sys.path.insert(0, str(UP / "src"))
++R05 = ROOT / "Agent/R05"
++RAW = ROOT / "data/libero/lerobot_v30"
++DATA = ROOT / "data/prepared/libero"
++AUX = ROOT / "checkpoints/Wan2.1-T2V-1.3B"
++VAE = AUX / "Wan2.1_VAE.pth"
++HARNESS = Path("/home/shared/RoboSIM/vla-evaluation-harness")
++COMMIT = "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8"
++SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
++OFFICIAL = "LoopedWAM-E"
++OFFICIAL_ROOT = ROOT / "checkpoints/LoopedWAM/libero/LoopedWAM-E"
++OFFICIAL_MODEL = OFFICIAL_ROOT / "policy.pt"
++OFFICIAL_STATS = OFFICIAL_ROOT / "dataset_stats.json"
++OFFICIAL_SHA = "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8"
++OFFICIAL_STATS_SHA = "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4"
++if not __debug__:
++    raise RuntimeError("Assertions must remain enabled")
++
++
++def read(p):
++    return json.loads(Path(p).read_text())
++
++
++def save(p, d):
++    p = Path(p)
++    p.parent.mkdir(parents=True, exist_ok=True)
++    tmp = p.with_suffix(f".{os.getpid()}.tmp")
++    tmp.write_text(json.dumps(d, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
++    tmp.replace(p)
++
++
++def digest(path):
++    h = hashlib.sha256()
++    with open(path, "rb") as f:
++        for chunk in iter(lambda: f.read(4 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def canonical(data):
++    return hashlib.sha256(
++        json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
++    ).hexdigest()
++
++
++C=OUT/'checks'
++LOG=OUT/'logs'
++STORE=OUT/'weights'
++PREVIOUS=ROOT/'Agent/L30_V1_ZScore'
++B0N2=ROOT/'results/libero/baselines/loopedwam_e_ka4_n2'
++STATS=OFFICIAL_STATS
++SEED,PER_EPOCH,STEPS,WARM,SIZE=42,2170,13020,651,277713
++CASES={
++ 'Step0':('P0',1,5), 'P1_N5':('ep6',1,5),'P1_N2':('ep6',1,2),'P1_N6':('ep6',1,6),
++ 'P1_ep3_N5':('ep3',1,5),'P1_ep3_N2':('ep3',1,2),'P1_ep3_N6':('ep3',1,6),
++ 'P2_N5':('P2',2,5),'P2_N2':('P2',2,2)}
++TIMING_CASES={'B0_N2':(OFFICIAL,4,2),'B0_N5':(OFFICIAL,4,5),**CASES,'P2_N4':('P2',2,4)}
++def action_blocks(case):
++    _,k,n=TIMING_CASES[case]
++    return (36 if k==2 else 30)*n
++def base():
++    return read(C/'base.json')['choice']
++def meta():
++    assert digest(STATS)==OFFICIAL_STATS_SHA
++    return dict(source=OFFICIAL_SHA,normalization='min/max',stats=read(STATS),stats_sha256=OFFICIAL_STATS_SHA,variant='R06-untie-P1-P2')
++def validate(x):
++    assert all(x.get(k)==v for k,v in meta().items())
++def atom_tensor(p,x):
++    import torch
++    p=Path(p); p.parent.mkdir(parents=True,exist_ok=True)
++    tmp=p.with_suffix('.pending')
++    torch.save(x,tmp)
++    tmp.replace(p)
++
++# Distinguish the original ep6 evaluation plans from the locked selected P1.
++if (C/"base.json").exists():
++    for _n in (2,5,6):
++        TIMING_CASES[f"P1_N{_n}"]=(base(),1,_n)
+diff --git a/Agent/R06/src/control.py b/Agent/R06/src/control.py
+new file mode 100644
+index 0000000..92c1384
+--- /dev/null
++++ b/Agent/R06/src/control.py
+@@ -0,0 +1,81 @@
++"""Orchestrate the gated stages in r06_untie_loop. Never repeat a valid episode."""
++import traceback,subprocess,sys,time,os,fcntl
++from common import *
++from devices import snapshot,now,env_for
++from dispatch import dry,full
++from round06 import run
++
++def state(name,**fields):
++    data=dict(stage=name,utc=now(),time=time.time(),pid=os.getpid(),**fields)
++    print(data,flush=True)
++    save(LOG/'state.json',data)
++    with (LOG/'progress.jsonl').open('a') as f: print(json.dumps(data),file=f)
++
++def single(label,exe,script,*args,gpu=0):
++    state(label)
++    env=None
++    if gpu is not None:
++        info=snapshot()
++        assert gpu in info['eligible']
++        env=env_for([gpu])
++    with (LOG/f'{label}.log').open('a') as fp:
++        subprocess.run([os.environ[exe],f'src/{script}.py',*args],env=env,stdout=fp,stderr=fp,check=True)
++
++def train(stage):
++    if (OUT/f'training/{stage}/done.json').exists(): return
++    if not (C/f'{stage}_dry.json').exists():
++        if not (C/f'{stage}_sizing.json').exists():
++            idx=min(snapshot()['devices'],key=lambda g:g['available_mib'])['id']
++            single(stage+'_sizing','TRAIN','capacity',stage,gpu=idx)
++        state('DRY',model=stage)
++        dry(stage)
++    state('TRAIN',model=stage)
++    full(stage,resume='--resume' in sys.argv and (OUT/f'training/{stage}/restart.pt').exists())
++    state('TRAINED',model=stage)
++
++def evaluate(label):
++    path=LOG/f'eval_{label}_times.json'
++    if path.exists() and read(path).get('ended'):
++        done=read(path)
++        assert done['total']==2000 and done['errors']==0
++        return sum(done['counts'].values())
++    state('EVAL',case=label)
++    total=run(label)
++    state('EVALUATED',case=label,wins=total)
++    single('incremental','TRAIN','report','partial',gpu=None)
++    return total
++
++def sequence():
++    assert os.getenv('TMUX') and read(C/'step0_parity.json')['status']=='PASS'
++    train('P1')
++    for tag in ('ep6','ep3'):
++        if not (C/f'{tag}_export.json').exists(): single('merge_'+tag,'TRAIN','merge06',tag)
++    if not (C/'base.json').exists():
++        score=evaluate('P1_N5')
++        evaluate('P1_N2'); evaluate('P1_N6')
++        third=None
++        if score<1921:
++            third=evaluate('P1_ep3_N5')
++            evaluate('P1_ep3_N2');evaluate('P1_ep3_N6')
++        choice='ep3' if third is not None and third>score else 'ep6'
++        save(C/'base.json',dict(choice=choice,ep6_N5=score,ep3_N5=third,rule='run ep3 if ep6 < 1921; select strictly higher N5, ties keep ep6',sha256=read(C/f'{choice}_export.json')['sha256']))
++    state('BASE_LOCKED',choice=base())
++    if not (C/'p2_gate.json').exists(): single('gate2','TRAIN','gate2')
++    assert read(C/'p2_gate.json')['status']=='PASS'
++    train('P2')
++    if not (C/'P2_export.json').exists(): single('merge_P2','TRAIN','merge06','P2')
++    if not (OUT/'latency_benchmark.json').exists(): single('latency','EASY','inference')
++    for label in ('P2_N5','P2_N2'): evaluate(label)
++    single('probes','TRAIN','probe06')
++    single('final','TRAIN','report','final',gpu=None)
++    single('verify','TRAIN','report','verify',gpu=None)
++    state('COMPLETE')
++
++if __name__=='__main__':
++    with (LOG/'controller.lock').open('a') as f:
++        fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        try: sequence()
++        except BaseException:
++            state('BLOCKED',previous=read(LOG/'state.json') if (LOG/'state.json').exists() else None,trace=traceback.format_exc())
++            raise
++
+diff --git a/Agent/R06/src/data06.py b/Agent/R06/src/data06.py
+new file mode 100644
+index 0000000..dc255c7
+--- /dev/null
++++ b/Agent/R06/src/data06.py
+@@ -0,0 +1,110 @@
++"""One row per valid demonstration frame. No normalization of noise or velocity."""
++
++import sys
++from common import RAW, UP, DATA, ROOT, STATS, SIZE, SEED, SUITES, read, save, digest, canonical
++import numpy as np
++import torch
++from loopedwam.data.latents import LatentCache
++from loopedwam.data.text import TextCache
++from loopedwam.data.plans import elastic_noise
++
++from common import C, OFFICIAL_STATS_SHA
++from loopedwam.data.normalizer import load_normalizers
++
++def audit_data():
++    sys.path.insert(0, str(UP / "scripts"))
++    from prepare_data import prepare_libero
++
++    meta = {}
++    fields = None
++    for s in SUITES:
++        path = RAW / f"{s}_no_noops_lerobot" / "meta/info.json"
++        m = read(path)
++        assert m["codebase_version"] == "v3.0" and m["splits"] == {"train": f"0:{m['total_episodes']}"}
++        current = {k: m["features"][k]["names"]["motors"] for k in ("action", "observation.state")}
++        assert fields is None or fields == current
++        fields = current
++        meta[s] = dict(
++            splits=m["splits"], episodes=m["total_episodes"], frames=m["total_frames"], sha256=digest(path)
++        )
++    a, s, tasks, prompts, lengths, eps, _, other = prepare_libero(RAW)
++    f = DATA / "windows.npz"
++    source_sha = digest(f)
++    assert source_sha == read(ROOT / "Agent/R04/training/inputs.sha256.json")[str(f)]
++    arr = np.load(f)
++    for k, x in dict(
++        actions=a,
++        states=s,
++        episode_lengths=lengths,
++        episode_starts=np.cumsum([0] + lengths[:-1]),
++        prompt_id=tasks,
++        timestamps=other["timestamps"],
++    ).items():
++        assert np.array_equal(x, arr[k]), k
++    assert prompts == read(DATA / "prompts.json") and len(prompts) == 40
++    assert len(eps) == len(lengths) == 1712 and len(a) == len(s) == sum(lengths) == SIZE
++    assert set(np.unique(a[:, 6])) == {0.0, 1.0} and (np.abs(a[:, :6]) <= 1).all()
++    save(C/"inputs.json",dict(meta=meta,fields=fields,size=SIZE,episodes=len(eps),tasks=len(prompts),windows_sha256=source_sha,action_grip=[0,1]))
++
++
++class Frames(torch.utils.data.Dataset):
++    """The sampler supplies (epoch, indices) for one local microbatch."""
++
++    def __init__(self):
++        arr = np.load(DATA / "windows.npz")
++        assert digest(STATS)==OFFICIAL_STATS_SHA
++        stats=read(C/"inputs.json")
++        assert digest(DATA / "windows.npz") == stats["windows_sha256"]
++        self.actions = torch.from_numpy(arr["actions"])
++        self.states = torch.from_numpy(arr["states"])
++        self.labels = torch.from_numpy(arr["prompt_id"]).long()
++        self.ends = torch.from_numpy(np.repeat(np.cumsum(arr["episode_lengths"]), arr["episode_lengths"]))
++        self.a, self.s = (load_normalizers(STATS,"min/max")[k] for k in ("action","state"))
++        self.cache = LatentCache(DATA / "observations", SIZE, (16, 1, 28, 56))
++        assert self.cache.complete() and int(self.ends[-1]) == SIZE
++        text = TextCache(DATA / "text")
++        self.emb, self.mask = [torch.stack(z) for z in zip(*(text(p) for p in read(DATA / "prompts.json")))]
++
++    def __getstate__(self):
++        # Reopen the mmap in each loader process. Pickling it would copy the entire cache.
++        return {k: v for k, v in self.__dict__.items() if k not in ("cache", "emb", "mask")}
++
++    def __setstate__(self, state):
++        self.__dict__.update(state)
++        self.cache = LatentCache(DATA / "observations", SIZE, (16, 1, 28, 56))
++
++    def __len__(self):
++        return SIZE
++
++    def __getitem__(self, item):
++        epoch, indices = item
++        idx = torch.as_tensor(indices, dtype=torch.long)
++        real = idx.clamp_min(0)
++        end = self.ends[real][:, None]
++        seq = real[:, None] + torch.arange(32)
++        pad = seq >= end
++        raw = self.actions[torch.minimum(seq, end - 1)]
++        action = torch.cat((raw[:, :, :6].masked_fill(pad[:, :, None], 0.0), raw[:, :, 6:]), -1)
++        _, noise, u = elastic_noise(indices, epoch, SEED, 7)
++        return dict(
++            action=self.a.forward(action),
++            proprio=self.s.forward(self.states[real]),
++            pad=pad,
++            valid=idx >= 0,
++            labels=self.labels[real],
++            noise=noise,
++            u=u, t=u * 1000.0,
++            latents=self.cache.read_bits(real).view(torch.bfloat16),
++        )
++
++    def context(self, device):
++        return self.emb.to(device, dtype=torch.float32), self.mask.to(device)
++
++
++def transfer(batch, text, device):
++    b = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
++    return dict(**b, context=text[0][b["labels"]], mask=text[1][b["labels"]])
++
++
++if __name__ == "__main__":
++    audit_data()
+diff --git a/Agent/R06/src/devices.py b/Agent/R06/src/devices.py
+new file mode 100644
+index 0000000..10de70f
+--- /dev/null
++++ b/Agent/R06/src/devices.py
+@@ -0,0 +1,229 @@
++"""Read-only occupancy inspection. Share all authorized UUIDs with allocator limits."""
++
++import ctypes as c
++import datetime
++import json
++import os
++import subprocess
++import sys
++import uuid
++from pathlib import Path
++from common import OUT, R05, read, save
++
++IDS = tuple(range(8))
++MAP = {i: read(R05 / "raw/devices.json")[str(i)] for i in IDS}
++
++
++def now():
++    return datetime.datetime.now(datetime.timezone.utc).isoformat()
++
++
++def check_proc(i):
++    assert i in IDS
++    conf = MAP[i]
++    path = Path("/proc/driver/nvidia/gpus") / conf["pci"] / "information"
++    content = dict(
++        (k.strip(), v.strip())
++        for k, v in (s.split(":", 1) for s in path.read_text().splitlines() if ":" in s)
++    )
++    assert int(content["Device Minor"]) == i and content["GPU UUID"] == conf["visible"]
++    assert content["Bus Location"] == conf["pci"] and content.get("GPU Excluded", "No") == "No"
++
++
++def occupancy(i):
++    assert i in IDS
++    result = dict(id=i, **MAP[i], idle=False)
++    try:
++        check_proc(i)
++        uid = MAP[i]["visible"]
++
++        def query(what):
++            return subprocess.check_output(
++                ["nvidia-smi", "-i", uid, "--query-" + what, "--format=csv,noheader,nounits"],
++                encoding="utf8",
++                timeout=6,
++                stderr=subprocess.STDOUT,
++            ).strip()
++
++        try:
++            u, pci, used, total, util, free = query(
++                "gpu=uuid,pci.bus_id,memory.used,memory.total,utilization.gpu,memory.free"
++            ).split(", ")
++            apps = query("compute-apps=pid,used_gpu_memory")
++            pids = [int(x.split(",")[0]) for x in apps.splitlines() if x]
++            backend = "nvidia-smi/uuid"
++        except Exception:
++            import pynvml as nv
++
++            nv.nvmlInit()
++            try:
++                h = nv.nvmlDeviceGetHandleByUUID(uid.encode())
++
++                def fmt(x):
++                    return x.decode() if isinstance(x, bytes) else x
++
++                u = fmt(nv.nvmlDeviceGetUUID(h))
++                pci = fmt(nv.nvmlDeviceGetPciInfo(h).busId)
++                mem = nv.nvmlDeviceGetMemoryInfo(h)
++                free = mem.free // 2**20
++                used, total, util = (
++                    mem.used // 2**20,
++                    mem.total // 2**20,
++                    nv.nvmlDeviceGetUtilizationRates(h).gpu,
++                )
++                pids = [x.pid for x in nv.nvmlDeviceGetComputeRunningProcesses(h)]
++                backend = "NVML/uuid"
++            finally:
++                nv.nvmlShutdown()
++        assert u == uid and pci.lower()[-12:] == MAP[i]["pci"]
++        result.update(
++            used_mib=int(used), total_mib=int(total), util_percent=int(util), pids=pids, backend=backend
++        )
++        result["available_mib"] = int(free)
++        result["idle"] = not pids and int(used) < 1024 and int(util) < 5
++    except Exception as exc:
++        result["error"] = repr(exc)
++    return result
++
++
++def snapshot():
++    devices = [occupancy(i) for i in IDS]
++    data = dict(utc=now(), devices=devices, idle=[x["id"] for x in devices if x["idle"]])
++    threshold = int(os.environ.get("R06_FREE_MIB","10240"))
++    data["required_free_mib"] = threshold
++    data["eligible"] = [g["id"] for g in devices if g.get("available_mib", 0) >= threshold]
++    with (OUT / "logs/occupancy.jsonl").open("a") as f:
++        print(json.dumps(data), file=f)
++    save(OUT / "checks/devices.json", data)
++    return data
++
++
++def egl_id(i):
++    assert i in IDS
++    lib = c.CDLL("libEGL.so.1")
++    lib.eglGetProcAddress.restype = c.c_void_p
++
++    def fn(name, *types):
++        return c.CFUNCTYPE(c.c_uint, *types)(lib.eglGetProcAddress(name.encode()))
++
++    devices = (c.c_void_p * 32)()
++    n = c.c_int()
++    assert fn("eglQueryDevicesEXT", c.c_int, c.c_void_p, c.c_void_p)(32, devices, c.byref(n))
++    raw = (c.c_ubyte * 16)()
++    sz = c.c_int()
++    ordinal = MAP[i]["egl"]
++    assert ordinal in IDS and ordinal < n.value
++    assert (
++        fn("eglQueryDeviceBinaryEXT", c.c_void_p, c.c_int, c.c_int, c.c_void_p, c.c_void_p)(
++            devices[ordinal], 0x335C, 16, raw, c.byref(sz)
++        )
++        and sz.value == 16
++    )
++    return "GPU-" + str(uuid.UUID(bytes=bytes(raw)))
++
++
++def env_for(ids):
++    assert ids and len(set(ids)) == len(ids) and set(ids) <= set(IDS)
++    for i in ids:
++        check_proc(i)
++    e = dict(os.environ, CUDA_VISIBLE_DEVICES=",".join(MAP[i]["visible"] for i in ids))
++    if len(ids) == 1:
++        e.update(R06_GPU=str(ids[0]), MUJOCO_EGL_DEVICE_ID=str(MAP[ids[0]]["egl"]))
++    return e
++
++
++def require(i, local=0):
++    check_proc(i)
++    allowed = {r["visible"] for r in MAP.values()}
++    visible = os.environ["CUDA_VISIBLE_DEVICES"].split(",")
++    assert (
++        allowed.issuperset(visible)
++        and len(set(visible)) == len(visible)
++        and visible[local] == MAP[i]["visible"]
++    )
++    lib = c.CDLL("libcuda.so.1")
++    assert lib.cuInit(0) == 0
++    dev = c.c_int()
++    assert lib.cuDeviceGet(c.byref(dev), local) == 0
++    buf = c.create_string_buffer(32)
++    assert lib.cuDeviceGetPCIBusId(buf, len(buf), dev) == 0 and buf.value.decode().lower() == MAP[i]["pci"]
++    import torch
++
++    torch.cuda.set_device(local)
++    free, total = torch.cuda.mem_get_info(local)
++    assert free > 6 * 2**30
++    # Bound this process and preserve headroom for CUDA/NCCL and co-resident users.
++    cap = free - 5 * 2**30
++    torch.cuda.set_per_process_memory_fraction(cap / total, local)
++    assert "GPU-" + str(torch.cuda.get_device_properties(local).uuid) == MAP[i]["visible"]
++
++
++def rendering():
++    i = int(os.environ["R06_GPU"])
++    assert i in IDS and os.environ["CUDA_VISIBLE_DEVICES"] == MAP[i]["visible"]
++    assert os.environ["MUJOCO_EGL_DEVICE_ID"] == str(MAP[i]["egl"])
++    assert egl_id(i) == MAP[i]["visible"]
++    ordinal = os.environ.pop("MUJOCO_EGL_DEVICE_ID")
++    try:
++        import robosuite.utils.binding_utils  # noqa: F401
++    finally:
++        os.environ["MUJOCO_EGL_DEVICE_ID"] = ordinal
++
++
++def gl_uuid():
++    lib = c.CDLL("libEGL.so.1")
++    lib.eglGetProcAddress.restype = c.c_void_p
++    fn = c.CFUNCTYPE(None, c.c_int, c.c_void_p)(lib.eglGetProcAddress(b"glGetUnsignedBytevEXT"))
++    data = (c.c_ubyte * 16)()
++    fn(0x9597, data)
++    return "GPU-" + str(uuid.UUID(bytes=bytes(data)))
++
++
++def verify_idle_gpu():
++    i = int(os.environ["R06_GPU"])
++    before = occupancy(i)
++    assert before.get("available_mib", 0) > 4096 and egl_id(i) == MAP[i]["visible"]
++    require(i)
++    import torch
++
++    assert torch.cuda.device_count() == 1 and torch.cuda.is_bf16_supported()
++    x = torch.ones((128, 128), dtype=torch.bfloat16, device="cuda")
++    assert (x @ x).eq(128).all().item()
++    torch.cuda.synchronize()
++    rendering()
++    from robosuite.renderers.context.egl_context import EGLGLContext
++
++    gl = EGLGLContext(256, 256)
++    try:
++        gl.make_current()
++        uid = gl_uuid()
++        assert uid == before["visible"]
++    finally:
++        gl.free()
++    save(
++        OUT / f"checks/health_{i}.json",
++        dict(
++            before,
++            checked=now(),
++            gl_uuid=uid,
++            cuda_uuid=uid,
++            bf16=True,
++            torch=str(torch.__version__),
++            name=torch.cuda.get_device_name(),
++            memory=torch.cuda.mem_get_info(),
++        ),
++    )
++
++
++if __name__ == "__main__":
++    if sys.argv[1:] == ["probe"]:
++        verify_idle_gpu()
++    elif sys.argv[1:] == ["map"]:
++        mapping = {i: egl_id(i) for i in IDS}
++        assert all(mapping[i] == MAP[i]["visible"] for i in IDS)
++        save(OUT / "checks/egl.json", mapping)
++        print(mapping)
++    elif sys.argv[1:] == ["status"]:
++        print(json.dumps(snapshot()))
++    else:
++        raise SystemExit("Select status, map or probe")
+diff --git a/Agent/R06/src/dispatch.py b/Agent/R06/src/dispatch.py
+new file mode 100644
+index 0000000..b4b9255
+--- /dev/null
++++ b/Agent/R06/src/dispatch.py
+@@ -0,0 +1,63 @@
++"""Run 8-rank DDP on the authorized UUIDs only. The dry run always uses a new process group."""
++import time,subprocess,sys,os
++from common import *
++from devices import env_for,now,snapshot
++
++def ready():
++    info=snapshot()
++    assert len(info['eligible'])==8
++    return min(x['available_mib']/1024 for x in info['devices'])
++
++def launch(cfg):
++    assert os.getenv('TMUX')
++    avail=ready()
++    root=OUT/cfg['directory']
++    root.mkdir(parents=True,exist_ok=bool(cfg.get('resume')))
++    stage=cfg['stage']
++    file=root/f"config{'_resume' if cfg.get('resume') else ''}.json"
++    cfg.update(available_gib=avail,cards=list(range(8)),accum=16//cfg['micro'])
++    save(file,cfg)
++    print(now(),'launch',cfg,flush=True)
++    env=env_for(list(range(8)))
++    import socket
++    with socket.socket() as sock:
++        sock.bind(("127.0.0.1",0))
++        env["NCCL_RAS_ADDR"]=f"127.0.0.1:{sock.getsockname()[1]}"
++    env.update(OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',NCCL_DEBUG='WARN',TORCH_NCCL_ASYNC_ERROR_HANDLING='0' if cfg['graph_train'] else '1')
++    cmd=[os.environ['TRAIN'],'-m','torch.distributed.run','--standalone','--nproc_per_node=8','src/train06.py',str(file)]
++    filename=LOG/(root.name+'.log')
++    with filename.open('a') as stream:
++        print('launch',now(),cmd,file=stream,flush=True)
++        subprocess.run(cmd,env=env,stdout=stream,stderr=stream,check=True)
++    return read(root/'done.json')
++
++def dry(stage,*,graph=True,micro=None,recompute=None,workers=2):
++    sizing=read(C/f'{stage}_sizing.json')
++    pick=sizing['runs'][-1]
++    assert pick['fit']
++    source=read(C/f"{'P0' if stage=='P1' else base()}_export.json")['sha256']
++    label=f"dry_{stage}_{int(time.time())}"
++    cfg=dict(stage=stage,dry=True,source=source,micro=micro or pick['micro'],recompute=pick['recompute'] if recompute is None else recompute,
++        workers=workers,graph_train=graph,directory='training/'+label)
++    report=launch(cfg)
++    assert report['minimum_free_gib']>=4 and report['max_data_wait']<.05 and report['step']==50
++    save(C/f'{stage}_dry.json',report)
++    mb=cfg['micro']
++    with (OUT/'audit_architecture.md').open('a') as f:
++        print(f"""
++## {stage} 试跑与正式配置
++
++50 步稳定段采用第 16–50 步。{mb} × 累积 {16//mb} × 8 卡 = 128。每个 epoch 末批保留全部实际窗口，按全局有效数求均值。重计算 {cfg['recompute']}，训练图捕获 {graph}，DataLoader 每卡 {workers} 进程、pin_memory、persistent_workers、预取 4。每次更新仅末微批同步，第 2、13、25、50 步跨卡梯度范数一致。试跑 {report['sec_step']:.4f} 秒/步，分配峰值 {report['peak_alloc_gib']:.2f} GiB，预留峰值 {report['peak_reserved_gib']:.2f} GiB，最小实测余量 {report['minimum_free_gib']:.2f} GiB，各卡最大数据等待 {report['max_data_wait']:.3%}。记录在 checks/{stage}_dry.json。训练按相同配置重置到第 0 步。
++""",file=f)
++    return report
++
++def full(stage,resume=False):
++    t=read(C/f'{stage}_dry.json')
++    return launch(dict(t['config'],dry=False,resume=resume,directory=f'training/{stage}'))
++
++if __name__=='__main__':
++    if sys.argv[1]=='dry': dry(sys.argv[2],**(json.loads(sys.argv[3]) if len(sys.argv)>3 else {}))
++    else:
++        assert sys.argv[1] in ('full','resume')
++        full(sys.argv[2],sys.argv[1]=='resume')
++
+diff --git a/Agent/R06/src/evaluate.py b/Agent/R06/src/evaluate.py
+new file mode 100644
+index 0000000..9867188
+--- /dev/null
++++ b/Agent/R06/src/evaluate.py
+@@ -0,0 +1,336 @@
++"""Whole-task leases, one immutable setting per server, ordered initial states and SQLite recovery."""
++
++from common import OUT, SUITES, CASES, HARNESS, COMMIT, STATS, SEED, read, save, digest, canonical
++from common import OFFICIAL, OFFICIAL_SHA, OFFICIAL_STATS_SHA, action_blocks
++from devices import require, rendering
++import argparse
++import contextlib
++import fcntl
++import hashlib
++import json
++import multiprocessing as mp
++import os
++from pathlib import Path
++import sqlite3
++import subprocess
++import time
++from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
++
++
++def verify_harness():
++    cmd = ["git", f"--git-dir={HARNESS}/.git", f"--work-tree={HARNESS}"]
++    assert subprocess.check_output(cmd + ["rev-parse", "HEAD"], text=True, cwd=HARNESS).strip() == COMMIT
++    subprocess.run(cmd + ["diff", "--quiet", "HEAD", "--", "src"], check=True, cwd=HARNESS)
++    import vla_eval
++
++    assert Path(vla_eval.__file__).resolve().is_relative_to(HARNESS / "src")
++    return vla_eval.__version__
++
++
++def plan(case):
++    from inference import initial_noise, weight_path
++    from adapter.eval_libero import MAX_STEPS, SETTLING_STEPS, SUITES as BENCH
++
++    assert BENCH == SUITES and SETTLING_STEPS == 30
++    assert tuple(MAX_STEPS[s] for s in SUITES) == (400, 400, 400, 700)
++    name, k, n = CASES[case]
++    assert digest(STATS)==OFFICIAL_STATS_SHA
++    nsha=OFFICIAL_STATS_SHA
++    p=weight_path(name)
++    wsha=read(OUT/f"checks/{name}_export.json")["sha256"]
++    total=5 if case=="Step0" else 50
++    fixed=["common.py","model06.py","inference.py","devices.py","evaluate.py","fullbench.py","adapter/harness.py","adapter/eval_libero.py","adapter/rendering.py"]
++    params = dict(
++        case=case,
++        name=name,
++        K=k,
++        N=n,
++        H=32,
++        E=10,
++        visual=30,
++        action=action_blocks(case),
++        commit=COMMIT,
++        harness=str(HARNESS),
++        version=verify_harness(),
++        seed=SEED,
++        settling=30,
++        horizon_limits=MAX_STEPS,
++        episodes=total,
++        init_states=list(range(total)),
++        overlap=False,
++        gpu_graph=False,
++        wait_ms=15,
++        batch=4,
++        envs=4,
++        weight=str(p),
++        weight_type="physical_clone" if case=="Step0" else "EMA",
++        amp="bf16",
++        weights="fp32",
++        sha256=wsha,
++        stats=nsha,
++        normalization="official min/max",
++        noise="CPU torch.Generator manual_seed(42) at every replan, one [1,32,7] fp32 draw replicated across sessions",
++        noise_sha256=hashlib.sha256(initial_noise(1, "cpu").numpy().tobytes()).hexdigest(),
++        code={str(p.relative_to(OUT)): digest(p) for p in (OUT/"src"/f for f in fixed)},
++    )
++    assert params["noise_sha256"] == "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5"
++    tag = canonical(params)
++    jobs = [
++        dict(suite=s, task=t, limit=MAX_STEPS[s], count=total, eval_id=canonical([tag, s, t])[:32])
++        for t in range(10)
++        for s in reversed(SUITES[-1:] if case=="Step0" else SUITES)
++    ]
++    return dict(config=params, id=tag, jobs=jobs)
++
++
++def directory(case, job):
++    return OUT / "recordings" / case / job["suite"] / f"task{job['task']:02d}"
++
++
++def result_path(case, job):
++    return OUT / "results" / case / job["suite"] / f"task{job['task']:02d}.json"
++
++
++def db_path(case, job):
++    return directory(case, job) / f"recording-{job['eval_id']}.sqlite"
++
++
++def rows(path):
++    done, errors = {}, []
++    if not path.exists():
++        return done, errors
++    with contextlib.closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=30)) as c:
++        c.row_factory = sqlite3.Row
++        if not c.execute(
++            "select name from sqlite_master where type='table' and name='episode_results'"
++        ).fetchone():
++            return done, errors
++        for row in c.execute("select * from episode_results order by rowid"):
++            r = dict(row)
++            i = r["episode_id"]
++            if r["status"] == "error":
++                errors.append(r)
++                continue
++            assert i in range(50) and i not in done and r["status"] in ("fail", "success")
++            m = json.loads(r["metrics"])
++            assert (r["status"] == "success") == m["success"] and not r["failure_reason"]
++            assert len(bytes.fromhex(m["initial_state_sha256"])) == 32
++            done[i] = r
++    return done, errors
++
++
++def finish(case, job, tag):
++    records, errors = rows(db_path(case, job))
++    assert set(records) == set(range(job["count"]))
++    episodes = []
++    for i in range(job["count"]):
++        r = records[i]
++        m = json.loads(r["metrics"])
++        assert 0 < r["steps"] <= job["limit"] and (m["success"] or r["steps"] == job["limit"])
++        assert r["eval_id"] == f"{job['eval_id']}-ResumeBenchmark_{job['suite']}_task{job['task']:02d}"
++        trace = directory(case, job) / "traces" / (r["eid"] + ".jsonl")
++        events = [json.loads(line) for line in trace.read_text().splitlines()]
++        assert [x["physical_step"] for x in events] == list(range(0, r["steps"], 10))
++        assert all(
++            x["case"] == case and (x["K"], x["N"]) == CASES[case][1:] and x["plan_id"] == tag for x in events
++        )
++        episodes.append(dict(episode=i, steps=r["steps"], eid=r["eid"], **m))
++    record = dict(
++        case=case,
++        plan_id=tag,
++        suite=job["suite"],
++        task_id=job["task"],
++        trials=job["count"],
++        successes=sum(int(x["success"]) for x in episodes),
++        errors=len(errors),
++        episodes=episodes,
++        recording=str(db_path(case, job)),
++    )
++    p = result_path(case, job)
++    if p.exists():
++        assert record == read(p)
++    else:
++        save(p, record)
++
++
++def client(case, job, url, tag):
++    rendering()
++    from vla_eval.protocol.numpy_codec import set_image_format
++    from vla_eval.orchestrator import Orchestrator
++    from vla_eval.results.export import export_eval
++    import anyio
++
++    set_image_format("raw")
++    folder = directory(case, job)
++    s, t, uid = job["suite"], job["task"], job["eval_id"]
++    with (folder / "client.lock").open("a") as locked:
++        fcntl.flock(locked, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        done, errors = rows(db_path(case, job))
++
++        class Remaining(Orchestrator):
++            async def _run_benchmark(self, cfg):
++                store = self._store
++                seed = store.seed_queue
++
++                def restore(bid, items):
++                    seed(bid, items)
++                    for i in done:
++                        store.finish(bid, i)
++                    retry = {(bid, r["episode_id"]) for r in errors if r["episode_id"] not in done}
++                    if retry:
++                        store.release(list(retry))
++
++                store.seed_queue = restore
++                return await super()._run_benchmark(cfg)
++
++        p = dict(
++            suite=s,
++            task_id=t,
++            seed=42,
++            prefix=10,
++            fast_render=True,
++            max_steps=job["limit"],
++            videos=0,
++            video_root=str(folder / "videos"),
++        )
++        cfg = dict(
++            server=dict(timeout=1500, url=url),
++            output_dir=str(folder),
++            benchmarks=[
++                dict(
++                    benchmark="fullbench:ResumeBenchmark",
++                    mode="sync",
++                    subname=f"{s}_task{t:02d}",
++                    params=p,
++                    episodes_per_task=job["count"],
++                    max_steps=job["limit"],
++                    recording=dict(record_step=True, record_video=False),
++                )
++            ],
++        )
++        if len(done) < job["count"]:
++            save(
++                folder / f"client_{time.time_ns()}.json",
++                dict(
++                    begin=time.time(),
++                    config=cfg,
++                    plan_id=tag,
++                    completed=sorted(done),
++                    gpu=int(os.environ["R06_GPU"]),
++                    egl=int(os.environ["MUJOCO_EGL_DEVICE_ID"]),
++                ),
++            )
++            runner = Remaining(cfg, shard_id=0, num_shards=1, eval_id=uid, no_save=False)
++            anyio.run(runner.run)
++        export_eval(folder, uid)
++        finish(case, job, tag)
++        return uid
++
++
++def acquire(case, jobs):
++    for job in jobs:
++        if result_path(case, job).exists():
++            continue
++        d = directory(case, job)
++        d.mkdir(parents=True, exist_ok=True)
++        lease = (d / "lease").open("a")
++        try:
++            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            with (d / "client.lock").open("a") as c:
++                fcntl.flock(c, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except BlockingIOError:
++            lease.close()
++            continue
++        if result_path(case, job).exists():
++            lease.close()
++            continue
++        return lease, job
++    return None
++
++
++def make_server(case, pl, policy, i):
++    from adapter.harness import WAMServer
++
++    class Server(WAMServer):
++        def predict_batch(self, obs_batch, ctx_batch):
++            before = time.time()
++            policy.crosscheck=case=="Step0" and any(o["physical_step"]<100 for o in obs_batch)
++            result = super().predict_batch(obs_batch, ctx_batch)
++            for out, ctx in zip(result, ctx_batch, strict=True):
++                assert out["actions"].shape == (32, 7) and self._get_chunk_size(ctx) == 10
++                key = self.sessions[ctx.session_id]
++                s, t, ep = key
++                event = dict(
++                    self.traces[key][-1],
++                    episode=ep,
++                    worker=os.getpid(),
++                    physical=i,
++                    batch_call=self.calls,
++                    plan_id=pl["id"],
++                    started=before,
++                    ended=time.time(),
++                )
++                trace = directory(case, dict(suite=s, task=t)) / "traces"
++                trace.mkdir(exist_ok=True)
++                with (trace / f"{ctx.episode_id}.jsonl").open("a") as f:
++                    print(json.dumps(event, allow_nan=False), file=f)
++            return result
++
++    server = Server(policy, False, batch_size=4, wait_ms=15)
++    assert server.query_graphs is None
++    return server
++
++
++def run(case):
++    i = int(os.environ["R06_GPU"])
++    require(i)
++    rendering()
++    from inference import Resident
++    from vla_eval import serve_background
++    from vla_eval.protocol.numpy_codec import set_image_format
++
++    set_image_format("raw")
++    pl = read(OUT / "plans" / (case + ".json"))
++    assert pl == plan(case)
++
++    server = make_server(case, pl, Resident(case), i)
++    jobs=pl["jobs"][i::8] if case=="Step0" else pl["jobs"]
++    pending = {}
++    with (
++        ProcessPoolExecutor(4, mp_context=mp.get_context("spawn")) as pool,
++        serve_background(server) as handle,
++    ):
++        while True:
++            while len(pending) < 4:
++                deal = acquire(case, jobs)
++                if not deal:
++                    break
++                lease, job = deal
++                print("claim", i, case, job, flush=True)
++                future = pool.submit(client, case, job, handle.url, pl["id"])
++                pending[future] = deal
++            if not pending:
++                break
++            for future in wait(pending, return_when=FIRST_COMPLETED)[0]:
++                lease, job = pending.pop(future)
++                try:
++                    assert future.result() == job["eval_id"]
++                finally:
++                    lease.close()
++    print("complete", i, case, server.calls, server.requests, flush=True)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("case", choices=CASES)
++    parser.add_argument("--plan", action="store_true")
++    options = parser.parse_args()
++    if options.plan:
++        file = OUT / "plans" / (options.case + ".json")
++        contents = plan(options.case)
++        if file.exists():
++            assert read(file) == contents
++        else:
++            save(file, contents)
++    else:
++        run(options.case)
+diff --git a/Agent/R06/src/evidence.py b/Agent/R06/src/evidence.py
+new file mode 100644
+index 0000000..7b4de4e
+--- /dev/null
++++ b/Agent/R06/src/evidence.py
+@@ -0,0 +1,204 @@
++"""Recompute R06 tables from raw episode stores. No best-run filtering."""
++import csv,io,hashlib,statistics
++from collections import Counter,defaultdict
++from scipy.stats import binomtest
++from common import *
++from history import old
++from evaluate import directory,db_path,finish,result_path,rows
++from behaviour import commands,behavior,average
++
++HIST=['B0_N2','B0_N5','R05 C']
++CORE=['P1_N2','P1_N5','P1_N6','P2_N2','P2_N5']
++PAIRS=[('P1_N5','B0_N5'),('P1_N2','B0_N2'),('P2_N5','P1_N5'),('P2_N2','P1_N2'),
++       ('P2_N5','P1_N6'),('P1_N5','R05 C'),('P2_N5','R05 C')]
++
++def file_text(path,value,verify):
++    if verify:
++        assert path.read_bytes()==value.encode(),str(path)
++    else:
++        tmp=path.with_suffix('.tmp'+str(os.getpid()))
++        tmp.write_text(value)
++        tmp.replace(path)
++
++def table(path,records,verify):
++    f=io.StringIO()
++    w=csv.DictWriter(f,fieldnames=records[0].keys(),lineterminator='\n')
++    w.writeheader();w.writerows(records)
++    file_text(path,f.getvalue(),verify)
++
++def record_json(path,d,verify):
++    if verify: assert read(path)==json.loads(json.dumps(d,allow_nan=False)),str(path)
++    else: save(path,d)
++
++def aggregate_check(folder,done):
++    p,=folder.glob('*_aggregate.json')
++    agg=read(p)
++    assert agg['harness_version'].endswith('a7d3f9d7f') and agg['mode']=='sync'
++    one,=agg['tasks']
++    assert len(one['episodes'])==len(done)
++    assert sorted(e['episode_id'] for e in one['episodes'])==list(range(len(done)))
++    for e in one['episodes']:
++        r=done[e['episode_id']]
++        assert e['eid']==r['eid'] and e['steps']==r['steps'] and e['metrics']==json.loads(r['metrics'])
++
++def collect(label,verify=False):
++    if label in HIST:
++        scores,eps=old(label)
++        if label!='B0_N2':
++            for path in {v['db'] for v in eps.values()}:
++                db=Path(path)
++                aggregate_check(db.parent,rows(db)[0])
++        return scores,eps
++    pl=read(OUT/f'plans/{label}.json');cfg=pl['config']
++    assert canonical(cfg)==pl['id'] and cfg['commit']==COMMIT and cfg['stats']==OFFICIAL_STATS_SHA
++    for f,h in cfg['code'].items(): assert digest(OUT/f)==h,f
++    assert cfg['sha256']==read(C/f"{cfg['name']}_export.json")['sha256']
++    assert all(cfg[k]==v for k,v in dict(seed=42,settling=30,H=32,E=10,overlap=False,gpu_graph=False,
++        envs=4,batch=4,wait_ms=15,visual=30,action=action_blocks(label),amp='bf16',weights='fp32').items())
++    assert (cfg['name'],cfg['K'],cfg['N'])==CASES[label]
++    assert cfg['init_states']==list(range(5 if label=='Step0' else 50))
++    assert cfg['noise_sha256']=='dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5'
++    episodes={};by_suite=defaultdict(dict)
++    calls=Counter();cards=set()
++    for j in pl['jobs']:
++        s,i=j['suite'],j['task']
++        path=db_path(label,j)
++        assert path.exists() and result_path(label,j).exists()
++        assert len(list(path.parent.glob('recording-*.sqlite')))==1
++        records,err=rows(path)
++        assert not err and len(records)==j['count']
++        aggregate_check(path.parent,records)
++        finish(label,j,pl['id'])
++        obj=read(result_path(label,j))
++        assert not obj['errors'] and obj['plan_id']==pl['id']
++        by_suite[s][i]=obj['successes']
++        for ep in obj['episodes']:
++            ix=ep['episode']
++            assert (s,i,ix) not in episodes
++            episodes[s,i,ix]=dict(win=int(ep['success']),hash=ep['initial_state_sha256'],steps=ep['steps'],
++                              sha=ep['action_sha256'],eid=ep['eid'],db=str(path))
++            trace=path.parent/'traces'/f"{ep['eid']}.jsonl"
++            for line in trace.read_text().splitlines():
++                event=json.loads(line)
++                assert event['episode']==ix and event['video_depth']==30 and event['action_blocks']==cfg['action']
++                assert event['physical'] in range(8) and event['inference_batch'] in range(1,5)
++                calls[event['physical'],event['worker'],event['batch_call'],event['inference_batch']]+=1
++                cards.add(event['physical'])
++    assert all(key[-1]==v for key,v in calls.items())
++    assert len(episodes)==(50 if label=='Step0' else 2000) and len(cards)==8
++    t=read(LOG/f'eval_{label}_times.json');secs=t['ended']-t['started']
++    assert t['errors']==0 and t['total']==len(episodes)
++    scores={}
++    for s in SUITES:
++        if s not in by_suite: continue
++        arr=[by_suite[s][i] for i in range(10)]
++        assert sum(arr)==t['counts'][s]
++        scores[s]=dict(successes=sum(arr),trials=cfg['episodes']*10,per_task=arr)
++    total=sum(r['win'] for r in episodes.values())
++    assert total==sum(v['successes'] for v in scores.values())
++    req=sum(calls.values())
++    d=dict(suites=scores,successes=total,trials=len(episodes),sqlite_checked=len(pl['jobs']),case=label,errors=0,
++           root=str(OUT/'results'/label),plan_id=pl['id'],weight=cfg['weight'],sha256=cfg['sha256'],K=cfg['K'],N=cfg['N'],
++           action_blocks=cfg['action'],visual_blocks=30,started=t['started'],ended=t['ended'],wall_s=secs,
++           mixed_batch=dict(requests=req,requests_s=req/secs,episodes_min=len(episodes)*60/secs,calls=len(calls),
++                            mean_batch=req/len(calls),histogram=dict(Counter(calls.values()))))
++    record_json(OUT/'results'/label/'summary.json',d,verify)
++    return d,episodes
++
++def pairing(a,b,only_long=False):
++    w=l=both=neither=miss=sa=sb=0
++    for key in sorted(a.keys()|b.keys()):
++        if only_long and key[0]!=SUITES[-1]: continue
++        if key not in a or key not in b or a[key]['hash']!=b[key]['hash']:
++            miss+=1
++            continue
++        x=a[key]['win']; y=b[key]['win']
++        sa+=x;sb+=y
++        if x>y:w+=1
++        elif x<y:l+=1
++        elif x:both+=1
++        else:neither+=1
++    assert sa==sb+w-l==both+w and sb==both+l
++    n=sa+neither+l
++    assert n+miss==(500 if only_long else 2000)
++    p=float(binomtest(w,w+l,p=.5,alternative='two-sided').pvalue) if w+l else 1.
++    return dict(W=w,L=l,both_win=both,both_fail=neither,unmatched=miss,paired=n,A_matched=sa,B_matched=sb,
++                net=w-l,p=p,identity_checked=True)
++
++def long_stats(label,episodes):
++    first=[];fail=[];steps=[];per={};details=[]
++    for i in range(10):
++        obs=[];failed=[]
++        for j in range(50):
++            r=episodes[SUITES[-1],i,j]
++            x=commands(r['db'],r['eid'],r['steps'],r['sha'])
++            assert len(x)>=100
++            b=behavior(x[:100]);first.append(b);obs.append(b)
++            details.append(dict(case=label,task_id=i,init_state=j,success=r['win'],steps=r['steps'],**b))
++            if not r['win']:
++                steps.append(len(x))
++                full=behavior(x);fail.append(full);failed.append(full)
++        per[i]=dict(n=50,fail=len(failed),first100=average(obs),failed_full=average(failed) if failed else None)
++    return dict(first100=average(first),failed_full=average(fail) if fail else None,fail_steps=dict(Counter(steps)),
++                per_task=per),details
++
++def materialize(final=False,verify=False):
++    chosen=base() if (C/'base.json').exists() else 'ep6'
++    order=HIST+CORE
++    fallback=(LOG/'eval_P1_ep3_N5_times.json').exists()
++    aliases={k:k for k in order}
++    if fallback:
++        for n in (2,5,6):
++            ids=[f'P1_ep3_N{n}',f'P1_ep6_N{n}']
++            order.extend(ids)
++            aliases[ids[0]]=ids[0];aliases[ids[1]]=f'P1_N{n}'
++            if chosen=='ep3':aliases[f'P1_N{n}']=ids[0]
++    scores={};epis={};loaded={}
++    for label in order:
++        raw=aliases[label]
++        if raw not in HIST:
++            t=LOG/f'eval_{raw}_times.json'
++            if not t.exists() or not read(t).get('ended'):
++                assert not final,label
++                continue
++        if raw not in loaded:loaded[raw]=collect(raw,verify)
++        scores[label],epis[label]=loaded[raw]
++    extra=[]
++    if fallback:extra=[(f'P1_{ep}_N5','B0_N5') for ep in ('ep3','ep6')]
++    pairs={}
++    for a,b in PAIRS+extra:
++        if a not in scores or b not in scores: continue
++        pairs[f'{a} − {b}']={name:pairing(epis[a],epis[b],flag) for name,flag in [('all',False),('Long',True)]}
++    tasks=[];individual=[]
++    names={(t['suite'],t['task']):t['language'] for t in read(C/'task_inputs.json')['tasks']}
++    for s in SUITES:
++        for i in range(10):
++            row=dict(suite=s,task_id=i,instruction=names[s,i],trials=50)
++            for label,d in scores.items(): row[label]=d['suites'][s]['per_task'][i]
++            tasks.append(row)
++            for j in range(50):
++                key=s,i,j
++                h=epis['B0_N5'][key]['hash']
++                rec=dict(suite=s,task_id=i,init_state=j,stabilized_state_hash=h)
++                for k,items in epis.items():
++                    v=items[key]
++                    for name in ('win','steps','hash'): rec[f'{k}_{name}']=v[name]
++                individual.append(rec)
++    assert len(tasks)==40 and len(individual)==2000
++    table(OUT/'per_task_results.csv',tasks,verify)
++    table(OUT/'per_episode_pairing.csv',individual,verify)
++    if pairs:
++        table(OUT/'pair_summary.csv',[dict(contrast=k,subset=s,**v) for k,p in pairs.items() for s,v in p.items()],verify)
++    long={};details=[]
++    if final:
++        for label in ['B0_N5','R05 C']+CORE:
++            long[label],extra_rows=long_stats(label,epis[label]);details.extend(extra_rows)
++        table(OUT/'review'/'long_first100.csv',details,verify)
++        if fallback:
++            expected='ep3' if scores['P1_ep3_N5']['successes']>scores['P1_ep6_N5']['successes'] else 'ep6'
++            assert scores['P1_ep6_N5']['successes']<1921 and chosen==expected
++        else: assert chosen=='ep6' and scores['P1_N5']['successes']>=1921
++        assert all(scores[k]['sha256']==read(C/'base.json')['sha256'] for k in CORE[:3])
++        assert len(pairs)>=7
++    return dict(scores=scores,pairs=pairs,long=long,aliases=aliases),tasks
++
+diff --git a/Agent/R06/src/fullbench.py b/Agent/R06/src/fullbench.py
+new file mode 100644
+index 0000000..2e49486
+--- /dev/null
++++ b/Agent/R06/src/fullbench.py
+@@ -0,0 +1,18 @@
++import os
++from adapter.harness import WAMBenchmark
++from devices import gl_uuid, MAP
++
++
++class ResumeBenchmark(WAMBenchmark):
++    last = -1
++
++    def reset(self, task):
++        i = task["episode_idx"]
++        assert self.last < i < 50
++        for skipped in range(self.last + 1, i):
++            super().reset(dict(task, episode_idx=skipped))
++        obs = super().reset(task)
++        if self.last < 0:
++            assert gl_uuid() == MAP[int(os.environ["R06_GPU"])]["visible"]
++        self.last = i
++        return obs
+diff --git a/Agent/R06/src/gate2.py b/Agent/R06/src/gate2.py
+new file mode 100644
+index 0000000..ae94592
+--- /dev/null
++++ b/Agent/R06/src/gate2.py
+@@ -0,0 +1,93 @@
++"""Pre-P2 gate. Optimizer updates here are discarded before the DDP trial."""
++from common import *
++from devices import require,now
++from model06 import load_model,counts
++from step0 import strict,sample,compare,errors
++from collections import Counter
++import torch
++
++def attach_checks(net):
++    calls=Counter()
++    hooks=[]
++    def check(name,expected):
++        def observe(m,args,out):
++            assert torch.is_grad_enabled()==expected,(name,expected)
++            calls[name]+=1
++        return observe
++    for side,blocks in [('v',net.video.blocks),('a',net.action.blocks),('second',net.blocks_16_21_r2)]:
++        for i,b in enumerate(blocks):
++            train=side=='second' or (side=='a' and i>=21)
++            for key in 'qkv':
++                p=getattr(b.self_attn,key)
++                hooks.append(p.register_forward_hook(check(f'{side}.{i+1}.{key}',train)))
++            if side=='second':
++                hooks.append(b.cross_attn.k.register_forward_hook(check(f'{side}.{i+1}.text',True)))
++    return calls,hooks
++
++def gradients(net):
++    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in net.params().values())
++    assert not any(p.grad is not None for p in net.mot.parameters())
++    loop=net.loop
++    grads={name:m.B.grad.norm().item() for name,m in net.loras().items()}
++    return dict(B_re=loop.B_re.weight.grad.norm().item(),e2=loop.e2.grad.norm().item(),
++                b2=loop.b2.grad.norm().item(),lora_B_fro=sum(v*v for v in grads.values())**.5,
++                lora_by_matrix=grads)
++
++def check():
++    assert read(C/'step0_parity.json')['status']=='PASS'
++    init=base()
++    assert read(C/'base.json')['sha256']==read(C/f'{init}_export.json')['sha256']
++    require(int(os.environ['R06_GPU']))
++    strict()
++    b,z=sample('cuda')
++    net=load_model(init,'cuda')
++    with torch.no_grad(): reference=compare(net,b,z)
++    net.adapters('P2').eval()
++    assert all(p.requires_grad is False for p in net.mot.parameters())
++    assert all(m.B.count_nonzero()==0 for m in net.loras().values())
++    assert not net.loop.e2.count_nonzero() and not net.loop.B_re.weight.count_nonzero()
++    assert torch.equal(net.loop.b2.sigmoid(),torch.full_like(net.loop.b2,.5))
++    note=dict(utc=now(),source=init,source_sha256=read(C/'base.json')['sha256'],counts=counts(net),tf32=False,
++              fp32=True,dropout_for_parity=False,first_round=[16,21],second_slots=[16,17,18,19,20,21],
++              beta_initial=.5,test_learning_rate=.0002,updates_discarded=True)
++    with torch.no_grad():
++        note['k1']=errors(reference,compare(net,b,z,1))
++        note['k2']=errors(reference,compare(net,b,z,2))
++    assert max(note['k1'].values())==0 and max(note['k2'].values())<1e-5
++    net.train()
++    opt=torch.optim.AdamW(list(net.params().values()),lr=.0002,betas=(.9,.95),weight_decay=.01,eps=1e-8,fused=True)
++    for i in range(2):
++        opt.zero_grad(set_to_none=True)
++        calls,hooks=attach_checks(net)
++        loss,delta=net(b)
++        for h in hooks:h.remove()
++        assert len(calls)==(30+30+6)*3+6 and set(calls.values())=={1}
++        (loss/len(z)).backward()
++        grad=gradients(net)
++        grad.update(loss=loss.item()/len(z),delta=delta.item()/len(z),projection_counts=dict(calls))
++        note[f'backward{i+1}']=grad
++        if i==0:
++            assert min(grad['B_re'],grad['e2'],grad['lora_B_fro'],min(grad['lora_by_matrix'].values()))>0
++            opt.step()
++        else:
++            assert grad['b2']>0
++    with torch.no_grad(): note['k1_after_update']=errors(reference,compare(net.eval(),b,z,1))
++    assert max(note['k1_after_update'].values())==0
++    note.update(status='PASS',no_grad_video_and_1_21=True)
++    save(C/'p2_gate.json',note)
++    print(note)
++    with (OUT/'audit_architecture.md').open('a') as f:
++        g=note['backward1']
++        print(f"""
++## Gate 2 通过
++
++底座为 {init}，SHA256 `{note['source_sha256']}`。初始 K=1 与 K=2 最大差分别为 {max(note['k1'].values())}、{max(note['k2'].values())}，试更新后 K=1 仍逐位相同。首步 B_re、e₂、全部 B_lora 的梯度范数为 {g['B_re']:.6g}、{g['e2']:.6g}、{g['lora_B_fro']:.6g}。第二步 b₂ 梯度范数 {note['backward2']['b2']:.6g}。逐模块 hook 证实视觉 30 层和动作 1–21 首轮无梯度，视觉 K、V 每层投影一次。第二轮六层与冻结后段保留反传图。测试更新未写入训练。P2 可训 {note['counts']['trainable']:,}，详见 checks/p2_gate.json。
++""",file=f)
++
++if __name__=='__main__':
++    try: check()
++    except Exception:
++        import traceback
++        save(C/'p2_gate.json',dict(status='BLOCKED',utc=now(),trace=traceback.format_exc()))
++        raise
++
+diff --git a/Agent/R06/src/history.py b/Agent/R06/src/history.py
+new file mode 100644
+index 0000000..66288ad
+--- /dev/null
++++ b/Agent/R06/src/history.py
+@@ -0,0 +1,52 @@
++"""Read-only audit of the three pre-existing baselines."""
++from common import *
++from evaluate import rows
++
++SOURCES={'B0_N2': B0N2, 'B0_N5': PREVIOUS/'results/B0_N5', 'R05 C': R05/'results/C'}
++
++def old(label):
++    root=SOURCES[label]
++    out={}; successes={}; sqlite_count=0
++    agg=read(root/'summary.json')
++    for s in SUITES:
++        wins=[]
++        for i in range(10):
++            off=label=='B0_N2'
++            p=root/s/(f'task{i}.json' if off else f'task{i:02d}.json')
++            obj=read(p)
++            assert obj['suite']==s and obj.get('task_id',obj.get('task'))==i
++            assert obj['trials']==50 and [x['episode'] for x in obj['episodes']]==list(range(50))
++            if not off:
++                db,=(root.parents[1]/'recordings'/root.name/s/f'task{i:02d}').glob('recording-*.sqlite')
++                rec,err=rows(db)
++                assert len(rec)==50 and not err
++                sqlite_count+=1
++            count=0
++            for j,e in enumerate(obj['episodes']):
++                h=e['initial_state_sha256']
++                assert len(bytes.fromhex(h))==32
++                if not off:
++                    r=rec[j]; m=json.loads(r['metrics'])
++                    assert (m['success'],r['steps'],m['initial_state_sha256'],m['action_sha256'])==(e['success'],e['steps'],h,e['action_sha256'])
++                count+=int(e['success'])
++                out[s,i,j]=dict(win=int(e['success']),hash=h,steps=e['steps'],sha=e['action_sha256'],eid=None if off else r['eid'],db=None if off else str(db))
++            assert count==obj['successes']
++            wins.append(count)
++        successes[s]=dict(trials=500,successes=sum(wins),per_task=wins)
++        assert agg['suites'][s]['successes']==sum(wins)
++    total=sum(x['successes'] for x in successes.values())
++    assert total=={'B0_N2':1922,'B0_N5':1921,'R05 C':1927}[label]
++    return dict(suites=successes,successes=total,trials=2000,sqlite_checked=sqlite_count,root=str(root),summary_sha=digest(root/'summary.json')),out
++
++def main():
++    hist={}; reference={}
++    for label in ('B0_N5','B0_N2','R05 C'):
++        d,e=old(label)
++        if not reference: reference=e
++        d['match_B0_N5']=sum(v['hash']==reference[k]['hash'] for k,v in e.items())
++        d['key_sha256']=canonical([list(k)+[v['hash']] for k,v in sorted(e.items())])
++        hist[label]=d
++        print(label,d['successes'],d['match_B0_N5'])
++    save(C/'history.json',hist)
++
++if __name__=='__main__': main()
+diff --git a/Agent/R06/src/inference.py b/Agent/R06/src/inference.py
+new file mode 100644
+index 0000000..1118c51
+--- /dev/null
++++ b/Agent/R06/src/inference.py
+@@ -0,0 +1,266 @@
++"""One fixed (model, K, N) per resident. No persistent action or noise state in the policy."""
++
++import os
++import time
++import numpy as np
++import torch
++from common import OUT, CASES, STATS, DATA, SEED, VAE, STEPS, read, save, digest
++from common import (
++    TIMING_CASES,
++    OFFICIAL,
++    OFFICIAL_MODEL,
++    OFFICIAL_STATS,
++    OFFICIAL_SHA,
++    OFFICIAL_STATS_SHA,
++    action_blocks,
++)
++from data06 import Frames
++from loopedwam.models.elastic import load_elastic, SCHEDULES
++from loopedwam.data.normalizer import load_normalizers, MODES
++from devices import require, occupancy, now
++from model06 import weight_path, load_model, base, C
++from loopedwam.data.text import DEFAULT_PROMPT, TextCache
++from loopedwam.models.donors import load_wan21_vae
++
++
++def initial_noise(n, device):
++    g = torch.Generator(device="cpu").manual_seed(SEED)
++    return torch.randn((1, 32, 7), generator=g, dtype=torch.float32).to(device).expand(n, -1, -1).contiguous()
++
++
++class Resident:
++    exec_prefix = 10
++    action_horizon = 32
++    seed = SEED
++
++    def __init__(self, case, device="cuda:0"):
++        self.device = torch.device(device)
++        self.name, k, n = TIMING_CASES[case]
++        path = weight_path(self.name)
++        self.official = self.name == OFFICIAL
++        if self.official:
++            # Load on CPU so the upstream CUDA shortcut does not downcast VAE weights.
++            net, payload = load_elastic(path, VAE, device="cpu")
++            assert "student_action" in payload and "step_condition" in payload
++            del payload
++            self.net = net.eval().requires_grad_(False).to(self.device)
++            self.vae = self.net.parent.vae
++            assert MODES["libero"] == "min/max" and self.net.parent.action_dim == 7
++        else:
++            self.net = load_model(self.name,self.device,verify=False)
++            self.vae = load_wan21_vae(VAE, device=self.device, dtype=torch.float32)
++        assert digest(STATS)==OFFICIAL_STATS_SHA
++        norms=load_normalizers(STATS,"min/max")
++        for norm in norms.values():
++            norm.offset = norm.offset.to(self.device)
++            norm.scale = norm.scale.to(self.device)
++        self.action,self.state=norms["action"], norms["state"]
++        self.twin=Resident("B0_N5",device) if case=="Step0" else None
++        assert all(p.dtype == torch.float32 for m in (self.net, self.vae) for p in m.parameters())
++        self.text = TextCache(DATA / "text")
++        self.select(case)
++
++    def select(self, case):
++        name, k, n = TIMING_CASES[case]
++        assert name == self.name
++        if self.official:
++            assert k == 4 and list(SCHEDULES[f"flat_k4_n{n}"]) == [4] * n
++        else:
++            assert k in (1, 2) and (k==1 or self.net.loop is not None)
++        self.case, self.k, self.n = case, k, n
++
++    def official_steps(self, z, state, ctx, mask, latents, mark):
++        # Use the official rollout equation and insert the visual/denoising event boundary.
++        net = self.net
++        sample = dict(
++            first_frame_latents=latents,
++            proprio=self.state.forward(state)[:, None],
++            context=ctx,
++            context_mask=mask,
++        )
++        context, cm, keys, values, attention = net.prefill(sample)
++        cond = net.conditioning(net.student_action, context, cm)
++        mark(2)
++        times, deltas = net.parent.infer_action_scheduler.build_inference_schedule(
++            self.n, z.device, z.dtype, shift_override=1.0
++        )
++        for j, k in enumerate(SCHEDULES[f"flat_k4_n{self.n}"]):
++            tau = (times[j] / 1000).expand(len(z))
++            v = net.velocity(
++                z,
++                tau,
++                cond,
++                (keys, values, attention),
++                loops=k,
++                d=1 / self.n,
++                native_timestep=times[j].expand(len(z)),
++            )
++            z = z + v * deltas[j]
++        return z
++
++    def inputs(self, images, states, prompts):
++        ctx, mask = zip(*(self.text(p) for p in prompts))
++        return (
++            images.to(self.device, dtype=torch.float32),
++            states.to(self.device, dtype=torch.float32),
++            torch.stack(ctx).to(self.device, dtype=torch.float32),
++            torch.stack(mask).to(self.device),
++            initial_noise(len(images), self.device),
++        )
++
++    @torch.inference_mode()
++    def plan(self, args, events=None):
++        images, state, ctx, mask, z = args
++
++        def mark(i):
++            if events is not None:
++                events[i].record()
++
++        mark(0)
++        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.device.type == "cuda"):
++            latents = self.vae.model.encode(images.unsqueeze(2), self.vae.scale).float()
++            self.vae.model.clear_cache()
++            mark(1)
++            if self.official:
++                result = self.official_steps(z, state, ctx, mask, latents, mark)
++            else:
++                cond = self.net.prefill(
++                    dict(latents=latents, proprio=self.state.forward(state), context=ctx, mask=mask),self.k
++                )
++                mark(2)
++                result = self.net.rollout(z, cond, self.k, self.n)
++            mark(3)
++        physical = self.action.backward(result)
++        mark(4)
++        return physical
++
++    @torch.inference_mode()
++    def predict_many(self, inputs):
++        assert 1 <= len(inputs) <= 4
++        images, states, task_names, _ = zip(*inputs)
++        args = self.inputs(
++            torch.stack(images),
++            torch.as_tensor(np.asarray(states, dtype=np.float32)),
++            [DEFAULT_PROMPT.format(task=s) for s in task_names],
++        )
++        physical = self.plan(args).cpu().numpy()
++        assert np.isfinite(physical).all()
++        traces = [
++            dict(
++                case=self.case,
++                K=self.k,
++                N=self.n,
++                inference_batch=len(inputs),
++                video_depth=30,
++                action_blocks=action_blocks(self.case),
++                continuous_outside_unit=int((np.abs(x[:10, :6]) > 1).sum()),
++            )
++            for x in physical
++        ]
++        if self.twin is not None and self.crosscheck:
++            from adapter.eval_libero import to_libero_actions
++            truth=self.twin.plan(args).cpu().numpy()
++            for e,x,y in zip(traces,physical,truth,strict=True):
++                gap=np.abs(to_libero_actions(x)-to_libero_actions(y))
++                e.update(first=float(gap[0].max()),ten=float(gap[:10].max()),pre_sign=float(np.abs(x-y)[:10].max()))
++        return list(zip(physical, traces))
++
++
++def distribution(data):
++    return dict(
++        mean=float(np.mean(data)),
++        p50=float(np.median(data)),
++        p95=float(np.percentile(data, 95)),
++        max=float(np.max(data)),
++    )
++
++
++@torch.inference_mode()
++def benchmark():
++    physical = int(os.environ["R06_GPU"])
++    require(physical)
++    result = dict(
++        protocol=dict(
++            warmup=25,
++            iterations=100,
++            timer="CUDA events",
++            cuda_graph=False,
++            weights="fp32",
++            amp="bf16",
++            device=torch.cuda.get_device_name(),
++            uuid=os.environ["CUDA_VISIBLE_DEVICES"],
++            units="ms",
++            boundaries="device-resident images, cached text and initial noise to physical action tensor, excluding host I/O and environment",
++            images=read(OUT / "checks/bench_images.json"),
++            seed=SEED,
++        ),
++        batch1={},
++        batch4={},
++    )
++    prompts = read(DATA / "prompts.json")
++    frames = Frames()
++    input_path = OUT / "checks/bench_images.pt"
++    assert digest(input_path) == result["protocol"]["images"]["sha256"]
++    images = torch.load(input_path, weights_only=True, map_location="cpu")
++    assert physical==0
++    for name, initial in [(OFFICIAL,"B0_N5"),(base(),"P1_N5"),("P2","P2_N5")]:
++        policy=Resident(initial)
++        for case in ("B0_N2","B0_N5","P1_N2","P1_N5","P1_N6","P2_N2","P2_N4","P2_N5"):
++            model,k,n=TIMING_CASES[case]
++            if model != name:
++                continue
++            policy.select(case)
++            for batch in (1, 4):
++                inp = policy.inputs(
++                    images[:batch],
++                    frames.states[:batch],
++                    [prompts[i] for i in frames.labels[:batch].tolist()],
++                )
++                for _ in range(25):
++                    pred = policy.plan(inp)
++                assert torch.isfinite(pred).all()
++                torch.cuda.synchronize()
++                baseline = occupancy(physical)
++                tstart = now()
++                torch.cuda.reset_peak_memory_stats()
++                stamps = [[torch.cuda.Event(enable_timing=True) for _ in range(5)] for i in range(100)]
++                start = time.monotonic()
++                for events in stamps:
++                    pred = policy.plan(inp, events)
++                torch.cuda.synchronize()
++                elapsed = time.monotonic() - start
++                assert torch.isfinite(pred).all()
++                times = np.array(
++                    [
++                        [r[i].elapsed_time(r[j]) for i, j in ((0, 1), (1, 2), (0, 2), (2, 3), (0, 4))]
++                        for r in stamps
++                    ]
++                )
++                data = {
++                    f"{key}_ms": distribution(values)
++                    for key, values in zip(("vae", "prefill", "vis", "act", "total"), times.T)
++                }
++                data.update(
++                    begin_utc=tstart,
++                    end_utc=now(),
++                    before=baseline,
++                    after=occupancy(physical),
++                    resident_pid=os.getpid(),
++                    peak_alloc_gib=torch.cuda.max_memory_allocated() / 2**30,
++                    peak_reserved_gib=torch.cuda.max_memory_reserved() / 2**30,
++                    requests_per_s=batch * 100 / elapsed,
++                    act_per_step_ms=distribution(times[:, 3] / n),
++                    wall_seconds=elapsed,
++                    K=k,
++                    N=n,
++                )
++                result[f"batch{batch}"][case] = data
++                save(OUT / f"logs/timing_{batch}_{case}.json", times.tolist())
++                print(case, batch, data, flush=True)
++        del policy
++        torch.cuda.empty_cache()
++    result["weight_sha256"]={n:digest(weight_path(n)) for n in (OFFICIAL,base(),"P2")}
++    result["normalization"]=OFFICIAL_STATS_SHA
++    save(OUT/"latency_benchmark.json",result)
++
++if __name__=="__main__": benchmark()
+diff --git a/Agent/R06/src/launch_one.py b/Agent/R06/src/launch_one.py
+new file mode 100644
+index 0000000..d67bc91
+--- /dev/null
++++ b/Agent/R06/src/launch_one.py
+@@ -0,0 +1,7 @@
++import os,sys,subprocess
++from devices import snapshot,env_for
++if __name__=='__main__':
++    assert os.getenv('TMUX')
++    idx=int(sys.argv[1])
++    assert idx in snapshot()['eligible']
++    os.execve(sys.argv[2],sys.argv[2:],env_for([idx]))
+diff --git a/Agent/R06/src/live_summary.py b/Agent/R06/src/live_summary.py
+new file mode 100644
+index 0000000..f2fea4f
+--- /dev/null
++++ b/Agent/R06/src/live_summary.py
+@@ -0,0 +1,35 @@
++"""Keep the human-readable archive current across disconnects without touching training workers."""
++from common import *
++import os,time,subprocess,datetime,traceback
++from devices import now
++
++def refresh():
++    print(now(),'refresh',flush=True)
++    subprocess.run([os.environ['TRAIN'],'src/report.py','partial'],check=True)
++
++def loop():
++    last=None;published=0
++    while True:
++        time.sleep(10)
++        if not (LOG/'state.json').exists():continue
++        s=read(LOG/'state.json')
++        if s['stage']=='COMPLETE':break
++        if s['stage']=='BLOCKED':
++            if s.get('previous',{}).get('stage')!='verify':refresh()
++            break
++        if s['stage']!='TRAIN':continue
++        stage=s['model']
++        path=OUT/'training'/stage/'live.json'
++        if not path.exists():continue
++        point=read(path)
++        if stage!=last:
++            last=stage
++            published=0
++        if point['step']>=STEPS-100:continue
++        if time.time()-published>=1800:
++            try:
++                refresh();published=time.time()
++            except Exception:
++                traceback.print_exc();time.sleep(60)
++
++if __name__=='__main__':loop()
+diff --git a/Agent/R06/src/memory_watch.py b/Agent/R06/src/memory_watch.py
+new file mode 100644
+index 0000000..0315fb5
+--- /dev/null
++++ b/Agent/R06/src/memory_watch.py
+@@ -0,0 +1,22 @@
++"""Read-only UUID snapshots during low-memory co-tenancy. No CUDA contexts."""
++import os,time,json,subprocess
++from common import *
++from devices import now,MAP
++def poll():
++    last=set(range(8))
++    while True:
++        if read(LOG/'state.json')['stage'] in ('COMPLETE','BLOCKED'):break
++        try:
++            raw=subprocess.check_output(['nvidia-smi','--query-gpu=uuid,memory.free','--format=csv,noheader,nounits'],text=True,timeout=12)
++            byid={u:int(n) for u,n in [s.split(', ') for s in raw.strip().splitlines()]}
++            free={k:byid[m['visible']] for k,m in MAP.items()}
++            low={i for i,x in free.items() if x<4096}
++            sample=dict(utc=now(),free=free,alerts=sorted(low),apps={})
++            for i in low:
++                sample['apps'][i]=subprocess.check_output(['nvidia-smi','-i',MAP[i]['visible'],'--query-compute-apps=pid,used_memory','--format=csv,noheader,nounits'],text=True,timeout=8).strip().splitlines()
++            if low!=last: print(sample,flush=True)
++            with (LOG/'free_memory.jsonl').open('a') as f: print(json.dumps(sample),file=f)
++            last=low
++        except Exception as e: print(now(),e,flush=True)
++        time.sleep(10 if last else 60)
++if __name__=='__main__':poll()
+diff --git a/Agent/R06/src/merge06.py b/Agent/R06/src/merge06.py
+new file mode 100644
+index 0000000..99bdae4
+--- /dev/null
++++ b/Agent/R06/src/merge06.py
+@@ -0,0 +1,78 @@
++"""Export FP32 EMA adapters into independent blocks. Compare the actual two-matmul path too."""
++import torch
++from common import *
++from model06 import load_model,counts,export
++from step0 import compare,strict,sample,errors
++from devices import now,require
++from metrics06 import divergence,loopstats
++
++def restore(tag,device='cuda'):
++    is_second=tag=='P2'
++    stage='P2' if is_second else 'P1'
++    source=base() if is_second else 'P0'
++    epoch=3 if tag=='ep3' else 6
++    f=STORE/f'{stage}_ep{epoch}_ema.pt'
++    sha=digest(f)
++    assert sha==read(f.with_suffix('.json'))['sha256']
++    ck=torch.load(f,map_location='cpu',weights_only=True,mmap=True)
++    validate(ck)
++    assert ck['stage']==stage and ck['step']==PER_EPOCH*epoch
++    assert ck['source']==read(C/f'{source}_export.json')['sha256']
++    net=load_model(source,device).adapters(stage).eval()
++    assert set(ck['ema'])==set(net.params())
++    with torch.no_grad():
++        for n,p in net.params().items(): p.copy_(ck['ema'][n])
++    return net,dict(ema_path=str(f),ema_sha256=sha,step=ck['step'],base_sha256=ck['source'],source_model=source)
++
++@torch.no_grad()
++def merge(tag):
++    assert os.getenv('TMUX')
++    require(int(os.environ['R06_GPU']));strict()
++    assert read(C/'step0_parity.json')['status']=='PASS'
++    if tag=='P2': assert read(C/'p2_gate.json')['status']=='PASS'
++    k=2 if tag=='P2' else 1
++    b,z=sample('cuda')
++    net,source=restore(tag)
++    note=dict(utc=now(),fp32=True,tf32=False,k=k,counts=counts(net),source=source,
++              input='two fixed cached clean LIBERO observations, windows 0 and 1')
++    if k==2:
++        ref=load_model(base(),'cuda')
++        locked=compare(ref,b,z,1)
++        note['locked_before']=errors(locked,compare(net,b,z,1))
++        assert max(note['locked_before'].values())==0
++        note['stats']=loopstats(net)
++        note['second_copy_bytes']=sum(p.numel()*p.element_size() for p in net.blocks_16_21_r2.parameters() if not p.requires_grad)
++        del ref
++    else: note['divergence']=divergence(net)
++    # Unmerged, factorized path is exercised separately from temporary effective-weight evaluation.
++    factored=compare(net,b,z,k)
++    for m in net.loras().values(): m.materialize=True
++    temporary=compare(net,b,z,k)
++    net.merge()
++    merged=compare(net,b,z,k)
++    note['factorized_vs_merged']=errors(factored,merged)
++    note['temporary_vs_merged']=errors(temporary,merged)
++    if k==2:
++        note['locked_after']=errors(locked,compare(net,b,z,1))
++        assert max(note['locked_after'].values())==0
++    path=C/f'merge_{tag}.json'
++    save(path,note);print(note)
++    assert max(note['temporary_vs_merged'].values())<1e-5
++    assert max(note['factorized_vs_merged'].values())<1e-5
++    manifest=export(net,tag,**source,kind='merged_ema',merge_pass=False)
++    del net
++    checked=load_model(tag,'cuda')
++    note['serialization']=errors(merged,compare(checked,b,z,k))
++    assert max(note['serialization'].values())==0
++    if k==2:
++        note['k1_reloaded']=errors(locked,compare(checked,b,z,1))
++        assert max(note['k1_reloaded'].values())==0
++    manifest.update(merge_pass=True)
++    note.update(status='PASS',export=manifest)
++    save(C/f'{tag}_export.json',manifest)
++    save(path,note)
++    print(now(),tag,'exported',manifest)
++
++if __name__=='__main__':
++    assert sys.argv[1] in ('ep3','ep6','P2')
++    merge(sys.argv[1])
+diff --git a/Agent/R06/src/metrics06.py b/Agent/R06/src/metrics06.py
+new file mode 100644
+index 0000000..110da73
+--- /dev/null
++++ b/Agent/R06/src/metrics06.py
+@@ -0,0 +1,40 @@
++"""Measure Frobenius inner products of adapter updates without forming full-size matrices."""
++import itertools,torch
++from model06 import TARGETS,LoRA
++
++GROUPS=['4-9','10-15','16-21','22-27']
++PAIRS=list(itertools.combinations(range(4),2))
++
++@torch.no_grad()
++def gram(layers):
++    a=torch.stack([m.A.detach() for m in layers])
++    b=torch.stack([m.B.detach() for m in layers])
++    # <Bi Ai, Bj Aj> = sum_rs (Bi^T Bj)rs (Ai Aj^T)rs
++    aa=a[:,None] @ a[None].transpose(-1,-2)
++    bb=b[:,None].transpose(-1,-2) @ b[None]
++    return (aa*bb).sum((-1,-2))
++
++def describe(g):
++    n=g.diag().clamp_min(0).sqrt()
++    cos=g/(n[:,None]*n[None,:]).clamp_min(1e-30)
++    return dict(norms=dict(zip(GROUPS,n.tolist())),cosine={f'{GROUPS[i]}/{GROUPS[j]}':float(cos[i,j]) for i,j in PAIRS})
++
++@torch.no_grad()
++def divergence(net):
++    result={}
++    for name,expert in [('video',net.video),('action',net.action)]:
++        mats=[]
++        for offset in range(6):
++            blocks=[expert.blocks[3+6*g+offset] for g in range(4)]
++            mats.append(sum(gram([b.get_submodule(t) for b in blocks]) for t in TARGETS))
++        result[name]=describe(torch.stack(mats).sum(0).double().cpu())
++    return result
++
++@torch.no_grad()
++def loopstats(net):
++    norms=sum(gram([m])[0,0] for m in net.loras().values()).clamp_min(0).sqrt()
++    loop=net.loop
++    beta=loop.b2.sigmoid()
++    return dict(beta2_mean=beta.mean().item(),beta2_std=beta.std(unbiased=False).item(),norm_B_re=loop.B_re.weight.norm().item(),
++                norm_e2=loop.e2.norm().item(),norm_loop_lora=norms.item())
++
+diff --git a/Agent/R06/src/model06.py b/Agent/R06/src/model06.py
+new file mode 100644
+index 0000000..ffd56ab
+--- /dev/null
++++ b/Agent/R06/src/model06.py
+@@ -0,0 +1,259 @@
++"""R06 direct action FM, with official embeddings and a physical block per cache slot."""
++import contextlib, copy, math
++from functools import partial
++import torch
++from torch import nn
++from torch.nn import functional as F
++from torch.utils.checkpoint import checkpoint
++from common import *
++from loopedwam.models.mot import MoT
++from loopedwam.models.elastic import StepCondition, cache_text_kv
++from loopedwam.models.donors import expert_configs
++from loopedwam.models.action_dit import ActionDiT
++from loopedwam.models.wan_video_dit import (WanVideoDiT,precompute_freqs_cis,precompute_freqs_cis_3d,
++    flash_attention,sinusoidal_embedding_1d,modulate)
++from loopedwam.models.loopedwam import masked_action_loss
++from loopedwam.models.scheduler import WanContinuousFlowMatchScheduler
++
++FM=WanContinuousFlowMatchScheduler(1000,shift=1.)
++D=512
++TARGETS=tuple(f'{name}.{q}' for name in ('self_attn','cross_attn') for q in 'qkvo')+('ffn.0','ffn.2')
++FILES={'P0':STORE/'P0_untied.pt', 'ep3':STORE/'P1_ep3_merged.pt','ep6':STORE/'P1_ep6_merged.pt','P2':STORE/'P2_merged.pt'}
++
++class LoRA(nn.Module):
++    """alpha/rank=1. Training computes both factors and inference supports temporary FP32 merge."""
++    def __init__(self, layer):
++        super().__init__()
++        assert isinstance(layer,nn.Linear)
++        self.base=layer.requires_grad_(False)
++        self.A=nn.Parameter(layer.weight.new_empty(64,layer.in_features))
++        self.B=nn.Parameter(layer.weight.new_zeros(layer.out_features,64))
++        nn.init.kaiming_uniform_(self.A,a=math.sqrt(5))
++        self.materialize=False
++    def effective(self):
++        return self.base.weight+(self.B@self.A)
++    def forward(self,x):
++        if not self.training and self.materialize:
++            return F.linear(x,self.effective(),self.base.bias)
++        return self.base(x)+F.linear(F.linear(F.dropout(x,0.05,self.training),self.A),self.B)
++
++def sites(blocks):
++    for block in blocks:
++        for path in TARGETS:
++            prefix,key=path.split('.')
++            owner=block.get_submodule(prefix)
++            yield owner,key,getattr(owner,key)
++
++def attach(blocks):
++    for owner,key,layer in sites(blocks):
++        setattr(owner,key,LoRA(layer))
++
++class Reentry(nn.Module):
++    def __init__(self):
++        super().__init__()
++        self.norm=nn.RMSNorm(D,eps=1e-6)
++        self.A_re=nn.Linear(D,128,bias=False)
++        self.B_re=nn.Linear(128,D,bias=False)
++        nn.init.normal_(self.A_re.weight,0,.02)
++        nn.init.zeros_(self.B_re.weight)
++        self.e2=nn.Parameter(torch.zeros(6,D))
++        self.b2=nn.Parameter(torch.zeros(D))
++    def forward(self,anchor,h,c):
++        y=self.B_re(self.A_re(self.norm(h)))
++        return anchor+y, c+self.e2.to(c.dtype)
++
++def text_kv(blocks,ctx):
++    return [(b.cross_attn.norm_k(b.cross_attn.k(ctx)),b.cross_attn.v(ctx)) for b in blocks]
++
++def clone30(expert,indices):
++    out=copy.deepcopy(expert)
++    out.blocks=nn.ModuleList([copy.deepcopy(expert.blocks[i]) for i in indices])
++    out.num_layers=30
++    return out
++
++class R06(nn.Module):
++    def __init__(self,source=None,second=False):
++        super().__init__()
++        if source is None:  # shape-only reconstruction, followed by strict load
++            v,a=expert_configs(7,30)
++            v,a=WanVideoDiT(**v),ActionDiT(**a)
++            self.step_condition=StepCondition()
++            self.proprio_encoder=nn.Linear(8,4096)
++        else:
++            ids=[i for _,i in source.student.virtual_schedule()]
++            assert ids==read(C/'gate0.json')['virtual_schedule']
++            v,a=clone30(source.parent.video_expert,ids),clone30(source.student_action,ids)
++            self.step_condition=copy.deepcopy(source.step_condition)
++            self.proprio_encoder=copy.deepcopy(source.parent.proprio_encoder)
++        self.mot=MoT({'video':v,'action':a})
++        self.recompute=False
++        self.loop=None
++        self.blocks_16_21_r2=None
++        if second: self.add_second()
++        self.requires_grad_(False)
++
++    @property
++    def video(self): return self.mot.mixtures['video']
++    @property
++    def action(self): return self.mot.mixtures['action']
++    def add_second(self):
++        assert self.loop is None
++        self.requires_grad_(False)
++        self.blocks_16_21_r2=copy.deepcopy(self.action.blocks[15:21]).requires_grad_(False)
++        self.loop=Reentry().to(next(self.action.parameters()).device)
++    def adapters(self,stage):
++        if stage=='P1':
++            assert self.loop is None
++            attach(self.video.blocks)
++            attach(self.action.blocks)
++        else:
++            assert stage=='P2'
++            self.add_second()
++            attach(self.blocks_16_21_r2)
++        assert len(self.loras())==(600 if stage=='P1' else 60)
++        return self
++
++    def loras(self):
++        return {n:m for n,m in self.named_modules() if isinstance(m,LoRA)}
++    def params(self):
++        return {n:p for n,p in self.named_parameters() if p.requires_grad}
++    @torch.no_grad()
++    def merge(self):
++        assert not self.training and not torch.backends.cuda.matmul.allow_tf32
++        for name,m in self.loras().items():
++            w=m.effective()
++            m.base.weight.copy_(w)
++            assert torch.equal(m.base.weight,w)
++            path,key=name.rsplit('.',1)
++            setattr(self.get_submodule(path),key,m.base)
++        assert not self.loras()
++        return self.requires_grad_(False)
++
++    def _vision(self,b,x,rot,tmod,ctx,cm,vis):
++        io=self.mot._build_expert_attention_io(self.video,b,x,rot,tmod)
++        mixed=flash_attention(*io[:3],b.num_heads,ctx_mask=vis)
++        x=self.mot._apply_expert_post_block_tensor(b,io[3],mixed,*io[4:8],ctx,cm)
++        return x,io[1],io[2]
++
++    def prefill(self,b,k=1):
++        with torch.no_grad() if self.loop is not None else contextlib.nullcontext():
++            p=self.proprio_encoder(b['proprio'][:,None]).to(b['context'].dtype)
++            ctx=torch.cat((b['context'],p),1)
++            mask=torch.cat((b['mask'],torch.ones_like(b['mask'][:,:1])),1)
++            lat=b['latents'].float()
++            assert tuple(lat.shape[1:])==(16,1,28,56)
++            v=self.video.prepare(x=lat,timestep=lat.new_zeros(len(lat)),context=ctx,context_mask=mask,
++                                 action=None,fuse_vae_embedding_in_latents=True)
++            x=v[0]
++            n=x.shape[1]
++            assert n==v[9]==392
++            # Only the clean frame is present. The stock 2D masks are identically true.
++            am=None if self.training else torch.ones((n+32,n+32),device=x.device,dtype=torch.bool)
++            vis=am[:n,:n] if am is not None else None
++            act=am[n:] if am is not None else None
++            kv=[]
++            for block in self.video.blocks:
++                if self.recompute and self.training and self.loop is None:
++                    x,key,value=checkpoint(partial(self._vision,block),x,v[5],v[2],v[3],v[4],vis,use_reentrant=False)
++                else:
++                    x,key,value=self._vision(block,x,v[5],v[2],v[3],v[4],vis)
++                kv.append((key,value))
++            # Complete DDP hooks on the visual tail beyond the final K/V.
++            link=x[:,0,0].float()*0 if self.training and self.loop is None else None
++            embedded=self.action.text_embedding(ctx)
++            text=cache_text_kv(self.action,embedded)
++            cm=mask[:,None,:].expand(-1,32,-1).unsqueeze(1)
++        extra=text_kv(self.blocks_16_21_r2,embedded) if k==2 else None
++        return kv,act,cm,text,extra,link
++
++    def _action(self,block,x,rot,c,cache,mask,text,cm):
++        io=self.mot._build_expert_attention_io(self.action,block,x,rot,c)
++        joined_k=torch.cat((cache[0],io[1]),1)
++        joined_v=torch.cat((cache[1],io[2]),1)
++        mixed=flash_attention(io[0],joined_k,joined_v,block.num_heads,ctx_mask=mask)
++        x=block.gate(io[3],io[4],block.self_attn.o(mixed))
++        ca=block.cross_attn
++        q=ca.norm_q(ca.q(block.norm3(x)))
++        x=x+ca.o(flash_attention(q,*text,ca.num_heads,ctx_mask=cm))
++        return block.gate(x,io[7],block.ffn(modulate(block.norm2(x),io[5],io[6])))
++
++    def velocity(self,z,t,cond,k=1,d=0.,skip=None,diag=None):
++        kv,mask,cm,text,extra,_=cond
++        a=self.action
++        assert k in (1,2) and (k==1 or self.loop is not None)
++        if skip is not None: assert not self.training and k==2 and skip in range(16,22)
++        with torch.no_grad() if self.loop is not None else contextlib.nullcontext():
++            emb=a.time_embedding(sinusoidal_embedding_1d(a.freq_dim,t))
++            c=a.time_projection(emb).unflatten(1,(6,D))+self.step_condition(t.new_full(t.shape,d))
++            x=a.action_encoder(z)
++            rot=a.get_freqs(z.shape[1])
++            for i in range(21):
++                x=self._action(a.blocks[i],x,rot,c,kv[i],mask,text[i],cm)
++                if i==14: anchor=x
++            first=x
++        if k==2:
++            u,c2=self.loop(anchor,first,c)
++            for j,block in enumerate(self.blocks_16_21_r2):
++                i=j+15
++                if skip!=i+1: u=self._action(block,u,rot,c2,kv[i],mask,extra[j],cm)
++            x=first+torch.sigmoid(self.loop.b2).to(first.dtype)*(u-first)
++            if diag is not None:
++                diff=(x.detach().float()-first.detach().float()).flatten(1)
++                diag['delta']=diff.norm(dim=1)/(first.detach().float().flatten(1).norm(dim=1)+1e-8)
++        for i in range(21,30):
++            x=self._action(a.blocks[i],x,rot,c,kv[i],mask,text[i],cm)
++        return a.post(x)
++
++    def rollout(self,z,cond,k,n):
++        times,dt=FM.build_inference_schedule(n,z.device,z.dtype,shift_override=1.)
++        for j in range(n):
++            z=z+self.velocity(z,times[j].expand(len(z)),cond,k,1/n)*dt[j]
++        return z
++
++    def forward(self,b):
++        k=2 if self.loop is not None else 1
++        cond=self.prefill(b,k)
++        u=b['u'][:,None,None]
++        z=u*b['noise']+(1-u)*b['action']
++        diag={}
++        v=self.velocity(z,b['t'],cond,k,diag=diag)
++        loss=masked_action_loss(v,b['noise']-b['action'],b['pad'])*FM.training_weight(b['t'])
++        if cond[-1] is not None: loss=loss+cond[-1]
++        valid=b['valid'].float()
++        return (loss*valid).sum(),(diag.get('delta',torch.zeros_like(valid))*valid).sum()
++
++def counts(net):
++    by_side={n:sum(p.numel() for p in m.parameters() if p.requires_grad) for n,m in
++             [('video',net.video),('action',net.action),('second',net.blocks_16_21_r2),('loop',net.loop)] if m is not None}
++    return dict(total=sum(p.numel() for p in net.parameters()),trainable=sum(p.numel() for p in net.params().values()),
++                sides=by_side,lora_modules=len(net.loras()))
++
++def export(net,name,**extra):
++    assert not net.loras() and not net.params()
++    p=FILES[name]
++    assert not p.exists(),p
++    atom_tensor(p,dict(**meta(),name=name,params=net.state_dict(),**extra))
++    h=dict(name=name,path=str(p),sha256=digest(p),size_bytes=p.stat().st_size,counts=counts(net),**extra)
++    save(C/f'{name}_export.json',h)
++    return h
++
++def weight_path(name):
++    if name==OFFICIAL:
++        assert digest(OFFICIAL_MODEL)==OFFICIAL_SHA
++        return OFFICIAL_MODEL
++    p=FILES[name]
++    assert digest(p)==read(C/f'{name}_export.json')['sha256']
++    return p
++
++def load_model(name,device='cpu',verify=True):
++    raw=torch.load(weight_path(name) if verify else FILES[name],weights_only=True,mmap=True,map_location='cpu')
++    validate(raw)
++    assert name==raw['name']
++    with torch.device('meta'): net=R06(second=name=='P2')
++    net.load_state_dict(raw['params'],strict=True,assign=True)
++    net.video.freqs=precompute_freqs_cis_3d(128)
++    net.action.freqs=precompute_freqs_cis(128)
++    assert all(p.dtype==torch.float32 for p in net.parameters())
++    assert len({p.data_ptr() for p in net.parameters()})==len(list(net.parameters()))
++    return net.eval().requires_grad_(False).to(device)
++
+diff --git a/Agent/R06/src/precheck.py b/Agent/R06/src/precheck.py
+new file mode 100644
+index 0000000..9b73aa3
+--- /dev/null
++++ b/Agent/R06/src/precheck.py
+@@ -0,0 +1,15 @@
++from common import *
++from devices import snapshot,env_for,now
++from concurrent.futures import ThreadPoolExecutor
++import subprocess
++def run(i):
++    with (LOG/f'health_{i}.log').open('a') as out:
++        subprocess.run([os.environ['EASY'],'src/devices.py','probe'],env=env_for([i]),stdout=out,stderr=out,check=True)
++    return read(C/f'health_{i}.json')
++if __name__=='__main__':
++    assert os.getenv('TMUX')
++    s=snapshot()
++    assert s['eligible']==list(range(8)),s['eligible']
++    with ThreadPoolExecutor(8) as pool:
++        devices=list(pool.map(run,range(8)))
++    save(C/'health.json',dict(status="PASS",utc=now(),initial=s,results=devices))
+diff --git a/Agent/R06/src/probe06.py b/Agent/R06/src/probe06.py
+new file mode 100644
+index 0000000..8667bb2
+--- /dev/null
++++ b/Agent/R06/src/probe06.py
+@@ -0,0 +1,172 @@
++"""Read-only diagnostics. The 80 probe windows stay in the optimization data."""
++import torch,numpy as np
++from collections import defaultdict
++from itertools import combinations
++from common import *
++from devices import require,now
++from model06 import FM,load_model,weight_path,masked_action_loss
++from data06 import Frames,transfer
++from inference import initial_noise
++from loopedwam.data.normalizer import load_normalizers
++from metrics06 import GROUPS,PAIRS
++
++def distribution(v):
++    x=np.asarray(v,dtype=np.float64)
++    assert np.isfinite(x).all()
++    return dict(mean=float(x.mean()),p50=float(np.median(x)),p90=float(np.quantile(x,.9)),n=len(x))
++
++def relative(new,x):
++    return (new.float()-x.float()).flatten(1).norm(dim=1)/(x.float().flatten(1).norm(dim=1)+1.e-8)
++
++def ids_for(ds):
++    candidates=torch.nonzero(ds.ends-torch.arange(len(ds))>=32).flatten()
++    ids=[]
++    for j in range(40):
++        valid=candidates[ds.labels[candidates]==j]
++        ids.extend(int(valid[len(valid)*p//3]) for p in [1,2])
++    assert len(set(ids))==80
++    return ids
++
++def grouped(x,y):
++    diff=x.float()-y.float()
++    for key,slice_ in [('translation',slice(0,3)),('rotation',slice(3,6)),('gripper',slice(6,7)),('all',slice(0,7))]:
++        part=diff[:,:,slice_]
++        yield f'{key}_l1',part.abs().mean((1,2))
++        yield f'{key}_mse',part.square().mean((1,2))
++    yield 'gripper_command_mismatch',(torch.sign(1-2*x[:,:,6])!=torch.sign(1-2*y[:,:,6])).float().mean(1)
++
++def cpu_state(tag):
++    manifest=read(C/f'{tag}_export.json')
++    ck=torch.load(weight_path(tag),map_location='cpu',mmap=True,weights_only=True)
++    validate(ck)
++    assert ck['name']==tag and manifest['sha256']
++    return ck['params']
++
++def compare_groups(w,dw):
++    def norms(g):return g.diag().clamp_min(0).sqrt()
++    n=norms(w);delta=norms(dw)
++    def cos(g,v,i,j):
++        return float(g[i,j]/(v[i]*v[j])) if min(v[i],v[j])>0 else None
++    pairs={}
++    for i,j in PAIRS:
++        diff=float((dw[i,i]+dw[j,j]-2*dw[i,j]).clamp_min(0).sqrt())
++        pairs[f'{GROUPS[i]}/{GROUPS[j]}']=dict(relative_difference=diff/float(n[i]),
++          symmetric_relative_difference=2*diff/float(n[i]+n[j]),difference_fro=diff,
++          cosine=cos(w,n,i,j),delta_cosine=cos(dw,delta,i,j))
++    return dict(weight_norms=n.tolist(),update_norms=delta.tolist(),relative_update=(delta/n).tolist(),pairs=pairs)
++
++@torch.no_grad()
++def untie():
++    original=cpu_state('P0')
++    chosen=base()
++    p1=cpu_state(chosen)
++    second=cpu_state('P2')
++    assert all(torch.equal(x,second[key]) for key,x in p1.items())
++    result=dict(base=chosen,sha256=read(C/'base.json')['sha256'],groups=GROUPS,
++                method='All block parameters, CPU float64; ratio ||W_i-W_j||_F / ||W_i||_F. Delta relative to P0.',
++                p2_locked_base_tensor_equal=True)
++    for side in ('video','action'):
++        root=f'mot.mixtures.{side}.blocks.'
++        total=torch.zeros(4,4,dtype=torch.float64)
++        direction=torch.zeros_like(total)
++        layers=[]
++        for offset in range(6):
++            indices=[3+6*j+offset for j in range(4)]
++            prefix=root+str(indices[0])+'.'
++            g=torch.zeros_like(total);h=torch.zeros_like(total)
++            for name,v in p1.items():
++                if not name.startswith(prefix): continue
++                suffix=name[len(prefix):]
++                keys=[root+str(i)+'.'+suffix for i in indices]
++                ref=original[name]
++                assert all(torch.equal(ref,original[k]) for k in keys)
++                for lo in range(0,v.numel(),262144):
++                    part=slice(lo,lo+262144)
++                    a=torch.stack([p1[k].reshape(-1)[part] for k in keys]).double()
++                    diff=a-ref.reshape(-1)[part].double()
++                    g.add_(a@a.T);h.add_(diff@diff.T)
++            total.add_(g);direction.add_(h)
++            layers.append(dict(layers=[i+1 for i in indices],**compare_groups(g,h)))
++        result[side]=dict(by_offset=layers,aggregate=compare_groups(total,direction))
++    squared=0.
++    for name,p in second.items():
++        if name.startswith('blocks_16_21_r2.'):
++            _,i,key=name.split('.',2)
++            orig=p1['mot.mixtures.action.blocks.'+str(int(i)+15)+'.'+key]
++            squared+=(p.double()-orig.double()).square().sum().item()
++    result['delta_W_loop_fro']=squared**.5
++    save(OUT/'probes_untying_divergence.json',result)
++    return result['delta_W_loop_fro']
++
++@torch.inference_mode()
++def probe():
++    assert os.getenv('TMUX')
++    require(int(os.environ['R06_GPU']))
++    delta_w=untie()
++    model=load_model('P2','cuda')
++    data=Frames();indices=ids_for(data);context=data.context('cuda')
++    norm=load_normalizers(STATS,'min/max')['action']
++    beta=model.loop.b2.sigmoid().float().cpu().numpy()
++    params=dict(beta2=dict(mean=float(beta.mean()),std=float(beta.std()),min=float(beta.min()),max=float(beta.max()),
++              quantiles={str(p):float(np.quantile(beta,p)) for p in (.05,.25,.5,.75,.95)}),
++              B_re=model.loop.B_re.weight.norm().item(),A_re=model.loop.A_re.weight.norm().item(),e2=model.loop.e2.norm().item(),
++              delta_W_loop=delta_w)
++    store=defaultdict(lambda:defaultdict(list))
++    def put(section,key,x):store[section][key].append(x.detach().float().cpu())
++    for offset in range(0,80,4):
++        b=transfer(data[0,indices[offset:offset+4]],context,'cuda')
++        assert not b['pad'].any()
++        z0=initial_noise(4,'cuda'); gt=b['action']; ref=norm.backward(gt)
++        times,dts=FM.build_inference_schedule(5,z0.device,z0.dtype,shift_override=1.)
++        states=[z0,z0]
++        with torch.autocast('cuda',dtype=torch.bfloat16):
++            cond=model.prefill(b,2)
++            for j,(t,dt) in enumerate(zip(times,dts)):
++                key=f't{j+1}'
++                ts=t.expand(len(gt))
++                traj_diag={}
++                v1=model.velocity(states[0],ts,cond,1,.2)
++                v2=model.velocity(states[1],ts,cond,2,.2,diag=traj_diag)
++                v1_matched=model.velocity(states[1],ts,cond,1,.2)
++                put(key,'delta2',traj_diag['delta'])
++                put(key,'velocity_percent',relative(v2,v1_matched)*100)
++                states=[states[0]+dt*v1,states[1]+dt*v2]
++                for k,x in enumerate(states,1):
++                    for m,q in grouped(norm.backward(x),ref): put(key,f'partial_K{k}_{m}',q)
++                # Both predictions and every ablation see exactly the same FM sample.
++                noisy=FM.add_noise(gt,b['noise'],ts)
++                target=b['noise']-gt
++                loss=lambda p:masked_action_loss(p,target,b['pad'])
++                weight=FM.training_weight(ts)
++                for k in (1,2):
++                    native=model.velocity(noisy,ts,cond,k,0.)
++                    put(key,f'anchor_K{k}_fm',loss(native))
++                    put(key,f'anchor_K{k}_weighted_fm',weight*loss(native))
++                    diag={}
++                    pred=model.velocity(noisy,ts,cond,k,.2,diag=diag)
++                    put(key,f'K{k}_fm',loss(pred))
++                    put(key,f'K{k}_weighted_fm',weight*loss(pred))
++                    for m,q in grouped(norm.backward(noisy-(ts/1000)[:,None,None]*pred),ref): put(key,f'clean_estimate_K{k}_{m}',q)
++                    if k==1: earlier=pred
++                    else:
++                        put(key,'fm_delta2',diag['delta'])
++                        put(key,'fm_velocity_percent',relative(pred,earlier)*100)
++                for layer in range(16,22):
++                    alt=model.velocity(noisy,ts,cond,2,.2,skip=layer)
++                    for m,q in [('velocity_relative_l2',relative(alt,pred)),('delta_fm',loss(alt)-loss(pred)),
++                                ('delta_weighted_fm',weight*(loss(alt)-loss(pred)))]:
++                        put(key,f'omit_{layer}_{m}',q);put(f'drop{layer}',m,q)
++            for k,x in enumerate(states,1):
++                for m,q in grouped(norm.backward(x),ref):put(f'ODE_K{k}',m,q)
++        print(now(),'windows',offset+4)
++    summary={s:{k:distribution(torch.cat(v).numpy()) for k,v in fields.items()} for s,fields in store.items()}
++    steps=[dict(index=i+1,time=float(t),**summary[f't{i+1}']) for i,t in enumerate(times)]
++    drop={str(i):summary[f'drop{i}'] for i in range(16,22)}
++    rank=sorted(drop,key=lambda x:drop[x]['velocity_relative_l2']['mean'],reverse=True)
++    result=dict(label='IN_DIST_PROBE',ids=indices,n=80,weights=read(C/'P2_export.json')['sha256'],params=params,steps=steps,
++        conditions='2 unpadded windows per prompt; not held out. BF16. ODE reset CPU seed42; physical errors before gripper conversion, command error separately.',
++        definitions='delta2 and velocity on K2 trajectory with matched input, d=.2. FM uses epoch-0 anchor noise and common interpolant. anchor_* uses d=0. Other FM and omission use d=.2. Omit one second-pass block only. partial = intermediate state, clean_estimate = x-u*v.',
++        physical={k:summary['ODE_'+k] for k in ['K1','K2']},ablation=drop,sensitivity_order=rank)
++    save(OUT/'probes_loop_diagnostics.json',result)
++
++if __name__=='__main__': probe()
+diff --git a/Agent/R06/src/report.py b/Agent/R06/src/report.py
+new file mode 100644
+index 0000000..30fa7c5
+--- /dev/null
++++ b/Agent/R06/src/report.py
+@@ -0,0 +1,278 @@
++"""Publish R06 from checked evidence. Partial reports show actual completed runs only."""
++from common import *
++import datetime as dt,statistics,math
++from evidence import HIST,CORE,materialize,table,record_json,file_text,collect,PAIRS
++from archive06 import archives,cost,timing
++
++BJ=dt.timezone(dt.timedelta(hours=8))
++
++def china(t):
++    d=dt.datetime.fromtimestamp(t,tz=BJ) if isinstance(t,(float,int)) else dt.datetime.fromisoformat(t).astimezone(BJ)
++    return d.strftime('%m-%d %H:%M:%S')
++
++def tab(head,body):
++    return '\n'.join('|'+'|'.join(str(x) for x in row)+'|' for row in [head,['---']*len(head),*body])
++
++def result_table(scores):
++    return tab(['设置','Spatial','Object','Goal','Long','总成功 / 2,000','成功率'],
++        [[k,*[r['suites'][s]['successes'] for s in SUITES],f"{r['successes']:,}",f"{r['successes']/20:.2f}%"] for k,r in scores.items()])
++
++def fmt_p(p): return f'{p:.5g}' if p>=.0001 else f'{p:.3e}'
++
++def pair_table(pairs):
++    def short(x):return f"{x['W']}/{x['L']}/{fmt_p(x['p'])}"
++    return tab(['前者 − 后者','全量 W/L/p','净局','Long W/L/p','Long 净局'],
++        [[label,short(d['all']),f"{d['all']['net']:+}",short(d['Long']),f"{d['Long']['net']:+}"] for label,d in pairs.items()])
++
++def realtime(t):
++    if not t:return '等待训练'
++    e=t['logged_epoch_means'][-1]
++    key='loss_fm' if t['stage']=='P1' else 'loss_k2'
++    return (f"{t['through_step']:,}/13,020 步，累计 {t['hours']:.3f} 小时，最近记录于北京时间 {china(t['last_record_utc'])}。"
++            f"当前轮日志均值 {e[key]:.6f}，稳定段 {t['time_per_step']:.3f} 秒/步。")
++
++def brief_cost(summary):
++    timings=summary['latencies']
++    result=[]
++    for name,q in timings.get('batch1',{}).items():
++        r=summary['scores'].get(name,{})
++        throughput=r.get('mixed_batch',{})
++        result.append([name,f"{q['vis_ms']['mean']:.2f}",f"{q['act_ms']['mean']:.2f}",f"{q['total_ms']['mean']:.2f}",
++                       f"{r['wall_s']/60:.2f}" if 'wall_s' in r else '—',f"{throughput['episodes_min']:.2f}" if throughput else '—'])
++    if not result:return ''
++    return tab(['设置','视觉 ms','动作 ms','单请求 ms','8 卡整轮 min','局/min'],result)
++
++def advice(x):
++    scores=x['scores']
++    best=max(CORE,key=lambda k:scores[k]['successes'])
++    n=scores[best]['successes']
++    p=x['pairs']['P2_N5 − P1_N5']['all']
++    tie=x['pairs']['P2_N5 − P1_N6']['all']
++    if n>=1970:
++        text=f'保留 {best} 权重和固定设置，先在独立验证任务上复核。'
++        if best.startswith('P2'):
++            text+='下一阶段可从第二轮速度变化最小的层开始做跳层消融，并对每个固定策略重新校验成功数和部署延迟。'
++        else:text+='优先压缩该路径的规划开销，再评估加入第二轮的价值。'
++    elif p['net']>0 and p['p']<=.05 and tie['net']>0:
++        text='保留 P2 作为后续候选，先复核 Long 上的净收益和同计算量对照，再决定是否研究动态跳层。'
++    else:
++        text='下一轮优先测试冻结 Wan2.1 主干与 WAM-Adapter 的组合，先用同一闭环协议隔离视觉表征和动作适配的影响。暂缓增加循环轮数或引入动态跳层。'
++    return best,n,text
++
++def intro(x):
++    d=x['scores'];final=x['status']=='COMPLETE'
++    if final:
++        best,n,suggestion=advice(x)
++        win='达到' if n>=1970 else '未达到'
++        tip=f"**{win} 98.50% 目标。** 最高为 {best} 的 {n:,}/2,000（{n/20:.2f}%），与 1,970 相差 {n-1970:+d} 局。"
++    elif x['status']=='BLOCKED':tip='**流程已暂停。** 未取得完整矩阵，无法判定 98.50% 目标。'
++    else:tip='**实验进行中，尚不能判定是否达到 1,970/2,000（98.50%）。** 下表只含已核验的完整评测。'
++    lines=['# R06 双侧 12→30 逐层 LoRA 解绑与动作局部循环',tip,result_table(d)]
++    if x.get('base'):
++        b=x['base'];ex=f"。ep3 的 N=5 为 {b['ep3_N5']} 局" if b['ep3_N5'] is not None else '，未触发 ep3 全量补测'
++        lines.append(f"锁定底座为 **{b['choice']}**。ep6 的 N=5 为 {b['ep6_N5']} 局{ex}。P1_N2、P1_N5、P1_N6 均使用这一个底座。若列出带 epoch 的行，它们是同一批实测的归档名称，不能重复计数。")
++    elif 'P1_N5' in d:
++        lines.append('P1 名下暂列 ep6 原始结果。依照 1,921 局阈值完成底座选择后更新。')
++    if x['pairs']: lines.append(pair_table(x['pairs']))
++    if final:
++        a=x['training']['P1'];b=x['training']['P2']
++        lines.append(f"**训练成本**　P1 {a['hours']:.2f} 小时，P2 {b['hours']:.2f} 小时，合计 {a['gpu_hours']+b['gpu_hours']:.1f} 卡时。以下单请求列使用 GPU 0，墙钟列使用八卡混批。")
++        lines.append(brief_cost(x))
++        g=x['untying'];lp=x['loop'];long=x['long'];s=lp['steps']
++        ranges=[]
++        for side in ('video','action'):
++            vs=[q['relative_difference'] for r in g[side]['by_offset'] for q in r['pairs'].values()]
++            ranges.append(f'{min(vs):.3%}–{max(vs):.3%}')
++        eq=x['pairs']['P2_N5 − P1_N6']['all']
++        loop=x['pairs']['P2_N5 − P1_N5']['all']
++        msg='按双侧精确检验达到 0.05 水平' if eq['p']<=.05 else '未见 0.05 水平的显著差异'
++        orig=long['B0_N5']['first100']['boundary_mse']
++        after=long['P2_N5']['first100']['boundary_mse']
++        change=statistics.mean(q['velocity_percent']['mean'] for q in s)
++        delta=statistics.mean(q['delta2']['mean'] for q in s)
++        beta=lp['params']['beta2']
++        prefix='各原共享副本已分化' if all(v['difference_fro']>0 for side in ['video','action'] for l in g[side]['by_offset'] for v in l['pairs'].values()) else '存在未分化副本'
++        lines.extend([f"**机制**　{prefix}。视觉和动作逐层相对差分别为 {ranges[0]}、{ranges[1]}。Long 首 100 步边界均方从 B0_N5 的 {orig:.6f} 变为 P1_N5 的 {long['P1_N5']['first100']['boundary_mse']:.6f}、P2_N5 的 {after:.6f}（官方的 {after/orig:.2f} 倍）。"
++                      f"P2 五步平均 δ₂ 为 {delta:.4%}，β₂ 均值 {beta['mean']:.5f}，同输入速度修正 {change:.3f}%。",
++                      f"**闭环**　N=5 时第二轮净增 {loop['net']:+} 局。精确 180 个动作块下，P2_N5 相比 P1_N6 净增 {eq['net']:+} 局（p={fmt_p(eq['p'])}），{msg}。"
++                      "动作块次数相等时，实测延迟也可能不同。",f'**下一步**　{suggestion}'])
++    else:
++        state=x['controller']
++        lines.extend([f"本次快照采于北京时间 {china(x['updated'])}，控制器阶段为 {state.get('stage','等待')}。实际状态见 `logs/state.json`、`logs/last_health.json` 和训练 CSV。",
++                      'P1 '+realtime(x['training']['P1']),'P2 '+realtime(x['training']['P2'])])
++        health=x.get('recent_health')
++        if health and state['stage']=='TRAIN' and health.get('model')==state.get('model') and health.get('step'):
++            low=min(d['available_mib'] for d in health['gpu'] if d.get('available_mib') is not None)
++            lines.append(f"上次巡检至第 {health['step']} 步。近期每步 {health['sec_step']:.3f} 秒，预计该阶段在北京时间 {china(health['eta_BJT'])} 完成。8 卡最低空闲 {low:,} MiB。共享负载会改变实际工期。")
++        if state.get('trace'):lines.append('控制器异常见 `logs/controller.log`。\n\n```text\n'+state['trace'][-1600:]+'\n```')
++        if x['latencies']:lines.append(brief_cost(x))
++        lines.append('尚未完成的阶段不填入估计成绩。阶段完成后按同一验收口径更新。')
++    return lines
++
++def detail_pairs(pairs):
++    rows=[]
++    for k,p in pairs.items():
++        for sub,q in p.items():
++            rows.append([k,sub,q['A_matched'],q['B_matched'],q['W'],q['L'],q['both_win'],q['both_fail'],q['unmatched'],fmt_p(q['p'])])
++    return tab(['配对','范围','前者胜','后者胜','挽回','新败','共胜','共败','未匹配','双侧 p'],rows)
++
++def common_text(x):
++    u=x['parity'];c=u['closed_loop'];h=c['maximum_absolute_error']
++    return ['## 1　来源、门禁与实验口径',
++      f"初始化仅使用官方 LoopedWAM-E `{OFFICIAL_MODEL}`，SHA256 `{OFFICIAL_SHA}`。统计量固定为 `{STATS}`，SHA256 `{OFFICIAL_STATS_SHA}`。视觉和动作分别按 3+6×4+3 顺序克隆成各 30 个独立块，无轮次参数需要折叠。保留原步长条件，示范 FM 取 d=0，推理取 d=1/N。",
++      f"四套件训练集 `{RAW}` 含 40 个任务、1,712 条真实示范、277,713 个窗口。两路输入为主视角和腕部，左右拼为 224×448。本体 8 维、动作 7 维均按官方 Min-Max 处理。夹爪标签 0/1，反归一化后执行 sign(1−2g)。u 均匀采样，输入 (1−u)a+uε，速度目标 ε−a，按原生时间函数加权并排除 padding。不加视频损失或教师蒸馏。",
++      f"Step 0 在两条真实双视图观测上，FP32 单步速度与 N=5 完整 ODE 对官方最大误差为 {u['unmerged_vs_official']['velocity']:.3g}、{u['unmerged_vs_official']['ode_n5']:.3g}。LoRA 合并及重载最大误差为 {max(u['merge'].values()):.3g}、{max(u['reload'].values()):.3g}。Long 10×5 门禁成功 {c['wins']}/50，异常 {c['wall']['errors']}，稳定哈希匹配 {c['matched_stabilized']}/50。前 100 步同步输入对照 {c['calls']} 次，BF16 首步与前 10 步动作最大差 {h['first']:.5g}、{h['ten']:.5g}，边界均方 {c['observed']['boundary_mse']:.6f}，同一批历史值 {c['historical_B0_N5_same_50']['boundary_mse']:.6f}。现场两模型同输入一致，和历史记录整局动作 SHA 一致的有 {c['matching_trajectory_hashes']}/50。历史运行的动态批次有差异，跨运行仍有数值变化，详见审计。",
++      f"正式闭环使用 `{HARNESS}`，easywam 环境，提交 `{COMMIT}`，每卡一个服务和四个环境，整任务分片，动态批上限 4、等待 15 ms，FP32 权重、BF16 autocast，关闭 CUDA Graph。四套件各 10 个任务，每任务官方初态 0–49，每组 2,000 局。seed 42，稳定 30 步，控制上限 400/400/400/700。H=32、E=10，每次规划 CPU 生成器重置为 42。关闭动作衔接、动态选层、VideoFastGate 和 Joint Router。正常失败全部保留。B0_N2、B0_N5 和 R05 C 复用历史，R05 C 有旧路由及衔接，仅作跨代参考。",
++      '配对使用套件、任务、初态、稳定后状态 SHA256。W 为前者新胜，L 为前者新败。仅对匹配局计算双侧精确 McNemar 检验，逐项验证前者成功数等于后者成功数加 W 减 L。p 值未做多重比较校正。若按预设规则用 N=5 分数选了底座，涉及该分数的比较还受选择影响。']
++
++
++def training_text(x):
++    rows=[]
++    ans=['## 2　训练与合并']
++    for stage,r in x['training'].items():
++        if not r:continue
++        cfg=r['config'];dry=r['dry']
++        rows.append([stage,f"{r['params']['total']:,}",f"{r['params']['trainable']:,}",f"{cfg['micro']}×{cfg['accum']}×8",
++            '开' if cfg['recompute'] else '关',f"{dry['sec_step']:.3f}",f"{dry['peak_alloc_gib']:.2f}/{dry['minimum_free_gib']:.2f}",
++            f"{dry['max_data_wait']:.3%}",r['through_step'],f"{r['hours']:.3f}"])
++    ans.extend([tab(['阶段','总参数','可训','微批×累积×卡数','重算','试跑秒/步','分配峰值/最低空闲 GiB','最大数据等待','更新','训练小时'],rows),
++        '参数数目仅含策略本体和训练旁路，冻结的 VAE 与离线文本编码另计。训练时长从首批准备起计入保存，不含试跑、合并、测速与仿真。每阶段 6 轮、每轮 2,170 步。DDP 全局 batch 128，每轮末批按有效示范数加权。BF16 AMP、SDPA、TF32、融合 AdamW、梯度裁剪 1.0，关闭未用参数扫描，开启梯度桶视图。非末微批不归约。优化器 β=(0.9,0.95)、eps=1e−8、权重衰减 0.01。P1、P2 峰值学习率分别为 1e−4、2e−4，线性预热 651 步，余弦下降至峰值的 1%。EMA 衰减 min(0.999,(step−1)/(step+9))。',
++        'P1 每层自注意力、交叉注意力的 Q/K/V/O 和两层 FFN 独立挂 rank=alpha=64、dropout 0.05 的 LoRA，冻结全部其余参数。第 30 个视觉块只向动作提供 K、V，末端另八个旁路在第一步实测梯度为零。微批 16 不重算时触及本进程为共享作业设置的分配上限，改用视觉块重计算。训练图捕获仅用于训练，仿真和延迟基准均关闭。'])
++    for stage,r in x['training'].items():
++        if not r:continue
++        rows=[]
++        for g in r['logged_epoch_means']:
++            row=[g['epoch'],g['through_step'],g['logged'],f"{g.get('loss_fm',g.get('loss_k2')):.6f}",f"{g['grad_norm']:.5f}"]
++            if stage=='P2':row+= [f"{g[k]:.5f}" for k in ['delta2_batch','beta2_mean','norm_B_re','norm_e2','norm_loop_lora']]
++            rows.append(row)
++        fields=['轮次','至步数','日志条数','FM','梯度范数']+([] if stage=='P1' else ['δ₂','β₂','B_re','e₂','循环 ΔW'])
++        ans+= [f"### {stage} 按轮次的日志均值",tab(fields,rows)]
++    if x['gate2'] and x['gate2'].get('status')=='PASS':
++        a=x['gate2'];b=a['backward1'];m=x['exports'].get('P2',{})
++        ans.append(f"P2 从锁定底座复制动作 16–21 层，第二轮单独挂 60 个 LoRA，另训 RMSNorm、128 维再入投影、e₂ 和 b₂。第一轮 1–21 与视觉不建反传图。第二轮复用相同视觉槽、RoPE、噪声时间，锚定 h₁₅，出口混合初值 0.5，后段恢复原条件，只优化 K=2 示范 FM。Gate 2 中 K=1、K=2 相对底座的最大初始差为 {max(a['k1'].values()):.3g}、{max(a['k2'].values()):.3g}。首步 B_re、e₂、B_lora 梯度范数为 {b['B_re']:.4g}、{b['e2']:.4g}、{b['lora_B_fro']:.4g}，第二步 b₂ 为 {a['backward2']['b2']:.4g}。")
++    if x['merges']:
++        ans+=['合并前用两个独立低秩矩阵计算，合并后使用写入基础权重的 FP32 矩阵。下表核对同一批真实窗口。',tab(['导出','单步最大差','N=5 最大差','物理最大差','重载最大差'],
++         [[k,*[f"{v['factorized_vs_merged'][m]:.4g}" for m in ['velocity','ode_n5','physical']],f"{max(v['serialization'].values()):.4g}"] for k,v in x['merges'].items()])]
++        if 'P2' in x['merges']:
++            p=x['merges']['P2']
++            ans.append(f"第二轮独立六层 FP32 权重实际占 {p['second_copy_bytes']/2**20:.2f} MiB。P2 部署权重不含 LoRA 旁路，重载后 K=1 与锁定底座的最大输出差 {max(p['k1_reloaded'].values()):.3g}。")
++    return ans
++
++def timing_text(x):
++    t=x['latencies']
++    if not t:return []
++    rows=[]
++    for name,m in t['batch1'].items():
++        b=t['batch4'][name]
++        rows.append([name,*[f"{m[k]['mean']:.2f}" for k in ['vae_ms','vis_ms','act_ms','act_per_step_ms','total_ms']],
++                     *[f"{m['total_ms'][k]:.2f}" for k in ['p50','p95','max']],f"{m['peak_alloc_gib']:.2f}",f"{b['requests_per_s']:.2f}"])
++    scores=x['scores']
++    elapsed=[]
++    for label,r in scores.items():
++        if 'wall_s' not in r or label!=r['case'] and not label.startswith('P1_ep6'):continue
++        m=r['mixed_batch']
++        elapsed.append([label,china(r['started']),china(r['ended']),f"{r['wall_s']/60:.2f}",f"{m['episodes_min']:.2f}",
++            m['requests'],f"{m['requests_s']:.2f}",f"{m['mean_batch']:.3f}"])
++    return ['## 3　部署延迟与评测墙钟',
++       '同机 GPU 0，FP32 权重与 BF16 autocast，预热 25 次，CUDA Event 计时 100 次。输入图像、文本和初噪声已位于设备，终点为物理动作张量。视觉含 VAE 和一次缓存构建，单位 ms。峰值为分配量。最后一列单独测量单卡固定 batch=4 的每秒请求数。共享作业会影响实测时间。P2_N4 仅做测速。',
++       tab(['设置','VAE','视觉','动作','动作/步','总均值','P50','P95','最大','峰值 GiB','B4 请求/s'],rows),
++       '八卡闭环的墙钟包含服务启动、环境仿真、排队、动态混批和末尾任务等待。时间为北京时间。以下按原始整轮记录列出，复用的历史评测不计本轮吞吐。',tab(['编号','开始','结束','分钟','局/min','规划次数','规划/s','平均批量'],elapsed)]
++
++def probes_text(x):
++    if not x['loop']:return []
++    g=x['untying'];p=x['loop'];params=p['params'];q=params['beta2']
++    rows=[]
++    for side in ['video','action']:
++        z=g[side]['aggregate']
++        for pair,r in z['pairs'].items():
++            rows.append([side,pair,f"{r['difference_fro']:.4f}",f"{r['relative_difference']:.5%}",f"{r['cosine']:.8f}",f"{r['delta_cosine']:.6f}"])
++    details=tab(['专家','副本配对','权重差范数','相对差','完整权重余弦','相对 P0 的增量余弦'],rows)
++    fm=tab(['步','t','δ₂ 均值','中位','P90','速度修正','K1 FM','K2 FM','K1 加权 FM','K2 加权 FM'],
++      [[r['index'],f"{r['time']:.1f}",*[f"{r['delta2'][k]:.4%}" for k in ['mean','p50','p90']],f"{r['velocity_percent']['mean']:.3f}%",
++        *[f"{r[k]['mean']:.6g}" for k in ('K1_fm','K2_fm','K1_weighted_fm','K2_weighted_fm')]] for r in p['steps']])
++    phys=tab(['分支','部位','L1','MSE'],[[k,name,f"{v[name+'_l1']['mean']:.7g}",f"{v[name+'_mse']['mean']:.7g}"] for k,v in p['physical'].items() for name in ['translation','rotation','gripper','all']])
++    skip=tab(['第二轮跳过层','速度相对 L2','FM 增量','加权 FM 增量'],[[k,f"{p['ablation'][k]['velocity_relative_l2']['mean']:.4%}",f"{p['ablation'][k]['delta_fm']['mean']:+.6g}",f"{p['ablation'][k]['delta_weighted_fm']['mean']:+.6g}"] for k in p['sensitivity_order']])
++    return ['## 4　权重分化与零训练探针','按相同的层内位置比较 4 组原共享块，分母取配对中前一组的 Frobenius 范数。下表聚合每组六层，逐层结果见 probes_untying_divergence.json。',details,
++      f"**IN_DIST_PROBE**　每个任务选两个固定、无 padding 的训练分布窗口，共 80 个，全部保留在训练集。β₂ 均值 {q['mean']:.6f}，标准差 {q['std']:.6f}，范围 [{q['min']:.6f}, {q['max']:.6f}]。B_re、e₂ 和第二轮权重增量范数分别为 {params['B_re']:.6g}、{params['e2']:.6g}、{params['delta_W_loop']:.6g}。",
++      'δ₂ 和速度修正以 K=2 实际积分轨迹为准，两个速度使用同一输入。离线 FM 使用相同标准噪声和真实示范插值，表中 d=1/5，JSON 同时保留训练条件 d=0 的结果。t=1000 时原生时间权重为零。',fm,
++      '完整 N=5 ODE 从相同的 seed 42 初噪声分别积分，反归一化后按 32 步连续值计算误差。夹爪在二值化前计误差，另存环境命令不一致率。',phys,
++      '每次仅在第二轮省略一层，按五步平均速度变化降序排列。离线损失变化按省略减完整计算。这些读数不能代替闭环评测。',skip]
++
++
++def long_text(x,tasks):
++    group=['B0_N5','R05 C']+CORE
++    report=['## 5　LIBERO-Long 的 500 个初态',
++      '各列为每任务 50 个初态的成功局数。任务编号从 0 开始。',
++      tab(['编号','指令',*group],[[r['task_id'],r['instruction'],*[r[name] for name in group]] for r in tasks if r['suite']==SUITES[-1]])]
++    columns=['boundary_mse','inside_mse','second_diff_mse','translation_l2','rotation_l2','switches']
++    title=['配置','重规划边界均方','块内均方','二阶差分均方','平移幅值','旋转幅值','夹爪切换']
++    report.extend(['对所有 500 局各取前 100 个已执行控制步，先对前六维的一阶差分取平方均值。每局第 11、21 至 91 步与前一步的九个变化计入边界，其余 90 个变化计入块内。抖动为二阶差分均方。两种幅值为三维指令的逐步 L2 均值。夹爪为符号切换数，最后逐局等权平均。只读取发给环境的动作、公开终止信号及步数。',
++      tab(title,[[k,*[f"{v['first100'][col]:.6f}" for col in columns]] for k,v in x['long'].items()]),
++      '失败局另行统计完整轨迹。各组失败初态不同，不能把下表差异直接归为模型效应。',
++      tab(['配置','失败步数 × 局数',*title[1:]],[[k,', '.join(f'{n} × {cnt}' for n,cnt in v['fail_steps'].items()) or '无失败',*[f"{v['failed_full'][col]:.6f}" if v['failed_full'] else '—' for col in columns]] for k,v in x['long'].items()])])
++    details=[]
++    for i in range(10):
++        for label,d in x['long'].items():
++            q=d['per_task'][i];a=q['first100']
++            details.append([i,label,q['fail'],*[f'{a[k]:.6f}' for k in columns]])
++    report.extend(['逐任务的前 100 步行为统计见下表。逐局明细见 `review/long_first100.csv`。',
++                   tab(['任务','设置','失败数',*title[1:]],details)])
++    return report
++
++def publish(mode):
++    assert mode in ('partial','final','verify')
++    verify=mode=='verify'
++    final=mode!='partial'
++    state=read(LOG/'state.json') if (LOG/'state.json').exists() else {}
++    if verify:
++        prior=read(OUT/'summary_metrics.json')
++        final=prior['status']=='COMPLETE'
++        if not final: raise RuntimeError('归档尚未完成。请使用 inspect 查看当前进度。')
++    numeric=read(C/'step0_parity.json')
++    assert read(C/'gate0.json')['status']==numeric['status']=='PASS'
++    step0=collect('Step0',verify)[0]
++    assert step0['successes']==numeric['closed_loop']['wins']
++    results,tasks=materialize(final,verify)
++    training={k:cost(k,final) for k in ['P1','P2']}
++    assets=archives(final,verify)
++    if final:
++        for p in ('p2_gate','base','merge_ep3','merge_ep6','merge_P2'):
++            assert (C/f'{p}.json').exists() and (p=='base' or read(C/f'{p}.json')['status']=='PASS')
++        assert all((OUT/f).is_file() for f in ['train_metrics_p1.csv','train_metrics_p2.csv','probes_loop_diagnostics.json','probes_untying_divergence.json','audit_architecture.md','latency_benchmark.json','code_diff.patch'])
++    exports={k:read(C/f'{k}_export.json') for k in ('P0','ep3','ep6','P2') if (C/f'{k}_export.json').exists()}
++    merges={k:read(C/f'merge_{k}.json') for k in ('ep3','ep6','P2') if (C/f'merge_{k}.json').exists() and read(C/f'merge_{k}.json').get('status')=='PASS'}
++    x=dict(status='COMPLETE' if final else ('BLOCKED' if state.get('stage')=='BLOCKED' else 'IN_PROGRESS'),
++        controller={} if final else state,updated=prior['updated'] if verify else dt.datetime.now(dt.timezone.utc).isoformat(),
++        goal=1970,target_rate=.985,training=training,parity=numeric,gate2=read(C/'p2_gate.json') if (C/'p2_gate.json').exists() else None,
++        base=read(C/'base.json') if (C/'base.json').exists() else None,exports=exports,merges=merges,manifest=assets,
++        latencies=timing(final),loop=read(OUT/'probes_loop_diagnostics.json') if final else None,
++        untying=read(OUT/'probes_untying_divergence.json') if final else None,**results)
++    if not final and (LOG/'last_health.json').exists(): x['recent_health']=read(LOG/'last_health.json')
++    if final:
++        best,n,_=advice(x)
++        x.update(best=best,achieved=n>=1970,remaining=max(0,1970-n),infrastructure_errors=sum(x['scores'][k]['errors'] for k in CORE))
++        assert x['infrastructure_errors']==0 and x['untying']['p2_locked_base_tensor_equal']
++        assert x['loop']['weights']==exports['P2']['sha256'] and x['loop']['n']==80 and x['loop']['label']=='IN_DIST_PROBE'
++        assert [s['index'] for s in x['loop']['steps']]==[1,2,3,4,5]
++        assert set(map(int,x['loop']['sensitivity_order']))==set(range(16,22))
++    lines=intro(x)+common_text(x)+training_text(x)
++    if x['pairs']:lines.extend(['### 逐局精确配对',detail_pairs(x['pairs'])])
++    lines+=timing_text(x)+probes_text(x)
++    if final:
++        long=long_text(x,tasks)
++        file_text(OUT/'failure_analysis_long.md','# R06 Long 逐任务结果与动作诊断\n\n'+'\n\n'.join(long)+'\n',verify)
++        lines+=long[:7]+['逐任务行为表与失败轨迹统计见 `failure_analysis_long.md`。']
++    lines.extend(['## 6　权重与复核',tab(['权重','路径','SHA256'],[[k,r['path'],r['sha256']] for k,r in exports.items()]),
++        '全部权重与统计量散列见 `weights.sha256`、`manifest.json`。逐局记录与汇总位于 recordings、results、per_episode_pairing.csv 和 per_task_results.csv。原始指令只用于离线行为统计。R05 C 与 B0_N5 各有 40 个历史 SQLite，B0_N2 复用含稳定初态哈希的逐局 JSON。评测计划、训练配置、控制器记录和巡检见 plans、training、logs/controller.log 与 logs/health.jsonl。',
++        '归档完成后在本目录运行 `bash reproduce_commands.sh verify`。复核会从原始逐局记录重新计算各表、配对、Long 行为，逐项检查计时样本、CSV、报告正文及文件 SHA256，不分配 GPU。'])
++    body='\n\n'.join(lines)+'\n'
++    record_json(OUT/'summary_metrics.json',x,verify)
++    file_text(OUT/'RETURN.md',body,verify)
++    print('verification' if verify else 'published',x['status'],{k:v['successes'] for k,v in x['scores'].items()})
++    if verify:
++        print('PASS',digest(OUT/'RETURN.md'),digest(OUT/'summary_metrics.json'))
++if __name__=='__main__':
++    import fcntl
++    with (LOG/'publish.lock').open('a') as f:
++        fcntl.flock(f,fcntl.LOCK_EX)
++        publish(sys.argv[1])
+diff --git a/Agent/R06/src/round06.py b/Agent/R06/src/round06.py
+new file mode 100644
+index 0000000..e45e9b8
+--- /dev/null
++++ b/Agent/R06/src/round06.py
+@@ -0,0 +1,52 @@
++"""One immutable closed-loop experiment using eight whole-task workers."""
++from common import *
++import os,time,subprocess,sys
++from devices import env_for,now,snapshot
++from evaluate import db_path,rows,finish,result_path
++from collections import Counter
++
++def run(case):
++    assert os.getenv("TMUX")
++    if case=='Step0':
++        assert read(C/'step0_parity.json')['status'] in ('NUMERIC_PASS','PASS')
++    else:
++        assert read(C/'step0_parity.json')['status']=='PASS'
++        assert read(C/f'{CASES[case][0]}_export.json')['merge_pass']
++    assert len(snapshot()['eligible'])==8
++    cmd=[os.environ['EASY'],'src/evaluate.py',case]
++    subprocess.run(cmd+['--plan'],check=True)
++    plan=read(OUT/f'plans/{case}.json')
++    jobs=plan['jobs']; size=sum(j['count'] for j in jobs)
++    assert size==(50 if case=='Step0' else 2000)
++    path=LOG/f'eval_{case}_times.json'
++    start=read(path)['started'] if path.exists() else time.time()
++    if not path.exists(): save(path,dict(started=start))
++    started=time.time()
++    for attempt in range(2):
++        if all(result_path(case,j).exists() for j in jobs): break
++        processes=[]
++        for i in range(8):
++            with (LOG/f'eval_{case}_{i}.log').open('a') as f:
++                print('start',case,now(),i,attempt,file=f,flush=True)
++                processes.append(subprocess.Popen(cmd,env=env_for([i]),stdout=f,stderr=f))
++        while any(p.poll() is None for p in processes):
++            time.sleep(12)
++            status=[p.poll() for p in processes]
++            n=sum(len(rows(db_path(case,j))[0]) for j in jobs)
++            print(now(),case,n,size,'elapsed',round(time.time()-start),'workers',status,flush=True)
++        if all(p.returncode==0 for p in processes): break
++        if not n: raise RuntimeError(f'{case}: workers failed before first episode')
++    elapsed=time.time()-start
++    totals=Counter(); failed=0
++    for j in jobs:
++        finish(case,j,plan['id'])
++        r=read(result_path(case,j))
++        totals[j['suite']]+=r['successes']
++        failed+=r['errors']
++    if not read(path).get('ended'):
++        save(path,dict(started=start,ended=start+elapsed,total=size,counts=dict(totals),errors=failed))
++    print(case,totals,sum(totals.values()),'wall',elapsed,'errors',failed)
++    assert failed==0
++    return sum(totals.values())
++
++if __name__=='__main__': run(sys.argv[1])
+diff --git a/Agent/R06/src/step0.py b/Agent/R06/src/step0.py
+new file mode 100644
+index 0000000..f148aa7
+--- /dev/null
++++ b/Agent/R06/src/step0.py
+@@ -0,0 +1,74 @@
++import torch,os,sys
++from common import *
++from devices import now,require
++from model06 import *
++from data06 import Frames,transfer
++from loopedwam.models.elastic import load_elastic
++from loopedwam.data.normalizer import load_normalizers
++
++def strict():
++    torch.set_float32_matmul_precision('highest')
++    torch.backends.cuda.matmul.allow_tf32=False
++    torch.backends.cudnn.allow_tf32=False
++    torch.manual_seed(42)
++
++def sample(device):
++    data=Frames()
++    b=transfer(data[0,[0,1]],data.context(device),device)
++    b['latents']=b['latents'].float()
++    z=torch.randn((1,32,7),generator=torch.Generator().manual_seed(42)).expand(2,-1,-1).contiguous().to(device)
++    return b,z
++
++def compare(net,b,z,k=1,n=5):
++    cond=net.prefill(b,k)
++    v=net.velocity(z,z.new_full((len(z),),1000),cond,k,d=1/n)
++    y=net.rollout(z,cond,k,n)
++    return (v,y,load_normalizers(STATS,'min/max')['action'].backward(y))
++
++def errors(a,b):
++    return dict(zip(('velocity','ode_n5','physical'),[(x-y).abs().max().item() for x,y in zip(a,b,strict=True)]))
++
++@torch.no_grad()
++def main():
++    assert read(C/'gate0.json')['status']=='PASS'
++    require(int(os.environ['R06_GPU']))
++    strict()
++    b,z=sample('cuda')
++    official,_=load_elastic(OFFICIAL_MODEL,VAE,device='cpu')
++    net=R06(official)
++    assert len(list(net.parameters()))==len({p.untyped_storage().data_ptr() for p in net.parameters()})
++    for side,source in [(net.video,official.parent.video_expert),(net.action,official.student_action)]:
++        for i,idx in enumerate(read(C/'gate0.json')['virtual_schedule']):
++            assert all(torch.equal(p,q) and p.data_ptr()!=q.data_ptr() for p,q in zip(side.blocks[i].parameters(),source.blocks[idx].parameters(),strict=True))
++    official=official.to('cuda').eval()
++    ims=torch.load(C/'bench_images.pt',weights_only=True)[:2].cuda()
++    b['latents']=official.parent.encode_image(ims)
++    data=dict(first_frame_latents=b['latents'],proprio=b['proprio'][:,None],context=b['context'],context_mask=b['mask'])
++    ctx,m,keys,values,mask=official.prefill(data)
++    assert mask.all()
++    q=official.conditioning(official.student_action,ctx,m)
++    v=official.velocity(z,z.new_ones(len(z)),q,(keys,values,mask),loops=4,d=.2,native_timestep=z.new_full((len(z),),1000.))
++    y=official.rollout(data,(4,)*5,z)
++    ref=v,y,load_normalizers(STATS,'min/max')['action'].backward(y)
++    torch.manual_seed(42)
++    net=net.adapters('P1').cuda().eval()
++    count=counts(net)
++    assert all(not x.B.count_nonzero() for x in net.loras().values())
++    before=compare(net,b,z)
++    print('official vs unmerged',errors(ref,before),count)
++    net.merge()
++    merged=compare(net,b,z)
++    record=dict(utc=now(),observations=[0,1],fp32=True,TF32=False,dropout=False,independent_blocks=[30,30],
++                base_and_adapters=count,without_adapters=counts(net),vae=read(C/'gate0.json')['vae'],
++                unmerged_vs_official=errors(before,ref),merged_vs_official=errors(merged,ref),merge=errors(merged,before))
++    print('merged',record)
++    for name in ('unmerged_vs_official','merged_vs_official','merge'):
++        assert max(record[name].values())<1e-5
++    if not FILES['P0'].exists(): export(net,'P0',step=0,kind='physical_clone')
++    loaded=load_model('P0','cuda')
++    record['reload']=errors(compare(loaded,b,z),ref)
++    assert max(record['reload'].values())<1e-5
++    record.update(status='NUMERIC_PASS',closed_loop='PENDING',peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20)
++    save(C/'step0_parity.json',record)
++    print('PASS',record)
++if __name__=='__main__': main()
+diff --git a/Agent/R06/src/train06.py b/Agent/R06/src/train06.py
+new file mode 100644
+index 0000000..ae7f611
+--- /dev/null
++++ b/Agent/R06/src/train06.py
+@@ -0,0 +1,248 @@
++"""R06 BF16 training. Each rank owns 16 windows per 128-slot update."""
++import os,sys,math,contextlib,csv,time,random,datetime
++import numpy as np
++import torch
++import torch.distributed as dist
++from torch.nn.parallel import DistributedDataParallel as DDP
++from common import *
++from devices import require,now,MAP
++from model06 import load_model,counts,FILES
++from data06 import Frames,transfer
++from capacity import configure
++from metrics06 import divergence,loopstats
++from loopedwam.data.plans import elastic_batches
++
++class Batches:
++    def __init__(self,rank,mb,start,goal):
++        self.rank,self.mb,self.start,self.goal=rank,mb,start,goal
++    def __iter__(self):
++        for epoch in range(self.start//PER_EPOCH,math.ceil(self.goal/PER_EPOCH)):
++            off=max(0,self.start-epoch*PER_EPOCH)
++            for idx,indices in enumerate(elastic_batches(SIZE,16,8,self.rank,SEED,epoch,start=off)):
++                if idx+off+epoch*PER_EPOCH>=self.goal: return
++                for lo in range(0,16,self.mb): yield epoch,indices[lo:lo+self.mb]
++    def __len__(self):
++        return (self.goal-self.start)*(16//self.mb)
++
++def lr_at(stage,step):
++    peak=1e-4 if stage=='P1' else 2e-4
++    if step<=WARM: return peak*step/WARM
++    return peak*(.01+.495*(1+math.cos(math.pi*(step-WARM)/(STEPS-WARM))))
++
++def append(p,row):
++    with p.open('a') as f:
++        writer=csv.DictWriter(f,fieldnames=list(row))
++        if not f.tell(): writer.writeheader()
++        writer.writerow(row)
++
++def backward(runner,b,scale,sync):
++    with contextlib.nullcontext() if sync else runner.no_sync():
++        assert runner.require_backward_grad_sync==sync
++        with torch.autocast('cuda',dtype=torch.bfloat16):
++            loss,delta=runner(b)
++        (loss*scale).backward()
++        return torch.stack([loss.detach(),delta,b['valid'].sum()])
++
++class Replay:
++    """Training only. Fixed sizes, fresh data and a changing loss scale for the last partial batch."""
++    def __init__(self,runner,dev):
++        self.graphs={}
++        self.pool=torch.cuda.graph_pool_handle()
++        self.runner=runner
++        self.dev=dev
++    def __call__(self,b,scale,sync):
++        if sync not in self.graphs:
++            torch.cuda.synchronize()
++            torch.cuda.empty_cache()
++            static={k:torch.empty_like(x).copy_(x) for k,x in b.items()}
++            g=torch.cuda.CUDAGraph()
++            with torch.cuda.graph(g,pool=self.pool,stream=torch.cuda.current_stream(self.dev)):
++                output=backward(self.runner,static,scale,sync)
++            self.graphs[sync]=g,static,output
++        g,static,output=self.graphs[sync]
++        for k,x in b.items(): static[k].copy_(x)
++        g.replay()
++        return output
++
++def run(cfg,dev,rank):
++    stage,dry,mb=cfg['stage'],cfg['dry'],cfg['micro']
++    orig='P0' if stage=='P1' else base()
++    assert cfg['source']==read(C/f'{orig}_export.json')['sha256']
++    goal=50 if dry else STEPS
++    acc=16//mb
++    assert acc*mb*8==128
++    root=OUT/cfg['directory']
++    log=root/'metrics.csv' if dry else OUT/f'train_metrics_{stage.lower()}.csv'
++    if rank==0:
++        assert digest(FILES[orig])==cfg['source']
++        if not cfg.get('resume'): assert not log.exists()
++    dist.barrier()
++    torch.manual_seed(SEED)
++    net=load_model(orig,dev,verify=False).adapters(stage).train()
++    net.recompute=cfg['recompute']
++    runner=DDP(net,device_ids=[rank],find_unused_parameters=False,gradient_as_bucket_view=True,
++               broadcast_buffers=False,bucket_cap_mb=32)
++    assert not runner.find_unused_parameters and runner.gradient_as_bucket_view
++    trainable=net.params()
++    ps=list(trainable.values())
++    opt=torch.optim.AdamW(ps,lr=lr_at(stage,1),betas=(.9,.95),eps=1e-8,weight_decay=.01,fused=True)
++    ema={k:p.detach().clone() for k,p in trainable.items()} if rank==0 else {}
++    ema_values=list(ema.values())
++    torch.manual_seed(SEED+rank)
++    replay=Replay(runner,dev) if cfg['graph_train'] else None
++    start=0; prior=0
++    if cfg.get('resume'):
++        raw=torch.load(root/'restart.pt',map_location='cpu',weights_only=True,mmap=True)
++        validate(raw)
++        assert raw['source']==cfg['source'] and raw['stage']==stage
++        start=raw['step'];prior=raw['elapsed']
++        with torch.no_grad():
++            for k,p in trainable.items(): p.copy_(raw['raw'][k])
++            for k,p in ema.items(): p.copy_(raw['ema'][k])
++        opt.load_state_dict(raw['optimizer'])
++        torch.cuda.set_rng_state(raw['rng'][rank],dev)
++        del raw
++    ds=Frames()
++    text=ds.context(dev)
++    sampler=Batches(rank,mb,start,goal)
++    loader=torch.utils.data.DataLoader(ds,batch_size=None,sampler=sampler,num_workers=cfg['workers'],
++        pin_memory=True,prefetch_factor=4,persistent_workers=True,multiprocessing_context='forkserver',
++        generator=torch.Generator().manual_seed(SEED))
++    iterator=iter(loader)
++    torch.cuda.empty_cache()
++    metrics=torch.zeros(3,device=dev)
++    scale=torch.full((),8/128,device=dev)
++    dist.barrier()
++    started=time.monotonic()
++    if rank==0:
++        print('start',now(),cfg,counts(net),flush=True)
++        save(root/'model.json',dict(utc=now(),params=counts(net),trainable={k:list(p.shape) for k,p in trainable.items()},config=cfg,torch=str(torch.__version__)))
++    waiting=0.
++    free=initial_free=torch.cuda.mem_get_info()[0]/2**30
++    def checkpoint_state(step,elapsed):
++        rng=torch.cuda.get_rng_state(dev).cuda()
++        states=[torch.empty_like(rng) for _ in range(8)]
++        dist.all_gather(states,rng)
++        if rank==0:
++            obj=dict(**meta(),stage=stage,step=step,source=cfg['source'],epoch=step/PER_EPOCH,elapsed=elapsed)
++            if step in (6510,13020):
++                p=STORE/f'{stage}_ep{step//PER_EPOCH}_ema.pt'
++                assert not p.exists()
++                atom_tensor(p,dict(**obj,ema=ema))
++                save(p.with_suffix('.json'),dict(**obj,sha256=digest(p),path=str(p)))
++            if step<goal:
++                atom_tensor(root/'restart.pt',dict(**obj,raw=trainable,ema=ema,optimizer=opt.state_dict(),rng=states))
++        dist.barrier()
++
++    # Warm up DDP's reducer and allocator before capturing a training graph.
++    for step in range(start+1,goal+1):
++        j=step-start
++        n=min(128,SIZE-128*((step-1)%PER_EPOCH))
++        scale.fill_(8/n)
++        lr=lr_at(stage,step)
++        opt.param_groups[0]['lr']=lr
++        metrics.zero_()
++        for part in range(acc):
++            before=time.monotonic()
++            cpu=next(iterator)
++            waiting+=time.monotonic()-before
++            b=transfer(cpu,text,dev)
++            sync=part+1==acc
++            if replay is not None and j>=12: stats=replay(b,scale,sync)
++            else: stats=backward(runner,b,scale,sync)
++            metrics.add_(stats)
++            del cpu,b,stats
++        if j==1:
++            missing=[k for k,p in trainable.items() if p.grad is None]
++            assert not missing,missing
++            if rank==0:
++                bgrad={k:float(p.grad.norm()) for k,p in trainable.items() if k.endswith('.B')}
++                save(root/'checks.json',dict(utc=now(),find_unused_parameters=runner.find_unused_parameters,
++                     gradient_as_bucket_view=runner.gradient_as_bucket_view,no_sync_microbatches=acc-1,
++                     bf16=True,tf32=torch.backends.cuda.matmul.allow_tf32,sdpa=True,adamw_fused=opt.defaults['fused'],
++                     recompute=net.recompute,grad_B=bgrad,zero_B=[k for k,x in bgrad.items() if x==0]))
++                assert any(bgrad.values())
++        grad=torch.nn.utils.clip_grad_norm_(ps,1.,error_if_nonfinite=True,foreach=True)
++        dist.all_reduce(metrics)
++        assert metrics[2].item()==n and torch.isfinite(metrics).all().item()
++        if dry and j in (2,13,25,50):
++            # Synchronization audit after capture, including accumulated non-final microbatches.
++            sample=torch.stack([p.grad.float().norm() for p in ps])
++            samples=[torch.empty_like(sample) for _ in range(8)]
++            dist.all_gather(samples,sample)
++            err=(torch.stack(samples)-sample).abs().max().item()
++            assert err<1e-6,err
++            if rank==0: print('gradients agree',j,err)
++        opt.step()
++        decay=min(.999,(step-1)/(step+9))
++        if rank==0:
++            with torch.no_grad(): torch._foreach_lerp_(ema_values,ps,1-decay)
++        runner.zero_grad(set_to_none=False)
++        if j<16 or step%10==0 or step%PER_EPOCH==0 or step==goal:
++            torch.cuda.synchronize()
++            free=min(free,torch.cuda.mem_get_info()[0]/2**30)
++            if j==15:
++                timed=time.monotonic()
++                wait0=waiting
++            secs=time.monotonic()-started
++            if j>15: speed=(time.monotonic()-timed)/(j-15)
++            else: speed=secs/j
++            if rank==0:
++                loss,delta,valid=metrics.tolist()
++                row=dict(step=step,epoch=step/PER_EPOCH,lr=lr)
++                row['loss_fm' if stage=='P1' else 'loss_k2']=loss/n
++                row['grad_norm']=grad.item()
++                if stage=='P1':
++                    row['divergence']=''
++                    if step%100==0 or step%PER_EPOCH==0 or step==goal or j==1:
++                        row['divergence']=json.dumps(divergence(net),separators=(',',':'))
++                else:
++                    row.update(delta2_batch=delta/n,**loopstats(net))
++                row.update(utc=now(),seconds=secs+prior,sec_step=speed,eta_s=(STEPS-step)*speed,valid=valid,
++                           min_free_gib=free,peak_alloc_gib=torch.cuda.max_memory_allocated()/2**30,
++                           peak_reserved_gib=torch.cuda.max_memory_reserved()/2**30,wait_s=waiting)
++                append(log,row)
++                save(root/'live.json',row)
++                print(row['utc'],step,round(loss/n,6),round(grad.item(),6),round(speed,3),'free',round(free,2),flush=True)
++        if not dry and (step%1000==0 or step%PER_EPOCH==0 or step==goal): checkpoint_state(step,prior+time.monotonic()-started)
++    torch.cuda.synchronize()
++    warm_elapsed=time.monotonic()-timed
++    row=dict(rank=rank,sec_step=warm_elapsed/(goal-start-15),data_wait_fraction=(waiting-wait0)/warm_elapsed,
++             min_free_gib=free,initial_after_setup_gib=initial_free,peak_alloc_gib=torch.cuda.max_memory_allocated()/2**30,
++             peak_reserved_gib=torch.cuda.max_memory_reserved()/2**30)
++    info=[None]*8
++    dist.all_gather_object(info,row)
++    if rank==0:
++        speed=max(v['sec_step'] for v in info)
++        elapsed=time.monotonic()-started+prior
++        report=dict(config=cfg,ended=now(),step=goal,elapsed=elapsed,sec_step=speed,steps_s=1/speed,eta_train_h=speed*STEPS/3600,
++          peak_alloc_gib=max(v['peak_alloc_gib'] for v in info),peak_reserved_gib=max(v['peak_reserved_gib'] for v in info),
++          minimum_free_gib=min(v['min_free_gib'] for v in info),max_data_wait=max(v['data_wait_fraction'] for v in info),ranks=info)
++        save(root/'done.json',report)
++        print('complete',report)
++    dist.barrier()
++
++def main():
++    cfg=read(sys.argv[1])
++    stage=cfg['stage']
++    assert os.getenv('TMUX') and read(C/'gate0.json')['status']=='PASS' and read(C/'step0_parity.json')['status']=='PASS'
++    if stage=='P2': assert read(C/'p2_gate.json')['status']=='PASS'
++    if not cfg['dry']:
++        test=read(C/f'{stage}_dry.json')
++        assert test['step']==50 and test['minimum_free_gib']>=4 and test['max_data_wait']<.05
++        assert all(cfg[key]==test['config'][key] for key in ('micro','recompute','graph_train','workers','source'))
++    rank=int(os.environ['LOCAL_RANK'])
++    assert int(os.environ['WORLD_SIZE'])==8 and rank==int(os.environ['RANK'])
++    assert os.environ['CUDA_VISIBLE_DEVICES'].split(',')==[MAP[i]['visible'] for i in range(8)]
++    require(rank,rank)
++    dev=torch.device('cuda',rank)
++    configure()
++    stream=torch.cuda.Stream(device=dev)
++    stream.wait_stream(torch.cuda.current_stream(dev))
++    with torch.cuda.stream(stream):
++        dist.init_process_group('nccl',device_id=dev,timeout=datetime.timedelta(minutes=5))
++        run(cfg,dev,rank)
++        dist.destroy_process_group()
++
++if __name__=='__main__': main()
++
+diff --git a/Agent/R06/src/watch06.py b/Agent/R06/src/watch06.py
+new file mode 100644
+index 0000000..8348d0e
+--- /dev/null
++++ b/Agent/R06/src/watch06.py
+@@ -0,0 +1,88 @@
++"""Independent watchdog. Frequent startup observations, half-hourly summaries, 10s process liveness."""
++from common import *
++import time,csv,math,statistics,datetime,traceback,fcntl
++from devices import snapshot,now
++from evaluate import rows,db_path
++
++def summarize(s):
++    record=dict(utc=now(),stage=s['stage'],elapsed=time.time()-s['time'],alerts=[])
++    if s['stage'] in ('DRY','TRAIN'):
++        stage=s['model']; record['model']=stage
++        if s['stage']=='TRAIN':
++            p=OUT/f'train_metrics_{stage.lower()}.csv'
++        else:
++            p=sorted((OUT/'training').glob('dry_'+stage+'*/metrics.csv'))
++            p=p[-1] if p else None
++        if p and p.exists():
++            values=list(csv.DictReader(p.open()))
++            if values:
++                q=values[-1]
++                key='loss_fm' if stage=='P1' else 'loss_k2'
++                age=time.time()-p.stat().st_mtime
++                t=values[max(0,len(values)-31)]
++                window=values[-30:]
++                if len(values)<=31: t=values[0]
++                speed=float(q['sec_step'])
++                if int(q['step'])>int(t['step']): speed=(float(q['seconds'])-float(t['seconds']))/(int(q['step'])-int(t['step']))
++                metrics={k:float(q[k]) for k in [key,'lr','grad_norm','peak_alloc_gib','min_free_gib','delta2_batch','beta2_mean','beta2_std','norm_loop_lora','norm_B_re','norm_e2'] if k in q}
++                losses=[float(x[key]) for x in window]
++                assert all(math.isfinite(v) for v in losses+list(metrics.values()))
++                eta=speed*(STEPS-int(q['step']))
++                record.update(step=int(q['step']),age_s=age,metrics=metrics,sec_step=speed,eta_s=eta,
++                    eta_BJT=datetime.datetime.fromtimestamp(time.time()+eta,datetime.timezone(datetime.timedelta(hours=8))).isoformat(),
++                    loss_min=min(losses),loss_max=max(losses),loss_mean=statistics.mean(losses),
++                    prev_mean=statistics.mean(float(x[key]) for x in values[-60:-30]) if len(values)>30 else None)
++                if stage=='P1':
++                    probe=next((x for x in reversed(values) if x['divergence']),None)
++                    if probe: record['divergence']=json.loads(probe['divergence'])
++                if age>240: record['alerts'].append('stale metrics')
++                if record.get('prev_mean') and record['loss_mean']>3*record['prev_mean']: record['alerts'].append('loss increase')
++    if s['stage']=='EVAL':
++        case=s['case']
++        plan=OUT/f'plans/{case}.json'
++        if plan.exists():
++            n=w=fail=0
++            for j in read(plan)['jobs']:
++                done,err=rows(db_path(case,j))
++                n+=len(done)
++                w+=sum(v['status']=='success' for v in done.values())
++                fail+=len(err)
++            record.update(case=case,finished=n,successes=w,errors=fail)
++            if fail: record['alerts'].append('infrastructure errors')
++    cards=snapshot()['devices']
++    record['gpu']=[{k:r.get(k) for k in ['id','available_mib','util_percent','pids','error']} for r in cards]
++    if any(c.get('available_mib',0)<4096 for c in cards): record['alerts'].append('GPU free < 4GiB or NVML error')
++    return record
++
++def watch():
++    last=None; start=None; due=0
++    while True:
++        if not (LOG/'state.json').exists(): time.sleep(3);continue
++        s=read(LOG/'state.json')
++        if last!=s['time']:
++            last=s['time']; due=0;start=None
++        alive=Path(f"/proc/{s['pid']}").exists()
++        if time.time()>=due or not alive:
++            record=summarize(s)
++            if not alive and s['stage']!='COMPLETE':record['alerts'].append('controller exited')
++            if record.get('step') and start is None: start=time.time()
++            with (LOG/'health.jsonl').open('a') as f:print(json.dumps(record),file=f)
++            save(LOG/'last_health.json',record)
++            print(now(),s['stage'],record.get('step'),record.get('eta_BJT'),record['alerts'],flush=True)
++            if s['stage'] in ('BLOCKED','COMPLETE') or not alive: break
++            delay=1800
++            if s['stage']=='TRAIN' and (not start or time.time()-start<1800): delay=60 if start else 15
++            if s['stage'] in ('DRY','EVAL') or record['alerts']:delay=60
++            due=time.time()+delay
++        time.sleep(min(10,max(0.1,due-time.time())))
++if __name__=='__main__':
++    with (LOG/'watch.lock').open('a') as f:
++        fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        while True:
++            try:
++                watch()
++                break
++            except Exception:
++                traceback.print_exc()
++                time.sleep(15)
++

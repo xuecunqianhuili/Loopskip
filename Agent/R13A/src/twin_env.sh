@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+export OUT=${OUT:-/home/jmguo/code/LooSkip/Agent/R13A}
+export REPO=${REPO:-/home/jmguo/code/LooSkip}
+export TWIN_ROOT=$OUT/vendor/twin/RoboTwin VIRTUAL_ENV=$OUT/env/twin
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 GIT_OPTIONAL_LOCKS=0 PYTHONHASHSEED=0
+export HOME=$OUT/home/twin TMPDIR=$OUT/tmp/twin XDG_CACHE_HOME=$OUT/cache/twin
+export TEMP=$TMPDIR TMP=$TMPDIR XDG_CONFIG_HOME=$HOME/.config XDG_DATA_HOME=$HOME/.local/share XDG_STATE_HOME=$HOME/.local/state
+export PIP_CACHE_DIR=$XDG_CACHE_HOME/pip PIP_DISABLE_PIP_VERSION_CHECK=1 HF_HOME=$XDG_CACHE_HOME/hf
+export NUMBA_CACHE_DIR=$XDG_CACHE_HOME/numba MPLCONFIGDIR=$XDG_CACHE_HOME/mpl TORCH_EXTENSIONS_DIR=$XDG_CACHE_HOME/torch_extensions
+export CUDA_CACHE_PATH=$XDG_CACHE_HOME/cuda TORCH_HOME=$XDG_CACHE_HOME/torch TRITON_CACHE_DIR=$XDG_CACHE_HOME/triton
+export WARP_CACHE_PATH=$XDG_CACHE_HOME/warp __GL_SHADER_DISK_CACHE_PATH=$XDG_CACHE_HOME/gl
+export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+export LD_LIBRARY_PATH=$OUT/env/vulkan/usr/lib/x86_64-linux-gnu:/home/jmguo/miniconda3/envs/loopskip/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export PATH=$VIRTUAL_ENV/bin:$PATH PYTHONPATH=$OUT/src:$TWIN_ROOT:$TWIN_ROOT/script:$TWIN_ROOT/description/utils${PYTHONPATH:+:$PYTHONPATH}
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+mkdir -p "$HOME" "$TMPDIR" "$XDG_CACHE_HOME" "$WARP_CACHE_PATH"
+ulimit -c 0

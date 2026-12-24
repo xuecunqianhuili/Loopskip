@@ -1,0 +1,11 @@
+defaults:
+  - base
+  - _self_
+data:
+  benchmark: libero
+  root: simulator/datasets/libero_hdf5
+  suites: [libero_spatial, libero_10]
+  tasks: []
+  image_size: 128
+train:
+  batch_size: 32

@@ -1,0 +1,64 @@
+{
+  "agent": "A",
+  "workload": "R10 LIBERO C3 -> C6",
+  "shared": true,
+  "physical": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "uuids": {
+    "0": {
+      "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0"
+    },
+    "1": {
+      "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0"
+    },
+    "2": {
+      "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0"
+    },
+    "3": {
+      "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pci": "0000:67:00.0",
+      "egl": 3
+    },
+    "4": {
+      "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0"
+    },
+    "5": {
+      "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0"
+    },
+    "6": {
+      "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0"
+    },
+    "7": {
+      "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pci": "0000:d3:00.0",
+      "egl": 7
+    }
+  },
+  "train": "DDP 8x16x1, fallback 8x8x2 or 8x4x4 before training",
+  "reference_reserved_GiB": 5.6,
+  "training_headroom_GiB": 6.5,
+  "evaluation_free_GiB": 12,
+  "deployment": "8 x B4, C3 self-check and C6-42 / C6-43",
+  "control": "Independent dynamic local ports; does not reserve GPUs. B1 separately timed.",
+  "status": "/home/jmguo/code/LooSkip/Agent/R10/STATUS.json"
+}

@@ -1,0 +1,124 @@
+{
+  "j32": {
+    "master": {
+      "config": "j32",
+      "student": "c6eebce36a8f",
+      "router": "73c4923781d8",
+      "libero_spatial": "483/500",
+      "libero_object": "495/500",
+      "libero_goal": "480/500",
+      "libero_10": "423/500",
+      "success": 1881,
+      "valid": 2000,
+      "fail": 119,
+      "missing": 0,
+      "delta": -89,
+      "complete": true,
+      "verdict": "FAIL"
+    },
+    "plan_sha256": "ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad",
+    "summary_sha256": "fa8bfb5b272582bc4e42920fa2ceaee05fdbfbe00de7145e5c11a76207bf2597",
+    "tasks": 40,
+    "physical_steps": 345999,
+    "replans": 35392,
+    "framework_errors": 0,
+    "duplicates": 0,
+    "unresolved": 0,
+    "batch_histogram": {
+      "3": 255,
+      "2": 3329,
+      "1": 27969
+    },
+    "unique": 2000
+  },
+  "comp": {
+    "master": {
+      "config": "comp",
+      "student": "c6eebce36a8f",
+      "router": "73c4923781d8",
+      "libero_spatial": "473/500",
+      "libero_object": "496/500",
+      "libero_goal": "473/500",
+      "libero_10": "431/500",
+      "success": 1873,
+      "valid": 2000,
+      "fail": 127,
+      "missing": 0,
+      "delta": -97,
+      "complete": true,
+      "verdict": "FAIL"
+    },
+    "plan_sha256": "f52fd3af76c29416ec54508b0491d83f9dc065e774228be088a32669ce14acfd",
+    "summary_sha256": "d630d525033fd5d3dd6e9ca69eff7be0e5cfa84bc19a12aa57e054d8d25d8535",
+    "tasks": 40,
+    "physical_steps": 347531,
+    "replans": 35535,
+    "framework_errors": 0,
+    "duplicates": 0,
+    "unresolved": 0,
+    "batch_histogram": {
+      "3": 800,
+      "2": 5110,
+      "1": 22915
+    },
+    "unique": 2000
+  },
+  "paired": {
+    "libero_spatial": {
+      "j32": 483,
+      "comp": 473,
+      "n": 500,
+      "delta_pp": -2.0,
+      "both_success": 466,
+      "new_failure": 17,
+      "rescue": 7,
+      "both_fail": 10,
+      "unmatched": 0
+    },
+    "libero_object": {
+      "j32": 495,
+      "comp": 496,
+      "n": 500,
+      "delta_pp": 0.2,
+      "both_success": 492,
+      "new_failure": 3,
+      "rescue": 4,
+      "both_fail": 1,
+      "unmatched": 0
+    },
+    "libero_goal": {
+      "j32": 480,
+      "comp": 473,
+      "n": 500,
+      "delta_pp": -1.4,
+      "both_success": 460,
+      "new_failure": 20,
+      "rescue": 13,
+      "both_fail": 7,
+      "unmatched": 0
+    },
+    "libero_10": {
+      "j32": 423,
+      "comp": 431,
+      "n": 500,
+      "delta_pp": 1.6,
+      "both_success": 388,
+      "new_failure": 35,
+      "rescue": 43,
+      "both_fail": 34,
+      "unmatched": 0
+    },
+    "total": {
+      "j32": 1881,
+      "comp": 1873,
+      "n": 2000,
+      "delta_pp": -0.4,
+      "both_success": 1806,
+      "new_failure": 75,
+      "rescue": 67,
+      "both_fail": 52,
+      "unmatched": 0
+    }
+  },
+  "verification_source": "e97aa46e8b92d4bea87be90850ab69809f85a1854f22fea7c257189647d4c831"
+}

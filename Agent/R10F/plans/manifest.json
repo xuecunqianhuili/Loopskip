@@ -1,0 +1,301 @@
+{
+  "identity": {
+    "name": "R10F-F3-F5-10850",
+    "start": 6510,
+    "end": 10850,
+    "F3": "79ced846c0493c96a763407b90176ad354a9ea7226bb13a41fc7a78099df5e69",
+    "C5": "3ff206a98e001a46a1191baf1268a028a4ffe6e1d3ff70967404013842b1f8be"
+  },
+  "sources": {
+    "src/common.py": "cd4a1033994a649e4b1759132890df38275474e086ac19d50636717e80774d6f",
+    "src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "src/data08.py": "84765c28b6dbe7a96d397e8e460a87b1366281ee94f185a0c6dfec3cded30d64",
+    "src/model08.py": "0722c5b1504ce7d2e96fd3f950bcad43f08066fb7a0d5abb6e01f69a279cd5ae",
+    "src/sampling09.py": "bf646c4511ef1df90963e7f87d84f16e117231ae449296c3f5658ef981df5f0c",
+    "src/policy09.py": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29",
+    "src/state09.py": "812cb808cbfa3964049909054ad2d009b2ca1d676c0370ec1222e98e1013c9a8",
+    "src/future09.py": "479401d8d37f9ee5840d1502be38c031a1d7ac9606fd98ba074404f5330524a3",
+    "src/asset09.py": "72684faaf17f7f8236f99875a37a0bac02d47d96cf31e3c082f61172e006c449",
+    "src/gates09.py": "6bccae1e0649547f70e20129e70d2d4aa18e86b00a16655782915fcd1e53ff86",
+    "src/coref.py": "481c2dd4f3512e23d7863fc8a7eb07c20b2ed9a078b06e600837cbc8563f60d2",
+    "src/streamf.py": "e8aeb29db5786350dafb2382b66a997fa4e94e15d89e5b0c98e456aecbf1d66c",
+    "src/gatesf.py": "b91a5cd525c7d03feeae1bb08af4f50d91ffb68f747d31949730936863d274e4",
+    "src/trainf.py": "fad37d529a13a54b2eea52cbf3012033de142d9df78829e87a167e3598e12783",
+    "src/probef.py": "049c7eb827e3b6c26c5531d6f15d98d9c1f4bddbe48a48bd19ffc851dd540bba",
+    "src/sealf.py": "b298ddb0ae556889c88f901c7b0bfb77a5d925cb0ec245cb9642587731b083a7",
+    "src/launch10.py": "96a54b867d48f2443f52b40df8bb7b8d79ff87fb12207cdc25798499eb527e0b",
+    "src/restartf.py": "330d27c3fd0d5be42b2f78bd9d54d65007009f254d6f76dde6b9763ee9e329a8",
+    "src/capacityf.py": "6b806f13fc5b3250db832eb0a820601f4abd54e77dab1842b85c97e08bc4f3b4",
+    "src/deployf.py": "468287a3aafb3ce3f671eb845612bebdd1c7b8cd51361f42fa6f1e45fea4d309",
+    "env.sh": "26e5bc66d2d535212e63a7770b63c4338c6cc93a2f1558ceccc254bb6f5f1901"
+  },
+  "code": "5fc102a29e0135fa8e1bf3f53092c20167ab5185e0930effa40124c8a1d36856",
+  "origin": "/home/jmguo/code/LooSkip/Agent/R09/checkpoints/F/step_06510.pt",
+  "base": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep30_ema.pt",
+  "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "normalization": "Min-Max",
+  "schedule": "constant terminal LR",
+  "previous_applied": [
+    5e-06,
+    2.9999999999999997e-05
+  ],
+  "next_lr": [
+    5e-06,
+    2.9999999999999997e-05
+  ],
+  "source_step": 6510,
+  "end_step": 10850,
+  "steps_per_epoch": 2170,
+  "updates": 4340,
+  "lam": 0.017021035721953886,
+  "first_update": 6511,
+  "epochs": [
+    4,
+    5
+  ],
+  "global_batch": 128,
+  "world": 8,
+  "micro": 16,
+  "accumulation": 1,
+  "devices": [
+    {
+      "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0"
+    },
+    {
+      "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0"
+    },
+    {
+      "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0"
+    },
+    {
+      "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pci": "0000:67:00.0",
+      "egl": 3
+    },
+    {
+      "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0"
+    },
+    {
+      "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0"
+    },
+    {
+      "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0"
+    },
+    {
+      "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pci": "0000:d3:00.0",
+      "egl": 7
+    }
+  ],
+  "trainable": [
+    "policy.mot.mixtures.action.blocks.3.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.o.B",
+    "head.0.weight",
+    "head.0.bias",
+    "head.1.weight",
+    "head.1.bias",
+    "head.3.weight",
+    "head.3.bias"
+  ],
+  "head": true,
+  "rank": 32,
+  "alpha": 32,
+  "dropout": 0,
+  "ema": 0.999,
+  "clip": 1.0,
+  "optimizer": "AdamW fused FP32",
+  "use_gradient_checkpointing": true,
+  "checkpoint_scope": "mixed action attention and KV concatenation",
+  "BF16": true,
+  "TF32": true,
+  "SDPA": true,
+  "H": 8,
+  "E": 8,
+  "Kv": 4,
+  "Ka": 4,
+  "N": 5,
+  "d": 0.2,
+  "seed": 42,
+  "noise": [
+    42,
+    43
+  ],
+  "env_seed": 42,
+  "FM": 0.75,
+  "SC": 0.25,
+  "design": {
+    "train": "F3 online 6510 -> F5 EMA 10850 only",
+    "models": {
+      "F3": "R09-F 6510",
+      "C3": "R09-C 6510",
+      "F5": "R10F-F 10850",
+      "C5": "R10-C 10850"
+    },
+    "formal": [
+      "F5_42",
+      "C5_42",
+      "C5_43",
+      "F5_43"
+    ],
+    "reference": [
+      "F3_42",
+      "C3_42",
+      "C3_43",
+      "F3_43"
+    ],
+    "noise": [
+      42,
+      43
+    ],
+    "env_seed": 42,
+    "episodes": 2000,
+    "H": 8,
+    "E": 8,
+    "N": 5,
+    "d": 0.2,
+    "Kv": 4,
+    "Ka": 4,
+    "primary": "F5-F3 at 42",
+    "test": "exact two-sided McNemar",
+    "alpha": 0.05,
+    "bootstrap": {
+      "seed": 42,
+      "draws": 10000,
+      "per_task": 50,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "common_indices": true
+    },
+    "comparisons": [
+      "F5-F3",
+      "F5-C5",
+      "C5-C3",
+      "F5-C3",
+      "F3-C3"
+    ],
+    "interaction": "(F5-F3)-(C5-C3), no McNemar",
+    "flip_pair": [
+      "F5-F3",
+      "F5-C5",
+      "F5-C3"
+    ],
+    "candidate": "Both seeds strictly F5 > F3 and F5 > C3, else retain C3",
+    "lines": [
+      1950,
+      1970
+    ]
+  },
+  "primary": "F5-F3 noise 42 two-sided exact McNemar",
+  "alpha_test": 0.05,
+  "bootstrap": [
+    10000,
+    42
+  ],
+  "sha256": {
+    "checks/environment.json": "aa41669c40bc2629e13ac7274ec6827e6e225e4a512e839288e915bac32a0c2c",
+    "checks/inputs.json": "1a123fe0012b05b599f3133aa658abad9f4fd90e997946a17b50127922c40a91",
+    "checks/future_sources.json": "22200ec4747f4dc46c00af17257776bedeaf902834635f93705c0258cf0f2d1c",
+    "checks/future_cpu.json": "e4228b5a60f39b126626c3579642531f05f21478ff6dd30b65c8e6e8b80a6783",
+    "checks/future_reencode.json": "f01693b7cd3e13b09bcf8d528faf142c70ef044d355e9e57304ccede6e165d38",
+    "checks/windows.json": "8cde359128376291597899ad10d325f1e12fa27e3e0d126b6b746f66fb8f9310",
+    "checks/sample_audit.json": "883420b3a793e678d87d396aa04089e3377133a74295831ba0e964e0c198330f",
+    "checks/probe_reference_F3.json": "936ec85f752ff05702ddee0cca2b783416e576fb7b2e4695782da909ef2e5ef8",
+    "checks/G0_assets.json": "d8cf46e37ea2d39ac8777b1f559ee8e94157d0994fee56e626775a11a2174f97",
+    "checks/G0.json": "3f75dc3c5971c31a880d6fc8921b28ee265a08f8990c1625ea7b12d761eede8d",
+    "checks/G1.json": "d481d096fd626ffad5d7904fe44c5f473678e59ca75c466398be9ecbb80ba5fb",
+    "checks/G2.json": "73e37b00b7a60568054e988aaabf259f5128609980d3d5b9208673586fc56a34",
+    "checks/merge_F3.json": "fa0d4967c3d28b6b3a3e83ac8cb15bd331f9d3c0ac27f0dfb6cee5e924bbac3f",
+    "checks/calibration.json": "29437bbe67dd9785e1edc6fdf8ad9147eb55729cea7fb6954e4e3ff46f582e23",
+    "plans/locked.sha256": "0316e7e5942a89dbf79eb92d03e7f948d3c3085ee514cfe9333d96b1b953ff72",
+    "plans/TASK.md": "d9fd0c674e70ca89b49f0a7ec09f6d1f969d83ffe76d18ef0118e45c1447c07c",
+    "plans/identity.json": "74ce47c662b5cd2e146d25b30d8425b2b92c4507e19d308ed9f8fb71546b34bb",
+    "plans/design.json": "6946d39364da39aaf22da629e7187d4a56e70bed3689039177592d767c413e55",
+    "plans/waves.json": "d24349c51fe5147d3f980bee0077eeb7b59a5ce0be5d92b850a8c141be3e46a3",
+    "plans/stream.json": "3ffa586fdce6dbf44a2abdcf88a93ea3e0899242aca23cab5e9ea635d6a644c3",
+    "plans/stream.pt": "d649195d71cf98f9f87c537cd6994513ca2a0bd041f4091b6ececdfa52c0bda9",
+    "plans/auxiliary.json": "f5128284f74ce4d2bfd8f083a03cee0bdc9c5b6f28c76121cf993b549a78eb72",
+    "src/common.py": "cd4a1033994a649e4b1759132890df38275474e086ac19d50636717e80774d6f",
+    "src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "src/data08.py": "84765c28b6dbe7a96d397e8e460a87b1366281ee94f185a0c6dfec3cded30d64",
+    "src/model08.py": "0722c5b1504ce7d2e96fd3f950bcad43f08066fb7a0d5abb6e01f69a279cd5ae",
+    "src/sampling09.py": "bf646c4511ef1df90963e7f87d84f16e117231ae449296c3f5658ef981df5f0c",
+    "src/policy09.py": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29",
+    "src/state09.py": "812cb808cbfa3964049909054ad2d009b2ca1d676c0370ec1222e98e1013c9a8",
+    "src/future09.py": "479401d8d37f9ee5840d1502be38c031a1d7ac9606fd98ba074404f5330524a3",
+    "src/asset09.py": "72684faaf17f7f8236f99875a37a0bac02d47d96cf31e3c082f61172e006c449",
+    "src/gates09.py": "6bccae1e0649547f70e20129e70d2d4aa18e86b00a16655782915fcd1e53ff86",
+    "src/coref.py": "481c2dd4f3512e23d7863fc8a7eb07c20b2ed9a078b06e600837cbc8563f60d2",
+    "src/streamf.py": "e8aeb29db5786350dafb2382b66a997fa4e94e15d89e5b0c98e456aecbf1d66c",
+    "src/gatesf.py": "b91a5cd525c7d03feeae1bb08af4f50d91ffb68f747d31949730936863d274e4",
+    "src/trainf.py": "fad37d529a13a54b2eea52cbf3012033de142d9df78829e87a167e3598e12783",
+    "src/probef.py": "049c7eb827e3b6c26c5531d6f15d98d9c1f4bddbe48a48bd19ffc851dd540bba",
+    "src/sealf.py": "b298ddb0ae556889c88f901c7b0bfb77a5d925cb0ec245cb9642587731b083a7",
+    "src/launch10.py": "96a54b867d48f2443f52b40df8bb7b8d79ff87fb12207cdc25798499eb527e0b",
+    "src/restartf.py": "330d27c3fd0d5be42b2f78bd9d54d65007009f254d6f76dde6b9763ee9e329a8",
+    "src/capacityf.py": "6b806f13fc5b3250db832eb0a820601f4abd54e77dab1842b85c97e08bc4f3b4",
+    "src/deployf.py": "468287a3aafb3ce3f671eb845612bebdd1c7b8cd51361f42fa6f1e45fea4d309",
+    "env.sh": "26e5bc66d2d535212e63a7770b63c4338c6cc93a2f1558ceccc254bb6f5f1901"
+  }
+}

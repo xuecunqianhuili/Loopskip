@@ -1,0 +1,150 @@
+diff --git a/policy_probe.py b/policy_probe.py
+new file mode 100644
+index 0000000..ce96758
+--- /dev/null
++++ b/policy_probe.py
+@@ -0,0 +1,87 @@
++"""Run only the selected two-step trajectory, including B=1 observation to action."""
++from r01 import *
++from route import score
++from loopskip.wam.eval_libero import to_libero_actions
++from loopskip.wam.batched import groups
++from time import perf_counter_ns
++def select(state,weights):
++    return np.where(score(state,weights)>0,'C','A').tolist()
++def run_selected(m,cache,cond,state,weights):
++    before=perf_counter_ns()
++    labels=select(state,weights)
++    lookup=list(groups(labels))
++    routed=perf_counter_ns()
++    predictions=np.empty((len(labels),8,7),dtype=np.float32)
++    paths=[];copies=0
++    for name,ids in lookup:
++        start=perf_counter_ns()
++        if len(ids)==len(labels):sub,conditions=cache,cond
++        else:
++            k,v,a=cache
++            use=set(j for s in PLANS[name][0].split('|') for j in slots(s))
++            sub=tuple([[t[ids] if i in use else None for i,t in enumerate(seq)] for seq in (k,v)])+(a,)
++            conditions=(None,cond[1][ids],[(key[ids],val[ids]) for key,val in cond[2]])
++        copies+=perf_counter_ns()-start
++        y,tr=predict(m,sub,conditions,*PLANS[name])
++        predictions[ids]=y
++        assert sum(map(len,tr))==36
++        paths.append(dict(path=name,ids=ids,actual=tr))
++    return predictions,dict(labels=labels,route_us=(routed-before)/1e3,copy_us=copies/1e3,
++        action_inclusive_ms=(perf_counter_ns()-before)/1e6,paths=paths)
++@torch.inference_mode()
++def verify():
++    from parity import inputs
++    cfg=json.loads((R/'freeze.json').read_text())
++    for p,h in cfg['sha'].items():assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==h
++    weights=np.array(cfg['theta'],np.float32)
++    m,info=load('final.pt')
++    w=Windows(DATA)
++    dev=json.loads((R/'split.json').read_text())['dev']
++    rows=[r['idx'] for r in dev]
++    features=w.normalizer['state'].forward(w.states[rows]).numpy()
++    picked=select(features,weights)
++    if not (R/'raw/b1_route.json').exists():
++        examples=[rows[picked.index(k)] for k in ('A','C')]
++        print('B1 frames',examples)
++        feed=list(inputs(w,examples))
++        times=[];outputs=[]
++        for i in range(6):
++            image,st,instruction,_=feed[i%2]
++            idx=examples[i%2]
++            start=perf_counter_ns()
++            state=w.normalizer['state'].forward(torch.tensor(st)[None])
++            text,mask=w.text(w.prompt(idx))
++            obs=dict(context=text[None].float(),context_mask=mask[None],proprio=state[:,None],first_frame_latents=m.parent.encode_image(image[None]))
++            cache,cond=observe(m,obs)
++            y,report=run_selected(m,cache,cond,state.numpy(),weights)
++            cmd=to_libero_actions(w.normalizer['action'].backward(torch.tensor(y))[0].numpy())
++            elapsed=(perf_counter_ns()-start)*1e-6
++            outputs.append(cmd)
++            times.append(dict(total_ms=elapsed,**report))
++            assert report['labels']==['AC'[i%2]]
++            print(i,report['labels'],elapsed)
++        assert np.max(np.abs(np.array(outputs[2:])-np.array(outputs[:-2])))<1e-5
++        lat=[]
++        for j in range(1100):
++            x=features[j%80:j%80+1]
++            t=perf_counter_ns()
++            list(groups(select(x,weights)))
++            lat.append((perf_counter_ns()-t)/1e3)
++        (R/'raw/b1_route.json').write_text(json.dumps(dict(samples=times,frames=examples,
++            p50_p95_ms=np.percentile([t['total_ms'] for t in times[2:]],[50,95]).tolist(),route_us=np.percentile(lat[100:],[50,95]).tolist()),indent=1))
++    for group in ['dev','test']:
++        destination=R/'raw'/('actual_'+group);destination.mkdir(exist_ok=True)
++        for i in range(0,80,4):
++            out=destination/f'{i:03}.npz'
++            if out.exists(): continue
++            f=R/'raw'/group/f'{i:03}.npz'
++            if not f.exists():continue
++            x=np.load(f)
++            cache,cond=torch.load(f.with_suffix('.pt'),map_location='cpu',mmap=True,weights_only=True)
++            y,report=run_selected(m,cache,cond,x['state'],weights)
++            ref=np.stack([x[k][l] for l,k in enumerate(report['labels'])])
++            err=float(abs(y-ref).max())
++            assert err<1e-4 and np.array_equal(y[:,:,6]>0,ref[:,:,6]>0),(group,i,err)
++            print(group,i,report['labels'],err,round(report['action_inclusive_ms'],2))
++            with out.open('xb') as h:np.savez(h,ix=x['ix'],router=y,report=json.dumps(dict(error=err,**report)))
++if __name__=='__main__':verify()
+diff --git a/route.py b/route.py
+new file mode 100644
+index 0000000..39b7065
+--- /dev/null
++++ b/route.py
+@@ -0,0 +1,51 @@
++"""A single planning-time decision, fixed for both steps, with full-video KV."""
++import json,time,hashlib,os,sys
++from pathlib import Path
++import numpy as np
++from summarize import R,read,scores,sets,ci
++def fit(x,d):
++    scale=np.maximum(x.std(0),1e-5);avg=x.mean(0)
++    z=(x-avg)/scale
++    target=d.clip(-.04,.04)
++    coef=np.linalg.solve(z.T@z+np.eye(z.shape[1])*len(x)*.5,z.T@(target-target.mean()))/scale
++    return np.r_[coef,target.mean()-avg@coef].astype(np.float32)
++def score(x,theta):
++    return x.astype(np.float32)@theta[:8]+theta[8]
++def freeze():
++    rows,y,_=read('dev');loss={p:a['mse'] for p,a in scores(y).items()}
++    x=y['state'];d=loss['A']-loss['C']
++    coef=fit(x,d)
++    cfg=dict(best={k:min(paths,key=lambda p:loss[p].mean()) for k,paths in sets.items()},
++             sha={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path('r01.py'),Path('route.py'),R/'hypothesis.md',R/'split.json',R/'raw/weights.sha256']},
++             theta=coef.tolist(),time=time.strftime('%FT%TZ'),c_fraction=float((score(x,coef)>0).mean()))
++    cfg['independent_rollout']=np.where(np.random.default_rng(15942).random(88)<cfg['c_fraction'],'C','A').tolist()
++    with (R/'freeze.json').open('x') as h:json.dump(cfg,h,indent=1)
++def evaluate(group):
++    cfg=json.loads((R/'freeze.json').read_text());coef=np.array(cfg['theta'],np.float32)
++    rows,y,_=read(group);x=y['state'];ep=np.array([r['ep'] for r in rows])
++    s=scores(y);a=s['A']['mse'];c=s['C']['mse'];d=a-c
++    pred=score(x,coef)
++    full=pred.copy()
++    if group=='dev':
++        for j in np.unique(ep):
++            fitidx=ep!=j
++            pred[~fitidx]=score(x[~fitidx],fit(x[fitidx],d[fitidx]))
++    choose=pred>0
++    rng=np.random.default_rng(15942);shuffled=np.stack([rng.permutation(choose) for _ in range(10000)])
++    choices={'router':choose,'shuffled':shuffled[0]}
++    for name,flags in choices.items():
++        y[name]=np.where(flags[:,None,None],y['C'],y['A'])
++    stats=scores(y);v=stats['router']['mse']
++    permloss=(a-shuffled*d).mean(1)
++    expected=a-choose.mean()*d
++    results=dict(split=group,C=int(choose.sum()),agreement=float((choose==(d>0)).mean()),
++        mse=v.mean(),A=a.mean(),C_fixed=c.mean(),shuffle=stats['shuffled']['mse'].mean(),
++        shuffle_mean=expected.mean(),shuffle_interval=np.quantile(permloss,[.025,.975]).tolist(),
++        p=(1+int((permloss<=v.mean()).sum()))/10001,grip=stats['router']['direction'].mean(),
++        A_grip=stats['A']['direction'].mean(),delta_A=ci(v-a,ep),delta_C=ci(v-c,ep),
++        delta_shuffle=ci(v-expected,ep),realized_vs_A=(a.mean()-v.mean())/(a.mean()-np.minimum(a,c).mean()),
++        passed=bool(v.mean()<min(a.mean(),c.mean(),expected.mean()) and stats['router']['direction'].mean()<=stats['A']['direction'].mean()))
++    return results,dict(score=pred,frozen_score=full,selected=np.where(choose,'C','A'),shuffled=np.where(shuffled[0],'C','A')),y
++if __name__=='__main__':
++    if sys.argv[1]=='freeze':freeze()
++    print(json.dumps(evaluate('dev' if sys.argv[1]=='freeze' else sys.argv[1])[0],indent=1))

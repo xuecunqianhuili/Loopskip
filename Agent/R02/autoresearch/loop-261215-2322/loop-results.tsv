@@ -1,0 +1,5 @@
+# metric_direction: lower_is_better
+iteration	timestamp	commit	metric	delta	guard	guard-metric	status	description
+0	2026-12-15T16:56:37.673870+00:00	f7fbdaf	0.0032456184895088636	0	pass	36	baseline	Native A, G4 full two-pass baseline. CPU FP32 on 640 development windows.
+1	2026-12-15T16:56:37.673870+00:00	5ef3689	0.0057884152090051585	0.002542796719496295	fail	0.0033567513671988337	discard	min_three vs A, ground-truth oracle only. Paired upper bound >=0. No fit permitted.
+2	2026-12-15T16:56:37.673870+00:00	5ef3689	0.005756907262836443	0.0025112887733275795	fail	0.0033196109931445707	discard	min_four vs A, ground-truth oracle only. Paired upper bound >=0. No fit permitted.

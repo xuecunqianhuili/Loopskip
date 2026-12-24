@@ -1,0 +1,129 @@
+{
+  "config": {
+    "case": "Step0",
+    "name": "P0",
+    "K": 1,
+    "N": 5,
+    "H": 32,
+    "E": 10,
+    "visual": 30,
+    "action": 150,
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "harness": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "seed": 42,
+    "settling": 30,
+    "horizon_limits": {
+      "libero_spatial": 400,
+      "libero_object": 400,
+      "libero_goal": 400,
+      "libero_10": 700
+    },
+    "episodes": 5,
+    "init_states": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "overlap": false,
+    "gpu_graph": false,
+    "wait_ms": 15,
+    "batch": 4,
+    "envs": 4,
+    "weight": "/home/jmguo/code/LooSkip/Agent/R06/weights/P0_untied.pt",
+    "weight_type": "physical_clone",
+    "amp": "bf16",
+    "weights": "fp32",
+    "sha256": "523c5c7e1cfada350231ce90c464a239d64e3b5141355dd0fdec809e03844131",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "normalization": "official min/max",
+    "noise": "CPU torch.Generator manual_seed(42) at every replan, one [1,32,7] fp32 draw replicated across sessions",
+    "noise_sha256": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5",
+    "code": {
+      "src/common.py": "e203aec56f616436406c2d8e671b96740a729173303fb98caac8b57e07bddee7",
+      "src/model06.py": "d3e9c0a30a638b0d6444bb7385ccdc3137431639d46aefc8f16eb44b824d83af",
+      "src/inference.py": "6d076d41eb86aed1bf67d0170ee31c660d1110bb22072c64e3edac09c12e7447",
+      "src/devices.py": "7f671e8f257efee45ed27c1a287a0a166fe30b5636fdda3c40333471801a610b",
+      "src/evaluate.py": "a1635803508072ca315340dcc1b4aa65ac172d336492a223e6cd048b9d33af0f",
+      "src/fullbench.py": "b5e7606d7ad9c3baf160f9928d72095c37a0b5fb7c6fa20b2d8ffd55335ee3d6",
+      "src/adapter/harness.py": "21efb8e3e8ac69cda44567267666250f9b122e0e5d8f80fc421672177d2f992a",
+      "src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "src/adapter/rendering.py": "35c0f2db1b6c6883051d4b20b4e2a9a819db6f9986b65c5c8cd1dd6d78e2d7f8"
+    }
+  },
+  "id": "196c40a79a715ed35c22fd3e5bb73a54aacd63d7e7e4b5f527ed13f0b5acd19b",
+  "jobs": [
+    {
+      "suite": "libero_10",
+      "task": 0,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "3f500fe01eb52a86b85ec03c57eaca9d"
+    },
+    {
+      "suite": "libero_10",
+      "task": 1,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "737963267fd3ddaab17d951e522cb5d3"
+    },
+    {
+      "suite": "libero_10",
+      "task": 2,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "25b86ff74304cbc31cb35259d625a536"
+    },
+    {
+      "suite": "libero_10",
+      "task": 3,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "529927ba864e7497451bcf4370b6b384"
+    },
+    {
+      "suite": "libero_10",
+      "task": 4,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "8dca68b04cdf616525d6245fe4e8d9e9"
+    },
+    {
+      "suite": "libero_10",
+      "task": 5,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "4b5cedab02ac2d52da9852d465026d33"
+    },
+    {
+      "suite": "libero_10",
+      "task": 6,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "7bc5a10451320b29926764b74f1d7a22"
+    },
+    {
+      "suite": "libero_10",
+      "task": 7,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "423c31ace88aceff4b9e014abff3ac42"
+    },
+    {
+      "suite": "libero_10",
+      "task": 8,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "836b8fc5715d655e8634497d80419141"
+    },
+    {
+      "suite": "libero_10",
+      "task": 9,
+      "limit": 700,
+      "count": 5,
+      "eval_id": "33f1edd6b7396773448ac6de45688f1f"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "t": 1797348604.918422,
+  "pilot_count": 12,
+  "pilot_six_paths_hz": 0.32074864043895457,
+  "parity": {
+    "A": 0.0,
+    "native_A": 0.0,
+    "G6": 0.0,
+    "native_G6": 0.0,
+    "P00": 0.0,
+    "P10": 0.0,
+    "P01": 0.0,
+    "P11": 0.0,
+    "R01_A": 0.0,
+    "R01_C": 0.0,
+    "R01_G6": 0.0,
+    "R01_target": 0.0
+  },
+  "split_sha256": "e7a108837cfea6cda15af96485d3721c0b99dba59556bff239d2253822f340f0",
+  "windows": [
+    1280,
+    640,
+    640
+  ],
+  "seed": 161202,
+  "remaining_compute_to_0530_s": 21595.080654144287,
+  "estimate_s_with_margin": 14726.389811329544,
+  "inference": {
+    "identity": "4d34df7d10934b7dbbf1712e11602117",
+    "step": 21700,
+    "epoch": null,
+    "loopskip_version": "wam-loopskip-7gear-v1",
+    "ema": [
+      "student_action",
+      "step_condition",
+      "gear_condition",
+      "coda_gear_condition",
+      "video_mode_condition"
+    ],
+    "source": "/home/jmguo/code/LooSkip/Agent/R02/work/loopskip/wam/model.py",
+    "torch": "2.11.0+cu128",
+    "threads": 5,
+    "implementation": "824e8d6d6a4f1b7aa15a786e739e8a46df3fdf60d4e6077f2182acf1ff18dfec"
+  },
+  "cpu_threads": 5
+}

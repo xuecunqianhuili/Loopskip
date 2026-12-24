@@ -1,0 +1,140 @@
+{
+  "H": 32,
+  "E": 10,
+  "B": 4,
+  "queue": [
+    {
+      "id": "D0",
+      "vision": "E",
+      "action": "E",
+      "kv": 4,
+      "n": 2,
+      "d": 0.5,
+      "ka": [
+        4,
+        4
+      ],
+      "read": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "vision_blocks": 30,
+      "action_blocks": 60,
+      "base": "A0",
+      "noise_seed": 42,
+      "env_seed": 42
+    },
+    {
+      "id": "D1",
+      "vision": "E",
+      "action": "E",
+      "kv": 4,
+      "n": 2,
+      "d": 0.5,
+      "ka": [
+        2,
+        2
+      ],
+      "read": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "vision_blocks": 30,
+      "action_blocks": 36,
+      "base": "A1",
+      "noise_seed": 42,
+      "env_seed": 42
+    },
+    {
+      "id": "D2",
+      "vision": "E",
+      "action": "E",
+      "kv": 4,
+      "n": 2,
+      "d": 0.5,
+      "ka": [
+        4,
+        4
+      ],
+      "read": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "vision_blocks": 30,
+      "action_blocks": 60,
+      "base": "A0",
+      "noise_seed": 43,
+      "env_seed": 42
+    },
+    {
+      "id": "D3",
+      "vision": "E",
+      "action": "E",
+      "kv": 4,
+      "n": 2,
+      "d": 0.5,
+      "ka": [
+        2,
+        2
+      ],
+      "read": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "vision_blocks": 30,
+      "action_blocks": 36,
+      "base": "A1",
+      "noise_seed": 43,
+      "env_seed": 42
+    }
+  ],
+  "scope": "R08-C only; matrix.json and expected_paths.json are unmodified B references",
+  "deadline": {
+    "task": "R08-C",
+    "run_id": "R08C-1797824582",
+    "host": "gpu",
+    "uid": 1023,
+    "boot_id": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "source": "\u4efb\u52a1\u6d88\u606f\u4e0d\u542b\u7cbe\u786e\u63a5\u5355\u65f6\u523b\uff0c\u6309\u9996\u6761\u670d\u52a1\u5668\u547d\u4ee4\u8d77\u7b97\u3002",
+    "start": 1797824582.9151428,
+    "mono": 325747.263099907,
+    "received_utc": "2026-12-21T03:43:02.915143+00:00",
+    "deadline": 1797833582.9151428,
+    "deadline_utc": "2026-12-21T06:13:02.915143+00:00",
+    "no_new_utc": "2026-12-21T06:03:02.915143+00:00",
+    "stop_utc": "2026-12-21T06:08:02.915143+00:00",
+    "mono_deadline": 334747.263099907
+  }
+}

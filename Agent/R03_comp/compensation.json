@@ -1,0 +1,5025 @@
+{
+  "j32": {
+    "all": {
+      "plans": 35392,
+      "fraction": 1.0,
+      "episodes": 2000,
+      "action": {
+        "calls": [
+          231771,
+          480778
+        ],
+        "step1": 6.548683318264015,
+        "step2": 13.584369349005424,
+        "per_step": 10.06652633363472,
+        "per_plan": 20.13305266726944
+      },
+      "core": {
+        "calls": [
+          69161,
+          289498
+        ],
+        "step1": 1.954142179023508,
+        "step2": 8.179758137432188,
+        "per_step": 5.066950158227848,
+        "per_plan": 10.133900316455696
+      },
+      "vision_per_plan": 29.739602169981918,
+      "fast12": 512,
+      "g2_full": 156,
+      "eligible": 34724,
+      "skips_core_slots": 35392
+    },
+    "same": {
+      "plans": 5129,
+      "fraction": 0.14491975587703435,
+      "episodes": 1391,
+      "action": {
+        "calls": [
+          29226,
+          29226
+        ],
+        "step1": 5.698186781048937,
+        "step2": 5.698186781048937,
+        "per_step": 5.698186781048937,
+        "per_plan": 11.396373562097875
+      },
+      "core": {
+        "calls": [
+          6654,
+          6654
+        ],
+        "step1": 1.297328914018327,
+        "step2": 1.297328914018327,
+        "per_step": 1.297328914018327,
+        "per_plan": 2.594657828036654
+      },
+      "vision_per_plan": 28.999805030220315,
+      "fast12": 285,
+      "g2_full": 0,
+      "eligible": 4844,
+      "skips_core_slots": 5129
+    },
+    "switch": {
+      "plans": 30263,
+      "fraction": 0.8550802441229657,
+      "episodes": 2000,
+      "action": {
+        "calls": [
+          202545,
+          451552
+        ],
+        "step1": 6.692826223441166,
+        "step2": 14.920926543964578,
+        "per_step": 10.806876383702871,
+        "per_plan": 21.613752767405742
+      },
+      "core": {
+        "calls": [
+          62507,
+          282844
+        ],
+        "step1": 2.0654594719624626,
+        "step2": 9.346198327991276,
+        "per_step": 5.705828899976869,
+        "per_plan": 11.411657799953739
+      },
+      "vision_per_plan": 29.86498364339292,
+      "fast12": 227,
+      "g2_full": 156,
+      "eligible": 29880,
+      "skips_core_slots": 30263
+    },
+    "up": {
+      "plans": 29829,
+      "fraction": 0.8428175858951176,
+      "episodes": 2000,
+      "action": {
+        "calls": [
+          198507,
+          448806
+        ],
+        "step1": 6.654832545509404,
+        "step2": 15.045961983304837,
+        "per_step": 10.850397264407121,
+        "per_plan": 21.700794528814242
+      },
+      "core": {
+        "calls": [
+          60793,
+          282100
+        ],
+        "step1": 2.0380502195849677,
+        "step2": 9.457239599047906,
+        "per_step": 5.7476449093164375,
+        "per_plan": 11.495289818632875
+      },
+      "vision_per_plan": 29.863019209494116,
+      "fast12": 227,
+      "g2_full": 156,
+      "eligible": 29446,
+      "skips_core_slots": 29829
+    },
+    "down": {
+      "plans": 434,
+      "fraction": 0.0122626582278481,
+      "episodes": 201,
+      "action": {
+        "calls": [
+          4038,
+          2746
+        ],
+        "step1": 9.304147465437788,
+        "step2": 6.3271889400921655,
+        "per_step": 7.815668202764977,
+        "per_plan": 15.631336405529954
+      },
+      "core": {
+        "calls": [
+          1714,
+          744
+        ],
+        "step1": 3.9493087557603688,
+        "step2": 1.7142857142857142,
+        "per_step": 2.8317972350230414,
+        "per_plan": 5.663594470046083
+      },
+      "vision_per_plan": 30.0,
+      "fast12": 0,
+      "g2_full": 0,
+      "eligible": 434,
+      "skips_core_slots": 434
+    },
+    "libero_spatial": {
+      "plans": 5929,
+      "fraction": 0.1675237341772152,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          48406,
+          93071
+        ],
+        "step1": 8.164277281160398,
+        "step2": 15.697588126159555,
+        "per_step": 11.930932703659977,
+        "per_plan": 23.861865407319954
+      },
+      "core": {
+        "calls": [
+          18718,
+          60287
+        ],
+        "step1": 3.15702479338843,
+        "step2": 10.16815651880587,
+        "per_step": 6.66259065609715,
+        "per_plan": 13.3251813121943
+      },
+      "vision_per_plan": 30.0,
+      "fast12": 0,
+      "g2_full": 46,
+      "eligible": 5883,
+      "skips_core_slots": 5929
+    },
+    "libero_object": {
+      "plans": 6728,
+      "fraction": 0.19009945750452079,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          46946,
+          94138
+        ],
+        "step1": 6.977705112960761,
+        "step2": 13.991973840665874,
+        "per_step": 10.484839476813317,
+        "per_plan": 20.969678953626634
+      },
+      "core": {
+        "calls": [
+          15012,
+          58414
+        ],
+        "step1": 2.2312722948870394,
+        "step2": 8.682223543400713,
+        "per_step": 5.456747919143877,
+        "per_plan": 10.913495838287753
+      },
+      "vision_per_plan": 28.635552913198573,
+      "fast12": 510,
+      "g2_full": 11,
+      "eligible": 6207,
+      "skips_core_slots": 6728
+    },
+    "libero_goal": {
+      "plans": 6157,
+      "fraction": 0.17396586799276673,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          42016,
+          81230
+        ],
+        "step1": 6.824102647393211,
+        "step2": 13.193113529316225,
+        "per_step": 10.008608088354718,
+        "per_plan": 20.017216176709436
+      },
+      "core": {
+        "calls": [
+          13316,
+          46940
+        ],
+        "step1": 2.162741594932597,
+        "step2": 7.623842780574956,
+        "per_step": 4.893292187753776,
+        "per_plan": 9.786584375507552
+      },
+      "vision_per_plan": 30.0,
+      "fast12": 0,
+      "g2_full": 0,
+      "eligible": 6157,
+      "skips_core_slots": 6157
+    },
+    "libero_10": {
+      "plans": 16578,
+      "fraction": 0.4684109403254973,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          94403,
+          212339
+        ],
+        "step1": 5.6944746048980575,
+        "step2": 12.808481119556038,
+        "per_step": 9.251477862227048,
+        "per_plan": 18.502955724454097
+      },
+      "core": {
+        "calls": [
+          22115,
+          123857
+        ],
+        "step1": 1.3339968633128243,
+        "step2": 7.47116660634576,
+        "per_step": 4.402581734829292,
+        "per_plan": 8.805163469658584
+      },
+      "vision_per_plan": 29.99782844733985,
+      "fast12": 2,
+      "g2_full": 99,
+      "eligible": 16477,
+      "skips_core_slots": 16578
+    },
+    "pairs": {
+      "0/0": {
+        "plans": 3366,
+        "fraction": 0.09510623869801085,
+        "episodes": 1130,
+        "action": {
+          "calls": [
+            13464,
+            13464
+          ],
+          "step1": 4.0,
+          "step2": 4.0,
+          "per_step": 4.0,
+          "per_plan": 8.0
+        },
+        "core": {
+          "calls": [
+            0,
+            0
+          ],
+          "step1": 0.0,
+          "step2": 0.0,
+          "per_step": 0.0,
+          "per_plan": 0.0
+        },
+        "vision_per_plan": 28.475935828877006,
+        "fast12": 285,
+        "g2_full": 0,
+        "eligible": 3081,
+        "skips_core_slots": 3366
+      },
+      "0/1": {
+        "plans": 6134,
+        "fraction": 0.17331600361663652,
+        "episodes": 1658,
+        "action": {
+          "calls": [
+            24536,
+            36804
+          ],
+          "step1": 4.0,
+          "step2": 6.0,
+          "per_step": 5.0,
+          "per_plan": 10.0
+        },
+        "core": {
+          "calls": [
+            0,
+            12268
+          ],
+          "step1": 0.0,
+          "step2": 2.0,
+          "per_step": 1.0,
+          "per_plan": 2.0
+        },
+        "vision_per_plan": 29.336811216172155,
+        "fast12": 226,
+        "g2_full": 0,
+        "eligible": 5908,
+        "skips_core_slots": 6134
+      },
+      "0/2": {
+        "plans": 3736,
+        "fraction": 0.10556057866184448,
+        "episodes": 1493,
+        "action": {
+          "calls": [
+            14944,
+            33624
+          ],
+          "step1": 4.0,
+          "step2": 9.0,
+          "per_step": 6.5,
+          "per_plan": 13.0
+        },
+        "core": {
+          "calls": [
+            0,
+            11208
+          ],
+          "step1": 0.0,
+          "step2": 3.0,
+          "per_step": 1.5,
+          "per_plan": 3.0
+        },
+        "vision_per_plan": 29.995182012847966,
+        "fast12": 1,
+        "g2_full": 0,
+        "eligible": 3735,
+        "skips_core_slots": 3736
+      },
+      "0/3": {
+        "plans": 984,
+        "fraction": 0.027802893309222424,
+        "episodes": 531,
+        "action": {
+          "calls": [
+            3936,
+            11808
+          ],
+          "step1": 4.0,
+          "step2": 12.0,
+          "per_step": 8.0,
+          "per_plan": 16.0
+        },
+        "core": {
+          "calls": [
+            0,
+            5904
+          ],
+          "step1": 0.0,
+          "step2": 6.0,
+          "per_step": 3.0,
+          "per_plan": 6.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 984,
+        "skips_core_slots": 984
+      },
+      "0/4": {
+        "plans": 976,
+        "fraction": 0.027576853526220614,
+        "episodes": 405,
+        "action": {
+          "calls": [
+            3904,
+            17568
+          ],
+          "step1": 4.0,
+          "step2": 18.0,
+          "per_step": 11.0,
+          "per_plan": 22.0
+        },
+        "core": {
+          "calls": [
+            0,
+            11712
+          ],
+          "step1": 0.0,
+          "step2": 12.0,
+          "per_step": 6.0,
+          "per_plan": 12.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 976,
+        "skips_core_slots": 976
+      },
+      "0/5": {
+        "plans": 908,
+        "fraction": 0.025655515370705245,
+        "episodes": 472,
+        "action": {
+          "calls": [
+            3632,
+            21792
+          ],
+          "step1": 4.0,
+          "step2": 24.0,
+          "per_step": 14.0,
+          "per_plan": 28.0
+        },
+        "core": {
+          "calls": [
+            0,
+            16344
+          ],
+          "step1": 0.0,
+          "step2": 18.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 908,
+        "skips_core_slots": 908
+      },
+      "0/6": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "1/0": {
+        "plans": 140,
+        "fraction": 0.003955696202531646,
+        "episodes": 79,
+        "action": {
+          "calls": [
+            840,
+            560
+          ],
+          "step1": 6.0,
+          "step2": 4.0,
+          "per_step": 5.0,
+          "per_plan": 10.0
+        },
+        "core": {
+          "calls": [
+            280,
+            0
+          ],
+          "step1": 2.0,
+          "step2": 0.0,
+          "per_step": 1.0,
+          "per_plan": 2.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 140,
+        "skips_core_slots": 140
+      },
+      "1/1": {
+        "plans": 735,
+        "fraction": 0.02076740506329114,
+        "episodes": 462,
+        "action": {
+          "calls": [
+            4410,
+            4410
+          ],
+          "step1": 6.0,
+          "step2": 6.0,
+          "per_step": 6.0,
+          "per_plan": 12.0
+        },
+        "core": {
+          "calls": [
+            1470,
+            1470
+          ],
+          "step1": 2.0,
+          "step2": 2.0,
+          "per_step": 2.0,
+          "per_plan": 4.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 735,
+        "skips_core_slots": 735
+      },
+      "1/2": {
+        "plans": 2068,
+        "fraction": 0.05843128390596745,
+        "episodes": 960,
+        "action": {
+          "calls": [
+            12408,
+            18612
+          ],
+          "step1": 6.0,
+          "step2": 9.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "core": {
+          "calls": [
+            4136,
+            6204
+          ],
+          "step1": 2.0,
+          "step2": 3.0,
+          "per_step": 2.5,
+          "per_plan": 5.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2068,
+        "skips_core_slots": 2068
+      },
+      "1/3": {
+        "plans": 1258,
+        "fraction": 0.03554475587703436,
+        "episodes": 800,
+        "action": {
+          "calls": [
+            7548,
+            15096
+          ],
+          "step1": 6.0,
+          "step2": 12.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "core": {
+          "calls": [
+            2516,
+            7548
+          ],
+          "step1": 2.0,
+          "step2": 6.0,
+          "per_step": 4.0,
+          "per_plan": 8.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 1258,
+        "skips_core_slots": 1258
+      },
+      "1/4": {
+        "plans": 2344,
+        "fraction": 0.06622965641952984,
+        "episodes": 1130,
+        "action": {
+          "calls": [
+            14064,
+            42192
+          ],
+          "step1": 6.0,
+          "step2": 18.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "core": {
+          "calls": [
+            4688,
+            28128
+          ],
+          "step1": 2.0,
+          "step2": 12.0,
+          "per_step": 7.0,
+          "per_plan": 14.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2344,
+        "skips_core_slots": 2344
+      },
+      "1/5": {
+        "plans": 2169,
+        "fraction": 0.061285036166365284,
+        "episodes": 926,
+        "action": {
+          "calls": [
+            13014,
+            52056
+          ],
+          "step1": 6.0,
+          "step2": 24.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "core": {
+          "calls": [
+            4338,
+            39042
+          ],
+          "step1": 2.0,
+          "step2": 18.0,
+          "per_step": 10.0,
+          "per_plan": 20.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2169,
+        "skips_core_slots": 2169
+      },
+      "1/6": {
+        "plans": 53,
+        "fraction": 0.00149751356238698,
+        "episodes": 43,
+        "action": {
+          "calls": [
+            318,
+            1590
+          ],
+          "step1": 6.0,
+          "step2": 30.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "core": {
+          "calls": [
+            106,
+            1272
+          ],
+          "step1": 2.0,
+          "step2": 24.0,
+          "per_step": 13.0,
+          "per_plan": 26.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 53,
+        "eligible": 0,
+        "skips_core_slots": 53
+      },
+      "2/0": {
+        "plans": 17,
+        "fraction": 0.00048033453887884266,
+        "episodes": 16,
+        "action": {
+          "calls": [
+            153,
+            68
+          ],
+          "step1": 9.0,
+          "step2": 4.0,
+          "per_step": 6.5,
+          "per_plan": 13.0
+        },
+        "core": {
+          "calls": [
+            51,
+            0
+          ],
+          "step1": 3.0,
+          "step2": 0.0,
+          "per_step": 1.5,
+          "per_plan": 3.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 17,
+        "skips_core_slots": 17
+      },
+      "2/1": {
+        "plans": 135,
+        "fraction": 0.0038144213381555154,
+        "episodes": 80,
+        "action": {
+          "calls": [
+            1215,
+            810
+          ],
+          "step1": 9.0,
+          "step2": 6.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "core": {
+          "calls": [
+            405,
+            270
+          ],
+          "step1": 3.0,
+          "step2": 2.0,
+          "per_step": 2.5,
+          "per_plan": 5.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 135,
+        "skips_core_slots": 135
+      },
+      "2/2": {
+        "plans": 712,
+        "fraction": 0.02011754068716094,
+        "episodes": 319,
+        "action": {
+          "calls": [
+            6408,
+            6408
+          ],
+          "step1": 9.0,
+          "step2": 9.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "core": {
+          "calls": [
+            2136,
+            2136
+          ],
+          "step1": 3.0,
+          "step2": 3.0,
+          "per_step": 3.0,
+          "per_plan": 6.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 712,
+        "skips_core_slots": 712
+      },
+      "2/3": {
+        "plans": 567,
+        "fraction": 0.016020569620253163,
+        "episodes": 370,
+        "action": {
+          "calls": [
+            5103,
+            6804
+          ],
+          "step1": 9.0,
+          "step2": 12.0,
+          "per_step": 10.5,
+          "per_plan": 21.0
+        },
+        "core": {
+          "calls": [
+            1701,
+            3402
+          ],
+          "step1": 3.0,
+          "step2": 6.0,
+          "per_step": 4.5,
+          "per_plan": 9.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 567,
+        "skips_core_slots": 567
+      },
+      "2/4": {
+        "plans": 1707,
+        "fraction": 0.04823123869801085,
+        "episodes": 1075,
+        "action": {
+          "calls": [
+            15363,
+            30726
+          ],
+          "step1": 9.0,
+          "step2": 18.0,
+          "per_step": 13.5,
+          "per_plan": 27.0
+        },
+        "core": {
+          "calls": [
+            5121,
+            20484
+          ],
+          "step1": 3.0,
+          "step2": 12.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 1707,
+        "skips_core_slots": 1707
+      },
+      "2/5": {
+        "plans": 2515,
+        "fraction": 0.07106125678119349,
+        "episodes": 1276,
+        "action": {
+          "calls": [
+            22635,
+            60360
+          ],
+          "step1": 9.0,
+          "step2": 24.0,
+          "per_step": 16.5,
+          "per_plan": 33.0
+        },
+        "core": {
+          "calls": [
+            7545,
+            45270
+          ],
+          "step1": 3.0,
+          "step2": 18.0,
+          "per_step": 10.5,
+          "per_plan": 21.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2515,
+        "skips_core_slots": 2515
+      },
+      "2/6": {
+        "plans": 50,
+        "fraction": 0.001412748643761302,
+        "episodes": 41,
+        "action": {
+          "calls": [
+            450,
+            1500
+          ],
+          "step1": 9.0,
+          "step2": 30.0,
+          "per_step": 19.5,
+          "per_plan": 39.0
+        },
+        "core": {
+          "calls": [
+            150,
+            1200
+          ],
+          "step1": 3.0,
+          "step2": 24.0,
+          "per_step": 13.5,
+          "per_plan": 27.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 50,
+        "eligible": 0,
+        "skips_core_slots": 50
+      },
+      "3/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "3/1": {
+        "plans": 9,
+        "fraction": 0.0002542947558770344,
+        "episodes": 6,
+        "action": {
+          "calls": [
+            108,
+            54
+          ],
+          "step1": 12.0,
+          "step2": 6.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "core": {
+          "calls": [
+            54,
+            18
+          ],
+          "step1": 6.0,
+          "step2": 2.0,
+          "per_step": 4.0,
+          "per_plan": 8.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 9,
+        "skips_core_slots": 9
+      },
+      "3/2": {
+        "plans": 114,
+        "fraction": 0.0032210669077757685,
+        "episodes": 83,
+        "action": {
+          "calls": [
+            1368,
+            1026
+          ],
+          "step1": 12.0,
+          "step2": 9.0,
+          "per_step": 10.5,
+          "per_plan": 21.0
+        },
+        "core": {
+          "calls": [
+            684,
+            342
+          ],
+          "step1": 6.0,
+          "step2": 3.0,
+          "per_step": 4.5,
+          "per_plan": 9.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 114,
+        "skips_core_slots": 114
+      },
+      "3/3": {
+        "plans": 155,
+        "fraction": 0.004379520795660037,
+        "episodes": 130,
+        "action": {
+          "calls": [
+            1860,
+            1860
+          ],
+          "step1": 12.0,
+          "step2": 12.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "core": {
+          "calls": [
+            930,
+            930
+          ],
+          "step1": 6.0,
+          "step2": 6.0,
+          "per_step": 6.0,
+          "per_plan": 12.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 155,
+        "skips_core_slots": 155
+      },
+      "3/4": {
+        "plans": 1114,
+        "fraction": 0.03147603978300181,
+        "episodes": 763,
+        "action": {
+          "calls": [
+            13368,
+            20052
+          ],
+          "step1": 12.0,
+          "step2": 18.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "core": {
+          "calls": [
+            6684,
+            13368
+          ],
+          "step1": 6.0,
+          "step2": 12.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 1114,
+        "skips_core_slots": 1114
+      },
+      "3/5": {
+        "plans": 2507,
+        "fraction": 0.07083521699819169,
+        "episodes": 1251,
+        "action": {
+          "calls": [
+            30084,
+            60168
+          ],
+          "step1": 12.0,
+          "step2": 24.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "core": {
+          "calls": [
+            15042,
+            45126
+          ],
+          "step1": 6.0,
+          "step2": 18.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2507,
+        "skips_core_slots": 2507
+      },
+      "3/6": {
+        "plans": 20,
+        "fraction": 0.0005650994575045208,
+        "episodes": 12,
+        "action": {
+          "calls": [
+            240,
+            600
+          ],
+          "step1": 12.0,
+          "step2": 30.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "core": {
+          "calls": [
+            120,
+            480
+          ],
+          "step1": 6.0,
+          "step2": 24.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 20,
+        "eligible": 0,
+        "skips_core_slots": 20
+      },
+      "4/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "4/1": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "4/2": {
+        "plans": 4,
+        "fraction": 0.00011301989150090416,
+        "episodes": 1,
+        "action": {
+          "calls": [
+            72,
+            36
+          ],
+          "step1": 18.0,
+          "step2": 9.0,
+          "per_step": 13.5,
+          "per_plan": 27.0
+        },
+        "core": {
+          "calls": [
+            48,
+            12
+          ],
+          "step1": 12.0,
+          "step2": 3.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 4,
+        "skips_core_slots": 4
+      },
+      "4/3": {
+        "plans": 13,
+        "fraction": 0.0003673146473779385,
+        "episodes": 9,
+        "action": {
+          "calls": [
+            234,
+            156
+          ],
+          "step1": 18.0,
+          "step2": 12.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "core": {
+          "calls": [
+            156,
+            78
+          ],
+          "step1": 12.0,
+          "step2": 6.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 13,
+        "skips_core_slots": 13
+      },
+      "4/4": {
+        "plans": 130,
+        "fraction": 0.003673146473779385,
+        "episodes": 113,
+        "action": {
+          "calls": [
+            2340,
+            2340
+          ],
+          "step1": 18.0,
+          "step2": 18.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "core": {
+          "calls": [
+            1560,
+            1560
+          ],
+          "step1": 12.0,
+          "step2": 12.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 130,
+        "skips_core_slots": 130
+      },
+      "4/5": {
+        "plans": 686,
+        "fraction": 0.019382911392405063,
+        "episodes": 436,
+        "action": {
+          "calls": [
+            12348,
+            16464
+          ],
+          "step1": 18.0,
+          "step2": 24.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "core": {
+          "calls": [
+            8232,
+            12348
+          ],
+          "step1": 12.0,
+          "step2": 18.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 686,
+        "skips_core_slots": 686
+      },
+      "4/6": {
+        "plans": 30,
+        "fraction": 0.0008476491862567812,
+        "episodes": 8,
+        "action": {
+          "calls": [
+            540,
+            900
+          ],
+          "step1": 18.0,
+          "step2": 30.0,
+          "per_step": 24.0,
+          "per_plan": 48.0
+        },
+        "core": {
+          "calls": [
+            360,
+            720
+          ],
+          "step1": 12.0,
+          "step2": 24.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 30,
+        "eligible": 0,
+        "skips_core_slots": 30
+      },
+      "5/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/1": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/2": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/3": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/4": {
+        "plans": 2,
+        "fraction": 5.650994575045208e-05,
+        "episodes": 2,
+        "action": {
+          "calls": [
+            48,
+            36
+          ],
+          "step1": 24.0,
+          "step2": 18.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "core": {
+          "calls": [
+            36,
+            24
+          ],
+          "step1": 18.0,
+          "step2": 12.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2,
+        "skips_core_slots": 2
+      },
+      "5/5": {
+        "plans": 31,
+        "fraction": 0.0008759041591320072,
+        "episodes": 20,
+        "action": {
+          "calls": [
+            744,
+            744
+          ],
+          "step1": 24.0,
+          "step2": 24.0,
+          "per_step": 24.0,
+          "per_plan": 48.0
+        },
+        "core": {
+          "calls": [
+            558,
+            558
+          ],
+          "step1": 18.0,
+          "step2": 18.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 31,
+        "skips_core_slots": 31
+      },
+      "5/6": {
+        "plans": 3,
+        "fraction": 8.476491862567812e-05,
+        "episodes": 1,
+        "action": {
+          "calls": [
+            72,
+            90
+          ],
+          "step1": 24.0,
+          "step2": 30.0,
+          "per_step": 27.0,
+          "per_plan": 54.0
+        },
+        "core": {
+          "calls": [
+            54,
+            72
+          ],
+          "step1": 18.0,
+          "step2": 24.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 3,
+        "eligible": 0,
+        "skips_core_slots": 3
+      },
+      "6/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/1": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/2": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/3": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/4": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/5": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/6": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      }
+    },
+    "observed_pairs": 34,
+    "gear_counts": [
+      [
+        16104,
+        8767,
+        5703,
+        3919,
+        863,
+        36,
+        0
+      ],
+      [
+        3523,
+        7013,
+        6634,
+        2977,
+        6273,
+        8816,
+        156
+      ]
+    ],
+    "batches": 31553,
+    "mean_batch": 1.1216683041232212,
+    "batch_wall_ms": {
+      "n": 31553,
+      "mean": 140.7548830539093,
+      "p50": 131.511,
+      "p95": 187.94599999999997,
+      "p99": 241.72159999999997,
+      "maximum": 41814.692
+    },
+    "incomplete_batches": 0
+  },
+  "comp": {
+    "all": {
+      "plans": 35535,
+      "fraction": 1.0,
+      "episodes": 2000,
+      "action": {
+        "calls": [
+          235250,
+          479483
+        ],
+        "step1": 6.620233572534121,
+        "step2": 13.493260166033489,
+        "per_step": 10.056746869283804,
+        "per_plan": 20.11349373856761
+      },
+      "core": {
+        "calls": [
+          71430,
+          287477
+        ],
+        "step1": 2.0101308569016463,
+        "step2": 8.089967637540454,
+        "per_step": 5.050049247221049,
+        "per_plan": 10.100098494442099
+      },
+      "vision_per_plan": 29.712790206838328,
+      "fast12": 567,
+      "g2_full": 188,
+      "eligible": 34780,
+      "skips_core_slots": 35535,
+      "active": 34780,
+      "trigger_rate": 0.978753341775714,
+      "nonzero": 34780,
+      "episodes_with_correction": 2000,
+      "amortized_ms_per_plan": 6.7728115688635695,
+      "hidden_rms": {
+        "n": 34780,
+        "mean": 0.8661027651175197,
+        "p50": 0.8594862520694733,
+        "p95": 1.0125551402568818,
+        "p99": 1.063213927745819,
+        "maximum": 1.1872525215148926
+      },
+      "residual_rms": {
+        "n": 34780,
+        "mean": 0.3958484599307874,
+        "p50": 0.4199999272823334,
+        "p95": 0.7765348136425018,
+        "p99": 0.8571126991510387,
+        "maximum": 0.9248753786087036
+      },
+      "relative_rms": {
+        "n": 34780,
+        "mean": 0.4742292559283872,
+        "p50": 0.5235887726532537,
+        "p95": 0.9122703621245464,
+        "p99": 0.9780097361820822,
+        "maximum": 1.0685254659240482
+      },
+      "share_ms": {
+        "n": 34780,
+        "mean": 6.919834936732804,
+        "p50": 2.5139200687408447,
+        "p95": 42.78763484954827,
+        "p99": 97.97195014953613,
+        "maximum": 230.5259552001953
+      },
+      "median_example": {
+        "suite": "libero_10",
+        "task": 8,
+        "episode": 7,
+        "step": 80,
+        "gpu": 4,
+        "pid": 13395,
+        "batch_call": 863,
+        "batch_size": 1,
+        "total_ms": 156.009,
+        "video": 30,
+        "g1": 1,
+        "g2": 3,
+        "active": true,
+        "hidden_rms": 0.782759428024292,
+        "residual_rms": 0.4098875820636749,
+        "relative_rms": 0.5236443885425224,
+        "cuda_ms": 2.505728006362915,
+        "group_size": 1,
+        "share_ms": 2.505728006362915
+      }
+    },
+    "same": {
+      "plans": 5309,
+      "fraction": 0.14940199803011117,
+      "episodes": 1401,
+      "action": {
+        "calls": [
+          31265,
+          31265
+        ],
+        "step1": 5.889056319457525,
+        "step2": 5.889056319457525,
+        "per_step": 5.889056319457525,
+        "per_plan": 11.77811263891505
+      },
+      "core": {
+        "calls": [
+          7653,
+          7653
+        ],
+        "step1": 1.4415144094933132,
+        "step2": 1.4415144094933132,
+        "per_step": 1.4415144094933132,
+        "per_plan": 2.8830288189866264
+      },
+      "vision_per_plan": 29.016763985684687,
+      "fast12": 290,
+      "g2_full": 0,
+      "eligible": 5019,
+      "skips_core_slots": 5309,
+      "active": 5019,
+      "trigger_rate": 0.9453757769824825,
+      "nonzero": 5019,
+      "episodes_with_correction": 1293,
+      "amortized_ms_per_plan": 6.879429229889809,
+      "hidden_rms": {
+        "n": 5019,
+        "mean": 0.8518018491431094,
+        "p50": 0.8482604622840881,
+        "p95": 0.9931725025177002,
+        "p99": 1.03385755777359,
+        "maximum": 1.0946468114852905
+      },
+      "residual_rms": {
+        "n": 5019,
+        "mean": 0.6683550397415493,
+        "p50": 0.720504879951477,
+        "p95": 0.8699304640293118,
+        "p99": 0.9023027074337006,
+        "maximum": 0.9248753786087036
+      },
+      "relative_rms": {
+        "n": 5019,
+        "mean": 0.7838698744059254,
+        "p50": 0.827737071194518,
+        "p95": 0.985128649572498,
+        "p99": 1.0241097272510784,
+        "maximum": 1.0685254659240482
+      },
+      "share_ms": {
+        "n": 5019,
+        "mean": 7.276925638869296,
+        "p50": 2.5139200687408447,
+        "p95": 43.97486114501951,
+        "p99": 98.57216476440419,
+        "maximum": 230.5259552001953
+      },
+      "median_example": {
+        "suite": "libero_10",
+        "task": 6,
+        "episode": 1,
+        "step": 60,
+        "gpu": 1,
+        "pid": 4025,
+        "batch_call": 180,
+        "batch_size": 2,
+        "total_ms": 493.155,
+        "video": 30,
+        "g1": 1,
+        "g2": 1,
+        "active": true,
+        "hidden_rms": 0.7434326410293579,
+        "residual_rms": 0.6153667569160461,
+        "relative_rms": 0.827737071194518,
+        "cuda_ms": 3.2317440509796143,
+        "group_size": 1,
+        "share_ms": 3.2317440509796143
+      }
+    },
+    "switch": {
+      "plans": 30226,
+      "fraction": 0.8505980019698889,
+      "episodes": 2000,
+      "action": {
+        "calls": [
+          203985,
+          448218
+        ],
+        "step1": 6.7486600939588435,
+        "step2": 14.828889035929333,
+        "per_step": 10.788774564944088,
+        "per_plan": 21.577549129888176
+      },
+      "core": {
+        "calls": [
+          63777,
+          279824
+        ],
+        "step1": 2.1100046317739696,
+        "step2": 9.257725137299014,
+        "per_step": 5.683864884536492,
+        "per_plan": 11.367729769072984
+      },
+      "vision_per_plan": 29.83504267848872,
+      "fast12": 277,
+      "g2_full": 188,
+      "eligible": 29761,
+      "skips_core_slots": 30226,
+      "active": 29761,
+      "trigger_rate": 0.9846158936015351,
+      "nonzero": 29761,
+      "episodes_with_correction": 2000,
+      "amortized_ms_per_plan": 6.754084871239395,
+      "hidden_rms": {
+        "n": 29761,
+        "mean": 0.8685145220233886,
+        "p50": 0.8615750074386597,
+        "p95": 1.0151294469833374,
+        "p99": 1.066728186607361,
+        "maximum": 1.1872525215148926
+      },
+      "residual_rms": {
+        "n": 29761,
+        "mean": 0.34989198924531933,
+        "p50": 0.3347215950489044,
+        "p95": 0.6960240602493286,
+        "p99": 0.7249618411064148,
+        "maximum": 0.834404706954956
+      },
+      "relative_rms": {
+        "n": 29761,
+        "mean": 0.4220103699991925,
+        "p50": 0.4378012195458665,
+        "p95": 0.8607965903436893,
+        "p99": 0.9181477524811843,
+        "maximum": 0.9932496604667068
+      },
+      "share_ms": {
+        "n": 29761,
+        "mean": 6.859613901350154,
+        "p50": 2.514944076538086,
+        "p95": 42.475521087646484,
+        "p99": 97.9187713623047,
+        "maximum": 154.7509765625
+      },
+      "median_example": {
+        "suite": "libero_goal",
+        "task": 9,
+        "episode": 43,
+        "step": 130,
+        "gpu": 2,
+        "pid": 6133,
+        "batch_call": 1780,
+        "batch_size": 1,
+        "total_ms": 313.146,
+        "video": 30,
+        "g1": 1,
+        "g2": 3,
+        "active": true,
+        "hidden_rms": 0.9088401198387146,
+        "residual_rms": 0.3978913128376007,
+        "relative_rms": 0.4378012195458665,
+        "cuda_ms": 5.921792030334473,
+        "group_size": 1,
+        "share_ms": 5.921792030334473
+      }
+    },
+    "up": {
+      "plans": 29815,
+      "fraction": 0.8390319403405093,
+      "episodes": 2000,
+      "action": {
+        "calls": [
+          199914,
+          445392
+        ],
+        "step1": 6.705148415227234,
+        "step2": 14.938520878752305,
+        "per_step": 10.821834646989771,
+        "per_plan": 21.643669293979542
+      },
+      "core": {
+        "calls": [
+          62000,
+          278982
+        ],
+        "step1": 2.0794901895019287,
+        "step2": 9.357102129800436,
+        "per_step": 5.7182961596511825,
+        "per_plan": 11.436592319302365
+      },
+      "vision_per_plan": 29.832768740566827,
+      "fast12": 277,
+      "g2_full": 188,
+      "eligible": 29350,
+      "skips_core_slots": 29815,
+      "active": 29350,
+      "trigger_rate": 0.9844038235787356,
+      "nonzero": 29350,
+      "episodes_with_correction": 2000,
+      "amortized_ms_per_plan": 6.734223377113539,
+      "hidden_rms": {
+        "n": 29350,
+        "mean": 0.8697090458098221,
+        "p50": 0.8631058037281036,
+        "p95": 1.015460556745529,
+        "p99": 1.0671153676509857,
+        "maximum": 1.1872525215148926
+      },
+      "residual_rms": {
+        "n": 29350,
+        "mean": 0.34688152501159675,
+        "p50": 0.31724341213703156,
+        "p95": 0.6952074825763702,
+        "p99": 0.7226500850915908,
+        "maximum": 0.7688224911689758
+      },
+      "relative_rms": {
+        "n": 29350,
+        "mean": 0.41782284296454414,
+        "p50": 0.4154528323262632,
+        "p95": 0.8586491974993633,
+        "p99": 0.9129206980046951,
+        "maximum": 0.9865361727734944
+      },
+      "share_ms": {
+        "n": 29350,
+        "mean": 6.840915502168319,
+        "p50": 2.5139200687408447,
+        "p95": 42.33482170104978,
+        "p99": 97.84930297851547,
+        "maximum": 154.7509765625
+      },
+      "median_example": {
+        "suite": "libero_goal",
+        "task": 8,
+        "episode": 24,
+        "step": 40,
+        "gpu": 4,
+        "pid": 13395,
+        "batch_call": 593,
+        "batch_size": 2,
+        "total_ms": 278.511,
+        "video": 30,
+        "g1": 1,
+        "g2": 3,
+        "active": true,
+        "hidden_rms": 0.8995372653007507,
+        "residual_rms": 0.3737345039844513,
+        "relative_rms": 0.41547417589142027,
+        "cuda_ms": 2.5036799907684326,
+        "group_size": 1,
+        "share_ms": 2.5036799907684326
+      }
+    },
+    "down": {
+      "plans": 411,
+      "fraction": 0.011566061629379485,
+      "episodes": 191,
+      "action": {
+        "calls": [
+          4071,
+          2826
+        ],
+        "step1": 9.905109489051094,
+        "step2": 6.875912408759124,
+        "per_step": 8.39051094890511,
+        "per_plan": 16.78102189781022
+      },
+      "core": {
+        "calls": [
+          1777,
+          842
+        ],
+        "step1": 4.32360097323601,
+        "step2": 2.048661800486618,
+        "per_step": 3.1861313868613137,
+        "per_plan": 6.372262773722627
+      },
+      "vision_per_plan": 30.0,
+      "fast12": 0,
+      "g2_full": 0,
+      "eligible": 411,
+      "skips_core_slots": 411,
+      "active": 411,
+      "trigger_rate": 1.0,
+      "nonzero": 411,
+      "episodes_with_correction": 191,
+      "amortized_ms_per_plan": 8.194888879420404,
+      "hidden_rms": {
+        "n": 411,
+        "mean": 0.7832121543060544,
+        "p50": 0.7938055396080017,
+        "p95": 0.8670251369476318,
+        "p99": 0.8941339671611785,
+        "maximum": 0.926612913608551
+      },
+      "residual_rms": {
+        "n": 411,
+        "mean": 0.5648728292933926,
+        "p50": 0.5355256199836731,
+        "p95": 0.7738601565361023,
+        "p99": 0.8229978978633881,
+        "maximum": 0.834404706954956
+      },
+      "relative_rms": {
+        "n": 411,
+        "mean": 0.7210466679722576,
+        "p50": 0.7346387767312534,
+        "p95": 0.9489780633132148,
+        "p99": 0.9702439952457727,
+        "maximum": 0.9932496604667068
+      },
+      "share_ms": {
+        "n": 411,
+        "mean": 8.194888879420404,
+        "p50": 2.529279947280884,
+        "p95": 48.91289710998535,
+        "p99": 112.02447052001948,
+        "maximum": 144.78335571289062
+      },
+      "median_example": {
+        "suite": "libero_goal",
+        "task": 6,
+        "episode": 6,
+        "step": 310,
+        "gpu": 1,
+        "pid": 4025,
+        "batch_call": 237,
+        "batch_size": 2,
+        "total_ms": 1094.162,
+        "video": 30,
+        "g1": 2,
+        "g2": 1,
+        "active": true,
+        "hidden_rms": 0.7088032364845276,
+        "residual_rms": 0.5207143425941467,
+        "relative_rms": 0.7346387767312534,
+        "cuda_ms": 73.73721313476562,
+        "group_size": 1,
+        "share_ms": 73.73721313476562
+      }
+    },
+    "libero_spatial": {
+      "plans": 6149,
+      "fraction": 0.17304066413395244,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          51693,
+          98232
+        ],
+        "step1": 8.40673280208164,
+        "step2": 15.975280533420069,
+        "per_step": 12.191006667750854,
+        "per_plan": 24.382013335501707
+      },
+      "core": {
+        "calls": [
+          20715,
+          64120
+        ],
+        "step1": 3.3688404618637176,
+        "step2": 10.42771182306066,
+        "per_step": 6.898276142462189,
+        "per_plan": 13.796552284924378
+      },
+      "vision_per_plan": 30.0,
+      "fast12": 0,
+      "g2_full": 24,
+      "eligible": 6125,
+      "skips_core_slots": 6149,
+      "active": 6125,
+      "trigger_rate": 0.9960969263294844,
+      "nonzero": 6125,
+      "episodes_with_correction": 500,
+      "amortized_ms_per_plan": 6.7012474571711165,
+      "hidden_rms": {
+        "n": 6125,
+        "mean": 0.9120814699445452,
+        "p50": 0.9153991937637329,
+        "p95": 1.0509459733963014,
+        "p99": 1.1006666088104249,
+        "maximum": 1.1771217584609985
+      },
+      "residual_rms": {
+        "n": 6125,
+        "mean": 0.33885965355135955,
+        "p50": 0.23717334866523743,
+        "p95": 0.7927677154541015,
+        "p99": 0.8410398077964787,
+        "maximum": 0.9214826822280884
+      },
+      "relative_rms": {
+        "n": 6125,
+        "mean": 0.3903631449060701,
+        "p50": 0.25676705386650794,
+        "p95": 0.8912716998860543,
+        "p99": 0.99551381642845,
+        "maximum": 1.0685254659240482
+      },
+      "share_ms": {
+        "n": 6125,
+        "mean": 6.727505406391052,
+        "p50": 2.515968084335327,
+        "p95": 42.962126159668,
+        "p99": 97.18902587890628,
+        "maximum": 147.44371032714844
+      },
+      "median_example": {
+        "suite": "libero_spatial",
+        "task": 6,
+        "episode": 39,
+        "step": 90,
+        "gpu": 1,
+        "pid": 4025,
+        "batch_call": 1403,
+        "batch_size": 2,
+        "total_ms": 834.467,
+        "video": 30,
+        "g1": 3,
+        "g2": 4,
+        "active": true,
+        "hidden_rms": 0.973599374294281,
+        "residual_rms": 0.24998824298381805,
+        "relative_rms": 0.25676705386650794,
+        "cuda_ms": 2.6644480228424072,
+        "group_size": 1,
+        "share_ms": 2.6644480228424072
+      }
+    },
+    "libero_object": {
+      "plans": 6678,
+      "fraction": 0.1879273955255382,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          46382,
+          93390
+        ],
+        "step1": 6.945492662473795,
+        "step2": 13.984725965858042,
+        "per_step": 10.465109314165918,
+        "per_plan": 20.930218628331836
+      },
+      "core": {
+        "calls": [
+          14698,
+          57906
+        ],
+        "step1": 2.2009583707696914,
+        "step2": 8.671159029649596,
+        "per_step": 5.436058700209643,
+        "per_plan": 10.872117400419286
+      },
+      "vision_per_plan": 28.49056603773585,
+      "fast12": 560,
+      "g2_full": 13,
+      "eligible": 6105,
+      "skips_core_slots": 6678,
+      "active": 6105,
+      "trigger_rate": 0.9141958670260557,
+      "nonzero": 6105,
+      "episodes_with_correction": 500,
+      "amortized_ms_per_plan": 5.614221206033992,
+      "hidden_rms": {
+        "n": 6105,
+        "mean": 0.8790787574895379,
+        "p50": 0.8743108510971069,
+        "p95": 1.0019311904907227,
+        "p99": 1.0429825353622437,
+        "maximum": 1.1872525215148926
+      },
+      "residual_rms": {
+        "n": 6105,
+        "mean": 0.3717922127412832,
+        "p50": 0.2520131468772888,
+        "p95": 0.7085375189781189,
+        "p99": 0.7377502608299256,
+        "maximum": 0.8803261518478394
+      },
+      "relative_rms": {
+        "n": 6105,
+        "mean": 0.44289696862643624,
+        "p50": 0.27863077573485673,
+        "p95": 0.8914406690961238,
+        "p99": 0.9407433284116546,
+        "maximum": 1.0124978790414638
+      },
+      "share_ms": {
+        "n": 6105,
+        "mean": 6.141157938393939,
+        "p50": 2.5128960609436035,
+        "p95": 37.15420150756836,
+        "p99": 85.51309143066406,
+        "maximum": 148.46258544921875
+      },
+      "median_example": {
+        "suite": "libero_object",
+        "task": 7,
+        "episode": 19,
+        "step": 100,
+        "gpu": 5,
+        "pid": 20427,
+        "batch_call": 671,
+        "batch_size": 1,
+        "total_ms": 659.671,
+        "video": 30,
+        "g1": 1,
+        "g2": 4,
+        "active": true,
+        "hidden_rms": 0.9198019504547119,
+        "residual_rms": 0.2562851309776306,
+        "relative_rms": 0.27863077573485673,
+        "cuda_ms": 3.0054399967193604,
+        "group_size": 1,
+        "share_ms": 3.0054399967193604
+      }
+    },
+    "libero_goal": {
+      "plans": 6404,
+      "fraction": 0.18021668777261854,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          43312,
+          82330
+        ],
+        "step1": 6.763272954403498,
+        "step2": 12.856027482823235,
+        "per_step": 9.809650218613367,
+        "per_plan": 19.619300437226734
+      },
+      "core": {
+        "calls": [
+          13512,
+          46668
+        ],
+        "step1": 2.109931292941911,
+        "step2": 7.287320424734541,
+        "per_step": 4.698625858838226,
+        "per_plan": 9.397251717676452
+      },
+      "vision_per_plan": 29.997189256714552,
+      "fast12": 1,
+      "g2_full": 0,
+      "eligible": 6403,
+      "skips_core_slots": 6404,
+      "active": 6403,
+      "trigger_rate": 0.999843847595253,
+      "nonzero": 6403,
+      "episodes_with_correction": 500,
+      "amortized_ms_per_plan": 5.8604109138793286,
+      "hidden_rms": {
+        "n": 6403,
+        "mean": 0.8734967253011929,
+        "p50": 0.8654232621192932,
+        "p95": 1.022606909275055,
+        "p99": 1.0720830106735229,
+        "maximum": 1.1624139547348022
+      },
+      "residual_rms": {
+        "n": 6403,
+        "mean": 0.40323444573619155,
+        "p50": 0.4446890652179718,
+        "p95": 0.7118407547473906,
+        "p99": 0.8170499074459074,
+        "maximum": 0.8575409650802612
+      },
+      "relative_rms": {
+        "n": 6403,
+        "mean": 0.47712647727699,
+        "p50": 0.5443806573266446,
+        "p95": 0.8307406987769961,
+        "p99": 0.9079833803591993,
+        "maximum": 0.9906194090625764
+      },
+      "share_ms": {
+        "n": 6403,
+        "mean": 5.861326174056415,
+        "p50": 2.5139200687408447,
+        "p95": 31.67441940307615,
+        "p99": 84.63093597412103,
+        "maximum": 144.78335571289062
+      },
+      "median_example": {
+        "suite": "libero_goal",
+        "task": 9,
+        "episode": 12,
+        "step": 100,
+        "gpu": 2,
+        "pid": 6133,
+        "batch_call": 485,
+        "batch_size": 2,
+        "total_ms": 1279.074,
+        "video": 30,
+        "g1": 0,
+        "g2": 2,
+        "active": true,
+        "hidden_rms": 0.9038229584693909,
+        "residual_rms": 0.4920237362384796,
+        "relative_rms": 0.5443806573266446,
+        "cuda_ms": 2.659327983856201,
+        "group_size": 1,
+        "share_ms": 2.659327983856201
+      }
+    },
+    "libero_10": {
+      "plans": 16304,
+      "fraction": 0.4588152525678908,
+      "episodes": 500,
+      "action": {
+        "calls": [
+          93863,
+          205531
+        ],
+        "step1": 5.757053483807654,
+        "step2": 12.606170264965652,
+        "per_step": 9.181611874386654,
+        "per_plan": 18.363223748773308
+      },
+      "core": {
+        "calls": [
+          22505,
+          118783
+        ],
+        "step1": 1.380336113837095,
+        "step2": 7.285512757605495,
+        "per_step": 4.332924435721296,
+        "per_plan": 8.665848871442591
+      },
+      "vision_per_plan": 29.993375858684985,
+      "fast12": 6,
+      "g2_full": 151,
+      "eligible": 16147,
+      "skips_core_slots": 16304,
+      "active": 16147,
+      "trigger_rate": 0.9903704612365064,
+      "nonzero": 16147,
+      "episodes_with_correction": 500,
+      "amortized_ms_per_plan": 7.632731095378037,
+      "hidden_rms": {
+        "n": 16147,
+        "mean": 0.8408236713197391,
+        "p50": 0.8369266986846924,
+        "p95": 0.9757091641426084,
+        "p99": 1.0150312042236327,
+        "maximum": 1.0928105115890503
+      },
+      "residual_rms": {
+        "n": 16147,
+        "mean": 0.42363240500132154,
+        "p50": 0.45495039224624634,
+        "p95": 0.7988008260726929,
+        "p99": 0.8779316270351408,
+        "maximum": 0.9248753786087036
+      },
+      "relative_rms": {
+        "n": 16147,
+        "mean": 0.5167394829485767,
+        "p50": 0.5765983567439532,
+        "p95": 0.9439042853258087,
+        "p99": 0.9873461342089294,
+        "maximum": 1.0567384558578135
+      },
+      "share_ms": {
+        "n": 16147,
+        "mean": 7.70694542509714,
+        "p50": 2.514944076538086,
+        "p95": 49.05134048461896,
+        "p99": 105.17081878662103,
+        "maximum": 230.5259552001953
+      },
+      "median_example": {
+        "suite": "libero_10",
+        "task": 8,
+        "episode": 44,
+        "step": 570,
+        "gpu": 4,
+        "pid": 13395,
+        "batch_call": 3161,
+        "batch_size": 1,
+        "total_ms": 668.001,
+        "video": 30,
+        "g1": 1,
+        "g2": 3,
+        "active": true,
+        "hidden_rms": 0.7343831062316895,
+        "residual_rms": 0.42344409227371216,
+        "relative_rms": 0.5765983567439532,
+        "cuda_ms": 101.63097381591797,
+        "group_size": 1,
+        "share_ms": 101.63097381591797
+      }
+    },
+    "pairs": {
+      "0/0": {
+        "plans": 3335,
+        "fraction": 0.09385113268608414,
+        "episodes": 1126,
+        "action": {
+          "calls": [
+            13340,
+            13340
+          ],
+          "step1": 4.0,
+          "step2": 4.0,
+          "per_step": 4.0,
+          "per_plan": 8.0
+        },
+        "core": {
+          "calls": [
+            0,
+            0
+          ],
+          "step1": 0.0,
+          "step2": 0.0,
+          "per_step": 0.0,
+          "per_plan": 0.0
+        },
+        "vision_per_plan": 28.434782608695652,
+        "fast12": 290,
+        "g2_full": 0,
+        "eligible": 3045,
+        "skips_core_slots": 3335,
+        "active": 3045,
+        "trigger_rate": 0.9130434782608695,
+        "nonzero": 3045,
+        "episodes_with_correction": 990,
+        "amortized_ms_per_plan": 6.851566970777297,
+        "hidden_rms": {
+          "n": 3045,
+          "mean": 0.8836759434153489,
+          "p50": 0.8774874806404114,
+          "p95": 1.0075255393981932,
+          "p99": 1.0433763647079468,
+          "maximum": 1.0946468114852905
+        },
+        "residual_rms": {
+          "n": 3045,
+          "mean": 0.7827756875645743,
+          "p50": 0.7861167788505554,
+          "p95": 0.8843059539794922,
+          "p99": 0.9058014988899231,
+          "maximum": 0.9248753786087036
+        },
+        "relative_rms": {
+          "n": 3045,
+          "mean": 0.8896605681340232,
+          "p50": 0.9025420325839147,
+          "p95": 0.9978797336088773,
+          "p99": 1.0372393680866676,
+          "maximum": 1.0685254659240482
+        },
+        "share_ms": {
+          "n": 3045,
+          "mean": 7.504097158470373,
+          "p50": 2.5139200687408447,
+          "p95": 44.84812698364229,
+          "p99": 100.98749603271483,
+          "maximum": 230.5259552001953
+        },
+        "median_example": {
+          "suite": "libero_spatial",
+          "task": 1,
+          "episode": 16,
+          "step": 0,
+          "gpu": 7,
+          "pid": 1448862,
+          "batch_call": 767,
+          "batch_size": 3,
+          "total_ms": 260.642,
+          "video": 30,
+          "g1": 0,
+          "g2": 0,
+          "active": true,
+          "hidden_rms": 0.8876476287841797,
+          "residual_rms": 0.8011392951011658,
+          "relative_rms": 0.9025420325839147,
+          "cuda_ms": 2.5088000297546387,
+          "group_size": 1,
+          "share_ms": 2.5088000297546387
+        }
+      },
+      "0/1": {
+        "plans": 6240,
+        "fraction": 0.17560151962853524,
+        "episodes": 1661,
+        "action": {
+          "calls": [
+            24960,
+            37440
+          ],
+          "step1": 4.0,
+          "step2": 6.0,
+          "per_step": 5.0,
+          "per_plan": 10.0
+        },
+        "core": {
+          "calls": [
+            0,
+            12480
+          ],
+          "step1": 0.0,
+          "step2": 2.0,
+          "per_step": 1.0,
+          "per_plan": 2.0
+        },
+        "vision_per_plan": 29.23846153846154,
+        "fast12": 264,
+        "g2_full": 0,
+        "eligible": 5976,
+        "skips_core_slots": 6240,
+        "active": 5976,
+        "trigger_rate": 0.9576923076923077,
+        "nonzero": 5976,
+        "episodes_with_correction": 1655,
+        "amortized_ms_per_plan": 5.618646160131082,
+        "hidden_rms": {
+          "n": 5976,
+          "mean": 0.8081623558279182,
+          "p50": 0.8070703148841858,
+          "p95": 0.8959074914455414,
+          "p99": 0.9351183772087097,
+          "maximum": 1.0218592882156372
+        },
+        "residual_rms": {
+          "n": 5976,
+          "mean": 0.6541818950420004,
+          "p50": 0.6667117178440094,
+          "p95": 0.722381055355072,
+          "p99": 0.7403702139854431,
+          "maximum": 0.7688224911689758
+        },
+        "relative_rms": {
+          "n": 5976,
+          "mean": 0.8111798188932383,
+          "p50": 0.8166499659764945,
+          "p95": 0.9125359959751561,
+          "p99": 0.9458069128703026,
+          "maximum": 0.9865361727734944
+        },
+        "share_ms": {
+          "n": 5976,
+          "mean": 5.8668594443135795,
+          "p50": 2.5128960609436035,
+          "p95": 37.397759437561035,
+          "p99": 76.0609245300293,
+          "maximum": 135.01235961914062
+        },
+        "median_example": {
+          "suite": "libero_goal",
+          "task": 0,
+          "episode": 0,
+          "step": 10,
+          "gpu": 3,
+          "pid": 1442990,
+          "batch_call": 3,
+          "batch_size": 1,
+          "total_ms": 157.116,
+          "video": 30,
+          "g1": 0,
+          "g2": 1,
+          "active": true,
+          "hidden_rms": 0.8304924368858337,
+          "residual_rms": 0.6782096028327942,
+          "relative_rms": 0.8166354956535582,
+          "cuda_ms": 0.8253440260887146,
+          "group_size": 1,
+          "share_ms": 0.8253440260887146
+        }
+      },
+      "0/2": {
+        "plans": 3723,
+        "fraction": 0.10476994512452512,
+        "episodes": 1504,
+        "action": {
+          "calls": [
+            14892,
+            33507
+          ],
+          "step1": 4.0,
+          "step2": 9.0,
+          "per_step": 6.5,
+          "per_plan": 13.0
+        },
+        "core": {
+          "calls": [
+            0,
+            11169
+          ],
+          "step1": 0.0,
+          "step2": 3.0,
+          "per_step": 1.5,
+          "per_plan": 3.0
+        },
+        "vision_per_plan": 29.966156325543917,
+        "fast12": 7,
+        "g2_full": 0,
+        "eligible": 3716,
+        "skips_core_slots": 3723,
+        "active": 3716,
+        "trigger_rate": 0.9981197958635509,
+        "nonzero": 3716,
+        "episodes_with_correction": 1503,
+        "amortized_ms_per_plan": 4.242128095534294,
+        "hidden_rms": {
+          "n": 3716,
+          "mean": 0.8225628820090556,
+          "p50": 0.8300513625144958,
+          "p95": 0.9142226129770279,
+          "p99": 0.9469113051891327,
+          "maximum": 0.9768727421760559
+        },
+        "residual_rms": {
+          "n": 3716,
+          "mean": 0.5055967827194217,
+          "p50": 0.5107267200946808,
+          "p95": 0.5838446319103241,
+          "p99": 0.6159148335456847,
+          "maximum": 0.6506170034408569
+        },
+        "relative_rms": {
+          "n": 3716,
+          "mean": 0.6151747059920785,
+          "p50": 0.6160574984175451,
+          "p95": 0.6996811782531528,
+          "p99": 0.7400326630239473,
+          "maximum": 0.806428321981716
+        },
+        "share_ms": {
+          "n": 3716,
+          "mean": 4.250119187210489,
+          "p50": 2.5128960609436035,
+          "p95": 4.934656143188477,
+          "p99": 63.95136013031005,
+          "maximum": 116.67046356201172
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 8,
+          "episode": 22,
+          "step": 250,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 2097,
+          "batch_size": 1,
+          "total_ms": 309.588,
+          "video": 30,
+          "g1": 0,
+          "g2": 2,
+          "active": true,
+          "hidden_rms": 0.7678295373916626,
+          "residual_rms": 0.47301995754241943,
+          "relative_rms": 0.6160481389518836,
+          "cuda_ms": 3.3812479972839355,
+          "group_size": 1,
+          "share_ms": 3.3812479972839355
+        }
+      },
+      "0/3": {
+        "plans": 839,
+        "fraction": 0.023610524834670042,
+        "episodes": 513,
+        "action": {
+          "calls": [
+            3356,
+            10068
+          ],
+          "step1": 4.0,
+          "step2": 12.0,
+          "per_step": 8.0,
+          "per_plan": 16.0
+        },
+        "core": {
+          "calls": [
+            0,
+            5034
+          ],
+          "step1": 0.0,
+          "step2": 6.0,
+          "per_step": 3.0,
+          "per_plan": 6.0
+        },
+        "vision_per_plan": 29.93563766388558,
+        "fast12": 3,
+        "g2_full": 0,
+        "eligible": 836,
+        "skips_core_slots": 839,
+        "active": 836,
+        "trigger_rate": 0.9964243146603099,
+        "nonzero": 836,
+        "episodes_with_correction": 512,
+        "amortized_ms_per_plan": 5.751574900778315,
+        "hidden_rms": {
+          "n": 836,
+          "mean": 0.8107467167542882,
+          "p50": 0.8122422099113464,
+          "p95": 0.9059620648622513,
+          "p99": 0.9555218279361724,
+          "maximum": 0.9660401940345764
+        },
+        "residual_rms": {
+          "n": 836,
+          "mean": 0.4076240214577132,
+          "p50": 0.4074030816555023,
+          "p95": 0.49301591515541077,
+          "p99": 0.510674437880516,
+          "maximum": 0.5290030837059021
+        },
+        "relative_rms": {
+          "n": 836,
+          "mean": 0.5021360521384917,
+          "p50": 0.49754412169333584,
+          "p95": 0.5809339120154792,
+          "p99": 0.6019879687389683,
+          "maximum": 0.6257102782015437
+        },
+        "share_ms": {
+          "n": 836,
+          "mean": 5.772214523627998,
+          "p50": 2.515968084335327,
+          "p95": 4.950016021728516,
+          "p99": 105.23141326904295,
+          "maximum": 122.7673568725586
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 1,
+          "episode": 4,
+          "step": 50,
+          "gpu": 7,
+          "pid": 1448862,
+          "batch_call": 313,
+          "batch_size": 1,
+          "total_ms": 167.537,
+          "video": 30,
+          "g1": 0,
+          "g2": 3,
+          "active": true,
+          "hidden_rms": 0.7916258573532104,
+          "residual_rms": 0.39389264583587646,
+          "relative_rms": 0.49757425452580695,
+          "cuda_ms": 2.575360059738159,
+          "group_size": 1,
+          "share_ms": 2.575360059738159
+        }
+      },
+      "0/4": {
+        "plans": 802,
+        "fraction": 0.02256929787533418,
+        "episodes": 410,
+        "action": {
+          "calls": [
+            3208,
+            14436
+          ],
+          "step1": 4.0,
+          "step2": 18.0,
+          "per_step": 11.0,
+          "per_plan": 22.0
+        },
+        "core": {
+          "calls": [
+            0,
+            9624
+          ],
+          "step1": 0.0,
+          "step2": 12.0,
+          "per_step": 6.0,
+          "per_plan": 12.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 802,
+        "skips_core_slots": 802,
+        "active": 802,
+        "trigger_rate": 1.0,
+        "nonzero": 802,
+        "episodes_with_correction": 410,
+        "amortized_ms_per_plan": 7.620975099522574,
+        "hidden_rms": {
+          "n": 802,
+          "mean": 0.8615974490333377,
+          "p50": 0.8602832853794098,
+          "p95": 0.944516959786415,
+          "p99": 0.998894146680832,
+          "maximum": 1.045920729637146
+        },
+        "residual_rms": {
+          "n": 802,
+          "mean": 0.22328506285635907,
+          "p50": 0.22125011682510376,
+          "p95": 0.2675558030605316,
+          "p99": 0.2817435812950134,
+          "maximum": 0.29447516798973083
+        },
+        "relative_rms": {
+          "n": 802,
+          "mean": 0.25907616680448725,
+          "p50": 0.25750811354815917,
+          "p95": 0.3026307307631933,
+          "p99": 0.32619881401679035,
+          "maximum": 0.34637568327946017
+        },
+        "share_ms": {
+          "n": 802,
+          "mean": 7.620975099522574,
+          "p50": 2.514944076538086,
+          "p95": 48.77506427764892,
+          "p99": 109.43379302978516,
+          "maximum": 131.52255249023438
+        },
+        "median_example": {
+          "suite": "libero_object",
+          "task": 0,
+          "episode": 34,
+          "step": 100,
+          "gpu": 3,
+          "pid": 1442990,
+          "batch_call": 1629,
+          "batch_size": 1,
+          "total_ms": 179.36,
+          "video": 30,
+          "g1": 0,
+          "g2": 4,
+          "active": true,
+          "hidden_rms": 0.9184269905090332,
+          "residual_rms": 0.23634764552116394,
+          "relative_rms": 0.25733961214507595,
+          "cuda_ms": 2.4832000732421875,
+          "group_size": 1,
+          "share_ms": 2.4832000732421875
+        }
+      },
+      "0/5": {
+        "plans": 867,
+        "fraction": 0.02439848037146475,
+        "episodes": 488,
+        "action": {
+          "calls": [
+            3468,
+            20808
+          ],
+          "step1": 4.0,
+          "step2": 24.0,
+          "per_step": 14.0,
+          "per_plan": 28.0
+        },
+        "core": {
+          "calls": [
+            0,
+            15606
+          ],
+          "step1": 0.0,
+          "step2": 18.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 867,
+        "skips_core_slots": 867,
+        "active": 867,
+        "trigger_rate": 1.0,
+        "nonzero": 867,
+        "episodes_with_correction": 488,
+        "amortized_ms_per_plan": 9.61220238543116,
+        "hidden_rms": {
+          "n": 867,
+          "mean": 0.9555498811887897,
+          "p50": 0.9581461548805237,
+          "p95": 1.027501153945923,
+          "p99": 1.0486776971817018,
+          "maximum": 1.065773606300354
+        },
+        "residual_rms": {
+          "n": 867,
+          "mean": 0.10257122909699619,
+          "p50": 0.10439537465572357,
+          "p95": 0.1216002732515335,
+          "p99": 0.129908185005188,
+          "maximum": 0.13908186554908752
+        },
+        "relative_rms": {
+          "n": 867,
+          "mean": 0.10714162871124086,
+          "p50": 0.10897194897069014,
+          "p95": 0.12392174500639173,
+          "p99": 0.13242220055443413,
+          "maximum": 0.1619297762289013
+        },
+        "share_ms": {
+          "n": 867,
+          "mean": 9.61220238543116,
+          "p50": 2.515968084335327,
+          "p95": 63.02965850830078,
+          "p99": 98.8105732727051,
+          "maximum": 133.4323272705078
+        },
+        "median_example": {
+          "suite": "libero_goal",
+          "task": 9,
+          "episode": 34,
+          "step": 130,
+          "gpu": 2,
+          "pid": 6133,
+          "batch_call": 1433,
+          "batch_size": 1,
+          "total_ms": 185.435,
+          "video": 30,
+          "g1": 0,
+          "g2": 5,
+          "active": true,
+          "hidden_rms": 0.8823522329330444,
+          "residual_rms": 0.09615164250135422,
+          "relative_rms": 0.10897194897069014,
+          "cuda_ms": 4.40831995010376,
+          "group_size": 1,
+          "share_ms": 4.40831995010376
+        }
+      },
+      "0/6": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "1/0": {
+        "plans": 86,
+        "fraction": 0.0024201491487266078,
+        "episodes": 64,
+        "action": {
+          "calls": [
+            516,
+            344
+          ],
+          "step1": 6.0,
+          "step2": 4.0,
+          "per_step": 5.0,
+          "per_plan": 10.0
+        },
+        "core": {
+          "calls": [
+            172,
+            0
+          ],
+          "step1": 2.0,
+          "step2": 0.0,
+          "per_step": 1.0,
+          "per_plan": 2.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 86,
+        "skips_core_slots": 86,
+        "active": 86,
+        "trigger_rate": 1.0,
+        "nonzero": 86,
+        "episodes_with_correction": 64,
+        "amortized_ms_per_plan": 14.810213266417037,
+        "hidden_rms": {
+          "n": 86,
+          "mean": 0.8099374022594718,
+          "p50": 0.8085375428199768,
+          "p95": 0.8708016723394394,
+          "p99": 0.8991726607084276,
+          "maximum": 0.926612913608551
+        },
+        "residual_rms": {
+          "n": 86,
+          "mean": 0.7437927528869274,
+          "p50": 0.7423593401908875,
+          "p95": 0.8228251188993454,
+          "p99": 0.8309439539909363,
+          "maximum": 0.834404706954956
+        },
+        "relative_rms": {
+          "n": 86,
+          "mean": 0.9183188383166783,
+          "p50": 0.9199465337644093,
+          "p95": 0.9702016140255815,
+          "p99": 0.9810332185316349,
+          "maximum": 0.9932496604667068
+        },
+        "share_ms": {
+          "n": 86,
+          "mean": 14.810213266417037,
+          "p50": 2.709504008293152,
+          "p95": 95.11065864562988,
+          "p99": 127.35355148315432,
+          "maximum": 130.25894165039062
+        },
+        "median_example": {
+          "suite": "libero_goal",
+          "task": 5,
+          "episode": 20,
+          "step": 70,
+          "gpu": 0,
+          "pid": 3926,
+          "batch_call": 953,
+          "batch_size": 2,
+          "total_ms": 609.347,
+          "video": 30,
+          "g1": 1,
+          "g2": 0,
+          "active": true,
+          "hidden_rms": 0.8943302631378174,
+          "residual_rms": 0.8231130838394165,
+          "relative_rms": 0.9203681433651472,
+          "cuda_ms": 2.687999963760376,
+          "group_size": 1,
+          "share_ms": 2.687999963760376
+        }
+      },
+      "1/1": {
+        "plans": 786,
+        "fraction": 0.022119037568594343,
+        "episodes": 495,
+        "action": {
+          "calls": [
+            4716,
+            4716
+          ],
+          "step1": 6.0,
+          "step2": 6.0,
+          "per_step": 6.0,
+          "per_plan": 12.0
+        },
+        "core": {
+          "calls": [
+            1572,
+            1572
+          ],
+          "step1": 2.0,
+          "step2": 2.0,
+          "per_step": 2.0,
+          "per_plan": 4.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 786,
+        "skips_core_slots": 786,
+        "active": 786,
+        "trigger_rate": 1.0,
+        "nonzero": 786,
+        "episodes_with_correction": 495,
+        "amortized_ms_per_plan": 7.6262823444893035,
+        "hidden_rms": {
+          "n": 786,
+          "mean": 0.784228998589455,
+          "p50": 0.7783348560333252,
+          "p95": 0.8990852683782578,
+          "p99": 0.9526175081729888,
+          "maximum": 0.9770179986953735
+        },
+        "residual_rms": {
+          "n": 786,
+          "mean": 0.6165531059637022,
+          "p50": 0.6239984631538391,
+          "p95": 0.6851775497198105,
+          "p99": 0.7077975302934646,
+          "maximum": 0.7231306433677673
+        },
+        "relative_rms": {
+          "n": 786,
+          "mean": 0.7883461030181631,
+          "p50": 0.7925033883637898,
+          "p95": 0.8758775167750497,
+          "p99": 0.9042990107771324,
+          "maximum": 0.9433681162030588
+        },
+        "share_ms": {
+          "n": 786,
+          "mean": 7.6262823444893035,
+          "p50": 2.5128960609436035,
+          "p95": 48.146687507629395,
+          "p99": 85.42412719726558,
+          "maximum": 114.03673553466797
+        },
+        "median_example": {
+          "suite": "libero_goal",
+          "task": 5,
+          "episode": 38,
+          "step": 50,
+          "gpu": 0,
+          "pid": 3926,
+          "batch_call": 1545,
+          "batch_size": 1,
+          "total_ms": 833.177,
+          "video": 30,
+          "g1": 1,
+          "g2": 1,
+          "active": true,
+          "hidden_rms": 0.7932867407798767,
+          "residual_rms": 0.6286858320236206,
+          "relative_rms": 0.7925076768654451,
+          "cuda_ms": 3.0412800312042236,
+          "group_size": 1,
+          "share_ms": 3.0412800312042236
+        }
+      },
+      "1/2": {
+        "plans": 2341,
+        "fraction": 0.06587871112987195,
+        "episodes": 986,
+        "action": {
+          "calls": [
+            14046,
+            21069
+          ],
+          "step1": 6.0,
+          "step2": 9.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "core": {
+          "calls": [
+            4682,
+            7023
+          ],
+          "step1": 2.0,
+          "step2": 3.0,
+          "per_step": 2.5,
+          "per_plan": 5.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2341,
+        "skips_core_slots": 2341,
+        "active": 2341,
+        "trigger_rate": 1.0,
+        "nonzero": 2341,
+        "episodes_with_correction": 986,
+        "amortized_ms_per_plan": 4.837183981251211,
+        "hidden_rms": {
+          "n": 2341,
+          "mean": 0.8022585018533562,
+          "p50": 0.802649974822998,
+          "p95": 0.8990232348442078,
+          "p99": 0.9303115010261536,
+          "maximum": 1.0086051225662231
+        },
+        "residual_rms": {
+          "n": 2341,
+          "mean": 0.4749136505627011,
+          "p50": 0.4733250141143799,
+          "p95": 0.5564213395118713,
+          "p99": 0.5890892744064331,
+          "maximum": 0.6346613168716431
+        },
+        "relative_rms": {
+          "n": 2341,
+          "mean": 0.5929387062466893,
+          "p50": 0.591270688619818,
+          "p95": 0.6801686114931619,
+          "p99": 0.7045801077468288,
+          "maximum": 0.769623048217493
+        },
+        "share_ms": {
+          "n": 2341,
+          "mean": 4.837183981251211,
+          "p50": 2.514944076538086,
+          "p95": 4.96230411529541,
+          "p99": 70.18885345458959,
+          "maximum": 116.64179229736328
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 4,
+          "episode": 17,
+          "step": 390,
+          "gpu": 3,
+          "pid": 1442990,
+          "batch_call": 6289,
+          "batch_size": 2,
+          "total_ms": 787.873,
+          "video": 30,
+          "g1": 1,
+          "g2": 2,
+          "active": true,
+          "hidden_rms": 0.692816972732544,
+          "residual_rms": 0.40964236855506897,
+          "relative_rms": 0.591270688619818,
+          "cuda_ms": 2.954240083694458,
+          "group_size": 1,
+          "share_ms": 2.954240083694458
+        }
+      },
+      "1/3": {
+        "plans": 1299,
+        "fraction": 0.03655550865344027,
+        "episodes": 790,
+        "action": {
+          "calls": [
+            7794,
+            15588
+          ],
+          "step1": 6.0,
+          "step2": 12.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "core": {
+          "calls": [
+            2598,
+            7794
+          ],
+          "step1": 2.0,
+          "step2": 6.0,
+          "per_step": 4.0,
+          "per_plan": 8.0
+        },
+        "vision_per_plan": 29.958429561200923,
+        "fast12": 3,
+        "g2_full": 0,
+        "eligible": 1296,
+        "skips_core_slots": 1299,
+        "active": 1296,
+        "trigger_rate": 0.9976905311778291,
+        "nonzero": 1296,
+        "episodes_with_correction": 789,
+        "amortized_ms_per_plan": 6.108949889486987,
+        "hidden_rms": {
+          "n": 1296,
+          "mean": 0.8090224464734396,
+          "p50": 0.8096247613430023,
+          "p95": 0.901921346783638,
+          "p99": 0.92661514878273,
+          "maximum": 0.9791635274887085
+        },
+        "residual_rms": {
+          "n": 1296,
+          "mean": 0.3984562889845283,
+          "p50": 0.3962949812412262,
+          "p95": 0.48260246217250824,
+          "p99": 0.5080435395240783,
+          "maximum": 0.5220727324485779
+        },
+        "relative_rms": {
+          "n": 1296,
+          "mean": 0.49157804975412683,
+          "p50": 0.48721781814881426,
+          "p95": 0.5676852845457895,
+          "p99": 0.584966856261682,
+          "maximum": 0.623044400027416
+        },
+        "share_ms": {
+          "n": 1296,
+          "mean": 6.123090977194132,
+          "p50": 2.514944076538086,
+          "p95": 5.1095041036605835,
+          "p99": 102.86842765808103,
+          "maximum": 144.18226623535156
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 4,
+          "episode": 12,
+          "step": 200,
+          "gpu": 3,
+          "pid": 1442990,
+          "batch_call": 5789,
+          "batch_size": 1,
+          "total_ms": 156.412,
+          "video": 30,
+          "g1": 1,
+          "g2": 3,
+          "active": true,
+          "hidden_rms": 0.8027637004852295,
+          "residual_rms": 0.39110955595970154,
+          "relative_rms": 0.4872038380949411,
+          "cuda_ms": 2.505728006362915,
+          "group_size": 1,
+          "share_ms": 2.505728006362915
+        }
+      },
+      "1/4": {
+        "plans": 2228,
+        "fraction": 0.06269874771352188,
+        "episodes": 1142,
+        "action": {
+          "calls": [
+            13368,
+            40104
+          ],
+          "step1": 6.0,
+          "step2": 18.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "core": {
+          "calls": [
+            4456,
+            26736
+          ],
+          "step1": 2.0,
+          "step2": 12.0,
+          "per_step": 7.0,
+          "per_plan": 14.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2228,
+        "skips_core_slots": 2228,
+        "active": 2228,
+        "trigger_rate": 1.0,
+        "nonzero": 2228,
+        "episodes_with_correction": 1142,
+        "amortized_ms_per_plan": 9.055287704727808,
+        "hidden_rms": {
+          "n": 2228,
+          "mean": 0.8760179805584399,
+          "p50": 0.8727459013462067,
+          "p95": 0.9729534834623337,
+          "p99": 1.0088217198848723,
+          "maximum": 1.1487352848052979
+        },
+        "residual_rms": {
+          "n": 2228,
+          "mean": 0.2222725644212758,
+          "p50": 0.22401542216539383,
+          "p95": 0.26332533806562425,
+          "p99": 0.29480473935604096,
+          "maximum": 0.31717926263809204
+        },
+        "relative_rms": {
+          "n": 2228,
+          "mean": 0.2536189137546057,
+          "p50": 0.2534920083076261,
+          "p95": 0.29520688409054524,
+          "p99": 0.31408621369695594,
+          "maximum": 0.3475684171900545
+        },
+        "share_ms": {
+          "n": 2228,
+          "mean": 9.055287704727808,
+          "p50": 2.514944076538086,
+          "p95": 65.82317810058595,
+          "p99": 119.08692016601564,
+          "maximum": 153.280517578125
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 8,
+          "episode": 38,
+          "step": 350,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 2835,
+          "batch_size": 1,
+          "total_ms": 763.376,
+          "video": 30,
+          "g1": 1,
+          "g2": 4,
+          "active": true,
+          "hidden_rms": 0.8465187549591064,
+          "residual_rms": 0.21457864344120026,
+          "relative_rms": 0.2534836259493933,
+          "cuda_ms": 4.789247989654541,
+          "group_size": 1,
+          "share_ms": 4.789247989654541
+        }
+      },
+      "1/5": {
+        "plans": 2059,
+        "fraction": 0.05794287322358238,
+        "episodes": 939,
+        "action": {
+          "calls": [
+            12354,
+            49416
+          ],
+          "step1": 6.0,
+          "step2": 24.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "core": {
+          "calls": [
+            4118,
+            37062
+          ],
+          "step1": 2.0,
+          "step2": 18.0,
+          "per_step": 10.0,
+          "per_plan": 20.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2059,
+        "skips_core_slots": 2059,
+        "active": 2059,
+        "trigger_rate": 1.0,
+        "nonzero": 2059,
+        "episodes_with_correction": 939,
+        "amortized_ms_per_plan": 10.166651238848212,
+        "hidden_rms": {
+          "n": 2059,
+          "mean": 0.9449121758681932,
+          "p50": 0.9480413198471069,
+          "p95": 1.0408036947250365,
+          "p99": 1.0842919921875,
+          "maximum": 1.1418957710266113
+        },
+        "residual_rms": {
+          "n": 2059,
+          "mean": 0.09501028167117331,
+          "p50": 0.09694751352071762,
+          "p95": 0.12168111875653267,
+          "p99": 0.1307201209664345,
+          "maximum": 0.15125614404678345
+        },
+        "relative_rms": {
+          "n": 2059,
+          "mean": 0.1002151396442993,
+          "p50": 0.10235476984234862,
+          "p95": 0.1238368059457111,
+          "p99": 0.13387589883966264,
+          "maximum": 0.15081553823373578
+        },
+        "share_ms": {
+          "n": 2059,
+          "mean": 10.166651238848212,
+          "p50": 2.514944076538086,
+          "p95": 67.8594589233398,
+          "p99": 101.98441848754922,
+          "maximum": 140.19993591308594
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 8,
+          "episode": 17,
+          "step": 350,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 1814,
+          "batch_size": 1,
+          "total_ms": 572.434,
+          "video": 30,
+          "g1": 1,
+          "g2": 5,
+          "active": true,
+          "hidden_rms": 0.9997916221618652,
+          "residual_rms": 0.1023334413766861,
+          "relative_rms": 0.10235476984234862,
+          "cuda_ms": 55.239681243896484,
+          "group_size": 1,
+          "share_ms": 55.239681243896484
+        }
+      },
+      "1/6": {
+        "plans": 90,
+        "fraction": 0.002532714225411566,
+        "episodes": 53,
+        "action": {
+          "calls": [
+            540,
+            2700
+          ],
+          "step1": 6.0,
+          "step2": 30.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "core": {
+          "calls": [
+            180,
+            2160
+          ],
+          "step1": 2.0,
+          "step2": 24.0,
+          "per_step": 13.0,
+          "per_plan": 26.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 90,
+        "eligible": 0,
+        "skips_core_slots": 90,
+        "active": 0,
+        "trigger_rate": 0.0,
+        "nonzero": 0,
+        "episodes_with_correction": 0,
+        "amortized_ms_per_plan": 0.0
+      },
+      "2/0": {
+        "plans": 13,
+        "fraction": 0.0003658364992261151,
+        "episodes": 11,
+        "action": {
+          "calls": [
+            117,
+            52
+          ],
+          "step1": 9.0,
+          "step2": 4.0,
+          "per_step": 6.5,
+          "per_plan": 13.0
+        },
+        "core": {
+          "calls": [
+            39,
+            0
+          ],
+          "step1": 3.0,
+          "step2": 0.0,
+          "per_step": 1.5,
+          "per_plan": 3.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 13,
+        "skips_core_slots": 13,
+        "active": 13,
+        "trigger_rate": 1.0,
+        "nonzero": 13,
+        "episodes_with_correction": 11,
+        "amortized_ms_per_plan": 2.9255679983359117,
+        "hidden_rms": {
+          "n": 13,
+          "mean": 0.7791641125312219,
+          "p50": 0.7883113026618958,
+          "p95": 0.80992751121521,
+          "p99": 0.8131836986541748,
+          "maximum": 0.813997745513916
+        },
+        "residual_rms": {
+          "n": 13,
+          "mean": 0.7019537595602182,
+          "p50": 0.7024789452552795,
+          "p95": 0.7474475741386413,
+          "p99": 0.762805573940277,
+          "maximum": 0.766645073890686
+        },
+        "relative_rms": {
+          "n": 13,
+          "mean": 0.9006059992558628,
+          "p50": 0.8936611454221667,
+          "p95": 0.9360095776621679,
+          "p99": 0.9406635344283591,
+          "maximum": 0.941827023619907
+        },
+        "share_ms": {
+          "n": 13,
+          "mean": 2.9255679983359117,
+          "p50": 2.5077760219573975,
+          "p95": 4.929945468902588,
+          "p99": 4.932894611358643,
+          "maximum": 4.933631896972656
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 8,
+          "episode": 10,
+          "step": 180,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 1239,
+          "batch_size": 1,
+          "total_ms": 180.934,
+          "video": 30,
+          "g1": 2,
+          "g2": 0,
+          "active": true,
+          "hidden_rms": 0.7543146014213562,
+          "residual_rms": 0.6741016507148743,
+          "relative_rms": 0.8936611454221667,
+          "cuda_ms": 2.5733120441436768,
+          "group_size": 1,
+          "share_ms": 2.5733120441436768
+        }
+      },
+      "2/1": {
+        "plans": 132,
+        "fraction": 0.0037146475306036302,
+        "episodes": 82,
+        "action": {
+          "calls": [
+            1188,
+            792
+          ],
+          "step1": 9.0,
+          "step2": 6.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "core": {
+          "calls": [
+            396,
+            264
+          ],
+          "step1": 3.0,
+          "step2": 2.0,
+          "per_step": 2.5,
+          "per_plan": 5.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 132,
+        "skips_core_slots": 132,
+        "active": 132,
+        "trigger_rate": 1.0,
+        "nonzero": 132,
+        "episodes_with_correction": 82,
+        "amortized_ms_per_plan": 7.536201694698045,
+        "hidden_rms": {
+          "n": 132,
+          "mean": 0.7667249328259266,
+          "p50": 0.7623789310455322,
+          "p95": 0.8709197044372559,
+          "p99": 0.8935347336530686,
+          "maximum": 0.8965604901313782
+        },
+        "residual_rms": {
+          "n": 132,
+          "mean": 0.5862948192339955,
+          "p50": 0.5786855518817902,
+          "p95": 0.6633758097887039,
+          "p99": 0.6718317586183548,
+          "maximum": 0.6734864711761475
+        },
+        "relative_rms": {
+          "n": 132,
+          "mean": 0.7655166840077098,
+          "p50": 0.7672951333300804,
+          "p95": 0.8382545626688158,
+          "p99": 0.8689990874024416,
+          "maximum": 0.8884540688041608
+        },
+        "share_ms": {
+          "n": 132,
+          "mean": 7.536201694698045,
+          "p50": 2.5103360414505005,
+          "p95": 44.60487747192376,
+          "p99": 70.23807323455807,
+          "maximum": 86.2740478515625
+        },
+        "median_example": {
+          "suite": "libero_spatial",
+          "task": 1,
+          "episode": 29,
+          "step": 20,
+          "gpu": 7,
+          "pid": 1448862,
+          "batch_call": 1399,
+          "batch_size": 2,
+          "total_ms": 198.055,
+          "video": 30,
+          "g1": 2,
+          "g2": 1,
+          "active": true,
+          "hidden_rms": 0.8645198941230774,
+          "residual_rms": 0.6635916829109192,
+          "relative_rms": 0.7675840514740624,
+          "cuda_ms": 2.5384960174560547,
+          "group_size": 2,
+          "share_ms": 1.2692480087280273
+        }
+      },
+      "2/2": {
+        "plans": 833,
+        "fraction": 0.023441677219642607,
+        "episodes": 365,
+        "action": {
+          "calls": [
+            7497,
+            7497
+          ],
+          "step1": 9.0,
+          "step2": 9.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "core": {
+          "calls": [
+            2499,
+            2499
+          ],
+          "step1": 3.0,
+          "step2": 3.0,
+          "per_step": 3.0,
+          "per_plan": 6.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 833,
+        "skips_core_slots": 833,
+        "active": 833,
+        "trigger_rate": 1.0,
+        "nonzero": 833,
+        "episodes_with_correction": 365,
+        "amortized_ms_per_plan": 5.506739505854737,
+        "hidden_rms": {
+          "n": 833,
+          "mean": 0.7986911352084322,
+          "p50": 0.7999126315116882,
+          "p95": 0.8847476363182067,
+          "p99": 0.9230325412750243,
+          "maximum": 0.964886486530304
+        },
+        "residual_rms": {
+          "n": 833,
+          "mean": 0.4725631767389726,
+          "p50": 0.4731009602546692,
+          "p95": 0.5433558583259582,
+          "p99": 0.5861490082740783,
+          "maximum": 0.6080173254013062
+        },
+        "relative_rms": {
+          "n": 833,
+          "mean": 0.5922575932101664,
+          "p50": 0.5921200510914341,
+          "p95": 0.6667494092669927,
+          "p99": 0.6902389181215003,
+          "maximum": 0.7151807929935794
+        },
+        "share_ms": {
+          "n": 833,
+          "mean": 5.506739505854737,
+          "p50": 2.5139200687408447,
+          "p95": 5.826764774322505,
+          "p99": 78.6999310302734,
+          "maximum": 131.94137573242188
+        },
+        "median_example": {
+          "suite": "libero_goal",
+          "task": 3,
+          "episode": 25,
+          "step": 30,
+          "gpu": 7,
+          "pid": 1448862,
+          "batch_call": 5417,
+          "batch_size": 1,
+          "total_ms": 163.107,
+          "video": 30,
+          "g1": 2,
+          "g2": 2,
+          "active": true,
+          "hidden_rms": 0.7786535024642944,
+          "residual_rms": 0.46105635166168213,
+          "relative_rms": 0.5921200510914341,
+          "cuda_ms": 2.5323519706726074,
+          "group_size": 1,
+          "share_ms": 2.5323519706726074
+        }
+      },
+      "2/3": {
+        "plans": 601,
+        "fraction": 0.016912902771915015,
+        "episodes": 409,
+        "action": {
+          "calls": [
+            5409,
+            7212
+          ],
+          "step1": 9.0,
+          "step2": 12.0,
+          "per_step": 10.5,
+          "per_plan": 21.0
+        },
+        "core": {
+          "calls": [
+            1803,
+            3606
+          ],
+          "step1": 3.0,
+          "step2": 6.0,
+          "per_step": 4.5,
+          "per_plan": 9.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 601,
+        "skips_core_slots": 601,
+        "active": 601,
+        "trigger_rate": 1.0,
+        "nonzero": 601,
+        "episodes_with_correction": 409,
+        "amortized_ms_per_plan": 5.373583150187665,
+        "hidden_rms": {
+          "n": 601,
+          "mean": 0.8111275770699918,
+          "p50": 0.811190664768219,
+          "p95": 0.8949748873710632,
+          "p99": 0.9323933124542236,
+          "maximum": 0.9547487497329712
+        },
+        "residual_rms": {
+          "n": 601,
+          "mean": 0.3974032203191132,
+          "p50": 0.3976770341396332,
+          "p95": 0.4842778146266937,
+          "p99": 0.504448413848877,
+          "maximum": 0.521316647529602
+        },
+        "relative_rms": {
+          "n": 601,
+          "mean": 0.4890701694079008,
+          "p50": 0.4840295224296401,
+          "p95": 0.5758450514313254,
+          "p99": 0.5988282461099403,
+          "maximum": 0.6053149696215869
+        },
+        "share_ms": {
+          "n": 601,
+          "mean": 5.373583150187665,
+          "p50": 2.529279947280884,
+          "p95": 5.111807823181152,
+          "p99": 83.65773010253906,
+          "maximum": 113.95072174072266
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 9,
+          "episode": 32,
+          "step": 90,
+          "gpu": 2,
+          "pid": 6133,
+          "batch_call": 2288,
+          "batch_size": 1,
+          "total_ms": 514.307,
+          "video": 30,
+          "g1": 2,
+          "g2": 3,
+          "active": true,
+          "hidden_rms": 0.7246133089065552,
+          "residual_rms": 0.35073423385620117,
+          "relative_rms": 0.4840295224296401,
+          "cuda_ms": 2.504703998565674,
+          "group_size": 1,
+          "share_ms": 2.504703998565674
+        }
+      },
+      "2/4": {
+        "plans": 1766,
+        "fraction": 0.049697481356409175,
+        "episodes": 1095,
+        "action": {
+          "calls": [
+            15894,
+            31788
+          ],
+          "step1": 9.0,
+          "step2": 18.0,
+          "per_step": 13.5,
+          "per_plan": 27.0
+        },
+        "core": {
+          "calls": [
+            5298,
+            21192
+          ],
+          "step1": 3.0,
+          "step2": 12.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 1766,
+        "skips_core_slots": 1766,
+        "active": 1766,
+        "trigger_rate": 1.0,
+        "nonzero": 1766,
+        "episodes_with_correction": 1095,
+        "amortized_ms_per_plan": 9.27122226833352,
+        "hidden_rms": {
+          "n": 1766,
+          "mean": 0.8955766161395361,
+          "p50": 0.895858883857727,
+          "p95": 1.0019731223583221,
+          "p99": 1.0385841608047486,
+          "maximum": 1.0947566032409668
+        },
+        "residual_rms": {
+          "n": 1766,
+          "mean": 0.22285186203190316,
+          "p50": 0.2250223457813263,
+          "p95": 0.26530634611845016,
+          "p99": 0.2859433352947235,
+          "maximum": 0.30392953753471375
+        },
+        "relative_rms": {
+          "n": 1766,
+          "mean": 0.24899715845293618,
+          "p50": 0.2499696080950505,
+          "p95": 0.29280061291298126,
+          "p99": 0.3141087680321024,
+          "maximum": 0.3477314549281532
+        },
+        "share_ms": {
+          "n": 1766,
+          "mean": 9.27122226833352,
+          "p50": 2.514944076538086,
+          "p95": 66.8876781463623,
+          "p99": 126.06658210754384,
+          "maximum": 154.7509765625
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 0,
+          "episode": 18,
+          "step": 180,
+          "gpu": 3,
+          "pid": 1442990,
+          "batch_call": 1621,
+          "batch_size": 2,
+          "total_ms": 202.727,
+          "video": 30,
+          "g1": 2,
+          "g2": 4,
+          "active": true,
+          "hidden_rms": 0.8062163591384888,
+          "residual_rms": 0.20153284072875977,
+          "relative_rms": 0.24997364348214773,
+          "cuda_ms": 2.504703998565674,
+          "group_size": 1,
+          "share_ms": 2.504703998565674
+        }
+      },
+      "2/5": {
+        "plans": 2526,
+        "fraction": 0.07108484592655129,
+        "episodes": 1347,
+        "action": {
+          "calls": [
+            22734,
+            60624
+          ],
+          "step1": 9.0,
+          "step2": 24.0,
+          "per_step": 16.5,
+          "per_plan": 33.0
+        },
+        "core": {
+          "calls": [
+            7578,
+            45468
+          ],
+          "step1": 3.0,
+          "step2": 18.0,
+          "per_step": 10.5,
+          "per_plan": 21.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2526,
+        "skips_core_slots": 2526,
+        "active": 2526,
+        "trigger_rate": 1.0,
+        "nonzero": 2526,
+        "episodes_with_correction": 1347,
+        "amortized_ms_per_plan": 6.905062876116729,
+        "hidden_rms": {
+          "n": 2526,
+          "mean": 0.964774661562505,
+          "p50": 0.9660717844963074,
+          "p95": 1.067013919353485,
+          "p99": 1.1180207431316376,
+          "maximum": 1.1624139547348022
+        },
+        "residual_rms": {
+          "n": 2526,
+          "mean": 0.10473789345629378,
+          "p50": 0.10570582747459412,
+          "p95": 0.13330227509140968,
+          "p99": 0.14211304858326912,
+          "maximum": 0.1511051505804062
+        },
+        "relative_rms": {
+          "n": 2526,
+          "mean": 0.10832304298671007,
+          "p50": 0.10894545007992068,
+          "p95": 0.13417237167538892,
+          "p99": 0.143300868726159,
+          "maximum": 0.1568494227233025
+        },
+        "share_ms": {
+          "n": 2526,
+          "mean": 6.905062876116729,
+          "p50": 2.514944076538086,
+          "p95": 41.40927982330322,
+          "p99": 87.42681312561035,
+          "maximum": 130.9132843017578
+        },
+        "median_example": {
+          "suite": "libero_spatial",
+          "task": 8,
+          "episode": 36,
+          "step": 30,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 1246,
+          "batch_size": 2,
+          "total_ms": 325.288,
+          "video": 30,
+          "g1": 2,
+          "g2": 5,
+          "active": true,
+          "hidden_rms": 1.028195858001709,
+          "residual_rms": 0.1120087206363678,
+          "relative_rms": 0.10893714438225409,
+          "cuda_ms": 2.5077760219573975,
+          "group_size": 1,
+          "share_ms": 2.5077760219573975
+        }
+      },
+      "2/6": {
+        "plans": 71,
+        "fraction": 0.0019980301111580134,
+        "episodes": 56,
+        "action": {
+          "calls": [
+            639,
+            2130
+          ],
+          "step1": 9.0,
+          "step2": 30.0,
+          "per_step": 19.5,
+          "per_plan": 39.0
+        },
+        "core": {
+          "calls": [
+            213,
+            1704
+          ],
+          "step1": 3.0,
+          "step2": 24.0,
+          "per_step": 13.5,
+          "per_plan": 27.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 71,
+        "eligible": 0,
+        "skips_core_slots": 71,
+        "active": 0,
+        "trigger_rate": 0.0,
+        "nonzero": 0,
+        "episodes_with_correction": 0,
+        "amortized_ms_per_plan": 0.0
+      },
+      "3/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "3/1": {
+        "plans": 10,
+        "fraction": 0.0002814126917123962,
+        "episodes": 6,
+        "action": {
+          "calls": [
+            120,
+            60
+          ],
+          "step1": 12.0,
+          "step2": 6.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "core": {
+          "calls": [
+            60,
+            20
+          ],
+          "step1": 6.0,
+          "step2": 2.0,
+          "per_step": 4.0,
+          "per_plan": 8.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 10,
+        "skips_core_slots": 10,
+        "active": 10,
+        "trigger_rate": 1.0,
+        "nonzero": 10,
+        "episodes_with_correction": 6,
+        "amortized_ms_per_plan": 8.499302291870118,
+        "hidden_rms": {
+          "n": 10,
+          "mean": 0.7291541695594788,
+          "p50": 0.7323648929595947,
+          "p95": 0.7439746856689453,
+          "p99": 0.7458071708679199,
+          "maximum": 0.7462652921676636
+        },
+        "residual_rms": {
+          "n": 10,
+          "mean": 0.5317463517189026,
+          "p50": 0.5267653465270996,
+          "p95": 0.5749674916267394,
+          "p99": 0.5795996880531311,
+          "maximum": 0.580757737159729
+        },
+        "relative_rms": {
+          "n": 10,
+          "mean": 0.7296375779931281,
+          "p50": 0.7320565163596098,
+          "p95": 0.8021166947096882,
+          "p99": 0.8031820399305253,
+          "maximum": 0.8034483762357345
+        },
+        "share_ms": {
+          "n": 10,
+          "mean": 8.499302291870118,
+          "p50": 2.8595199584960938,
+          "p95": 35.73166017532343,
+          "p99": 56.81934228897096,
+          "maximum": 62.09126281738281
+        },
+        "median_example": {
+          "suite": "libero_goal",
+          "task": 5,
+          "episode": 17,
+          "step": 40,
+          "gpu": 0,
+          "pid": 3926,
+          "batch_call": 775,
+          "batch_size": 2,
+          "total_ms": 715.578,
+          "video": 30,
+          "g1": 3,
+          "g2": 1,
+          "active": true,
+          "hidden_rms": 0.7239624261856079,
+          "residual_rms": 0.5263758897781372,
+          "relative_rms": 0.7270762552574601,
+          "cuda_ms": 3.1539199352264404,
+          "group_size": 2,
+          "share_ms": 1.5769599676132202
+        }
+      },
+      "3/2": {
+        "plans": 157,
+        "fraction": 0.004418179259884621,
+        "episodes": 83,
+        "action": {
+          "calls": [
+            1884,
+            1413
+          ],
+          "step1": 12.0,
+          "step2": 9.0,
+          "per_step": 10.5,
+          "per_plan": 21.0
+        },
+        "core": {
+          "calls": [
+            942,
+            471
+          ],
+          "step1": 6.0,
+          "step2": 3.0,
+          "per_step": 4.5,
+          "per_plan": 9.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 157,
+        "skips_core_slots": 157,
+        "active": 157,
+        "trigger_rate": 1.0,
+        "nonzero": 157,
+        "episodes_with_correction": 83,
+        "amortized_ms_per_plan": 5.980411095414192,
+        "hidden_rms": {
+          "n": 157,
+          "mean": 0.7857003189196252,
+          "p50": 0.800589919090271,
+          "p95": 0.8539744138717651,
+          "p99": 0.8760527038574218,
+          "maximum": 0.9058657288551331
+        },
+        "residual_rms": {
+          "n": 157,
+          "mean": 0.45594847999560606,
+          "p50": 0.4597257673740387,
+          "p95": 0.49959065914154055,
+          "p99": 0.5102065134048461,
+          "maximum": 0.534231960773468
+        },
+        "relative_rms": {
+          "n": 157,
+          "mean": 0.5810757905923877,
+          "p50": 0.5895373916396304,
+          "p95": 0.638062701759814,
+          "p99": 0.663578032687961,
+          "maximum": 0.6704838108934071
+        },
+        "share_ms": {
+          "n": 157,
+          "mean": 5.980411095414192,
+          "p50": 2.5323519706726074,
+          "p95": 5.225881767272949,
+          "p99": 84.02394927978506,
+          "maximum": 144.78335571289062
+        },
+        "median_example": {
+          "suite": "libero_object",
+          "task": 3,
+          "episode": 18,
+          "step": 120,
+          "gpu": 7,
+          "pid": 1448862,
+          "batch_call": 4485,
+          "batch_size": 1,
+          "total_ms": 160.829,
+          "video": 30,
+          "g1": 3,
+          "g2": 2,
+          "active": true,
+          "hidden_rms": 0.7667484879493713,
+          "residual_rms": 0.452026903629303,
+          "relative_rms": 0.5895373916396304,
+          "cuda_ms": 2.5088000297546387,
+          "group_size": 1,
+          "share_ms": 2.5088000297546387
+        }
+      },
+      "3/3": {
+        "plans": 153,
+        "fraction": 0.004305614183199662,
+        "episodes": 129,
+        "action": {
+          "calls": [
+            1836,
+            1836
+          ],
+          "step1": 12.0,
+          "step2": 12.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "core": {
+          "calls": [
+            918,
+            918
+          ],
+          "step1": 6.0,
+          "step2": 6.0,
+          "per_step": 6.0,
+          "per_plan": 12.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 153,
+        "skips_core_slots": 153,
+        "active": 153,
+        "trigger_rate": 1.0,
+        "nonzero": 153,
+        "episodes_with_correction": 129,
+        "amortized_ms_per_plan": 5.659109263638266,
+        "hidden_rms": {
+          "n": 153,
+          "mean": 0.7850684465146532,
+          "p50": 0.7778066396713257,
+          "p95": 0.8574727177619934,
+          "p99": 0.8851850605010985,
+          "maximum": 0.9121921062469482
+        },
+        "residual_rms": {
+          "n": 153,
+          "mean": 0.37209239660524857,
+          "p50": 0.37256744503974915,
+          "p95": 0.4419856607913971,
+          "p99": 0.45382530570030205,
+          "maximum": 0.47239863872528076
+        },
+        "relative_rms": {
+          "n": 153,
+          "mean": 0.4744120345759939,
+          "p50": 0.47410455064579,
+          "p95": 0.565556922483923,
+          "p99": 0.5847968823598821,
+          "maximum": 0.6091097152871011
+        },
+        "share_ms": {
+          "n": 153,
+          "mean": 5.659109263638266,
+          "p50": 2.529279947280884,
+          "p95": 4.917248153686524,
+          "p99": 83.10431854248043,
+          "maximum": 120.98355102539062
+        },
+        "median_example": {
+          "suite": "libero_object",
+          "task": 8,
+          "episode": 29,
+          "step": 130,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 1224,
+          "batch_size": 2,
+          "total_ms": 779.332,
+          "video": 30,
+          "g1": 3,
+          "g2": 3,
+          "active": true,
+          "hidden_rms": 0.7659380435943604,
+          "residual_rms": 0.3631347119808197,
+          "relative_rms": 0.47410455064579,
+          "cuda_ms": 2.6664960384368896,
+          "group_size": 1,
+          "share_ms": 2.6664960384368896
+        }
+      },
+      "3/4": {
+        "plans": 1062,
+        "fraction": 0.02988602785985648,
+        "episodes": 722,
+        "action": {
+          "calls": [
+            12744,
+            19116
+          ],
+          "step1": 12.0,
+          "step2": 18.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "core": {
+          "calls": [
+            6372,
+            12744
+          ],
+          "step1": 6.0,
+          "step2": 12.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 1062,
+        "skips_core_slots": 1062,
+        "active": 1062,
+        "trigger_rate": 1.0,
+        "nonzero": 1062,
+        "episodes_with_correction": 722,
+        "amortized_ms_per_plan": 10.067066466011346,
+        "hidden_rms": {
+          "n": 1062,
+          "mean": 0.905305307183113,
+          "p50": 0.9112859070301056,
+          "p95": 1.0134398639202118,
+          "p99": 1.0483185279369356,
+          "maximum": 1.1776273250579834
+        },
+        "residual_rms": {
+          "n": 1062,
+          "mean": 0.21524218288855365,
+          "p50": 0.21897829324007034,
+          "p95": 0.24943664148449898,
+          "p99": 0.25800371736288075,
+          "maximum": 0.2676991820335388
+        },
+        "relative_rms": {
+          "n": 1062,
+          "mean": 0.238007404601036,
+          "p50": 0.23882268239113078,
+          "p95": 0.276016539788787,
+          "p99": 0.2925318781516345,
+          "maximum": 0.3160877450902581
+        },
+        "share_ms": {
+          "n": 1062,
+          "mean": 10.067066466011346,
+          "p50": 2.5180160999298096,
+          "p95": 80.45645027160639,
+          "p99": 120.1856797027588,
+          "maximum": 148.7493133544922
+        },
+        "median_example": {
+          "suite": "libero_object",
+          "task": 8,
+          "episode": 11,
+          "step": 120,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 458,
+          "batch_size": 1,
+          "total_ms": 206.816,
+          "video": 30,
+          "g1": 3,
+          "g2": 4,
+          "active": true,
+          "hidden_rms": 0.9556809663772583,
+          "residual_rms": 0.2282090038061142,
+          "relative_rms": 0.2387920360820788,
+          "cuda_ms": 2.5036799907684326,
+          "group_size": 1,
+          "share_ms": 2.5036799907684326
+        }
+      },
+      "3/5": {
+        "plans": 2472,
+        "fraction": 0.06956521739130435,
+        "episodes": 1237,
+        "action": {
+          "calls": [
+            29664,
+            59328
+          ],
+          "step1": 12.0,
+          "step2": 24.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "core": {
+          "calls": [
+            14832,
+            44496
+          ],
+          "step1": 6.0,
+          "step2": 18.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2472,
+        "skips_core_slots": 2472,
+        "active": 2472,
+        "trigger_rate": 1.0,
+        "nonzero": 2472,
+        "episodes_with_correction": 1237,
+        "amortized_ms_per_plan": 6.832640208143181,
+        "hidden_rms": {
+          "n": 2472,
+          "mean": 0.9623822788542142,
+          "p50": 0.9592653810977936,
+          "p95": 1.0507391333580016,
+          "p99": 1.0924303150177002,
+          "maximum": 1.1872525215148926
+        },
+        "residual_rms": {
+          "n": 2472,
+          "mean": 0.10477609632229343,
+          "p50": 0.10447651520371437,
+          "p95": 0.13124681785702705,
+          "p99": 0.1410461041331291,
+          "maximum": 0.15489594638347626
+        },
+        "relative_rms": {
+          "n": 2472,
+          "mean": 0.10881599837264659,
+          "p50": 0.1082676453184518,
+          "p95": 0.1327741604614176,
+          "p99": 0.1410295419590917,
+          "maximum": 0.15350877633423046
+        },
+        "share_ms": {
+          "n": 2472,
+          "mean": 6.832640208143181,
+          "p50": 2.514944076538086,
+          "p95": 43.87886047363264,
+          "p99": 85.86576721191402,
+          "maximum": 115.74476623535156
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 2,
+          "episode": 47,
+          "step": 150,
+          "gpu": 3,
+          "pid": 1442990,
+          "batch_call": 5240,
+          "batch_size": 3,
+          "total_ms": 1181.488,
+          "video": 30,
+          "g1": 3,
+          "g2": 5,
+          "active": true,
+          "hidden_rms": 0.9692960381507874,
+          "residual_rms": 0.10493243485689163,
+          "relative_rms": 0.1082563331808109,
+          "cuda_ms": 4.767744064331055,
+          "group_size": 2,
+          "share_ms": 2.3838720321655273
+        }
+      },
+      "3/6": {
+        "plans": 13,
+        "fraction": 0.0003658364992261151,
+        "episodes": 12,
+        "action": {
+          "calls": [
+            156,
+            390
+          ],
+          "step1": 12.0,
+          "step2": 30.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "core": {
+          "calls": [
+            78,
+            312
+          ],
+          "step1": 6.0,
+          "step2": 24.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 13,
+        "eligible": 0,
+        "skips_core_slots": 13,
+        "active": 0,
+        "trigger_rate": 0.0,
+        "nonzero": 0,
+        "episodes_with_correction": 0,
+        "amortized_ms_per_plan": 0.0
+      },
+      "4/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "4/1": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "4/2": {
+        "plans": 1,
+        "fraction": 2.8141269171239623e-05,
+        "episodes": 1,
+        "action": {
+          "calls": [
+            18,
+            9
+          ],
+          "step1": 18.0,
+          "step2": 9.0,
+          "per_step": 13.5,
+          "per_plan": 27.0
+        },
+        "core": {
+          "calls": [
+            12,
+            3
+          ],
+          "step1": 12.0,
+          "step2": 3.0,
+          "per_step": 7.5,
+          "per_plan": 15.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 1,
+        "skips_core_slots": 1,
+        "active": 1,
+        "trigger_rate": 1.0,
+        "nonzero": 1,
+        "episodes_with_correction": 1,
+        "amortized_ms_per_plan": 2.802687883377075,
+        "hidden_rms": {
+          "n": 1,
+          "mean": 0.7390614748001099,
+          "p50": 0.7390614748001099,
+          "p95": 0.7390614748001099,
+          "p99": 0.7390614748001099,
+          "maximum": 0.7390614748001099
+        },
+        "residual_rms": {
+          "n": 1,
+          "mean": 0.466713011264801,
+          "p50": 0.466713011264801,
+          "p95": 0.466713011264801,
+          "p99": 0.466713011264801,
+          "maximum": 0.466713011264801
+        },
+        "relative_rms": {
+          "n": 1,
+          "mean": 0.6314941681827354,
+          "p50": 0.6314941681827354,
+          "p95": 0.6314941681827354,
+          "p99": 0.6314941681827354,
+          "maximum": 0.6314941681827354
+        },
+        "share_ms": {
+          "n": 1,
+          "mean": 2.802687883377075,
+          "p50": 2.802687883377075,
+          "p95": 2.802687883377075,
+          "p99": 2.802687883377075,
+          "maximum": 2.802687883377075
+        },
+        "median_example": {
+          "suite": "libero_spatial",
+          "task": 6,
+          "episode": 27,
+          "step": 380,
+          "gpu": 1,
+          "pid": 4025,
+          "batch_call": 987,
+          "batch_size": 1,
+          "total_ms": 676.618,
+          "video": 30,
+          "g1": 4,
+          "g2": 2,
+          "active": true,
+          "hidden_rms": 0.7390614748001099,
+          "residual_rms": 0.466713011264801,
+          "relative_rms": 0.6314941681827354,
+          "cuda_ms": 2.802687883377075,
+          "group_size": 1,
+          "share_ms": 2.802687883377075
+        }
+      },
+      "4/3": {
+        "plans": 10,
+        "fraction": 0.0002814126917123962,
+        "episodes": 9,
+        "action": {
+          "calls": [
+            180,
+            120
+          ],
+          "step1": 18.0,
+          "step2": 12.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "core": {
+          "calls": [
+            120,
+            60
+          ],
+          "step1": 12.0,
+          "step2": 6.0,
+          "per_step": 9.0,
+          "per_plan": 18.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 10,
+        "skips_core_slots": 10,
+        "active": 10,
+        "trigger_rate": 1.0,
+        "nonzero": 10,
+        "episodes_with_correction": 9,
+        "amortized_ms_per_plan": 2.7115520000457765,
+        "hidden_rms": {
+          "n": 10,
+          "mean": 0.7869960784912109,
+          "p50": 0.7797514796257019,
+          "p95": 0.8523402571678161,
+          "p99": 0.8698074889183045,
+          "maximum": 0.8741742968559265
+        },
+        "residual_rms": {
+          "n": 10,
+          "mean": 0.38770805299282074,
+          "p50": 0.3785518556833267,
+          "p95": 0.44580521583557126,
+          "p99": 0.44908819675445555,
+          "maximum": 0.44990894198417664
+        },
+        "relative_rms": {
+          "n": 10,
+          "mean": 0.4935584211369181,
+          "p50": 0.47971662434376094,
+          "p95": 0.5740535408957979,
+          "p99": 0.5773610741014399,
+          "maximum": 0.5781879574028503
+        },
+        "share_ms": {
+          "n": 10,
+          "mean": 2.7115520000457765,
+          "p50": 2.5471999645233154,
+          "p95": 3.1844352483749385,
+          "p99": 3.3009255170822143,
+          "maximum": 3.330048084259033
+        },
+        "median_example": {
+          "suite": "libero_object",
+          "task": 5,
+          "episode": 22,
+          "step": 50,
+          "gpu": 0,
+          "pid": 3926,
+          "batch_call": 778,
+          "batch_size": 1,
+          "total_ms": 319.246,
+          "video": 30,
+          "g1": 4,
+          "g2": 3,
+          "active": true,
+          "hidden_rms": 0.7724154591560364,
+          "residual_rms": 0.3727515637874603,
+          "relative_rms": 0.4825791086505953,
+          "cuda_ms": 3.0064640045166016,
+          "group_size": 1,
+          "share_ms": 3.0064640045166016
+        }
+      },
+      "4/4": {
+        "plans": 162,
+        "fraction": 0.004558885605740819,
+        "episodes": 117,
+        "action": {
+          "calls": [
+            2916,
+            2916
+          ],
+          "step1": 18.0,
+          "step2": 18.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "core": {
+          "calls": [
+            1944,
+            1944
+          ],
+          "step1": 12.0,
+          "step2": 12.0,
+          "per_step": 12.0,
+          "per_plan": 24.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 162,
+        "skips_core_slots": 162,
+        "active": 162,
+        "trigger_rate": 1.0,
+        "nonzero": 162,
+        "episodes_with_correction": 117,
+        "amortized_ms_per_plan": 11.011707151745572,
+        "hidden_rms": {
+          "n": 162,
+          "mean": 0.9040999272723257,
+          "p50": 0.9239919781684875,
+          "p95": 1.0013356328010559,
+          "p99": 1.0455618691444395,
+          "maximum": 1.056155800819397
+        },
+        "residual_rms": {
+          "n": 162,
+          "mean": 0.19717590749999622,
+          "p50": 0.19552621245384216,
+          "p95": 0.23953219652175903,
+          "p99": 0.25462599694728844,
+          "maximum": 0.2706630229949951
+        },
+        "relative_rms": {
+          "n": 162,
+          "mean": 0.21881201964576022,
+          "p50": 0.21294735817512428,
+          "p95": 0.2789705961129408,
+          "p99": 0.2998826575901606,
+          "maximum": 0.3090002158455689
+        },
+        "share_ms": {
+          "n": 162,
+          "mean": 11.011707151745572,
+          "p50": 2.5103360414505005,
+          "p95": 97.54111747741646,
+          "p99": 137.85735778808572,
+          "maximum": 149.3350372314453
+        },
+        "median_example": {
+          "suite": "libero_spatial",
+          "task": 8,
+          "episode": 32,
+          "step": 70,
+          "gpu": 4,
+          "pid": 13395,
+          "batch_call": 1119,
+          "batch_size": 2,
+          "total_ms": 900.321,
+          "video": 30,
+          "g1": 4,
+          "g2": 4,
+          "active": true,
+          "hidden_rms": 1.0141955614089966,
+          "residual_rms": 0.2159690111875534,
+          "relative_rms": 0.21294612144379044,
+          "cuda_ms": 2.692095994949341,
+          "group_size": 1,
+          "share_ms": 2.692095994949341
+        }
+      },
+      "4/5": {
+        "plans": 802,
+        "fraction": 0.02256929787533418,
+        "episodes": 444,
+        "action": {
+          "calls": [
+            14436,
+            19248
+          ],
+          "step1": 18.0,
+          "step2": 24.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "core": {
+          "calls": [
+            9624,
+            14436
+          ],
+          "step1": 12.0,
+          "step2": 18.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 802,
+        "skips_core_slots": 802,
+        "active": 802,
+        "trigger_rate": 1.0,
+        "nonzero": 802,
+        "episodes_with_correction": 444,
+        "amortized_ms_per_plan": 7.059614327792714,
+        "hidden_rms": {
+          "n": 802,
+          "mean": 0.9626296176726087,
+          "p50": 0.9649881422519684,
+          "p95": 1.0675709128379822,
+          "p99": 1.1099366211891175,
+          "maximum": 1.1271460056304932
+        },
+        "residual_rms": {
+          "n": 802,
+          "mean": 0.10028372918652775,
+          "p50": 0.103557039052248,
+          "p95": 0.12669370099902152,
+          "p99": 0.13299074679613115,
+          "maximum": 0.13715682923793793
+        },
+        "relative_rms": {
+          "n": 802,
+          "mean": 0.104042731061749,
+          "p50": 0.10685814002267441,
+          "p95": 0.13041490076491474,
+          "p99": 0.13558580327544031,
+          "maximum": 0.13966937205253868
+        },
+        "share_ms": {
+          "n": 802,
+          "mean": 7.059614327792714,
+          "p50": 2.5128960609436035,
+          "p95": 43.76990871429426,
+          "p99": 81.87632461547854,
+          "maximum": 115.46419525146484
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 9,
+          "episode": 48,
+          "step": 120,
+          "gpu": 2,
+          "pid": 6133,
+          "batch_call": 2870,
+          "batch_size": 1,
+          "total_ms": 795.866,
+          "video": 30,
+          "g1": 4,
+          "g2": 5,
+          "active": true,
+          "hidden_rms": 0.879944920539856,
+          "residual_rms": 0.09402516484260559,
+          "relative_rms": 0.10685346622027218,
+          "cuda_ms": 3.3228800296783447,
+          "group_size": 1,
+          "share_ms": 3.3228800296783447
+        }
+      },
+      "4/6": {
+        "plans": 14,
+        "fraction": 0.0003939777683973547,
+        "episodes": 6,
+        "action": {
+          "calls": [
+            252,
+            420
+          ],
+          "step1": 18.0,
+          "step2": 30.0,
+          "per_step": 24.0,
+          "per_plan": 48.0
+        },
+        "core": {
+          "calls": [
+            168,
+            336
+          ],
+          "step1": 12.0,
+          "step2": 24.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 14,
+        "eligible": 0,
+        "skips_core_slots": 14,
+        "active": 0,
+        "trigger_rate": 0.0,
+        "nonzero": 0,
+        "episodes_with_correction": 0,
+        "amortized_ms_per_plan": 0.0
+      },
+      "5/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/1": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/2": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/3": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "5/4": {
+        "plans": 2,
+        "fraction": 5.6282538342479245e-05,
+        "episodes": 2,
+        "action": {
+          "calls": [
+            48,
+            36
+          ],
+          "step1": 24.0,
+          "step2": 18.0,
+          "per_step": 21.0,
+          "per_plan": 42.0
+        },
+        "core": {
+          "calls": [
+            36,
+            24
+          ],
+          "step1": 18.0,
+          "step2": 12.0,
+          "per_step": 15.0,
+          "per_plan": 30.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 2,
+        "skips_core_slots": 2,
+        "active": 2,
+        "trigger_rate": 1.0,
+        "nonzero": 2,
+        "episodes_with_correction": 2,
+        "amortized_ms_per_plan": 3.887104034423828,
+        "hidden_rms": {
+          "n": 2,
+          "mean": 0.8266201019287109,
+          "p50": 0.8266201019287109,
+          "p95": 0.8327088236808777,
+          "p99": 0.8332500433921814,
+          "maximum": 0.8333853483200073
+        },
+        "residual_rms": {
+          "n": 2,
+          "mean": 0.2175363302230835,
+          "p50": 0.2175363302230835,
+          "p95": 0.21915414482355117,
+          "p99": 0.21929795056581497,
+          "maximum": 0.21933390200138092
+        },
+        "relative_rms": {
+          "n": 2,
+          "mean": 0.2631634397657703,
+          "p50": 0.2631634397657703,
+          "p95": 0.2631821734505121,
+          "p99": 0.2631838386669336,
+          "maximum": 0.263184254971039
+        },
+        "share_ms": {
+          "n": 2,
+          "mean": 3.887104034423828,
+          "p50": 3.887104034423828,
+          "p95": 4.6723072052001955,
+          "p99": 4.742103042602539,
+          "maximum": 4.759552001953125
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 9,
+          "episode": 18,
+          "step": 60,
+          "gpu": 2,
+          "pid": 6133,
+          "batch_call": 1618,
+          "batch_size": 1,
+          "total_ms": 760.646,
+          "video": 30,
+          "g1": 5,
+          "g2": 4,
+          "active": true,
+          "hidden_rms": 0.8333853483200073,
+          "residual_rms": 0.21933390200138092,
+          "relative_rms": 0.263184254971039,
+          "cuda_ms": 3.0146560668945312,
+          "group_size": 1,
+          "share_ms": 3.0146560668945312
+        }
+      },
+      "5/5": {
+        "plans": 40,
+        "fraction": 0.0011256507668495849,
+        "episodes": 19,
+        "action": {
+          "calls": [
+            960,
+            960
+          ],
+          "step1": 24.0,
+          "step2": 24.0,
+          "per_step": 24.0,
+          "per_plan": 48.0
+        },
+        "core": {
+          "calls": [
+            720,
+            720
+          ],
+          "step1": 18.0,
+          "step2": 18.0,
+          "per_step": 18.0,
+          "per_plan": 36.0
+        },
+        "vision_per_plan": 30.0,
+        "fast12": 0,
+        "g2_full": 0,
+        "eligible": 40,
+        "skips_core_slots": 40,
+        "active": 40,
+        "trigger_rate": 1.0,
+        "nonzero": 40,
+        "episodes_with_correction": 19,
+        "amortized_ms_per_plan": 11.045043171942234,
+        "hidden_rms": {
+          "n": 40,
+          "mean": 0.9026716023683548,
+          "p50": 0.9051644802093506,
+          "p95": 0.9431200742721557,
+          "p99": 0.9636837428808213,
+          "maximum": 0.9757592678070068
+        },
+        "residual_rms": {
+          "n": 40,
+          "mean": 0.09483686555176973,
+          "p50": 0.09731597825884819,
+          "p95": 0.111736211925745,
+          "p99": 0.11797506853938103,
+          "maximum": 0.11878549307584763
+        },
+        "relative_rms": {
+          "n": 40,
+          "mean": 0.10508172715385981,
+          "p50": 0.1069635464778774,
+          "p95": 0.12505160232883045,
+          "p99": 0.1290251560738075,
+          "maximum": 0.1311211567222584
+        },
+        "share_ms": {
+          "n": 40,
+          "mean": 11.045043171942234,
+          "p50": 2.532863974571228,
+          "p95": 78.02828598022461,
+          "p99": 79.0495255279541,
+          "maximum": 79.16134643554688
+        },
+        "median_example": {
+          "suite": "libero_10",
+          "task": 9,
+          "episode": 3,
+          "step": 80,
+          "gpu": 2,
+          "pid": 6133,
+          "batch_call": 375,
+          "batch_size": 2,
+          "total_ms": 1460.334,
+          "video": 30,
+          "g1": 5,
+          "g2": 5,
+          "active": true,
+          "hidden_rms": 0.9156785607337952,
+          "residual_rms": 0.0982428789138794,
+          "relative_rms": 0.10728970091333222,
+          "cuda_ms": 77.9837417602539,
+          "group_size": 1,
+          "share_ms": 77.9837417602539
+        }
+      },
+      "5/6": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/0": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/1": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/2": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/3": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/4": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/5": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      },
+      "6/6": {
+        "plans": 0,
+        "fraction": 0.0,
+        "episodes": 0
+      }
+    },
+    "observed_pairs": 33,
+    "gear_counts": [
+      [
+        15806,
+        8889,
+        5942,
+        3867,
+        989,
+        42,
+        0
+      ],
+      [
+        3434,
+        7168,
+        7055,
+        2902,
+        6022,
+        8766,
+        188
+      ]
+    ],
+    "batches": 28825,
+    "mean_batch": 1.2327840416305291,
+    "batch_wall_ms": {
+      "n": 28825,
+      "mean": 315.1921623243712,
+      "p50": 188.139,
+      "p95": 881.3577999999998,
+      "p99": 1275.3285599999997,
+      "maximum": 1838.737
+    },
+    "incomplete_batches": 0,
+    "cost": {
+      "invocations": 33526,
+      "cuda_ms_per_group": {
+        "n": 33526,
+        "mean": 7.178663100267462,
+        "p50": 2.5180160999298096,
+        "p95": 47.30752086639404,
+        "p99": 98.56972885131836,
+        "maximum": 230.5259552001953
+      },
+      "cuda_ms_total": 240671.85909956694,
+      "incomplete_groups": 0,
+      "assigned_ms": 240671.85909956694,
+      "group_size_counts": {
+        "2": 1208,
+        "1": 32295,
+        "3": 23
+      },
+      "assigned_ms_per_active": 6.919834936732804,
+      "assigned_ms_per_plan": 6.7728115688635695,
+      "assigned_ms_per_server_batch": 8.349414019065636
+    }
+  }
+}

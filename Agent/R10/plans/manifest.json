@@ -1,0 +1,140 @@
+{
+  "identity": {
+    "id": "R10-A-C3-C6-LoRA-13020",
+    "checkpoint": "7bcbfa68f1a9b2eeb0b3e7f38ea7073ad1f2605fadc421119fd3add89a405a3e",
+    "begin": 6510,
+    "end": 13020,
+    "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce"
+  },
+  "sources": {
+    "src/common.py": "cd4a1033994a649e4b1759132890df38275474e086ac19d50636717e80774d6f",
+    "src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "src/data08.py": "84765c28b6dbe7a96d397e8e460a87b1366281ee94f185a0c6dfec3cded30d64",
+    "src/model08.py": "0722c5b1504ce7d2e96fd3f950bcad43f08066fb7a0d5abb6e01f69a279cd5ae",
+    "src/sampling09.py": "bf646c4511ef1df90963e7f87d84f16e117231ae449296c3f5658ef981df5f0c",
+    "src/policy09.py": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29",
+    "src/state09.py": "812cb808cbfa3964049909054ad2d009b2ca1d676c0370ec1222e98e1013c9a8",
+    "src/future09.py": "479401d8d37f9ee5840d1502be38c031a1d7ac9606fd98ba074404f5330524a3",
+    "src/asset09.py": "72684faaf17f7f8236f99875a37a0bac02d47d96cf31e3c082f61172e006c449",
+    "src/gates09.py": "6bccae1e0649547f70e20129e70d2d4aa18e86b00a16655782915fcd1e53ff86",
+    "src/core10.py": "15c22b1f61e0c00a25e69f9136a00db2315450e0df1d37b69781f6cec0ded367",
+    "src/stream10.py": "df0daeaf0b06c58a78d5e0a2421d60de06346faabe78033229ada7ca4564df24",
+    "src/isolate10.py": "aa9b6f4afb332e6c233077cea129e4850fbd4923cc97a839540a308424b34b57",
+    "src/train10.py": "1f39452a8734f4f5b978407b97d95510fd79a0c0017466f9d5275b2bafc84d6d",
+    "src/probe10.py": "9668a3a2fb73b3d9b3a8acab4e7cd783b1d29ba4e26c46855c0a07a5d23b8342",
+    "src/seal10.py": "32e77eb3c791926e93eed04e54ab335c9c1d9a4dffbafdbd655ce6b6fce80a96",
+    "src/launch10.py": "9f08bdfb34bc226bbc25089104667d1ee72fcb6e31eb977dbaea77af9943d2ad",
+    "src/restart10.py": "5dcf779193dff4f631e0e95cb475646e6a7517c06c269abd4f9aa51bb16da5a8",
+    "src/deploy10.py": "56741423aaf86c9914647e8afe3c1e3e5eb787e812a5242c0325fc2dad6b9e50",
+    "env.sh": "26e5bc66d2d535212e63a7770b63c4338c6cc93a2f1558ceccc254bb6f5f1901"
+  },
+  "code": "435c8c5992259b177e1b2c639f123c23026b9eb0a585ef4043cd3bc6f972023f",
+  "origin": "/home/jmguo/code/LooSkip/Agent/R09/checkpoints/C/step_06510.pt",
+  "base": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep30_ema.pt",
+  "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "normalization": "min/max",
+  "schedule": "constant terminal LR",
+  "previous_applied": 5e-06,
+  "next_lr": 5e-06,
+  "source_step": 6510,
+  "end_step": 13020,
+  "steps_per_epoch": 2170,
+  "first_update": 6511,
+  "epochs": [
+    4,
+    5,
+    6
+  ],
+  "global_batch": 128,
+  "world": 8,
+  "micro": 16,
+  "accumulation": 1,
+  "devices": [
+    {
+      "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0"
+    },
+    {
+      "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0"
+    },
+    {
+      "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0"
+    },
+    {
+      "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pci": "0000:67:00.0",
+      "egl": 3
+    },
+    {
+      "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0"
+    },
+    {
+      "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0"
+    },
+    {
+      "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0"
+    },
+    {
+      "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pci": "0000:d3:00.0",
+      "egl": 7
+    }
+  ],
+  "trainable": "48 restored A/B only",
+  "head": false,
+  "rank": 32,
+  "alpha": 32,
+  "dropout": 0,
+  "ema": 0.999,
+  "clip": 1.0,
+  "optimizer": "AdamW fused FP32",
+  "use_gradient_checkpointing": true,
+  "checkpoint_scope": "mixed action attention and KV concatenation",
+  "BF16": true,
+  "TF32": true,
+  "SDPA": true,
+  "H": 8,
+  "E": 8,
+  "Kv": 4,
+  "Ka": 4,
+  "N": 5,
+  "d": 0.2,
+  "seed": 42,
+  "noise": [
+    42,
+    43
+  ],
+  "env_seed": 42,
+  "FM": 0.75,
+  "SC": 0.25,
+  "primary": "C6-C3 noise 42 two-sided exact McNemar",
+  "alpha_test": 0.05,
+  "bootstrap": [
+    10000,
+    42
+  ],
+  "sha256": {
+    "plans/stream.json": "3ffa586fdce6dbf44a2abdcf88a93ea3e0899242aca23cab5e9ea635d6a644c3",
+    "plans/stream.pt": "d649195d71cf98f9f87c537cd6994513ca2a0bd041f4091b6ececdfa52c0bda9",
+    "plans/waves.json": "d24349c51fe5147d3f980bee0077eeb7b59a5ce0be5d92b850a8c141be3e46a3",
+    "checks/inputs.json": "1a123fe0012b05b599f3133aa658abad9f4fd90e997946a17b50127922c40a91",
+    "checks/environment.json": "cea19f982a9abbd4d823f13222d546bca7beb91ed6c4b283f91d9e31c9a2d6cd",
+    "checks/future_sources.json": "aa7758a8a2c952c375e4e4eefeca57c7b1fd57f29d3f4b0f67358d3ab9d13293",
+    "checks/windows.json": "8cde359128376291597899ad10d325f1e12fa27e3e0d126b6b746f66fb8f9310",
+    "checks/G0.json": "5ffb4e96a68440c5eff95fbce57fdde71f6a4e111e3b18a146009874eac78688",
+    "checks/G1.json": "b41101fa78a8bb7981c24bd046a4075b04863ec0e7d65b12cfa7ebcf5df8341f",
+    "checks/G2.json": "6064a664bfc4b8f7c1c391f6e7e253d21ad3c5f1c3320f54b74b56a95bbdbc89"
+  }
+}

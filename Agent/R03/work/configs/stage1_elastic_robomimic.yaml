@@ -1,0 +1,9 @@
+defaults:
+  - base
+  - _self_
+data:
+  benchmark: robomimic
+  root: simulator/datasets/robomimic_hdf5
+  tasks: [lift, can, square, tool_hang]
+  rgb: false
+  image_size: 96

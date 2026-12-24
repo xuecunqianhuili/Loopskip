@@ -1,0 +1,672 @@
+diff --git a/analysis.py b/analysis.py
+new file mode 100644
+index 0000000..f1cee02
+--- /dev/null
++++ b/analysis.py
+@@ -0,0 +1,52 @@
++"""Derive exports from independent trajectories and cross-check the actual routed replay."""
++import numpy as np
++from summarize import *
++from route import evaluate
++def analysis():
++    data={};runs=[];win=[];route=[];refs=json.loads((R/'freeze.json').read_text())['best']
++    for split in ('dev','test'):
++        rows,y,timing=read(split)
++        report,dec,y=evaluate(split)
++        actual=[];ids=[];logged=[];labels=[]
++        for file in sorted((R/f'raw/actual_{split}').glob('*.npz')):
++            with np.load(file) as x:
++                meta=json.loads(str(x['report'])); logged.append(meta);actual.extend(x['router']);ids.extend(x['ix']);labels.extend(meta['labels'])
++                for tr in meta['paths']:
++                    assert sum(map(len,tr['actual']))==36
++        if actual:
++            assert ids==[r['idx'] for r in rows]
++            assert np.array_equal(labels,np.where(dec['frozen_score']>0,'C','A'))
++            y['replayed']=np.stack(actual).astype(float)
++            ref=np.where((dec['frozen_score']>0)[:,None,None],y['C'],y['A'])
++            assert abs(y['replayed']-ref).max()<1e-4
++            timing['max_routed_error']=float(abs(y['replayed']-ref).max())
++            timing['actual_MSE']=float(((y['replayed']-y['target'])**2).mean())
++            for key in ['action_inclusive_ms','route_us','copy_us']:
++                timing[key]=np.percentile([a[key] for a in logged],[50,95]).tolist()
++        summary,w,r,a=stats(split,rows,y,refs)
++        for i,entry in enumerate(r):
++            for k,v in dec.items():entry[k]=v[i]
++            entry['mode']='leave_demo_out' if split=='dev' else 'frozen'
++            entry['actual_frozen']=labels[i] if labels else ''
++            entry['calls']=36 if labels else ''
++            entry['oracle_gain']=w[i]['C_mse']-min(w[i]['A_mse'],w[i]['C_mse'])
++            entry['frozen_gain']=w[i]['C_mse']-w[i]['router_mse']
++        ep=np.array([row['ep'] for row in rows])
++        sw=np.array([row['switch'] for row in rows])
++        s=scores(y)
++        conditions={}
++        for flag,mask in [('switch',sw),('stable',~sw)]:
++            conditions[flag]={}
++            for k,j in [('C','A'),('D','B'),('router','A')]:
++                d=(s[k]['mse']-s[j]['mse'])[mask]
++                conditions[flag][k+j]=ci(d,ep[mask])
++        # Empirical reweighting sensitivity, not a population estimate.
++        rate=27219/265729
++        sens={k:rate*v['mse'][sw].mean()+(1-rate)*v['mse'][~sw].mean() for k,v in s.items()}
++        data[split]=dict(**summary,routing=report,timing=timing,conditions=conditions,sensitivity=sens)
++        runs.extend(a);win.extend(w);route.extend(r)
++    assert len(win)==len(route)==160
++    csvout('runs.csv',runs);csvout('paired_windows.csv',win);csvout('routing.csv',route)
++    (R/'summary.json').write_text(json.dumps(data,indent=2))
++    for split,d in data.items():print(split,d['routing'],d['timing'],d['conditions'])
++if __name__=='__main__':analysis()
+diff --git a/margin.py b/margin.py
+new file mode 100644
+index 0000000..b3971d0
+--- /dev/null
++++ b/margin.py
+@@ -0,0 +1,33 @@
++"""Stress a routing threshold with the same planner inputs, across B=1/B=4."""
++from r01 import *
++from loopskip.wam.router import load_wam_router,wam_joint_features
++@torch.inference_mode()
++def main():
++    m,info=load('final.pt')
++    router,gate,_=load_wam_router(P/'outputs/wam_libero/h8_e8_stage2_routers/joint.pt',
++         device='cpu',expected_identity=info['identity'])
++    result=[]
++    for i in range(0,80,4):
++        folder=R/'raw/dev'
++        cache,cond=torch.load(folder/f'{i:03}.pt',mmap=True,weights_only=True,map_location='cpu')
++        obs=torch.tensor(np.load(folder/f'{i:03}.npz')['state'])
++        z=torch.randn(1,8,7,generator=torch.Generator().manual_seed(42)).expand(4,-1,-1).contiguous()
++        t=torch.ones(4)
++        x=m.forward_prelude_slot0(z,m.base_tmod(t,d=.5),cond,cache)
++        f=wam_joint_features(x,cache[1][0],obs,t,t*.5,t*0,exec_prefix=8)
++        def gear(ft,val):
++            return router.select_gear(ft,t[:len(ft)],epsilon=(val,val)).tolist()
++        natural=gear(f,.16)
++        batch=router(f)[0]
++        for j in range(4):
++            single=f[j:j+1]
++            a=router(single)[0][0]
++            b=batch[j]
++            # Force a threshold on a measured boundary. Use the smallest score itself to test <= .
++            eps=min(a[0].item(),b[0].item())
++            result.append(dict(index=i+j,margin=float(abs(a[:-1]-.16).min()),max_error=float((a-b).abs().max()),
++                natural=[gear(single,.16)[0],natural[j]],stress=[gear(single,eps)[0],gear(f,eps)[j]],eps=eps))
++    (R/'raw/margin.json').write_text(json.dumps(result))
++    print('closest',min(result,key=lambda r:r['margin']),'max',max(r['max_error'] for r in result),
++       'natural',sum(a!=b for a,b in [r['natural'] for r in result]),'stress',sum(a!=b for a,b in [r['stress'] for r in result]))
++if __name__=='__main__':main()
+diff --git a/match_epoch.py b/match_epoch.py
+new file mode 100644
+index 0000000..a8f5aa0
+--- /dev/null
++++ b/match_epoch.py
+@@ -0,0 +1,37 @@
++"""Same 80 R01 test windows for epoch_05. Require identical frozen visual tensors."""
++from r01 import *
++@torch.inference_mode()
++def run():
++    early,_=load('epoch_05.pt')
++    final,_=load('final.pt')
++    # Compare all visual/proprio inputs and weights exactly. Never reuse the action text KV.
++    for field in ['video_expert','proprio_encoder']:
++        a=getattr(early.parent,field).state_dict()
++        b=getattr(final.parent,field).state_dict()
++        assert a.keys()==b.keys() and all(torch.equal(a[k],b[k]) for k in a)
++    del final
++    w=Windows(DATA);lat=LatentCache(DATA/'observations',len(w),(16,1,28,56))
++    out=R/'raw/epoch05_match';out.mkdir(exist_ok=True)
++    for i in range(0,80,4):
++        dest=out/f'{i:03}.npz'
++        if dest.exists():continue
++        same=R/'raw/test'/f'{i:03}.npz'
++        x=np.load(same)
++        ix=x['ix'].tolist()
++        s=data(w,lat,ix)
++        cache,_=torch.load(same.with_suffix('.pt'),map_location='cpu',mmap=True,weights_only=True)
++        c,mask=early.parent._append_proprio_to_context(s['context'],s['context_mask'],s['proprio'][:,0])
++        cond=early.conditioning(early.student_action,c,mask)
++        if i==0:
++            actual,other=observe(early,s)
++            assert all(torch.equal(a,b) for av,bv in zip(actual[:2],cache[:2]) for a,b in zip(av,bv))
++            print('Identical video/proprio parameters and exact full KV equality on first batch')
++        y=dict(ix=ix,target=s['action'][:,:8].numpy())
++        assert np.array_equal(y['target'],x['target'])
++        for k in ('A','B','C','D','G6'):
++            y[k],_=predict(early,cache,cond,*PLANS[k])
++        with dest.open('xb') as f:np.savez(f,**y)
++        print(i)
++    for k in ('A','B','C','D','G6'):
++        print(k,np.mean([np.square(np.load(p)[k].astype(float)-np.load(p)['target']).mean() for p in sorted(out.glob('*.npz'))]))
++if __name__=='__main__':run()
+diff --git a/parity.py b/parity.py
+new file mode 100644
+index 0000000..b72c9d8
+--- /dev/null
++++ b/parity.py
+@@ -0,0 +1,132 @@
++"""Exercise real weights in single, mixed and reordered batches on raw demonstrations."""
++from r01 import *
++from loopskip.wam.policy import WAMSkipPolicy,DEFAULT_PROMPT
++from loopskip.wam.batched import predict_many
++from loopskip.wam.eval_libero import to_libero_actions
++from loopskip.wam.model import ACTION_GEAR_SLOTS, VIDEO_FAST_SLOTS
++from loopskip.wam.router import wam_video_gate_features
++sys.path.insert(0,str(Path.cwd()/'third_git/LoopedWAM/scripts'))
++from precompute_latents import decode_at,resize
++def inputs(w,ix):
++    stamps=np.load(DATA/'windows.npz')['timestamps']
++    for j,i in enumerate(ix):
++        views=w.episodes()[w.episode_of[i]]['videos']
++        frames=[decode_at(v['path'],[v['from_timestamp']+float(stamps[i])])[0] for v in views.values()]
++        image=torch.cat([resize(f,[224,224],antialias=True) for f in frames],-1)*2-1
++        yield image,w.states[i].numpy(),w.prompt(i).removeprefix(DEFAULT_PROMPT.format(task='')),j*.001
++@torch.inference_mode()
++def main():
++    w=Windows(DATA)
++    ix=[r['idx'] for r in json.loads((R/'split.json').read_text())['dev'][0:12:4]]
++    feed=list(inputs(w,ix))
++    print(ix)
++    p=WAMSkipPolicy(CK/'final.pt',DATA/'dataset_stats.json',VAE,VAE.parent,router_path=P/'outputs/wam_libero/h8_e8_stage2_routers/joint.pt',device='cpu',text_cache=DATA/'text')
++    m=p.model
++    state={'index':None,'forced':False}
++    seen=[]
++    normal=p.normalizer['action']
++    back=normal.backward
++    def wrap(z):
++        state['norm']=z.numpy().copy()
++        return back(z)
++    normal.backward=wrap
++    run=m._run_slot
++    def tap(mot,index,slot,*args):
++        seen.append([slot,index,len(args[0])])
++        return run(mot,index,slot,*args)
++    m._run_slot=tap
++    pre=m.prefill
++    def cache(*args,**kw):
++        out=pre(*args,**kw)
++        v=[j for j,k in enumerate(out[2]) if k is not None]
++        assert v==list(VIDEO_FAST_SLOTS if kw['video_mode']=='fast12' else range(30))
++        state['video'].append([kw['video_mode'],len(out[0]),v])
++        return out
++    m.prefill=cache
++    gate=p.video_gate.should_use_fast12
++    choose=p.router.select_gear
++    forced=[[4,6],[2,0],[6,4]]
++    def gate_test(f,t):
++        state['gate']=p.video_gate(f).tolist()
++        return (f[:,-1]>.0005)&(f[:,-1]<.0015) if state['forced'] else gate(f,t)
++    def choose_test(f,tau,**kw):
++        vals=p.router(f)[0]
++        if kw['restrict_fast_video']: vals=vals[:,:4]
++        ids=(f[:,-1]*1000).round().long().tolist()
++        step=int(tau[0]<.75)
++        for r,j in enumerate(ids):
++            state['risk'][j].append((vals[r,:-1]-(.16 if not step else .12)).tolist())
++        return torch.tensor([forced[i][step] for i in ids]) if state['forced'] else choose(f,tau,**kw)
++    p.video_gate.should_use_fast12=gate_test
++    p.router.select_gear=choose_test
++    encode=m.parent.encode_image
++    def vae(images):
++        result=encode(images)
++        state['latent']=result.clone()
++        return result
++    m.parent.encode_image=vae
++    def evaluate(ids,single):
++        q=[feed[j] for j in ids]
++        seen.clear()
++        state.update(video=[],risk={j:[] for j in ids},gate=[None]*len(ids))
++        result=[p.infer_with_telemetry(*q[0])] if single else predict_many(p,q)
++        rows={}
++        expected=[]
++        from loopskip.wam.batched import groups
++        for v,vid in groups([x[1]['video_mode'] for x in result]):
++            for t in (0,1):
++                expected.append([0,0,len(vid)])
++                for g,gi in groups([result[k][1]['action_gears'][t] for k in vid]):
++                    for j in ACTION_GEAR_SLOTS[g][1:]:
++                        expected.append([j,m.student.virtual_schedule()[j][1],len(gi)])
++        assert expected==seen,(expected,seen)
++        for i,(j,(a,log)) in enumerate(zip(ids,result)):
++            rows[j]=dict(gear=log['action_gears'],video=log['video_mode'],risk=state['risk'][j],
++                         gate=state['gate'][i],norm=state['norm'][i],raw=a,cmd=to_libero_actions(a),
++                         latent=state['latent'][i].numpy())
++        print('call',ids,[r['gear'] for r in rows.values()],[r['video'] for r in rows.values()])
++        records.append(dict(ids=ids,single=single,actual=seen.copy(),visual=state['video'],mode=case))
++        return rows
++    tests={};records=[]
++    for case in ['G4','mixed','Joint']:
++        state['forced']=case=='mixed'
++        p.mode='4' if case=='G4' else 'router'
++        ids=[0,2] if case=='G4' else [0,1,2]
++        ref={}
++        for i in ids:
++            p.reset_episode(i)
++            ref.update(evaluate([i],True))
++        compare=[]
++        for order in (ids,ids[::-1]):
++            p.reset_episode(42)
++            out=evaluate(order,False)
++            for i in ids:
++                a,b=ref[i],out[i]
++                errors={k:float(np.abs(a[k]-b[k]).max()) for k in ['norm','raw','cmd','latent']}
++                result=dict(id=i,order=order,gear=a['gear'],video=a['video'],gate=a['gate'],**errors)
++                assert a['gear']==b['gear'] and a['video']==b['video']
++                if a['risk']:
++                    u=np.concatenate(a['risk']);v=np.concatenate(b['risk'])
++                    result.update(nearest=float(np.abs(u).min()),changes=int(np.sum((u<=0)!=(v<=0))),
++                        score_error=float(np.abs(u-v).max()),gate_delta=abs(a['gate']-b['gate']))
++                compare.append(result)
++        tests[case]=compare
++        print(case,compare)
++        (R/'raw/parity.json').write_text(json.dumps(dict(tests=tests,records=records),indent=1))
++        if case=='G4':
++            # Diagnostic only: archived GPU BF16 vs CPU FP32 VAE differ in precision.
++            s=data(w,LatentCache(DATA/'observations',len(w),(16,1,28,56)),[ix[0]])
++            raw=torch.from_numpy(ref[0]['latent'])[None]
++            diff=(raw-s['first_frame_latents']).abs()
++            arch=np.load(R/'raw/dev/000.npz')['A'][0]
++            m.dense_first_frame=True
++            s['first_frame_latents']=raw
++            y,_=predict(m,*observe(m,s),*PLANS['A'])
++            cache_test=dict(vae_dtype=str(next(m.parent.vae.parameters()).dtype),max_latent=diff.max().item(),
++                     mean_latent=diff.mean().item(),archived_vs_direct=float(np.abs(arch-ref[0]['norm']).max()),
++                     same_input_vs_direct=float(np.abs(y[0]-ref[0]['norm']).max()))
++            print(cache_test)
++            (R/'raw/latent.json').write_text(json.dumps(cache_test))
++            m.dense_first_frame=False
++    assert max(r[k] for rr in tests.values() for r in rr for k in ['norm','raw','cmd'])<1e-4
++if __name__=='__main__':main()
+diff --git a/r01.py b/r01.py
+new file mode 100644
+index 0000000..bb9adef
+--- /dev/null
++++ b/r01.py
+@@ -0,0 +1,152 @@
++"""Paired CPU inference. Run in the isolated working directory."""
++import os,sys,json,time,hashlib
++from pathlib import Path
++import numpy as np, torch
++from loopskip.wam import model
++from loopskip.wam.train import Windows, LatentCache, make_batch
++from loopedwam.data.text import read_text,prompt_path
++R=Path(os.environ['R'])
++P=Path(os.environ['PARENT'])
++OLD=P/'experiments/2026-12-15/03-layer-skip'
++DATA=P/'data/prepared/libero'
++CK=P/'outputs/wam_libero/h8_e8_stage1_skip7'
++VAE=P/'checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth'
++FULL='012345/012345'
++V08='45/234/0134/035|35/2345/135/345'
++assert json.loads((OLD/'runs/frozen.json').read_text())['plan']==V08
++def slots(s):
++    masks=s.split('/')
++    assert len(masks) in (2,4) and all(x and ''.join(sorted(set(x)))==x and set(x)<=set('012345') for x in masks)
++    return (0,1,2,*(27-6*(len(masks)-i)+int(j) for i,m in enumerate(masks) for j in m),27,28,29)
++def twice(s): return s+'|'+s
++PLANS=dict(A=(twice(FULL),4),B=(twice(FULL),6),C=(V08,4),D=(V08,6),G6=(twice(FULL+'/'+FULL),6),
++           v05=('04/0234/034/035|35/2345/135/345',6),v10=('45/234/0134/035|35/2345/1345/35',6))
++for name in ['v05','v10']:
++    assert PLANS[name][0] in (OLD/f'runs/reviews/{name}/METHOD.md').read_text()
++assert slots(FULL)==model.ACTION_GEAR_SLOTS[4]
++def load(epoch):
++    m,pl=model.load_wam_skip(CK/epoch,VAE,device='cpu',use_ema=True)
++    m.dense_first_frame=True
++    assert m.action_horizon==m.end_prefix==8
++    for key,values in pl['ema_trainable'].items():
++        assert all(torch.equal(getattr(m,key).state_dict()[k],v) for k,v in values.items())
++    info={k:pl.get(k) for k in ('identity','step','epoch','loopskip_version')}
++    info.update(ema=list(pl['ema_trainable']),source=model.__file__,torch=str(torch.__version__),threads=torch.get_num_threads())
++    print(epoch,info,flush=True)
++    return m,info
++def data(w,lat,ix):
++    s=make_batch(w,lat,ix)
++    s['context']=s['context'].float()
++    assert not s['action_is_pad'][:,:8].any()
++    return s
++def observe(m,s):
++    c,mask,k,v,a=m.prefill(s,video_mode='full30')
++    assert a is None and len(k)==len(v)==30 and all(t is not None for t in k+v)
++    return (k,v,a),m.conditioning(m.student_action,c,mask)
++def predict(m,cache,cond,plan,gear,custom=None):
++    n=cache[0][0].size(0)
++    z=torch.randn(1,8,7,generator=torch.Generator().manual_seed(42)).expand(n,-1,-1).contiguous()
++    times,dt=m.parent.infer_action_scheduler.build_inference_schedule(2,'cpu',torch.float32,shift_override=1.)
++    assert times.tolist()==[1000,500] and dt.tolist()==[-.5,-.5]
++    trace=[]; sched=m.student.virtual_schedule()
++    orig=m._run_slot
++    def record(mot,index,slot,*args):
++        x=orig(mot,index,slot,*args)
++        trace[-1].append([slot,index])
++        return x
++    m._run_slot=record
++    try:
++        for step,(s,t,delta) in enumerate(zip(plan.split('|'),times,dt,strict=True)):
++            trace.append([])
++            base=m.base_tmod((t/1000).expand(n),d=.5,native_timestep=t.expand(n))
++            x=m.forward_prelude_slot0(z,base,cond,cache)
++            core,coda=(m.gear_condition(gear),m.coda_gear_condition(gear)) if custom is None else custom(m,step)
++            g=base+core.to(base)
++            end=g+coda.to(base)
++            for j in slots(s)[1:]:
++                x=m._run_slot(m.student,sched[j][1],j,x,m.student_action.get_freqs(8),end if j>=27 else g,
++                       cond[1],*cache,cond[2],False,False)
++            z=z+m.student_action.post(x)*delta
++            assert trace[-1]==[[j,j if j<3 else j-18 if j>=27 else 3+(j-3)%6] for j in slots(s)]
++    finally: m._run_slot=orig
++    assert torch.isfinite(z).all()
++    return z.numpy(),trace
++def check(m,s,w,ix,expected,trace):
++    # Reload files, regenerate full KV, use unmodified native forward and 03 executor.
++    import importlib
++    sys.path.append(str(OLD))
++    from engine import Engine
++    e=Engine.__new__(Engine)
++    for j,i in enumerate(ix):
++        txt,mask=read_text(prompt_path(DATA/'text',w.prompt(i)))
++        assert torch.equal(s['context'][j],txt.float()) and torch.equal(s['context_mask'][j],mask)
++    alt=data(Windows(DATA),LatentCache(DATA/'observations',len(w),(16,1,28,56)),ix)
++    assert all(torch.equal(alt[k],s[k]) for k in s)
++    e.m=m;e.schedule=m.student.virtual_schedule();e.calls=[]
++    e.times,e.deltas=m.parent.infer_action_scheduler.build_inference_schedule(2,'cpu',torch.float32,shift_override=1.)
++    e.observe(alt)
++    run=m._run_slot
++    def tap(mot,index,slot,*args):
++        e.calls.append([slot,index]);return run(mot,index,slot,*args)
++    m._run_slot=tap
++    errors={}
++    try:
++        for name in ('A','D','G6'):
++            out,tr=e.predict(PLANS[name][0],original=name!='D')
++            errors[name]=float(np.max(np.abs(out-expected[name])))
++            assert errors[name]<1e-5 and trace[name]==tr and e.gears==[PLANS[name][1]]*2
++    finally: m._run_slot=run
++    return errors
++def historic():
++    a=[]
++    for f in sorted((OLD/'runs/test').glob('*.npz')):
++        x=np.load(f); rec=json.loads(str(x['metadata']))['log']
++        assert rec['sparse']['gears']==[6,6] and rec['sparse']['plan']==V08
++        a.append(np.stack([((x[n].astype(float)-x['target'])**2).mean((1,2)) for n in ['full2','matched_g6','sparse','full4']],1))
++    v=np.concatenate(a)
++    assert len(v)==80
++    print('historical',v.mean(0),(v[:,2]<v[:,0]).sum())
++    return v
++@torch.inference_mode()
++def run(group,start=0,stride=4):
++    assert group in ('old','bridge','dev','test')
++    replay=group in ('old','bridge')
++    if group=='test': assert (R/'freeze.json').exists()
++    if replay: historic()
++    rows=json.loads(((OLD if replay else R)/'split.json').read_text())['test' if replay else group]
++    if replay:rows=rows[:4]
++    out=R/'raw'/group;out.mkdir(exist_ok=True)
++    m,identity=load('epoch_05.pt' if group=='old' else 'final.pt')
++    w=Windows(DATA);lat=LatentCache(DATA/'observations',len(w),(16,1,28,56))
++    for i in range(start,len(rows),stride):
++        dest=out/f'{i:03}.npz'
++        ix=[r['idx'] for r in rows[i:i+4]]
++        if dest.exists():
++            assert np.load(dest)['ix'].tolist()==ix
++            continue
++        t0=time.monotonic()
++        s=data(w,lat,ix)
++        cache,cond=observe(m,s)
++        pre=time.monotonic()-t0
++        values=dict(ix=ix,target=s['action'][:,:8].numpy(),state=s['proprio'][:,0].numpy())
++        trace={}; timings={}
++        for name,(p,g) in PLANS.items():
++            t=time.monotonic()
++            values[name],trace[name]=predict(m,cache,cond,p,g)
++            assert sum(map(len,trace[name]))==(60 if name=='G6' else 36)
++            timings[name]=time.monotonic()-t
++        assert trace['A']==trace['B'] and trace['C']==trace['D']
++        meta=dict(identity=identity,pre=pre,total=time.monotonic()-t0,times=timings,plans=PLANS,trace=trace)
++        if i==0:
++            meta['parity']=check(m,s,w,ix,values,trace)
++            if group=='old':
++                ref=np.load(OLD/'runs/test/00.npz')
++                meta['vs03']={name:float(np.max(np.abs(values[name]-ref[other]))) for name,other in zip(['target','A','B','D','G6'],['target','full2','matched_g6','sparse','full4'])}
++                assert max(meta['vs03'].values())<1e-4,meta
++            print('parity',meta.get('parity'),meta.get('vs03'))
++        if not replay:
++            # Frozen KV in memory-mappable files for the one subsequent intervention.
++            torch.save((cache,cond),out/f'{i:03}.pt')
++        with dest.open('xb') as handle: np.savez(handle,**values,meta=json.dumps(meta))
++        print(time.strftime('%FT%TZ'),group,i,round(meta['total'],2),{k:round(float(((values[k]-values['target'])**2).mean()),6) for k in trace},flush=True)
++if __name__=='__main__':run(sys.argv[1],*map(int,sys.argv[2:]))
+diff --git a/r01_bench.py b/r01_bench.py
+new file mode 100644
+index 0000000..671134d
+--- /dev/null
++++ b/r01_bench.py
+@@ -0,0 +1,128 @@
++"""R01 isolated CPU reference and batch comparison. Run from R01/work."""
++import time
++START=time.time()
++import os, sys, hashlib, json, fcntl, subprocess, uuid, logging
++from pathlib import Path
++import anyio, torch, numpy as np
++import vla_eval
++from vla_eval.orchestrator import Orchestrator
++from vla_eval.protocol.numpy_codec import set_image_format
++from loopskip.wam import eval_libero as ev
++from loopskip.wam.harness import WAMBenchmark,WAMServer
++from loopskip.wam.policy import WAMSkipPolicy
++ROOT=Path(os.environ["R"])/"raw/bench"
++PARENT=Path(os.environ["PARENT"])
++def write(path,row):
++    with path.open('a') as f: print(json.dumps(row,allow_nan=False),file=f)
++
++class QueueBenchmark(WAMBenchmark):
++    @classmethod
++    def configure_render(cls,mode):
++        env=dict(MUJOCO_GL='egl',PYOPENGL_PLATFORM='egl',LIBGL_ALWAYS_SOFTWARE='1',MUJOCO_EGL_DEVICE_ID='8')
++        assert mode=='cpu' and all(os.environ[k]==v for k,v in env.items())
++        return env
++
++    def __init__(self,jobs,out):
++        super().__init__(suite='libero_spatial',task_id=0,seed=42,prefix=8,max_steps=700,videos=0,
++                         video_root=out,fast_render=True)
++        self.jobs=jobs
++        self.out=Path(out)
++    def get_tasks(self):
++        return self.jobs
++    def reset(self, task):
++        self.cleanup()
++        self.job=task['name']
++        self.suite=task['suite']
++        self.task_id=task['task_id']
++        self.actual,=super().get_tasks()
++        self.actual['episode_idx']=task['episode_idx']
++        obs=super().reset(self.actual)
++        from OpenGL import GL
++        self.renderer=GL.glGetString(GL.GL_RENDERER).decode()
++        assert 'llvmpipe' in self.renderer
++        print('reset',self.job,self.renderer,self.initial_hash,flush=True)
++        return obs
++    def make_obs(self, raw_obs, task):
++        obs=super().make_obs(raw_obs,self.actual)
++        self.clock=time.monotonic_ns()
++        return obs
++    def step(self, action):
++        now=time.monotonic_ns()
++        i=len(self.actions)
++        result=super().step(action)
++        write(self.out/(self.job+'.jsonl'),dict(i=i,wait_ms=(now-self.clock)/1e6,action=self.actions[-1],
++            state=ev.observation_state(result.obs).tolist(),done=result.done,initial=self.initial_hash,
++            start=self.clock,recv=now,end=time.monotonic_ns()))
++        return result
++    def check_done(self,result):
++        return result.done or len(self.actions)>=ev.MAX_STEPS[self.suite]
++    def get_step_result(self,result):
++        assert result.done or len(self.actions)==ev.MAX_STEPS[self.suite]
++        return dict(super().get_step_result(result), renderer=self.renderer,instruction=self.actual['name'])
++
++class Timed(WAMServer):
++    async def on_observation(self,obs,ctx):
++        obs['_arrived']=time.monotonic_ns()
++        await super().on_observation(obs,ctx)
++    def predict_batch(self,obs_batch,ctx_batch):
++        begin=time.monotonic_ns()
++        outs=super().predict_batch(obs_batch,ctx_batch)
++        end=time.monotonic_ns()
++        for obs,ctx,res in zip(obs_batch,ctx_batch,outs):
++            key=self.sessions[ctx.session_id]
++            vw=obs['images']
++            sha=hashlib.sha256(vw['agentview'].tobytes()+vw['wrist'].tobytes()).hexdigest()
++            row=dict(self.traces[key][-1],key=key,call=self.calls,batch=len(obs_batch),start=begin,end=end,
++                     queue_ms=(begin-obs['_arrived'])/1e6,server_ms=(end-begin)/1e6,
++                     commands=res['actions'].tolist(),image=sha,states=obs['states'].tolist())
++            write(self.dest/'plans.jsonl',row)
++        print('batch',self.calls,len(obs_batch),(end-begin)/1e6,flush=True)
++        return outs
++def child(folder,shard):
++    logging.basicConfig(level=logging.INFO)
++    params=json.loads((folder/'launch.json').read_text())
++    conf=params['config']
++    set_image_format('raw')
++    runner=Orchestrator(conf,shard_id=int(shard),num_shards=params['n'],eval_id=params['eval_id'],no_save=False)
++    result,=anyio.run(runner.run)
++    assert not result.get('partial') and not result.get('num_errors')
++def main(name,n,wait):
++    assert not os.environ['CUDA_VISIBLE_DEVICES']
++    directory=ROOT/name
++    directory.mkdir(parents=True,exist_ok=False)
++    lock=(directory/'run.lock').open('a')
++    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    cmd=['--checkpoint',str(PARENT/'outputs/wam_libero/h8_e8_stage1_skip7/final.pt'),'--mode','4',
++         '--dataset-stats','data/prepared/libero/dataset_stats.json','--text-cache','data/prepared/libero/text',
++         '--video-mode','full30','--steps','2','--out',str(directory/'tasks'),'--tag',name,
++         '--suites','libero_spatial,libero_10','--tasks','0','--trials','1','--seed','42',
++         '--envs-per-gpu',str(n),'--max-batch-size',str(n),'--batch-wait-ms',str(wait),'--fast-render','--gpus','cpu']
++    args,todo=ev.prepare_run(cmd)
++    jobs=[dict(suite=s,task_id=i,name=f'{s}_task{i:02d}') for s,i in todo]
++    meta=dict(cmd=cmd,n=n,eval_id=uuid.uuid4().hex,start=START,pid=os.getpid(),run_config=args.run_config,
++              jobs=jobs,harness=vla_eval.__version__,threads=torch.get_num_threads())
++    (directory/'plan.json').write_text(json.dumps(meta,indent=2))
++    print('plan',meta,flush=True)
++    policy=WAMSkipPolicy(args.checkpoint,args.dataset_stats,args.vae,args.wan,device='cpu',mode=args.mode,
++        text_cache=args.text_cache,steps=args.steps,video_mode=args.video_mode,seed=args.seed)
++    assert policy.payload['ema_trainable'] and (policy.action_horizon,policy.exec_prefix)==(8,8)
++    set_image_format('raw')
++    server=Timed(policy,False,n,wait)
++    server.dest=directory
++    env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
++    with vla_eval.serve_background(server,host='127.0.0.1',port=0,ready_timeout=120) as handle:
++        config=dict(server=dict(url=handle.url,timeout=600),output_dir=str(directory),tracking=dict(report_to='none'),
++          render='cpu',benchmarks=[dict(benchmark='r01_bench:QueueBenchmark',mode='sync',episodes_per_task=1,max_steps=700,
++          params=dict(jobs=jobs,out=str(directory)),recording=dict(record_step=True,record_video=False))])
++        (directory/'launch.json').write_text(json.dumps(dict(meta,config=config,ready=time.time()),indent=2))
++        procs=[]
++        for idx in range(n):
++            with (directory/f'shard{idx}.log').open('a') as log:
++                procs.append(subprocess.Popen([sys.executable,'-u','-m','r01_bench','child',str(directory),str(idx)],env=env,
++                                              stdout=log,stderr=subprocess.STDOUT))
++        codes=[p.wait() for p in procs]
++    (directory/'exit.json').write_text(json.dumps(dict(codes=codes,end=time.time(),wall_s=time.time()-START)))
++    assert not any(codes),codes
++if __name__=='__main__':
++    if sys.argv[1]=='child':child(Path(sys.argv[2]),int(sys.argv[3]))
++    else:main(sys.argv[1],int(sys.argv[2]),float(sys.argv[3]))
+diff --git a/summarize.py b/summarize.py
+new file mode 100644
+index 0000000..12e6fa7
+--- /dev/null
++++ b/summarize.py
+@@ -0,0 +1,96 @@
++"""Recompute paired effects from raw actions, never from aggregate logs."""
++from pathlib import Path
++import csv,json,os,sys,hashlib
++import numpy as np
++R=Path(os.environ['R'])
++paths=['A','B','C','D','G6','v05','v10']
++sets={'K2/4 G4':['A','C'],'K2/4 G6':['B','D'],'native-v08':['A','D'],'K4 G6':['D','v05','v10']}
++def csvout(path,rows):
++    with (R/path).open('w',newline='') as f:
++        dw=csv.DictWriter(f,rows[0].keys());dw.writeheader();dw.writerows(rows)
++def read(group,partial=False):
++    arr=sorted((R/'raw'/group).glob('*.npz'))
++    roster=json.loads((R/'split.json').read_text())[group]
++    byid={r['idx']:r for r in roster}
++    frames=[];times=[];metas=[]
++    for file in arr:
++        with np.load(file) as x:
++            meta=json.loads(str(x['meta']))
++            metas.append(meta)
++            assert meta['identity']['step']==21700 and meta['trace']['A']==meta['trace']['B'] and meta['trace']['C']==meta['trace']['D']
++            times.append(meta['total'])
++            for i,k in enumerate(x['ix']):
++                frames.append(dict(row=byid[int(k)],**{p:x[p][i].astype(float) for p in paths+['target','state']}))
++    assert len({a['row']['idx'] for a in frames})==len(frames)
++    assert partial or [a['row'] for a in frames]==roster
++    y={k:np.stack([x[k] for x in frames]) for k in paths+['target','state']}
++    assert all(np.isfinite(a).all() for a in y.values())
++    return [a['row'] for a in frames],y,dict(total=sum(times),pre=sum(x['pre'] for x in metas),
++              wps=len(frames)/sum(times),action={k:sum(m['times'][k] for m in metas) for k in paths})
++def scores(y):
++    ans={}
++    for k,x in y.items():
++        if k in ('state','target'):continue
++        d=(x-y['target'])**2
++        ans[k]=dict(mse=d.mean((1,2)),xyz=d[:,:,:3].mean((1,2)),rotation=d[:,:,3:6].mean((1,2)),
++            gripper=d[:,:,6].mean(1),direction=((x[:,:,6]>0)!=(y['target'][:,:,6]>0)).mean(1),
++            magnitude=((abs(x[:,:,6])-abs(y['target'][:,:,6]))**2).mean(1),toG6=((x-y['G6'])**2).mean((1,2)))
++    return ans
++def ci(d,ep):
++    u=np.unique(ep)
++    # The two no-transition demonstrations have two stable observations each.
++    total=np.array([d[ep==x].sum() for x in u])
++    count=np.array([(ep==x).sum() for x in u])
++    draws=np.random.default_rng(151201).integers(len(u),size=(10000,len(u)))
++    lo,hi=np.quantile(total[draws].sum(1)/count[draws].sum(1),[.025,.975])
++    return dict(delta=d.mean(),lo=lo,hi=hi,groups=len(u),wins=int((d<0).sum()),losses=int((d>0).sum()),ties=int((d==0).sum()))
++def oracle(candidates,loss,ep,ref):
++    stack=np.column_stack([loss[n] for n in candidates])
++    best=candidates[stack.mean(0).argmin()]
++    choices=np.array(candidates)[stack.argmin(1)]
++    delta=loss[best]-stack.min(1)
++    gains=sorted([(float(delta[ep==i].sum()/len(ep)),int(i)) for i in np.unique(ep) if delta[ep==i].sum()>0],reverse=True)
++    return dict(best=best,fixed=loss[best].mean(),frozen=ref,frozen_loss=loss[ref].mean(),oracle=stack.min(1).mean(),gap=delta.mean(),
++      freq={p:int((choices==p).sum()) for p in candidates},n_gain=len(gains),top=gains[:3],
++      top3share=sum(g[0] for g in gains[:3])/max(delta.mean(),1.e-16)),choices
++def stats(group,rows,y,ref):
++    ep=np.array([r['ep'] for r in rows]);sw=np.array([r['switch'] for r in rows])
++    s=scores(y)
++    loss={k:a['mse'] for k,a in s.items()}
++    selections={};room={}
++    for k,c in sets.items():
++        room[k],selections[k]=oracle(c,loss,ep,ref[k] if ref else min(c,key=lambda p:loss[p].mean()))
++    perwindow=[];routes=[]
++    for i,r in enumerate(rows):
++        perwindow.append(dict(split=group,**r,**{p+'_'+k:v[i] for p,z in s.items() for k,v in z.items()}))
++        routes.append(dict(split=group,**r,**{k+'_oracle':v[i] for k,v in selections.items()}))
++    groups=dict(all=np.ones(len(rows),dtype=bool),switch=sw,stable=~sw)
++    groups.update({f'task{t}':np.array([r['task']==t for r in rows]) for t in sorted(set(r['task'] for r in rows))})
++    runs=[dict(split=group,subset=sub,n=int(mask.sum()),path=p,**{k:v[mask].mean() for k,v in z.items()}) for sub,mask in groups.items() for p,z in s.items()]
++    effects={}
++    for label in ['CA','DB','BA','DC','DA','interaction']:
++        def diff(key):
++            v={p:z[key] for p,z in s.items()}
++            return v['D']-v['C']-v['B']+v['A'] if label=='interaction' else v[label[0]]-v[label[1]]
++        d=diff('mse')
++        effects[label]=dict(**ci(d,ep),grip_part=diff('gripper').mean()/7,
++            pose=(diff('xyz')+diff('rotation')).mean()/2,switch=d[sw].mean(),stable=d[~sw].mean(),
++            trimmed=np.delete(d,np.argsort(abs(d))[-3:]).mean(),median=np.median(d))
++    return dict(effects=effects,room=room),perwindow,routes,runs
++def main(partial):
++    allruns=[];windows=[];routes=[];summary={};ref=None
++    for group in ['dev','test']:
++        if group=='test' and (partial or not (R/'freeze.json').exists()):break
++        rows,y,timing=read(group,partial)
++        if (R/'freeze.json').exists():ref=json.loads((R/'freeze.json').read_text())['best']
++        result,w,r,a=stats(group,rows,y,ref)
++        summary[group]=dict(**result,timing=timing)
++        print(group,len(rows),'timing',timing)
++        print('paths',[(z['path'],round(z['mse'],6),round(z['direction'],5)) for z in a if z['subset']=='all'])
++        print('effects',json.dumps(result['effects'],indent=1))
++        print('room',json.dumps(result['room'],indent=1))
++        allruns.extend(a);windows.extend(w);routes.extend(r)
++    if not partial:
++        csvout('runs.csv',allruns);csvout('paired_windows.csv',windows);csvout('routing.csv',routes)
++        (R/'summary.json').write_text(json.dumps(summary,indent=2))
++if __name__=='__main__':main('--partial' in sys.argv)

@@ -1,0 +1,11 @@
+# Source once before running a training or rollout stage. Device selection stays with the caller.
+export WAM_TEACHER_GRAPH="${WAM_TEACHER_GRAPH:-1}"
+export WAM_COMPACT_KV="${WAM_COMPACT_KV:-1}"
+export WAM_PREFETCH="${WAM_PREFETCH:-1}"
+export WAM_REUSE_WORKERS="${WAM_REUSE_WORKERS:-1}"
+export WAM_ENVS_PER_GPU="${WAM_ENVS_PER_GPU:-4}"
+export WAM_MAX_BATCH="${WAM_MAX_BATCH:-4}"
+export WAM_BATCH_WAIT_MS="${WAM_BATCH_WAIT_MS:-15}"
+export WAM_EVAL_GRAPHS="${WAM_EVAL_GRAPHS:-1}"
+export WAM_FAST_RENDER="${WAM_FAST_RENDER:-1}"
+export WAM_REUSE_ASSETS="${WAM_REUSE_ASSETS:-1}"

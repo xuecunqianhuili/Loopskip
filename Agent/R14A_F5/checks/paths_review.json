@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "history": {
+    "code": {
+      "src/policy09.py": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29",
+      "src/model08.py": "0722c5b1504ce7d2e96fd3f950bcad43f08066fb7a0d5abb6e01f69a279cd5ae",
+      "src/coref.py": "481c2dd4f3512e23d7863fc8a7eb07c20b2ed9a078b06e600837cbc8563f60d2",
+      "src/streamf.py": "e8aeb29db5786350dafb2382b66a997fa4e94e15d89e5b0c98e456aecbf1d66c",
+      "src/deployf.py": "468287a3aafb3ce3f671eb845612bebdd1c7b8cd51361f42fa6f1e45fea4d309"
+    },
+    "R09": {
+      "first": 1,
+      "last": 6510,
+      "fm_d0": 624852,
+      "sc_d": {
+        "1/8": 52283,
+        "1/5": 52147,
+        "1/4": 51909,
+        "1/2": 51948
+      },
+      "target_half_d": {
+        "1/16": 104566,
+        "1/10": 104294,
+        "1/8": 103818,
+        "1/4": 103896
+      },
+      "sampler_sha256": "1f0b2d069ef2acac00bb1ae6dc03229464966c426e4e3b376cb84a5b7cf76957",
+      "log_sha256": "f316c4c340b071c1c7aeef7a18d4e0c72e5620346f595847f40c3b46ed23ceda"
+    },
+    "R10F": {
+      "first": 6511,
+      "last": 10850,
+      "fm_d0": 416568,
+      "sc_d": {
+        "1/8": 34645,
+        "1/5": 34979,
+        "1/4": 34443,
+        "1/2": 34791
+      },
+      "target_half_d": {
+        "1/16": 69290,
+        "1/10": 69958,
+        "1/8": 68886,
+        "1/4": 69582
+      },
+      "sampler_sha256": "d649195d71cf98f9f87c537cd6994513ca2a0bd041f4091b6ececdfa52c0bda9",
+      "log_sha256": "32719c8d5724bd5d433bfa35843533f311986c9a23f45bebe8982d99ca40d4f2"
+    }
+  },
+  "step0": {
+    "paths": 86,
+    "endpoint_checks": [
+      "empty5"
+    ],
+    "prefix_evaluations": 213,
+    "raw": "caf57a576880dac50187f58524af4063b5169db11faf241d278cdf19e3403c5a"
+  },
+  "audit": "32c62269026c9c561f0b4719b5550dc228366d03127671ab52f15298c137729e"
+}

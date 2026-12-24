@@ -1,0 +1,16 @@
+{
+ "version":1,
+ "weight":"4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696",
+ "action_noise":42,"env_seed":42,
+ "protocol_sha256":"98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+ "topology_sha256":"ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+ "all_pairs_required":2000,"long_pairs_required":500,
+ "match":["suite","task_id","episode","stabilized_state_hash"],
+ "require_agreement":["first_frame","wave","slot","noise_sha256","protocol_sha256","topology_sha256","model_sha256","env_seed"],
+ "contrasts_ordered":[["X30","R30"],["X138","R138"],["X30","F36"],["R30","F36"],["X30","E30"],["R30","E30"],["X30","L30"],["R30","L30"],["X30","B30"],["R30","B30"],["X138","F150"],["R138","F150"],["F36","F150"],["E30","L30"],["X30","K11"],["R30","K11"],["F36","K11"]],
+ "test":"exact McNemar two-sided, first contrast overall only primary alpha 0.05, second prespecified replication, all others exploratory including subgroups",
+ "scope":["all","Spatial","Object","Goal","Long","Long task_ids 2+4+6+8","each task"],
+ "bootstrap":{"rng":"numpy.PCG64","seed":1420261223,"draws":10000,"method":"Within each of 40 fixed tasks, sample 50 paired initial states with replacement, share draws across contrasts and groups, percentile linear 95% CI for left minus right in percentage points"},
+ "timing":"episode from first planning to slot termination, planning is sum of request times, compare only common successes",
+ "clock":"Asia/Shanghai"
+}

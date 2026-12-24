@@ -1,0 +1,628 @@
+{
+  "config": {
+    "case": "H8_best_N2",
+    "name": "H8_ep30_ema",
+    "K": 4,
+    "N": 2,
+    "H": 8,
+    "E": 8,
+    "visual": 30,
+    "action": 60,
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "harness": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "seed": 42,
+    "settling": 30,
+    "horizon_limits": {
+      "libero_spatial": 400,
+      "libero_object": 400,
+      "libero_goal": 400,
+      "libero_10": 700
+    },
+    "episodes": 50,
+    "init_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "overlap": false,
+    "gpu_graph": false,
+    "mujoco_offsamples": 0,
+    "wait_ms": 15,
+    "batch": 4,
+    "envs": 4,
+    "padding": "independent static zero image/state, last cached task, ignored output",
+    "placement": {
+      "libero_10/0": [
+        0,
+        0
+      ],
+      "libero_10/8": [
+        0,
+        1
+      ],
+      "libero_object/6": [
+        0,
+        2
+      ],
+      "libero_spatial/4": [
+        0,
+        2
+      ],
+      "libero_goal/2": [
+        0,
+        3
+      ],
+      "libero_10/1": [
+        1,
+        0
+      ],
+      "libero_10/9": [
+        1,
+        1
+      ],
+      "libero_object/7": [
+        1,
+        2
+      ],
+      "libero_spatial/5": [
+        1,
+        2
+      ],
+      "libero_goal/3": [
+        1,
+        3
+      ],
+      "libero_10/2": [
+        2,
+        0
+      ],
+      "libero_object/0": [
+        2,
+        2
+      ],
+      "libero_object/8": [
+        2,
+        2
+      ],
+      "libero_spatial/6": [
+        2,
+        3
+      ],
+      "libero_goal/4": [
+        2,
+        1
+      ],
+      "libero_10/3": [
+        3,
+        0
+      ],
+      "libero_object/1": [
+        3,
+        2
+      ],
+      "libero_object/9": [
+        3,
+        2
+      ],
+      "libero_spatial/7": [
+        3,
+        3
+      ],
+      "libero_goal/5": [
+        3,
+        1
+      ],
+      "libero_10/4": [
+        4,
+        0
+      ],
+      "libero_object/2": [
+        4,
+        2
+      ],
+      "libero_spatial/0": [
+        4,
+        2
+      ],
+      "libero_spatial/8": [
+        4,
+        3
+      ],
+      "libero_goal/6": [
+        4,
+        1
+      ],
+      "libero_10/5": [
+        5,
+        0
+      ],
+      "libero_object/3": [
+        5,
+        2
+      ],
+      "libero_spatial/1": [
+        5,
+        2
+      ],
+      "libero_spatial/9": [
+        5,
+        3
+      ],
+      "libero_goal/7": [
+        5,
+        1
+      ],
+      "libero_10/6": [
+        6,
+        0
+      ],
+      "libero_object/4": [
+        6,
+        2
+      ],
+      "libero_spatial/2": [
+        6,
+        2
+      ],
+      "libero_goal/0": [
+        6,
+        3
+      ],
+      "libero_goal/8": [
+        6,
+        1
+      ],
+      "libero_10/7": [
+        7,
+        0
+      ],
+      "libero_object/5": [
+        7,
+        2
+      ],
+      "libero_spatial/3": [
+        7,
+        2
+      ],
+      "libero_goal/1": [
+        7,
+        3
+      ],
+      "libero_goal/9": [
+        7,
+        1
+      ]
+    },
+    "weight": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep30_ema.pt",
+    "weight_type": "EMA",
+    "amp": "bf16",
+    "weights": "fp32",
+    "sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "normalization": "official min/max",
+    "noise": "CPU torch.Generator manual_seed(42) at every replan, one [1,8,7] fp32 draw replicated across sessions",
+    "noise_sha256": "4003f7dd8a18b6232d37d926d88271271de8468ef5b0a15fd1fca19101fdf394",
+    "code": {
+      "src/common.py": "29cfc2a6982de480b21d445aca8cf57ed6fead91f16aba2b0ededeb681586290",
+      "src/eval_cases.py": "82c3965cae2856ee1582e62c33097d47592f81ac3c4a1bcdf868acac1189e701",
+      "src/inference.py": "8d9082f341540e7a056f1ecb3246ef0ebd40a75d14eb99ce42e119c5bf4ed8d3",
+      "src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+      "src/evaluate.py": "a945945f10c32c4ada2a69bd409e54e79299825ca238e61c6ac52fbcb8fc3b14",
+      "src/fullbench.py": "428a8de67d825d7cf4791a25cbf6bf643a2b9ac8c9d6d59bf6d0588ddad397ab",
+      "src/adapter/harness.py": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+      "src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "src/adapter/rendering.py": "a127f8eef4cdd24e81237c6e5fba65d9f420439609c832a6a068053f8a0fe0bf"
+    }
+  },
+  "id": "6a76ce433794dee2a7f6db6a706d7a8d96d10494efd5cdd6e2f76848672434c6",
+  "jobs": [
+    {
+      "suite": "libero_10",
+      "task": 0,
+      "gpu": 0,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "e7cd67fa05c962bed75ba8f02c642a87"
+    },
+    {
+      "suite": "libero_10",
+      "task": 8,
+      "gpu": 0,
+      "slot": 1,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "54de1c2173026617eb3a936fe770e3bd"
+    },
+    {
+      "suite": "libero_object",
+      "task": 6,
+      "gpu": 0,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "4e54f1660630913a42b367d03e5e4784"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 4,
+      "gpu": 0,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "5ecb16cb701aeb4827e4ddb2c9d05131"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 2,
+      "gpu": 0,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "a153b03a6f065374baae3cab190f2927"
+    },
+    {
+      "suite": "libero_10",
+      "task": 1,
+      "gpu": 1,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "0bec51204210ac71d32110f034a733e2"
+    },
+    {
+      "suite": "libero_10",
+      "task": 9,
+      "gpu": 1,
+      "slot": 1,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "14f66c92bcfd8e1b319be1f53854a863"
+    },
+    {
+      "suite": "libero_object",
+      "task": 7,
+      "gpu": 1,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "605a606b8d8398afa11448dc1e8ae4d7"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 5,
+      "gpu": 1,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "048a44635f107b0c3cf98aeb09b78a8f"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 3,
+      "gpu": 1,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "0cc5c6605fe6b882ec206766c76a059e"
+    },
+    {
+      "suite": "libero_10",
+      "task": 2,
+      "gpu": 2,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "a712356a1c1c5a7bd24d1f16df1b9212"
+    },
+    {
+      "suite": "libero_object",
+      "task": 0,
+      "gpu": 2,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "e4457c4e2e4062c6959d30237a7d2052"
+    },
+    {
+      "suite": "libero_object",
+      "task": 8,
+      "gpu": 2,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "d9005cd0b330dd2f8159e8f1f94d1f28"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 6,
+      "gpu": 2,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "4a0ad409b39d9ca7f29fac257d3dacd8"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 4,
+      "gpu": 2,
+      "slot": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "25a37805664405f1a440f94a1cd8aef6"
+    },
+    {
+      "suite": "libero_10",
+      "task": 3,
+      "gpu": 3,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "fd049a60af9888df6909409f3cc98200"
+    },
+    {
+      "suite": "libero_object",
+      "task": 1,
+      "gpu": 3,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "0c4f26daa24e6e9facd2f58728cc016b"
+    },
+    {
+      "suite": "libero_object",
+      "task": 9,
+      "gpu": 3,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "852dfa2635dee2e197aef17219cb8704"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 7,
+      "gpu": 3,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "0558e1afb95e53adadf05945ed7716f6"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 5,
+      "gpu": 3,
+      "slot": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "8f1692e5964e6da87d2476bad116b28a"
+    },
+    {
+      "suite": "libero_10",
+      "task": 4,
+      "gpu": 4,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "7ba495e0ad60bf725e5edffea028864f"
+    },
+    {
+      "suite": "libero_object",
+      "task": 2,
+      "gpu": 4,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "1e6c63bd5deb1ba789a6e06ef7af70fb"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 0,
+      "gpu": 4,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "d374cdae704499f4abfb9b850c7dfd44"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 8,
+      "gpu": 4,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "63232d30e485dfd3567d932b4840a20d"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 6,
+      "gpu": 4,
+      "slot": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "8dbedede49dc2697bbcdf9ec6d9d7815"
+    },
+    {
+      "suite": "libero_10",
+      "task": 5,
+      "gpu": 5,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "5bc4c6279ba99fee082d28421b8998d3"
+    },
+    {
+      "suite": "libero_object",
+      "task": 3,
+      "gpu": 5,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "d67aa87f74203f54d29ba2f2cd1e2b42"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 1,
+      "gpu": 5,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "af81797fca4371f025437f83b60e54bf"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 9,
+      "gpu": 5,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "68a8261ea1b392de8b14edd34dae1a79"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 7,
+      "gpu": 5,
+      "slot": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "747417c81778b4120ee2de04c7ca6c53"
+    },
+    {
+      "suite": "libero_10",
+      "task": 6,
+      "gpu": 6,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "2ef2f9e8608af7b64a8f21373ce02d81"
+    },
+    {
+      "suite": "libero_object",
+      "task": 4,
+      "gpu": 6,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "5823e05e8b25cd71e841d78da6b0250f"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 2,
+      "gpu": 6,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "f36eabd3db7e3bc423c1d930b6dffa7b"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 0,
+      "gpu": 6,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "c90cf04e3eb77f3e647392036bfabd03"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 8,
+      "gpu": 6,
+      "slot": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "6de36be87face5c7a14aa38839f9a281"
+    },
+    {
+      "suite": "libero_10",
+      "task": 7,
+      "gpu": 7,
+      "slot": 0,
+      "limit": 700,
+      "count": 50,
+      "eval_id": "e2c068931d76f6b7901fee16603ec8e0"
+    },
+    {
+      "suite": "libero_object",
+      "task": 5,
+      "gpu": 7,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "ac27c271e5e90ae56f8a2c877cdd3d58"
+    },
+    {
+      "suite": "libero_spatial",
+      "task": 3,
+      "gpu": 7,
+      "slot": 2,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "2eef52ddfd3f0144cf5e0dae0c499885"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 1,
+      "gpu": 7,
+      "slot": 3,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "809a018479f3e8ff03de45270e3ae1df"
+    },
+    {
+      "suite": "libero_goal",
+      "task": 9,
+      "gpu": 7,
+      "slot": 1,
+      "limit": 400,
+      "count": 50,
+      "eval_id": "e969c1a8e5dea9e43d57465d49cf9188"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "root": "/home/jmguo/code/LooSkip",
+  "stage": "expected only; no large assets read",
+  "E": {
+    "path": "checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+    "expect_sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8"
+  },
+  "stats": {
+    "path": "checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+    "expect_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4"
+  },
+  "P": {
+    "path": "Agent/R06/weights/P1_ep6_merged.pt",
+    "expect_prefix": "8841efab",
+    "require": "full SHA with R06 manifest/report/load check; P2 forbidden"
+  },
+  "harness": {
+    "path": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "env": "easywam"
+  }
+}

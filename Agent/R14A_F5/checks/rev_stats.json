@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "cases": [
+    "F150",
+    "F36",
+    "X30",
+    "R30",
+    "X138",
+    "R138",
+    "E30",
+    "L30",
+    "B30",
+    "K11"
+  ],
+  "primary": "X30-R30",
+  "comparison_sha256": "1a7fe4d4e8d3f403430e94ab3eeb2e5fdb2740e7eaabf86eb12ede4f70d1c168",
+  "bootstrap": {
+    "rng": "numpy.PCG64",
+    "seed": 1420261223,
+    "draws": 10000,
+    "method": "Within each of 40 fixed tasks, sample 50 paired initial states with replacement, share draws across contrasts and groups, percentile linear 95% CI for left minus right in percentage points"
+  },
+  "sources": {
+    "F150": "177ac2181557d2653ff67157de1e9cc56a97f394bb67f90d237ec78f6d9a1a7c",
+    "F36": "8cb0e5f634be5d92e8a754ebe45b1fbaa1408ce9a5cfda94a5ca8ebe87fb0df7",
+    "X30": "a74f01afb8f326c9bc37875d60ba970ddc5c6aa8981e79c702aea90df11905b5",
+    "R30": "8e54c816447c595aec88ecfdb6ac6f31eb7f7301e172378e39081bc4b5bd4ad6",
+    "X138": "af09061fe84203c0c7ff584f0df7709c0bf9672180da87679f11458ab18896ff",
+    "R138": "71335545dae269d21e209de4d3a349e7408543252d6e4bf9e0e4dffc443349fb",
+    "E30": "0483da6a64237875b3f259dbc1e5d9a7a7ca9e812a18f74ceec6e3d32283523c",
+    "L30": "8b32ef4574ebaa217073430154cbbcb457a0075e10e861543261d46fbc3c3424",
+    "B30": "988de434d173117518e46ba4858596cef397d947e8a8a3519c6fcd53814b7fa8",
+    "K11": "88abe2f4a12099de05d60a58952432094d6beacbabb5b08360c9e5e8d1a9a760"
+  },
+  "verified": {
+    "complete_cases": [
+      "F150",
+      "F36",
+      "X30",
+      "R30",
+      "X138",
+      "R138",
+      "E30",
+      "L30",
+      "B30",
+      "K11"
+    ],
+    "rows": {
+      "summary": 10,
+      "per_task_time": 400,
+      "paired": 782,
+      "paired_time": 782,
+      "index": 20000,
+      "wave_devices": 5000,
+      "infrastructure": 3
+    },
+    "matched_pairs": 34000
+  },
+  "tables": {
+    "summary": "8bc7cf599e9e657899a08bef75589032f42ac1388dec3f59a3ed4309049be669",
+    "per_task_time": "0e410fc9d72a2dfc8fef46e375374f730f36e4b09acc9f32c1bb6c969595fdea",
+    "paired": "fd221a564fd5cf115bbd77d19e661e9abbc5dfae454bd62e39bfea3a5480c5c0",
+    "paired_time": "2e1bc6a2c708223bedb0631eb16dadf2a5dad421f3f65f54aebbfab0e99b915d",
+    "index": "5ca73faf376a851e4740e0e93e8a98a3d1896b408ff1a2e68372709fa65e29f1",
+    "wave_devices": "d9a09233b7254062928dfa79ac5229089706f02ceb7bbabc8d20d27538cf3f22",
+    "infrastructure": "02298abb61ec356890c0b4b64ae5e0717f3b990a1c8be73a9bdb9104b9097fba"
+  },
+  "code": {
+    "rev_stats.py": "cb527b3a47dbdeb939d45265b358b9743c6353c7b7a5bf8a5ae3222890040f9b",
+    "rev_raw.py": "066d404a65b4196849e1dca35a41a0300349dd53c6c09679aa0e77b721110333",
+    "rev_verify.py": "1255b765a8264c2f92d17a2116217231bd1539ddbee56188d18568dd3539cdb3",
+    "rev_sessions.py": "88c7bbd699e92f79e3a83c6da4a9498852500e08ad5471105d3a3f3d99719b61"
+  }
+}

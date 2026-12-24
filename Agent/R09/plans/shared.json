@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-21T13:24:00.227846+00:00",
+  "authorization": "用户要求采用 R08 共享八卡执行，目标每轮 1 小时，继续 vla-evaluation-harness，B1 独占。",
+  "prior_gate": "No formal training or lambda",
+  "target_step_seconds": 1.6589861751152073,
+  "training_min_mib": 13312,
+  "shared_eval_min_mib": 15360,
+  "allocator_guard_GiB": 5,
+  "world": 8,
+  "measured_reserved_gib": 5.576171875,
+  "reference_min_mib": 18432,
+  "use_gradient_checkpointing": true,
+  "checkpointing": "non-reentrant, action mixed attention and KV concatenation, no frozen visual backward",
+  "recompute_check": "54f3a8ce1574fc951265bdafa107ca93ff500b9b44cb06ebc8cdb2be6ecad22d"
+}

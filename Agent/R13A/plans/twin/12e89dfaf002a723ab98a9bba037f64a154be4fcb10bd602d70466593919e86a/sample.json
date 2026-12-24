@@ -1,0 +1,47 @@
+{
+ "data": [
+  {
+   "B": 1,
+   "benchmark": "twin",
+   "cell": 0,
+   "condition": "clean",
+   "device": {
+    "egl": 3,
+    "id": 3,
+    "pci": "0000:67:00.0",
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "vk": 3
+   },
+   "env_seed": 42,
+   "limit": 400,
+   "noise_seed": 42,
+   "slot": 0,
+   "task": "adjust_bottle",
+   "trial": 0,
+   "valid_ordinal": 0,
+   "worker": 0
+  },
+  {
+   "B": 1,
+   "benchmark": "twin",
+   "cell": 3,
+   "condition": "randomized",
+   "device": {
+    "egl": 3,
+    "id": 3,
+    "pci": "0000:67:00.0",
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "vk": 3
+   },
+   "env_seed": 42,
+   "limit": 400,
+   "noise_seed": 42,
+   "slot": 0,
+   "task": "beat_block_hammer",
+   "trial": 0,
+   "valid_ordinal": 0,
+   "worker": 0
+  }
+ ],
+ "sha256": "5b4a6634a136dc8f7850fc9939c4927e62e0148da85959179ae4f3de79c02cca"
+}

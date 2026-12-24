@@ -1,0 +1,1304 @@
+--- /dev/null
++++ b/archive.py
+@@ -0,0 +1,67 @@
++"""Post-run provenance and session, control-plane, input and output checks."""
++import json,csv,subprocess,collections,hashlib
++from pathlib import Path
++from freeze import R,sha,check
++def load(p):return json.loads(Path(p).read_text())
++def main():
++    name='comp' if R.name=='R03_comp' else 'r03'
++    old=R.parent/'FullEval'
++    current=load(R/'raw/current.json')
++    assert current['exit_code']==0
++    assert (R/'logs/supervisor.rc').read_text().splitlines()[-1]=='0'
++    sessions=[load(f) for f in sorted((R/'raw').glob('run_*.json'))]
++    plan=load(R/f'plans/{name}.json')
++    check(plan)
++    ctrl=R/f"logs/{current['run']}_controller.log"
++    assert 'missing []' in ctrl.read_text()
++    history=[json.loads(l) for l in (R/'raw/events.jsonl').read_text().splitlines()]
++    events=[r for r in history if r['t']>=current['started']]
++    counts=collections.Counter(e['event'] for e in events)
++    progress=R/'logs/health.jsonl'
++    checks=[json.loads(l) for l in progress.read_text().splitlines()] if progress.exists() else []
++    sched=[r for r in checks if r['controller']==current['controller']]
++    assert len(sched)==int(current['elapsed_s']//1200)
++    assert all(abs(r['elapsed_s']-i*1200)<20 for i,r in enumerate(sched,1))
++    workers=[load(p) for p in sorted((R/'raw').glob(current['run']+'_worker_*.json'))]
++    assert all(w['rc']==0 for w in workers)
++    devices=plan['devices']
++    servers=[e for e in events if e['event']=='serve']
++    assert len(servers)==len(workers)==len({s['gpu'] for s in servers})
++    assert all(e['student']=='15bd96a62c456c2cf3507b6d8d8978d2' and e['gpu']==devices[str(e['device'])]['visible'] for e in servers)
++    assert all(e['url'].startswith(('ws://127.0.0.1:','ws://localhost:')) for e in servers)
++    assert len({e['url'] for e in servers})==len(servers)
++    active={e['pid']:e for e in servers}
++    clients=[]
++    for j in plan['tasks']:
++        folder=R/'recordings'/name/j['suite']/f"task{j['task']:02d}"
++        for path in folder.glob('client_*.json'):
++            info=load(path)
++            if info['begin']<current['started']:continue
++            gpu=next(k for k,d in devices.items() if d['visible']==info['gpu'])
++            assert int(info['egl'])==devices[gpu]['egl']
++            assert any(e['url']==info['config']['server']['url'] and e['gpu']==info['gpu'] for e in servers)
++            assert info['eval_id']==j['eval_id']
++            clients.append(info)
++    audit=load(R/'audit.json')
++    releases=[e for e in events if e['event']=='released']
++    assert {e['pid'] for e in releases}==set(active)
++    calls=sum(s['calls'] for s in releases)
++    requests=sum(s['requests'] for s in releases)
++    if len(clients)==40 and not counts['exception']:
++        assert requests==audit[name]['replans'] and calls==sum(audit[name]['batch_histogram'].values())
++    tasks=[r for r in csv.DictReader((R/'raw_index.csv').open()) if r['config']==name]
++    assert len(tasks)==40 and sum(int(t['sql_success']) for t in tasks)==audit[name]['master']['success']
++    for x in tasks:
++        assert x['sql_success']==x['json_success'] and x['valid']=='50'
++    with (R/'code.diff').open('w') as out:
++        for file in sorted({p.relative_to(R) for p in R.glob('*.py')}|{p.relative_to(R) for p in R.glob('*.sh')}|{Path(k) for k in plan['source_files'] if k.startswith('work/')}):
++            before=old/file
++            after=R/file
++            if before.is_file() and sha(before)==sha(after):continue
++            rc=subprocess.run(['diff','-u','--label','a/'+str(file) if before.exists() else '/dev/null','--label','b/'+str(file),str(before) if before.exists() else '/dev/null',str(after)],stdout=out).returncode
++            assert rc==1
++    items={p.relative_to(R) for pat in ['*.py','*.sh','*.csv','*.json','*.md','*.diff','plans/*.json','raw/*.sha256','raw/*json','raw/events.jsonl','logs/*rc','logs/health.jsonl','logs/supervisor.log','logs/*worker*.log','training/*json*','training/*pt','training/*.csv','training/*.py','training/*.sh','raw/pre_reboot/*'] for p in R.glob(pat) if p.is_file() and p.name!='manifest.json'}
++    manifest=dict(config=name,plan_hash=sha(R/f'plans/{name}.json'),source_hash=plan['parent_plan'],sessions=sessions,workers=workers,checks=checks,device_uuids=devices,servers=servers,worker_calls=calls,requests=requests,mean_batch=requests/calls,peak_MiB=max(s['peak'] for s in releases)/2**20,events=dict(counts),clients=len(clients),weights=plan['weights'],audit=audit,files={str(k):sha(R/k) for k in sorted(items)})
++    (R/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False))
++    print({k:v for k,v in manifest.items() if k in ['worker_calls','requests','mean_batch','peak_MiB','events','clients','plan_hash']})
++if __name__=='__main__':main()
+--- /dev/null
++++ b/audit.py
+@@ -0,0 +1,199 @@
++"""After the controller exits, run from easywam with 'source env.sh; python "$R/audit.py"'.
++No inference. Historical verification functions only read the original records.
++"""
++import csv
++import hashlib
++import json
++import os
++import runpy
++import sys
++from collections import Counter
++from contextlib import closing
++from pathlib import Path
++
++R = Path(__file__).resolve().parent
++OLD = R.parent / 'FullEval'
++sys.dont_write_bytecode = True
++if not __debug__:
++    raise RuntimeError("Do not use -O for audits")
++v = runpy.run_path(str(OLD / 'verify.py'))
++compare = v['compare']
++limits = v['LIMIT']
++tasks = [(s,t) for s in limits for t in range(10)]
++states = list(range(50))
++
++
++def read(path):
++    return v['decode'](path.read_text())
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def save_csv(name, rows):
++    tmp = R / (name + '.tmp')
++    with tmp.open('w', newline='') as stream:
++        w = csv.DictWriter(stream, fieldnames=rows[0].keys())
++        w.writeheader()
++        w.writerows(rows)
++    tmp.replace(R / name)
++
++
++def native(path, job, version):
++    suite,t,uid,cap = (job[k] for k in ('suite','task','eval_id','max_steps'))
++    rows, errors, ids = {}, [], set()
++    with closing(v['sqlite_readonly'](path)) as db:
++        assert db.execute("pragma quick_check").fetchall()[0][0] == "ok"
++        run, = db.execute("select * from run_metadata")
++        assert run['eval_id'] == uid
++        meta, = db.execute("select * from eval_metadata")
++        key = uid + '-' + meta['safe_name']
++        assert meta['eval_id'] == key
++        compare(v['decode'](meta['metadata']), dict(harness_version=version, mode='sync',
++            render=dict(requested='gpu'), server_info=dict(harness_version=version),
++            config=dict(mode='sync', max_steps=cap, episodes_per_task=50, recording=dict(record_step=True),
++            params=dict(suite=suite,task_id=t,seed=42,prefix=10,max_steps=cap,fast_render=True))), key)
++        shard, = db.execute('select * from eval_shards')
++        compare(dict(shard), dict(eval_id=key,shard_id=0,num_shards=1,complete=1), key)
++        queue = list(db.execute("select * from work_queue order by item"))
++        assert [r['item'] for r in queue] == states
++        assert all(r['done']==1 and r['task_idx']==0 and r['shard_id']==0 and r['eval_id']==key for r in queue)
++        orphan = db.execute("select count(*) from step_rows s where not exists "
++            "(select 1 from episode_results e where s.sid=e.sid and s.eid=e.eid)").fetchone()[0]
++        assert orphan == 0, (path, orphan)
++        check_meta = dict(suite=suite, task=t, limit=cap, safe_name=meta['safe_name'])
++        for row in db.execute('select * from episode_results order by rowid'):
++            i = row['episode_id']
++            assert row['eval_id']==key and i in states and i not in rows, (path,i)
++            if row['status']=='error':
++                errors.append(i)
++                continue
++            assert row['status'] in ('success','fail') and not row['failure_reason'] and not row['failure_detail']
++            m, points, fields = v['read_steps'](db, row, check_meta, 10)
++            v['check_export'](path, row, check_meta, fields)
++            grip = [f['action'][-1] for f in fields]
++            flips = sum(a!=b for a,b in zip(grip,grip[1:]))
++            assert row['eid'] not in ids
++            ids.add(row['eid'])
++            rows[i] = (row['eid'], row['steps'], m, points, flips, row['task_name'])
++        assert sorted(rows)==states, (path, set(states)-rows.keys())
++        assert set(errors)<=rows.keys()
++    return rows, errors
++
++
++def audit(root,name):
++    planpath = root / f'plans/{name}.json'
++    plan = read(planpath)
++    assert sha(planpath)==dict(line.split() for line in (root/'raw/plan.sha256').read_text().splitlines())[name]
++    compare(plan,dict(H=32,E=10,N=2,seed=42,settling=30,fixed_noise=True,graphs=False,
++                      harness='0.8.1.dev3+ga7d3f9d7f',max_batch_size=4,batch_wait_ms=15,
++                      envs_per_gpu=4,epsilon=[0.08,0.16],video_threshold=0.12),name)
++    assert plan['student_sha256'].startswith('c6eebce36a8f') and plan['router_sha256'].startswith('73c4923781d8')
++    jobs = {(j['suite'],j['task']):j for j in plan['tasks']}
++    assert set(jobs)==set(tasks) and len(plan['tasks'])==len({j['eval_id'] for j in jobs.values()})==40
++    out = root/'results'/name
++    data = root/'recordings'/name
++    assert len(list(out.glob('*/task*.json')))==len(list(data.rglob('*.sqlite')))==40
++    entries, episodes, stats, seen, batches = [], {}, {}, set(), {}
++    cfg = None
++    for suite,t in tasks:
++        job = jobs[suite,t]
++        uid = job['eval_id']
++        assert job['episodes']==states and job['max_steps']==limits[suite]
++        d = data / suite / f'task{t:02d}'
++        db = d / f'recording-{uid}.sqlite'
++        task = out / suite / f'task{t:02d}.json'
++        rows, errors = native(db,job,plan['harness'])
++        wins = sum(m['success'] for _,_,m,*_ in rows.values())
++        q = read(task)
++        cfg = cfg or q['run_config']
++        assert cfg==q['run_config']
++        compare(cfg, dict(seed=42,steps=2,trials=50,rolling_noise=False,epsilon=[0.08,0.16],
++                          video_threshold=0.12,backend='eager',mode='router',video_mode='auto'),uid)
++        assert cfg['checkpoint'][0]==plan['checkpoint'] and cfg['router'][0]==plan['router']
++        compare(q,dict(suite=suite,task_id=t,seed=42,trials=50,action_horizon=32,executed_actions=10,
++            evaluator=dict(eval_id=uid,framework='vla-evaluation-harness',version=plan['harness'],
++            mode='sync',envs_per_gpu=4,max_batch_size=4,batch_wait_ms=15.,recorded_errors=len(errors))),uid)
++        assert [ep['episode'] for ep in q['episodes']]==states
++        stats[suite,t] = v['task_stats'](q['episodes'])
++        compare(q,stats[suite,t],uid)
++        assert q['successes']==wins
++        for i, ep in enumerate(q['episodes']):
++            eid, n, m, points, flips, instruction = rows[i]
++            assert eid not in seen and instruction==q['instruction'] and m['task_name']==q['task_name']
++            seen.add(eid)
++            compare(ep,dict(seed=42,episode=i,steps=n,**m),eid)
++            trace = [v['decode'](x) for x in (d/'traces'/f'{eid}.jsonl').read_text().splitlines()]
++            assert trace==ep['trace'] and [r['physical_step'] for r in trace]==list(range(0,n,10))
++            for r in trace:
++                assert (r['gripper_cmd'],r['contact_delta'])==points[r['physical_step']]
++                b = r['inference_batch']
++                assert 1<=b<=4 and not r.get('cuda_graph',False)
++                assert len(r['action_depths'])==2 and sum(r['action_depths'])==r['total_action_blocks']
++                batches.setdefault((r['server_pid'],r['batch_call']),[]).append(b)
++            episodes[suite,t,i] = dict(initial_state_sha256=m['initial_state_sha256'],success=int(m['success']),
++                steps=n,replans=len(trace),gripper_flips=flips,eid=eid,action_sha256=m['action_sha256'])
++        entries.append(dict(config=name,suite=suite,task=t,eval_id=uid,sqlite=db,sqlite_sha256=sha(db),
++            task_json=task,task_json_sha256=sha(task),traces=d/'traces',valid=len(rows),
++            framework_errors=len(errors),sql_success=wins,json_success=q['successes']))
++    assert len(episodes)==2000
++    if not any(x['framework_errors'] for x in entries):
++        assert all(a==[len(a)]*len(a) for a in batches.values())
++    summary = out / 'summary.json'
++    if not summary.exists():
++        assert root==R
++        os.chdir(R/'work')
++        sys.path.insert(0,str(R/'work'))
++        from loopskip.wam import eval_libero as ev
++        args,todo = ev.prepare_run(plan['argv'])
++        assert not todo and Path(args.out).resolve()==out
++        ev.finish(args)
++    master = read(summary)
++    compare(master,v['summary_stats'](stats,cfg,32,10),name)
++    count = master['overall']['successes']
++    assert count==sum(r['success'] for r in episodes.values())
++    groups = {s:master['suites'][s]['successes'] for s in limits}
++    assert list(groups.values())==[483,495,480,423] if name=='j32' else True
++    row = dict(config=name,student=plan['student_sha256'][:12],router=plan['router_sha256'][:12],
++               **{s:f'{a}/500' for s,a in groups.items()},success=count,valid=2000,fail=2000-count,
++               missing=0,delta=count-1970,complete=True,verdict='PASS' if count>=1970 else 'FAIL')
++    metrics = dict(master=row,plan_sha256=sha(planpath),summary_sha256=sha(summary),tasks=len(entries),
++        physical_steps=sum(x['steps'] for x in episodes.values()),replans=sum(x['replans'] for x in episodes.values()),
++        framework_errors=sum(e['framework_errors'] for e in entries),duplicates=0,unresolved=0,
++        batch_histogram=Counter(a[0] for a in batches.values()),unique=len(episodes))
++    return episodes, entries, metrics
++
++
++def pair(old,new):
++    classes = {(1,1):'both_success',(1,0):'new_failure',(0,1):'rescue',(0,0):'both_fail'}
++    table = []
++    for s,t,i in old:
++        a,b = old[s,t,i], new[s,t,i]
++        label = (classes[a['success'],b['success']] if a['initial_state_sha256']==b['initial_state_sha256']
++                 else 'unmatched')
++        table.append(dict(suite=s,task=t,episode=i,pair=label,**{
++            prefix+'_'+k:v for prefix,x in [('j32',a),('r03',b)] for k,v in x.items()}))
++    stats = {}
++    for suite in [*limits,'total']:
++        rows = [x for x in table if suite=='total' or x['suite']==suite]
++        counts = Counter(x['pair'] for x in rows)
++        a,b = (sum(x[c+'_success'] for x in rows) for c in ('j32','r03'))
++        if not counts['unmatched']:
++            assert b==a+counts['rescue']-counts['new_failure']
++        stats[suite] = dict(j32=a,r03=b,n=len(rows),delta_pp=round((b-a)*100/len(rows),2),
++                          **{k:counts[k] for k in [*classes.values(),'unmatched']})
++    return table,stats
++
++
++if __name__=='__main__':
++    old,oldpaths,j32 = audit(OLD,'j32')
++    new,newpaths,r03 = audit(R,'r03')
++    assert not {x['eval_id'] for x in oldpaths} & {x['eval_id'] for x in newpaths}
++    table,stats = pair(old,new)
++    save_csv('master_table.csv',[j32['master'],r03['master']])
++    save_csv('raw_index.csv',oldpaths+newpaths)
++    save_csv('paired.csv',table)
++    report=dict(j32=j32,r03=r03,paired=stats,verification_source=sha(OLD/'verify.py'))
++    (R/'audit.json').write_text(json.dumps(report,indent=2)+'\n')
++    print(json.dumps(report,indent=2))
+--- /dev/null
++++ b/check.sh
+@@ -0,0 +1,4 @@
++set -e
++cd "$(dirname "$0")"
++source env.sh "$1"
++exec python -u "$R/precheck.py" --student 32 --out "$R/raw/${2:-pre32}.json"
+--- /dev/null
++++ b/controller.py
+@@ -0,0 +1,37 @@
++"""Parent for actual FullEval workers. No score gating. Wait for pool drain."""
++import os,time,sys,subprocess
++from concurrent.futures import ThreadPoolExecutor
++from evaluator import R,acquire,read,save,plan,taskfile
++from mapping import ref
++
++def main():
++    lock=acquire(R/'raw/controller.lock')
++    assert lock and sys.flags.optimize==0
++    run=sys.argv[1]
++    tasks=plan('r03')['tasks']
++    active=[int(g) for g in sys.argv[2:]]
++    assert active and len(set(active))==len(active)
++    assert (R/'raw/pre32.json').is_file()
++    def one(arg):
++        offset,g=arg
++        d=read(R/f'raw/smoke_{g}.json')
++        assert d['physical']==g and d['visible']==ref[g]['visible']=='GPU-'+d['gl_uuid']=='GPU-'+d['cuda_uuid']
++        assert d['egl']==ref[g]['egl']
++        # Stagger initial CUDA and EGL setup as in FullEval.
++        time.sleep(55*offset)
++        log=R/f'logs/{run}_worker_{g}.log'
++        with log.open('x') as f:
++            w=subprocess.Popen(['bash','worker.sh',str(g)],cwd=R,stdout=f,stderr=subprocess.STDOUT)
++            start=time.time()
++            def meta(rc=None):
++                save(R/f'raw/{run}_worker_{g}.json',dict(gpu=g,pid=w.pid,start=start,rc=rc,end=None if rc is None else time.time()))
++            meta()
++            rc=w.wait()
++            meta(rc)
++            return rc
++    with ThreadPoolExecutor(len(active)) as ex:
++        codes=list(ex.map(one,enumerate(active)))
++    missing=[j['eval_id'] for j in tasks if not taskfile('r03',j['suite'],j['task']).exists()]
++    print('worker exit',codes,'missing',missing,flush=True)
++    return 2 if missing else 0
++if __name__=='__main__':sys.exit(main())
+--- a/devices.py
++++ b/devices.py
+@@ -32,7 +32,7 @@
+ def matrix():
+     pci=cuda_pci();minor=physical(pci)
+     print('PCI',pci,'server',minor,'visible',os.environ['CUDA_VISIBLE_DEVICES'],flush=True)
+-    if minor not in range(7):print('excluded, no context or allocation');sys.exit(76)
++    if minor not in (0,1,2,4,5,6) or minor!=int(os.environ['R03_GPU']):print('excluded, no context or allocation');sys.exit(76)
+     import torch
+     torch.cuda.set_device(0)
+     x=torch.ones((128,128),device='cuda:0',dtype=torch.bfloat16)
+@@ -47,3 +47,18 @@
+     else:
+         stats=matrix()
+         (R/'raw'/('gpu_'+sys.argv[1]+'.json')).write_text(json.dumps(stats))
++
++def import_rendering():
++    # robosuite's import-only ordinal substring assertion does not support UUIDs.
++    # Keep CUDA visibility untouched. Set the EGL ordinal before creating any context.
++    if not os.getenv("R03_GPU"):
++        return
++    from mapping import ref
++    d=ref[int(os.environ["R03_GPU"])]
++    assert os.environ["CUDA_VISIBLE_DEVICES"]==d["visible"]
++    assert os.environ["MUJOCO_EGL_DEVICE_ID"]==str(d["egl"])
++    egl=os.environ.pop("MUJOCO_EGL_DEVICE_ID")
++    try:
++        import robosuite.utils.binding_utils
++    finally:
++        os.environ["MUJOCO_EGL_DEVICE_ID"]=egl
+--- /dev/null
++++ b/egl_only.py
+@@ -0,0 +1,24 @@
++"""Complete only the GL side when the CUDA matrix probe ran but a combined probe timed out."""
++import ast,os,json,re,uuid
++from devices import R,c,import_rendering
++from mapping import ref
++g=int(os.environ['R03_GPU'])
++log=(R/f'logs/probe_{g}.log').read_text()
++stats=ast.literal_eval(next(x.split(' matrix ',1)[1] for x in log.splitlines() if ' matrix {' in x))
++uid=re.search(r'uuid=([\da-f-]+),',log)[1]
++assert stats['physical']==g and 'GPU-'+uid==stats['visible']==os.environ['CUDA_VISIBLE_DEVICES']==ref[g]['visible']
++assert stats['pci']==ref[g]['pci'] and stats['torch']=='2.11.0+cu128'
++import_rendering()
++from robosuite.renderers.context.egl_context import EGLGLContext
++from OpenGL import GL
++gl=EGLGLContext(256,256)
++gl.make_current()
++lib=c.CDLL('libEGL.so.1');lib.eglGetProcAddress.restype=c.c_void_p
++fn=c.CFUNCTYPE(None,c.c_int,c.c_void_p)(lib.eglGetProcAddress(b'glGetUnsignedBytevEXT'))
++arr=(c.c_ubyte*16)();fn(0x9597,arr)
++stats.update(gl_uuid=str(uuid.UUID(bytes=bytes(arr))),gl=GL.glGetString(GL.GL_RENDERER).decode(),
++             egl=int(os.environ['MUJOCO_EGL_DEVICE_ID']),cuda_uuid=uid,cuda_evidence=f'logs/probe_{g}.log')
++assert stats['gl_uuid']==uid and 'A800' in stats['gl']
++gl.free()
++with (R/f'raw/smoke_{g}.json').open('x') as f: json.dump(stats,f,indent=2)
++print(stats)
+--- /dev/null
++++ b/egl_uuid.py
+@@ -0,0 +1,16 @@
++import ctypes as c,uuid,json
++from mapping import ref
++l=c.CDLL('libEGL.so.1');l.eglGetProcAddress.restype=c.c_void_p
++def fn(name,t,*args):return c.CFUNCTYPE(t,*args)(l.eglGetProcAddress(name.encode()))
++query=fn('eglQueryDevicesEXT',c.c_uint,c.c_int,c.c_void_p,c.c_void_p)
++get=fn('eglQueryDeviceStringEXT',c.c_char_p,c.c_void_p,c.c_int)
++binary=fn('eglQueryDeviceBinaryEXT',c.c_uint,c.c_void_p,c.c_int,c.c_int,c.c_void_p,c.c_void_p)
++n=c.c_int();d=(c.c_void_p*32)()
++assert query(32,d,c.byref(n))
++ids={}
++for i in range(n.value):
++ if b'EGL_EXT_device_persistent_id' not in get(d[i],0x3055):continue
++ a=(c.c_ubyte*16)();size=c.c_int()
++ assert binary(d[i],0x335c,16,a,c.byref(size)) and size.value==16
++ ids['GPU-'+str(uuid.UUID(bytes=bytes(a)))]=i
++print(json.dumps({g:dict(v,egl=ids[v['visible']]) for g,v in ref.items()},indent=2))
+--- a/env.sh
++++ b/env.sh
+@@ -6,8 +6,13 @@
+ conda activate easywam
+ export PYTHONPATH="$R" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ export PYTORCH_NVML_BASED_CUDA_CHECK=0 PYTORCH_ALLOC_CONF=expandable_segments:True
+-export CUDA_VISIBLE_DEVICES="${1:-}" MUJOCO_EGL_DEVICE_ID="${2:-${1:-0}}"
+-[[ "$CUDA_VISIBLE_DEVICES" =~ ^[0-5]?$ && "$MUJOCO_EGL_DEVICE_ID" =~ ^[0-6]$ ]] || { echo 'Check CUDA ordinal and PCI map, excluded server GPU 7';return 1; }
++export CUDA_VISIBLE_DEVICES="" MUJOCO_EGL_DEVICE_ID=0
++if [[ -n "${1:-}" ]];then
++    export R03_GPU="$1"
++    read -r CUDA_VISIBLE_DEVICES MUJOCO_EGL_DEVICE_ID < <(python "$R/mapping.py" "$1") || return 1
++    [[ "$CUDA_VISIBLE_DEVICES" == GPU-* ]] || return 1
++fi
++export WAM_HARNESS_ROOT=/home/shared/RoboSIM/vla-evaluation-harness
+ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 TORCHINDUCTOR_COMPILE_THREADS=1
+ export HF_HUB_OFFLINE=1 WANDB_MODE=disabled TRANSFORMERS_OFFLINE=1
+ export XDG_CACHE_HOME="$R/raw/cache" TMPDIR="$R/raw/tmp" MPLCONFIGDIR="$R/raw/mpl" NUMBA_CACHE_DIR="$R/raw/numba" XDG_CONFIG_HOME="$R/raw/etc" CUDA_CACHE_PATH="$R/raw/cuda_cache"
+--- a/evaluator.py
++++ b/evaluator.py
+@@ -64,6 +64,8 @@
+         emit('assign',name=name,suite=s,task=t,eval_id=uid)
+         return lock,job
+ def client(name,job,url,chunk):
++    from devices import import_rendering
++    import_rendering()
+     from vla_eval.protocol.numpy_codec import set_image_format
+     from vla_eval.orchestrator import Orchestrator
+     from vla_eval.results.export import export_eval
+@@ -128,11 +130,13 @@
+     emit('task_done',name=name,suite=s,task=t,eval_id=uid,success=results['successes'])
+ def run(name,pool):
+     import torch,vla_eval
++    from devices import import_rendering
++    import_rendering()
+     from vla_eval.protocol.numpy_codec import set_image_format
+     from loopskip.wam import eval_libero as ev
+     from loopskip.wam.harness import WAMServer
+     from loopskip.wam.policy import WAMSkipPolicy
+-    g=os.environ['CUDA_VISIBLE_DEVICES']
++    g=os.environ['R03_GPU']
+     pl=plan(name)
+     assert all(sha(R/path)==v for path,v in pl['source_files'].items())
+     assert all(sha(Path(path))==v for path,v in pl['harness_files'].items())
+@@ -140,24 +144,32 @@
+     args,todo=ev.prepare_run(pl['argv'])
+     if not todo:return
+     set_image_format('raw')
++    from loopskip.wam.model import ACTION_GEAR_SLOTS
++    from collections import Counter
++    counts=Counter()
+     class Server(WAMServer):
+         def predict_batch(self,obs_batch,ctx_batch):
+             t0=time.time()
++            counts.clear()
+             outputs=super().predict_batch(obs_batch,ctx_batch)
++            expected=Counter()
+             for ctx in ctx_batch:
+                 key=self.sessions[ctx.session_id];s,t,i=key
+                 rec=self.traces[key][-1];assert rec['inference_batch']==len(obs_batch)
++                for gear in rec['action_gears']:
++                    expected.update(ACTION_GEAR_SLOTS[gear])
+                 rec.update(gpu=int(g),batch_call=self.calls,server_pid=os.getpid(),end=time.time())
+                 d=directory(name,s,t)/'traces'
+                 d.mkdir(exist_ok=True)
+                 with (d/(ctx.episode_id+'.jsonl')).open('a') as f:print(json.dumps(rec,allow_nan=False,separators=(',',':')),file=f)
++            assert counts==expected, (counts,expected)
+             if self.calls==1 or self.calls%50==0:
+                 emit('batch',name=name,calls=self.calls,requests=self.requests,size=len(obs_batch),peak=torch.cuda.max_memory_allocated(0),seconds=time.time()-t0)
+             return outputs
+     emit('load',name=name)
+     torch.cuda.set_device(0)
+     stamp=read(R/'raw'/f'smoke_{g}.json')
+-    assert str(torch.cuda.get_device_properties(0).uuid)==stamp['cuda_uuid']==stamp['gl_uuid'] and stamp['physical']<7
++    assert str(torch.cuda.get_device_properties(0).uuid)==stamp['cuda_uuid']==stamp['gl_uuid'] and stamp['physical']==int(g) and stamp['visible']==os.environ['CUDA_VISIBLE_DEVICES']
+     torch.cuda.reset_peak_memory_stats(0)
+     policy=WAMSkipPolicy(args.checkpoint,args.dataset_stats,args.vae,args.wan,benchmark='libero',router_path=args.router,
+         mode=args.mode,steps=args.steps,video_mode=args.video_mode,decision_mode=args.decision_mode,epsilon=args.epsilon,
+@@ -166,20 +178,30 @@
+     assert (policy.action_horizon,policy.exec_prefix,policy.payload['step'])==(pl['H'],pl['E'],4340 if pl['H']==32 else 21700)
+     assert policy.video_gate is not None and policy.router.family=='joint'
+     assert args.seed==42 and args.trials==50 and args.steps==2
++    assert policy.payload["ema_trainable"] and policy.identity=="15bd96a62c456c2cf3507b6d8d8978d2"
++    assert all(p.dtype==torch.float32 for m in (policy.model.student_action,policy.router,policy.video_gate) for p in m.parameters())
++    real_slot=policy.model._run_slot
++    def counted(mot,index,slot,x,freqs,tmod,mask,keys,values,*args,**kwargs):
++        assert index==(slot if slot<3 else slot-18 if slot>=27 else 3+(slot-3)%6)
++        assert keys[slot] is not None and values[slot] is not None and len(keys[slot])==len(values[slot])==len(x)
++        out=real_slot(mot,index,slot,x,freqs,tmod,mask,keys,values,*args,**kwargs)
++        counts[slot]+=len(x)
++        return out
++    policy.model._run_slot=counted
+     server=Server(policy,False,args.max_batch_size,args.batch_wait_ms)
+     assert server.query_graphs is None
+     with vla_eval.serve_background(server) as handle:
+         emit('serve',name=name,url=handle.url,device=stamp['physical'],student=policy.identity,config=args.run_config)
+         pending={};tried=set()
+         while True:
+-            while len(pending)<args.envs_per_gpu and not (R/'raw'/('stop_'+name)).exists():
++            while len(pending)<args.envs_per_gpu:
+                 choice=take(name,pl['tasks'],tried)
+                 if not choice:break
+                 lease,job=choice
+                 future=pool.submit(client,name,job,handle.url,server.chunk_size)
+                 pending[future]=lease,job
+             if not pending:break
+-            ready,_=wait(pending,timeout=30,return_when=FIRST_COMPLETED)
++            ready,_=wait(pending,return_when=FIRST_COMPLETED)
+             for future in ready:
+                 lease,job=pending.pop(future)
+                 try:
+@@ -192,10 +214,10 @@
+                 finally:lease.close()
+     emit('released',name=name,peak=torch.cuda.max_memory_allocated(0),calls=server.calls,requests=server.requests)
+ def main():
+-    g=os.environ['CUDA_VISIBLE_DEVICES']
+-    assert g in '012345' and len(g)==1
++    g=os.environ['R03_GPU']
++    assert g in '012456' and len(g)==1
+     hold=acquire(R/'raw'/('resident_'+g+'.lock'));assert hold
+-    assert read(R/'raw'/('smoke_'+g+'.json'))['inference']['inference_batch']==2
++    assert read(R/'raw'/'pre32.json')['queues']['4']['buffer_exact']
+     ctx=mp.get_context('spawn')
+     with ProcessPoolExecutor(4,mp_context=ctx) as pool:
+         for name in sys.argv[1:]:
+--- a/freeze.py
++++ b/freeze.py
+@@ -1,23 +1,45 @@
++import json,time,uuid,hashlib,sys
+ from pathlib import Path
+-import hashlib,json,time,uuid,sys
+-ROOT=Path(__file__).resolve().parent;P=ROOT.parents[1];F=P/'experiments/2026-12-15/05-ten-hour'
+-S=['libero_spatial','libero_object','libero_goal','libero_10']
+-def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+-def make():
+-    wc=[(s.split()[1],s.split()[0]) for s in (ROOT/'raw/weights.sha256').read_text().splitlines()]
+-    w=dict(wc); targets={'j32':(0,1,32,10,'auto',.08,.16),'j8':(2,3,8,8,'auto',.08,.16),'act8':(2,3,8,8,'full30',.08,.16),'fast8':(2,3,8,8,'auto',.14,.28)}
+-    assert wc[0][1].startswith('c6eebce36a8f') and wc[1][1].startswith('73c4923781d8') and wc[2][1].startswith('617fd1a9ccd8') and wc[3][1].startswith('ac3f4f6df6c0')
+-    src={str(k.relative_to(ROOT)):sha(k) for k in sorted((ROOT/'work').rglob('*.py')) if 'tests' not in k.parts and 'outputs' not in k.parts}
+-    H=Path('/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval')
+-    api={str(k):sha(k) for k in sorted(H.rglob('*.py'))}
+-    text={str(t):sha(t) for t in sorted((P/'data/prepared/libero/text').glob('*.pt'))}
+-    for name,(ck,rt,h,e,video,l,u) in targets.items():
+-        path=ROOT/'plans'/f'{name}.json'
+-        if path.exists():continue
+-        checkpoint=P/wc[ck][0];router=P/wc[rt][0]
+-        argv=['--checkpoint',str(checkpoint),'--router',str(router),'--mode','router','--steps','2','--video-mode',video,'--epsilon',str(l),str(u),'--video-threshold','0.12','--dataset-stats','data/prepared/libero/dataset_stats.json','--text-cache','data/prepared/libero/text','--seed','42','--trials','50','--out',str(ROOT/'results'/name),'--tag',name,'--envs-per-gpu','4','--max-batch-size','4','--batch-wait-ms','15','--fast-render']
+-        tasks=[dict(suite=s,task=i,eval_id=uuid.uuid4().hex,episodes=list(range(50)),max_steps=700 if s=='libero_10' else 400) for i in range(10) for s in [S[0],S[3],S[1],S[2]]]
+-        plan=dict(name=name,argv=argv,seed=42,settling=30,H=h,E=e,N=2,checkpoint=str(checkpoint),router=str(router),student_sha256=wc[ck][1],router_sha256=wc[rt][1],epsilon=[l,u],video_mode=video,video_threshold=.12,precision='CUDA autocast BF16, FP32 weights',fixed_noise=True,ema=True,harness='0.8.1.dev3+ga7d3f9d7f',graphs=False,envs_per_gpu=4,max_batch_size=4,batch_wait_ms=15,tasks=tasks,source_files=src,harness_files=api,text=text,weights=w,created=time.time())
+-        with path.open('x') as f:json.dump(plan,f,indent=2)
+-        print(name,sha(path))
+-if __name__=='__main__':make()
++R=Path(__file__).resolve().parent
++F=R.parent/'FullEval'
++P=R.parents[1]
++def sha(p):
++    h=hashlib.sha256()
++    with Path(p).open('rb') as f:
++        for part in iter(lambda:f.read(8388608),b''):h.update(part)
++    return h.hexdigest()
++def check(pl):
++    assert all(sha(R/k)==h for k,h in pl['source_files'].items())
++    assert all(sha(k)==h for m in ('harness_files','text') for k,h in pl[m].items())
++    for k,h in pl['weights'].items():
++        assert sha(P/k)==h,k
++    print('checked',len(pl['weights']),'weights/stats,',len(pl['text']),'text,',len(pl['source_files']),'sources,',len(pl['harness_files']),'harness')
++def main():
++    path=R/'plans/r03.json'
++    if path.exists():
++        assert (R/'raw/plan.sha256').read_text().strip()=='r03 '+sha(path)
++        check(json.loads(path.read_text()))
++        return
++    assert not list((R/'recordings').rglob('*.sqlite'))
++    src=F/'plans/j32.json'
++    assert sha(src)=='ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad'
++    pl=json.loads(src.read_text())
++    pl.update(name='r03',method='跨规划夹爪换向保护',parent_plan=sha(src),created=time.time(),devices=json.loads((R/'raw/devices.json').read_text()))
++    for k,h in pl['source_files'].items():
++        assert sha(F/k)==h,k
++        if k not in ['work/loopskip/wam/batched.py','work/loopskip/wam/harness.py']:
++            assert sha(R/k)==h,k
++    for k in ['work/loopskip/wam/anticipate.py','work/loopskip/wam/batched.py','work/loopskip/wam/harness.py','devices.py','mapping.py','fullbench.py','evaluator.py','env.sh','METHOD.md','work/outputs/libero_config/config.yaml','work/scripts/wam_libero/accelerated_env.sh','work/scripts/wam_libero/harness_env.sh']:
++        pl['source_files'][k]=sha(R/k)
++    for arg,val in [('--out',str(R/'results/r03')),('--tag','r03')]:
++        pl['argv'][pl['argv'].index(arg)+1]=val
++    for job in pl['tasks']:job['eval_id']=uuid.uuid4().hex
++    pl['weights']={k:v for k,v in pl['weights'].items() if 'h8_e8' not in k}
++    assert len(pl['weights'])==4 and pl['weights'][str(Path(pl['checkpoint']).relative_to(P))]==pl['student_sha256']
++    assert pl['weights'][str(Path(pl['router']).relative_to(P))]==pl['router_sha256']
++    check(pl)
++    with path.open('x') as f:json.dump(pl,f,indent=2,ensure_ascii=False)
++    (R/'raw/plan.sha256').write_text('r03 '+sha(path)+'\n')
++    (R/'raw/weights.sha256').write_text(''.join(f'{v}  {P/k}\n' for k,v in pl['weights'].items()))
++    print(sha(path))
++if __name__=='__main__':main()
+--- a/fullbench.py
++++ b/fullbench.py
+@@ -17,7 +17,7 @@
+             fn=c.CFUNCTYPE(None,c.c_int,c.c_void_p)(lib.eglGetProcAddress(b'glGetUnsignedBytevEXT'))
+             arr=(c.c_ubyte*16)();fn(0x9597,arr)
+             uid=str(uuid.UUID(bytes=bytes(arr)))
+-            ref=json.loads((R/'raw'/('smoke_'+os.environ['CUDA_VISIBLE_DEVICES']+'.json')).read_text())
++            ref=json.loads((R/'raw'/('smoke_'+os.environ['R03_GPU']+'.json')).read_text())
+             assert uid==ref['cuda_uuid'] and ref['physical']<7
+             print('render check',os.getpid(),uid,self.initial_hash,flush=True)
+         self.last=ep
+--- /dev/null
++++ b/inspect_flips.py
+@@ -0,0 +1,67 @@
++"""Run after the complete SQL/JSON audit. Inspect committed episodes only."""
++from pathlib import Path
++import csv,json,sqlite3
++from collections import Counter
++from contextlib import closing
++import math
++R=Path(__file__).resolve().parent
++def rows(p):
++    with p.open() as f:return list(csv.DictReader(f))
++def read(p):return json.loads(Path(p).read_text())
++def segment(x):
++    return [i for i in range(1,len(x)) if x[i][-1]!=x[i-1][-1]]
++def first(seq):
++    return next((j for j,x in enumerate(seq) if x),None)
++def compare(a,b):
++    diffs=[max(abs(x-y) for x,y in zip(p,q)) for p,q in zip(a,b)]
++    return first(d>0 for d in diffs),diffs
++def main():
++    table=rows(R/'paired.csv')
++    configs=list(dict.fromkeys(r['config'] for r in rows(R/'raw_index.csv')))
++    assert len(configs)==2 and configs[0]=='j32' and len(table)==2000
++    new=configs[1]
++    index={(r['config'],r['suite'],r['task']):r for r in rows(R/'raw_index.csv')}
++    diffs=[]
++    bytask=[]
++    for _,suite,t in [k for k in index if k[0]==new]:
++        entries=[index[mode,suite,t] for mode in configs]
++        js=[read(d['task_json']) for d in entries]
++        tas=[r for r in table if r['suite']==suite and r['task']==t]
++        counts=Counter(r['pair'] for r in tas)
++        bytask.append(dict(suite=suite,task=t,name=js[0]['instruction'],j32=js[0]['successes'],new=js[1]['successes'],net=js[1]['successes']-js[0]['successes'],**{k:counts[k] for k in ['rescue','new_failure','both_fail','both_success','unmatched']}))
++        for r in tas:
++            if r['pair'] not in ('rescue','new_failure'):continue
++            i=int(r['episode'])
++            a=[]; states=[]
++            for d,mode in zip(entries,configs):
++                with closing(sqlite3.connect(Path(d['sqlite']).as_uri()+'?mode=ro&immutable=1',uri=True)) as db:
++                    f=[json.loads(x[0]) for x in db.execute('select fields from step_rows where eid=? order by step_id',(r[mode+'_eid'],))]
++                a.append([x['action'] for x in f]);states.append([x['state'] for x in f])
++            ep=[j['episodes'][i] for j in js]
++            traces=[e['trace'] for e in ep]
++            n=min(map(len,a))
++            assert len(a[0])==ep[0]['steps'] and len(a[1])==ep[1]['steps']
++            ix,cmd=compare(*a)
++            st,sd=compare(*states)
++            assert ix is not None
++            k=ix//10
++            z=[tr[k] for tr in traces]
++            hit=first((v['correction']['active'] if new=='comp' else v['anticipation']['joint']!=v['action_gears']) for v in traces[1])
++            route=first((x['action_gears'],x['video_mode'])!=(y['action_gears'],y['video_mode']) for x,y in zip(*traces))
++            batch=first(x['inference_batch']!=y['inference_batch'] for x,y in zip(*traces))
++            gi=first(x[-1]!=y[-1] for x,y in zip(*a))
++            def at(j):return None if j is None else 10*j
++            rec=dict(suite=suite,task=int(t),episode=i,pair=r['pair'],instruction=js[0]['instruction'],initial_sha256=r['j32_initial_state_sha256'],first_effect=at(hit),first_cmd=ix,first_abs_max=cmd[ix],first_chunk_abs_max=max(cmd[10*k:10*k+10]),first_state=st,first_state_max=None if st is None else sd[st],first_route=at(route),first_batch=at(batch),first_grip=gi,cmd_before_effect=hit is None or ix<10*hit,shared_steps=n)
++            for m,mode in enumerate(configs):
++                flips=segment(a[m])
++                rec.update({mode+'_'+key:value for key,value in dict(steps=len(a[m]),switches=len(flips),switch_at=flips,batch=z[m]['inference_batch'],route=z[m]['action_gears'],video=z[m]['video_depth'],command=a[m][ix],grip_at_difference=None if gi is None else a[m][gi][-1],eef_end=states[m][-1][:3]).items()})
++            rec['method']=z[1].get('correction',z[1].get('anticipation'))
++            diffs.append(rec)
++    for fn,data in [('flips',diffs),('tasks',bytask)]:
++        (R/(fn+'.json')).write_text(json.dumps(data,indent=2,allow_nan=False))
++        if data:
++            with (R/(fn+'.csv')).open('w') as f:
++                w=csv.DictWriter(f,fieldnames=data[0]);w.writeheader();w.writerows(data)
++    print('flips by pair / command difference before first actual intervention')
++    print(Counter((d['pair'],d['cmd_before_effect']) for d in diffs))
++if __name__=='__main__':main()
+--- /dev/null
++++ b/mapping.py
+@@ -0,0 +1,19 @@
++import json, pathlib, sys
++R=pathlib.Path(__file__).resolve().parent
++ref={}
++for f in sorted((R.parent/'FullEval/raw').glob('smoke_?.json')):
++    d=json.loads(f.read_text())
++    i=d['physical']
++    assert d['gl_uuid']==d['cuda_uuid']
++    ref[i]={'visible':'GPU-'+d['cuda_uuid'],'egl':d['egl'],'pci':d['pci']}
++assert list(ref)==[0,1,2,4,5,6]
++actual=json.loads((R/'raw/devices.json').read_text())
++for g,d in ref.items():
++    assert d['visible']==actual[str(g)]['visible'] and d['pci']==actual[str(g)]['pci']
++    d['egl']=actual[str(g)]['egl']
++if __name__=='__main__':
++    if len(sys.argv)==1: print(json.dumps(ref,indent=2))
++    else:
++        d=ref[int(sys.argv[1])]
++        assert d['visible'] in (pathlib.Path('/proc/driver/nvidia/gpus')/d['pci']/'information').read_text()
++        print(d['visible'],d['egl'])
+--- a/precheck.py
++++ b/precheck.py
+@@ -79,7 +79,7 @@
+     return p
+ 
+ 
+-def execute(p, feed, ids, single=False):
++def execute(p, feed, ids, single=False, prior=None, force=False):
+     """Watch the native operations. Do not replace any selected route or cache."""
+     m = p.model
+     g = torch.Generator(device="cpu").manual_seed(42)
+@@ -105,6 +105,9 @@
+ 
+     def video(x):
+         y = gate(x)
++        if force:
++            y[0] = 0
++            y[1:] = 1
+         observed["gate"] = y.float().tolist()
+         return y
+ 
+@@ -161,7 +164,14 @@
+         norm.append(z.detach().float().cpu().numpy().copy())
+         return denorm(z)
+ 
++    apply = batched.anticipate.apply
++    def apply_observed(*args):
++        selected = apply(*args)
++        group["route"] = selected
++        observed["risk"][group["mode"]][-1]["actual"] = selected
++        return selected
+     with ExitStack() as stack:
++        stack.enter_context(patch.object(batched.anticipate, "apply", apply_observed))
+         for obj, name, fn in [
+             (m.parent, "encode_image", image), (p.video_gate, "forward", video),
+             (m, "prefill", visual), (m, "forward_prelude_slot0", begin),
+@@ -173,7 +183,7 @@
+             assert len(ids) == 1
+             out = [p.infer_with_telemetry(*inputs[0])]
+         else:
+-            out = batched.predict_many(p, inputs)
++            out = batched.predict_many(p, inputs, history=prior)
+     assert len(norm) == 1 and len(out) == len(norm[0]) == len(ids)
+     assert observed["vae"] == [len(ids)] and len(observed["gate"]) == len(ids)
+     if kv_ok:
+@@ -193,8 +203,13 @@
+         ix = positions.get(mode, 0)
+         positions[mode] = ix + 1
+         route = observed["risk"][mode]
+-        assert len(route) == 2 and [r["gears"][ix] for r in route] == log["action_gears"]
++        assert len(route) == 2 and [r["actual"][ix] for r in route] == log["action_gears"]
+         assert sum(len(ACTION_GEAR_SLOTS[g]) for g in log["action_gears"]) == log["total_action_blocks"]
++        rec = log["anticipation"]
++        assert rec["joint"] == [r["gears"][ix] for r in route]
++        assert rec['previous'] == (prior[i] if prior else None)
++        for j,g in enumerate(log["action_gears"]):
++            assert g == min(3 if mode=="fast12" else 6, max(rec['joint'][j],rec['floor'][j]))
+         scores = [dict(errors=r["errors"][ix], threshold=r["threshold"][ix]) for r in route]
+         rows[key] = dict(norm=norm[0][i], raw=raw, cmd=cmd, video=mode, gate=score,
+                          gears=log["action_gears"], scores=scores)
+@@ -305,6 +320,9 @@
+         assert starts == list(range(0, len(s.sent), e))
+         assert all(row["cmd"].shape == (h, 7) for row in trace)
+         assert trace[0]["delta"] == 0.
++        assert s.trace[0]["anticipation"]["previous"] is None
++        for prev, cur in zip(s.trace, s.trace[1:]):
++            assert prev["forecast"] == cur["anticipation"]["previous"]
+         expected = np.concatenate([r["cmd"][:e] for r in trace])[:len(s.sent)]
+         assert np.array_equal(expected, s.sent)
+         result[s.episode_id] = dict(sid=s.session_id, sent=len(s.sent), replans=starts,
+@@ -336,11 +354,16 @@
+     if not args.out or args.out.exists():
+         parser.error("Choose a new --out JSON file")
+     dev = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+-    if not re.fullmatch("[0-5]", dev):
+-        parser.error("Map one authorized device 0–5 before launch")
++    if not dev.startswith("GPU-"):
++        parser.error("Map an authorized UUID before launch")
+     os.environ["WAM_EVAL_GRAPHS"] = "0"
+     torch.cuda.set_device(0)
++    assert "GPU-"+str(torch.cuda.get_device_properties().uuid)==dev
+     p = student(args.student)
++    assert p.payload['step']==4340 and p.action_horizon==32 and p.exec_prefix==10
++    assert all(x.dtype==torch.float32 for mod in (p.model.student_action,p.router,p.video_gate) for x in mod.parameters())
++    assert (float(p.normalizer["action"].scale[-1]),float(p.normalizer["action"].offset[-1])) == (2,-1)
++    assert p.identity=="15bd96a62c456c2cf3507b6d8d8978d2"
+     print("Loaded", p.identity, p.action_horizon, p.exec_prefix, flush=True)
+     results = dict(student=args.student, checkpoint=str(MODELS[args.student][0]),
+         router=str(MODELS[args.student][1]), identity=p.identity, ema=True,
+@@ -350,7 +373,7 @@
+         epsilon=p.epsilon, video_threshold=p.video_threshold, observations={}, comparisons={})
+     single = {}
+     for idx in IDS:
+-        rows, obs = execute(p, feed, [idx], True)
++        rows, obs = execute(p, feed, [idx])
+         single.update(rows)
+         results["observations"][f"single_{idx}"] = obs
+     results["single"] = {i:plain(row) for i,row in single.items()}
+@@ -364,7 +387,19 @@
+     results["comparisons"]["batch_reverse"] = compare(batch["batch"], batch["reverse"], p.exec_prefix)
+     assert len({x["noise_sha256"] for x in results["observations"].values()}) == 1
+     print("Comparisons", json.dumps(results["comparisons"]), flush=True)
+-    results["queues"] = {str(cap):anyio.run(queues, p, feed, cap) for cap in (1,2)}
++    assert results["comparisons"]["batch_reverse"]["max_abs"]["cmd"] < 1e-4
++    # Exercise both vision paths, all guard states and multiple simultaneous action paths.
++    def synthetic(at):
++        cmd=np.ones((32,7))
++        cmd[at:,-1]=-1
++        return batched.anticipate.forecast(cmd,None)
++    prior = [synthetic(11), synthetic(10), synthetic(23), None]
++    assert [r["floor"] for r in prior[:3]]==[5,5,4]
++    mix, details = execute(p,feed,IDS,prior=prior,force=True)
++    results["forced_test"] = details
++    assert mix[IDS[0]]["gears"]==[3,3] and mix[IDS[1]]["gears"][0]>=5 and mix[IDS[2]]["gears"][0]>=4
++    assert set(details["prefills"])=={"full30","fast12"} and details["gathered_tensors_checked"]>0
++    results["queues"] = {"4":anyio.run(queues,p,feed,4)}
+     if args.graph:
+         from loopskip.wam.inference_graph import QueryGraphs
+         graph = QueryGraphs(p)
+--- /dev/null
++++ b/probe.sh
+@@ -0,0 +1,4 @@
++set -e
++cd "$(dirname "$0")"
++source env.sh "$1"
++exec python -u "$R/smoke.py"
+--- /dev/null
++++ b/reboot_probe.py
+@@ -0,0 +1,22 @@
++from devices import matrix,R,c,import_rendering
++import json,os,uuid,torch
++from mapping import ref
++stats=matrix()
++g=stats['physical']
++assert stats['torch']=='2.11.0+cu128'
++uid=str(torch.cuda.get_device_properties(0).uuid)
++assert 'GPU-'+uid==stats['visible']==ref[g]['visible'] and ref[g]['pci']==stats['pci']
++import_rendering()
++from robosuite.renderers.context.egl_context import EGLGLContext
++from OpenGL import GL
++gl=EGLGLContext(256,256)
++gl.make_current()
++lib=c.CDLL('libEGL.so.1');lib.eglGetProcAddress.restype=c.c_void_p
++fn=c.CFUNCTYPE(None,c.c_int,c.c_void_p)(lib.eglGetProcAddress(b'glGetUnsignedBytevEXT'))
++arr=(c.c_ubyte*16)();fn(0x9597,arr)
++stats.update(gl_uuid=str(uuid.UUID(bytes=bytes(arr))),gl=GL.glGetString(GL.GL_RENDERER).decode(),
++             egl=int(os.environ['MUJOCO_EGL_DEVICE_ID']),cuda_uuid=uid,cuda_evidence=f'logs/reboot_{g}.log')
++assert stats['gl_uuid']==uid and 'A800' in stats['gl']
++gl.free()
++with (R/f'raw/reboot_{g}.json').open('x') as f: json.dump(stats,f,indent=2)
++print(stats)
+--- /dev/null
++++ b/recover_probe.py
+@@ -0,0 +1,21 @@
++from pathlib import Path
++from concurrent.futures import ThreadPoolExecutor
++import os,select,time,subprocess
++R=Path(__file__).resolve().parent
++def finish(g_pid):
++    g,pid=g_pid
++    import ctypes
++    try:fd=ctypes.CDLL(None).syscall(434,pid,0)
++    except OSError:fd=-1
++    try:assert fd>=0
++    except AssertionError:pass
++    else:
++        select.select([fd],[],[])
++        os.close(fd)
++    if (R/f'raw/smoke_{g}.json').is_file():return
++    with (R/f'logs/egl_{g}.log').open('w') as f:
++        code=subprocess.call(['bash','supplement.sh',str(g)],cwd=R,stdout=f,stderr=subprocess.STDOUT)
++    (R/f'logs/egl_{g}.rc').write_text(str(code)+'\n')
++    print(g,code)
++with ThreadPoolExecutor(max_workers=3) as pool:
++    list(pool.map(finish,zip((0,1,2,4,5,6),(3127058,3127122,3127251,3127335,3127370,3127417))))
+--- a/reproduce.sh
++++ b/reproduce.sh
+@@ -1,53 +1,23 @@
+ #!/bin/bash
+-# Run from anywhere on this host. The default subcommand never submits a job.
+-set -euo pipefail
++# Use only in this experiment's folder. All default operations are read-only.
++set -e
+ cd "$(dirname "$0")"
+-root=$PWD
+-mode=${1:-monitor}
+-shift || :
+-case "$mode" in
+-  monitor) python monitor.py; tmux ls | grep '^FullEval_' || : ;;
+-  hashes) (cd ../..;sha256sum -c "$root/raw/weights.sha256")
+-          awk '{print $2"  plans/"$1".json"}' raw/plan.sha256 | sha256sum -c - ;;
+-  imports) set +u;source env.sh "" 0;python -m loopskip.wam.eval_libero --help ;;
+-  inspect|verify)
+-    name=${1:?choose j32 j8 act8 fast8}
+-    [[ "$name" =~ ^(j32|j8|act8|fast8)$ ]]
+-    args=("$name")
+-    if [[ "$mode" == inspect ]] || [[ -f raw/stop_$name && ! -f results/$name/summary.json ]];then args+=(--partial);fi
+-    set +u;source env.sh "" 0
+-    exec python -u "$R/verify.py" "${args[@]}" ;;
+-  finalize)
+-    name=${1:?choose j32 j8 act8 fast8}
+-    [[ "$name" =~ ^(j32|j8|act8|fast8)$ ]]
+-    bash finish.sh "$name";python report.py ;;
+-  smoke)
+-    gpu=${1:?current CUDA ordinal 0 through 5}
+-    [[ "$gpu" =~ ^[0-5]$ && ! -e raw/smoke_$gpu.json ]]
+-    ! tmux has-session -t "=FullEval_$gpu" 2>/dev/null || exit 1
+-    bash retry_smoke.sh "$gpu" ;;
+-  resume)
+-    # Resume existing independent SQLite queues only. Require dead leases on the worker 
+-    # and check the recorded mapping again via cuda_pci before torch creates a context.
+-    gpu=${1:?CUDA ordinal}; name=${2:?config}
+-    [[ "$gpu" =~ ^[0-5]$ && "$name" =~ ^(j32|j8|act8|fast8)$ ]]
+-    [[ -s raw/smoke_$gpu.json && ! -e raw/close && ! -e raw/finish && ! -e raw/${name}_verified.json && ! -e raw/stop_$name ]]
+-    if [[ "$name" == act8 || "$name" == fast8 ]];then [[ -e raw/admit_$name.json ]];fi
+-    if tmux has-session -t "=FullEval_$gpu" 2>/dev/null;then echo "resident already live";exit 1;fi
+-    flock -n "raw/resident_$gpu.lock" true
+-    bash reproduce.sh hashes
+-    (set +u;source env.sh "$gpu" "$gpu"; timeout -k 10 360 python -c 'from devices import *; p=cuda_pci();ref=json.loads((R/"raw"/("smoke_"+os.environ["CUDA_VISIBLE_DEVICES"]+".json")).read_text());assert p==ref["pci"] and physical(p)==ref["physical"]<7')
+-    python monitor.py
+-    if ! tmux has-session -t '=FullEval_audit' 2>/dev/null;then tmux new-session -d -s FullEval_audit -c "$root" 'python -u progress.py --watch >>logs/watch.log 2>&1';fi
+-    bash resident.sh "$gpu" "$name" ;;
+-  report) python report.py ;;
+-  *) echo "monitor | hashes | imports | inspect NAME | verify NAME | finalize NAME | smoke ORDINAL | resume ORDINAL NAME | report";exit 2;;
++case "${1:-hashes}" in
++  hashes)
++    python freeze.py
++    python - <<'PY'
++from freeze import *
++a=json.loads((R/'manifest.json').read_text())
++assert all(sha(R/k)==v for k,v in a['files'].items())
++print(len(a['files']),'files verified')
++PY
++    ;;
++  resume) exec bash resume.sh ;;
++  audit)
++    original=$PWD
++    (source env.sh ""; python "$R/audit.py")
++    if [[ -e compensation_audit.py ]];then python compensation_audit.py;else python route_audit.py;fi
++    python inspect_flips.py
++    python archive.py ;;
++  *) echo "hashes | resume | audit"; exit 2;;
+ esac
+-# Original startup sequence, preserved as comments to avoid reissuing the plan.
+-# tmux new-session -d -s FullEval_audit 'python -u progress.py --watch >>logs/watch.log 2>&1'
+-# bash start.sh 0 j32 j8
+-# bash resident.sh 1 j32 j8 act8 fast8
+-# tmux new-session -d -s FullEval_expand 'python -u expand.py >>logs/expand.log 2>&1'
+-# tmux new-session -d -s FullEval_adjudicate 'python -u adjudicate.py >>logs/adjudicate.log 2>&1'
+-# resident.sh only enables act8 / fast8 after the signed local audit gate.
+-# Do not run freeze.py against an occupied plan or start any historical controller.
+--- /dev/null
++++ b/resume.sh
+@@ -0,0 +1,21 @@
++#!/bin/bash
++set -e
++cd "$(dirname "$0")"
++if tmux has-session -t '=LooSkip_R03_full' 2>/dev/null;then echo "session active";exit 1;fi
++flock -n raw/supervisor.lock true
++flock -n raw/controller.lock true
++python freeze.py
++python - <<'PY'
++from evaluator import *
++assert not (R/'results/r03/summary.json').exists()
++assert any(not taskfile('r03',j['suite'],j['task']).exists() for j in plan('r03')['tasks'])
++assert (R/'raw/pre32.json').exists()
++for p in list(BASE.rglob('*.lock'))+list((R/'raw').glob('resident_*.lock')):
++    assert acquire(p),p
++PY
++cards=()
++for g in 0 1 2 4 5 6; do
++    if [[ -s raw/smoke_$g.json ]];then cards+=("$g");fi
++done
++[[ ${#cards[@]} -gt 0 ]]
++tmux new-session -d -s LooSkip_R03_full -c "$PWD" "python -u supervise.py ${cards[*]} >>logs/supervisor.log 2>&1; rc=\$?; echo \$rc >>logs/supervisor.rc; tmux wait-for -S R03_full_finished; exit \$rc"
+--- /dev/null
++++ b/route_audit.py
+@@ -0,0 +1,90 @@
++"""Rebuild routing independently from archived transitions, forecasts and step records."""
++from collections import Counter
++from pathlib import Path
++import csv,sqlite3,json
++R=Path(__file__).resolve().parent
++CORE=[0,2,3,6,12,18,24]
++BLOCK=[4,6,9,12,18,24,30]
++def audit(name):
++    total=Counter()
++    paths=Counter()
++    by_task={}
++    for row in csv.DictReader((R/'raw_index.csv').open()):
++        if row['config']!=name:continue
++        q=json.loads(Path(row['task_json']).read_text())
++        db=sqlite3.connect(Path(row['sqlite']).as_uri()+'?mode=ro&immutable=1',uri=True)
++        ids=dict(db.execute("select episode_id,eid from episode_results where status!='error'"))
++        c=Counter()
++        for ep in q['episodes']:
++            prev=None
++            eid=ids[ep['episode']]
++            a=[json.loads(r[0])['action'][-1] for r in db.execute('select fields from step_rows where eid=? order by step_id',(eid,))]
++            assert len(a)==ep['steps']
++            change={j//10 for j in range(1,len(a)) if a[j]!=a[j-1]}
++            early_g0=False
++            for j,t in enumerate(ep['trace']):
++                g=t['action_gears']
++                paths[tuple(g)]+=1
++                c['n']+=1
++                c['video']+=t['video_depth']
++                fast=t['video_mode']=='fast12'
++                c['fast']+=fast
++                assert t['video_depth']==(12 if fast else 30)
++                assert [BLOCK[k] for k in g]==t['action_depths']
++                for i,k in enumerate(g):
++                    c[f'g{i+1}_{k}']+=1
++                    c[f'depth{i+1}']+=BLOCK[k]
++                    c[f'core{i+1}']+=CORE[k]
++                    c[f'skip{i+1}']+=k<6
++                c['any_skip']+=min(g)<6
++                if j in change:
++                    c['change']+=1
++                    c['change_g0']+=g[0]==0
++                    c['change_shallow']+=g[0]<3
++                    c['change_deep2']+=g[1]>=4
++                    c['change_small_delta']+=t['contact_delta']<.001
++                    if j<8:
++                        c['early_change']+=1
++                        c['early_change_g0']+=g[0]==0
++                        early_g0 |= g[0]==0
++                if name=='j32':continue
++                r=t['anticipation']
++                assert r['previous']==prev
++                f=0 if not prev else prev['floor']
++                p=r['preview']
++                assert len(p)==10 and set(p)<={-1,0,1}
++                conflict=prev is not None and prev['overlap']!=p
++                h=6 if conflict else 5 if not prev and len(set(p))>1 else f
++                assert r['floor']==[f,h]
++                c['overlap_event']+=f==5
++                c['adjacent_event']+=f==4
++                c['conflict']+=conflict
++                c['armed']+=h>0
++                assert g==[min(3 if fast else 6,max(joint,guard)) for joint,guard in zip(r['joint'],[f,h])]
++                c['changed']+=r['joint']!=g
++                c['both_changed']+=all(x!=y for x,y in zip(r['joint'],g))
++                for i in range(2):
++                    c[f'lift{i+1}']+=r['joint'][i]<g[i]
++                    c[f'added{i+1}']+=BLOCK[g[i]]-BLOCK[r['joint'][i]]
++                if j in change:
++                    c['change_lift1']+=r['joint'][0]<g[0]
++                prev=t['forecast']
++                edges=prev['edges']
++                assert all(0<=v<30 for v in edges)
++                assert prev['floor']==(5 if set(range(10,20))&set(edges) else 4 if edges else 0)
++                assert len(prev['overlap'])==10
++                assert [i for i in edges if 10<=i<20]==[10+i for i,(x,y) in enumerate(zip([prev['last']]+prev['overlap'],prev['overlap'])) if x!=y]
++                start=10*j
++                end=min(start+10,len(a))
++                assert [i for i in edges if i<end-start]==[i-start for i in range(max(1,start),end) if a[i]!=a[i-1]]
++                if end-start==10:assert prev['last']==a[end-1]
++            c['early_g0_ep']+=early_g0
++            c['early_g0_fail']+=early_g0 and not ep['success']
++        total.update(c)
++        by_task[row['suite']+'/'+row['task']]=c
++        db.close()
++    return dict(total=total,paths={'/'.join(map(str,k)):v for k,v in paths.items()},tasks=by_task)
++if __name__=='__main__':
++    out={n:audit(n) for n in ('j32','r03')}
++    for n in out:print(n,out[n]['total'])
++    (R/'routing.json').write_text(json.dumps(out,indent=2))
+--- a/smoke.py
++++ b/smoke.py
+@@ -3,11 +3,13 @@
+ from devices import R,matrix,cuda_pci,physical,c
+ t0=time.time()
+ def stamp(*args):print(round(time.time()-t0,2),*args,flush=True)
+-i=int(os.environ['CUDA_VISIBLE_DEVICES'])
++i=int(os.environ['R03_GPU'])
+ stamp('start',i)
+ stats=matrix()
+ stamp('matrix',stats)
+ import torch,numpy as np
++from devices import import_rendering
++import_rendering()
+ from loopskip.wam.harness import WAMBenchmark
+ from loopskip.wam.eval_libero import camera_images,format_views,observation_state,to_libero_actions
+ from loopskip.wam.policy import WAMSkipPolicy
+@@ -27,7 +29,7 @@
+ arr=(c.c_ubyte*16)();fn(0x9597,arr)
+ uid=str(uuid.UUID(bytes=bytes(arr)));stats.update(gl_uuid=uid,gl=GL.glGetString(GL.GL_RENDERER).decode(),egl=int(os.environ['MUJOCO_EGL_DEVICE_ID']),cuda_uuid=str(torch.cuda.get_device_properties(0).uuid))
+ stamp('render',stats)
+-assert 'A800' in stats['gl'] and uid==stats['cuda_uuid'],stats
++assert 'GPU-'+uid==os.environ['CUDA_VISIBLE_DEVICES'] and 'A800' in stats['gl'] and uid==stats['cuda_uuid'],stats
+ views=camera_images(obs)
+ assert all(im.shape==(256,256,3) and im.std()>1 for im in views)
+ stats.update(cameras=[hashlib.sha256(im.tobytes()).hexdigest() for im in views],stable=b.initial_hash)
+--- /dev/null
++++ b/supervise.py
+@@ -0,0 +1,56 @@
++"""Wait for the scheduler PID. Wall-clock deadlines only trigger telemetry."""
++import time,os,sys,subprocess,sqlite3
++from evaluator import R,acquire,save,read,plan,db_name,directory
++import json
++
++def health(run,proc,t0):
++    n=errors=0
++    for j in plan('r03')['tasks']:
++        p=db_name(directory('r03',j['suite'],j['task']),j['eval_id'])
++        if not p.exists():continue
++        with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=2) as conn:
++            if conn.execute("select count(*) from sqlite_master where name='episode_results'").fetchone()[0]:
++                done,bad=conn.execute("select count(distinct case when status in ('success','fail') then episode_id end),count(case when status='error' then 1 end) from episode_results").fetchone()
++                n+=done
++                errors+=bad
++        conn.close()
++    workers={}
++    for p in sorted((R/'raw').glob(run+'_worker_*.json')):
++        x=read(p)
++        stat=R.__class__(f"/proc/{x['pid']}/stat")
++        workers[x["gpu"]]=[x["pid"],stat.read_text().split()[2] if x['rc'] is None and stat.exists() else x['rc']]
++    events=R/'raw/events.jsonl'
++    exceptions=sum('"event": "exception"' in ln for ln in events.open()) if events.is_file() else 0
++    dt=time.monotonic()-t0
++    return dict(utc=time.strftime('%FT%TZ',time.gmtime()),elapsed_s=round(dt,1),complete=n,controller=proc.pid,
++                workers=workers,framework_errors=errors,exceptions=exceptions,episodes_h=round(3600*n/dt,2),
++                eta_s=round((2000-n)*dt/n) if n else None)
++
++def main():
++    hold=acquire(R/'raw/supervisor.lock')
++    assert hold
++    run=str(time.time_ns())
++    start=time.time()
++    t0=time.monotonic()
++    with (R/f'logs/{run}_controller.log').open('x') as f:
++        proc=subprocess.Popen([sys.executable,'-u','controller.py',run,*sys.argv[1:]],cwd=R,stdout=f,stderr=subprocess.STDOUT)
++        meta=dict(run=run,started=start,controller=proc.pid,supervisor=os.getpid(),physical=sys.argv[1:])
++        save(R/f'raw/run_{run}.json',meta)
++        save(R/'raw/current.json',meta)
++        deadline=t0+1200
++        while True:
++            try:
++                code=proc.wait(timeout=max(0,deadline-time.monotonic()))
++                break
++            except subprocess.TimeoutExpired:
++                try:row=health(run,proc,t0)
++                except Exception as e:row=dict(controller=proc.pid,health_error=repr(e))
++                with (R/'logs/health.jsonl').open('a') as log:print(json.dumps(row),file=log,flush=True)
++                print(row,flush=True)
++                deadline+=1200
++    meta.update(exit_code=code,end=time.time(),elapsed_s=time.monotonic()-t0)
++    save(R/f'raw/run_{run}.json',meta)
++    save(R/'raw/current.json',meta)
++    print(meta,flush=True)
++    return code
++if __name__=='__main__':sys.exit(main())
+--- /dev/null
++++ b/supplement.sh
+@@ -0,0 +1,4 @@
++set -e
++cd "$(dirname "$0")"
++source env.sh "$1"
++exec python -u "$R/egl_only.py"
+--- /dev/null
++++ b/work/loopskip/wam/anticipate.py
+@@ -0,0 +1,27 @@
++"""One prior prediction per active session. Times are relative to its start."""
++import numpy as np
++
++def forecast(cmd, prior):
++    grip = cmd[:, -1].astype(int).tolist()
++    assert len(grip) == 32
++    before = prior["last"] if prior is not None else grip[0]
++    edges = np.flatnonzero(np.diff([before] + grip[:30])).tolist()
++    floor = 5 if any(10 <= j < 20 for j in edges) else 4 if edges else 0
++    return dict(last=grip[9], overlap=grip[10:20], edges=edges, floor=floor)
++
++def apply(gears, history, early, mode, records):
++    routed = []
++    for i, (joint, prev) in enumerate(zip(gears, history, strict=True)):
++        floor = prev["floor"] if prev is not None else 0
++        if early is not None:
++            est = early[i]
++            records[i]["preview"] = est
++            if prev is None:
++                if len(set(est)) > 1:
++                    floor = 5
++            elif prev["overlap"] != est:
++                floor = 6
++        records[i]["joint"].append(joint)
++        records[i]["floor"].append(floor)
++        routed.append(min(3 if mode == "fast12" else 6, max(floor, joint)))
++    return routed
+--- a/work/loopskip/wam/batched.py
++++ b/work/loopskip/wam/batched.py
+@@ -6,6 +6,7 @@
+ import torch
+ 
+ from .model import ACTION_GEAR_DEPTHS, ACTION_GEAR_SLOTS, FAST_COMPATIBLE_GEARS
++from . import anticipate
+ from .policy import DEFAULT_PROMPT
+ from .router import ALLOWED_FAMILIES, wam_joint_features, wam_state_features, wam_video_gate_features
+ from .stage2 import choose_oracle_gears, compute_wam_gear_errors
+@@ -57,7 +58,9 @@
+     return ["full30"] * b, False
+ 
+ 
+-def denoise(policy, sample, contact, z, mode):
++def denoise(policy, sample, contact, z, mode, history):
++    early = None
++    records = [dict(previous=h, joint=[], floor=[]) for h in history]
+     model, b = policy.model, len(z)
+     t0 = perf_counter()
+     context, mask, keys, values, attn = model.prefill(sample, video_mode=mode)
+@@ -112,24 +115,31 @@
+                 feat = wam_joint_features(x, values[0], states, tau, tau.new_full((b,), d), contact,
+                                           exec_prefix=policy.exec_prefix)
+                 gears = route(feat, tau)
++                gears = anticipate.apply(gears, history, early, mode, records)
+                 router_ms += (perf_counter() - t0) * 1000
+                 t0 = perf_counter()
+             vel = dispatch(model, x, tmod, cond, cache, gears)
++        if early is None:
++            # Normalized LIBERO gripper [-1,1], identical sign rule to to_libero_actions.
++            early = torch.sign(vel[:, :10, -1].float() - z[:, :10, -1]).int().tolist()
+         z = z + vel * delta
+         action_ms += (perf_counter() - t0) * 1000
+         for i, g in enumerate(gears):
+             depth_log[i].append(g)
+-    return z, depth_log, prefill_ms, action_ms, router_ms
++    return z, depth_log, prefill_ms, action_ms, router_ms, records
+ 
+ 
+ @torch.inference_mode()
+-def predict_many(policy, inputs, official=False):
++def predict_many(policy, inputs, official=False, *, history=None):
+     """Predict a batch of (image, state, task, delta) with identical per-query seed."""
+     if not official and not policy.fixed_noise:
+         raise ValueError("Rolling-noise policies require a single harness session")
+     start = perf_counter()
+     images, states, instructions, deltas = zip(*inputs)
+     b = len(inputs)
++    if history is None:
++        history = [None] * b
++    assert len(history) == b
+     states = policy.normalizer["state"].forward(torch.as_tensor(np.asarray(states, dtype=np.float32)))
+     text = [policy.text(DEFAULT_PROMPT.format(task=name)) for name in instructions]
+     parent = policy.model if official and not policy.elastic else policy.model.parent
+@@ -167,13 +177,13 @@
+                     ix = torch.tensor(ids, device=device)
+                     part = {k: t.index_select(0, ix) for k, t in sample.items()}
+                     contacts, initial = contact.index_select(0, ix), z.index_select(0, ix)
+-                out, history, prefill, action, routing = denoise(policy, part, contacts, initial, mode)
++                out, depth_history, prefill, action, routing, records = denoise(policy, part, contacts, initial, mode, [history[i] for i in ids])
+                 for row, i in enumerate(ids):
+                     result[i] = out[row]
+-                    gears = history[row]
++                    gears = depth_history[row]
+                     depths = [ACTION_GEAR_DEPTHS[g] for g in gears]
+                     logs[i] = dict(video_mode=mode, video_gate_used=gated, video_depth=12 if mode == "fast12" else 30,
+-                                   action_gears=gears, action_depths=depths, mean_action_depth=float(np.mean(depths)),
++                                   anticipation=records[row], action_gears=gears, action_depths=depths, mean_action_depth=float(np.mean(depths)),
+                                    total_action_blocks=sum(depths), vae_ms=round(vae_ms, 3),
+                                    video_prefill_ms=round(prefill, 3), router_ms=round(gate_ms + routing, 3),
+                                    action_denoise_ms=round(action, 3))
+--- a/work/loopskip/wam/harness.py
++++ b/work/loopskip/wam/harness.py
+@@ -14,6 +14,7 @@
+ import torch
+ from vla_eval import run, serve_background
+ 
++from .anticipate import forecast
+ from .rendering import BoundaryCameras, EGLLease
+ from vla_eval.benchmarks.base import StepResult
+ from vla_eval.benchmarks.libero.benchmark import LIBEROBenchmark
+@@ -191,7 +192,8 @@
+             outputs = [self.query_graphs.predict(*query) for query in inputs]
+         elif self.max_batch_size > 1:
+             from .batched import predict_many
+-            outputs = predict_many(self.policy, inputs, self.official)
++            history = [tr[-1]["forecast"] if tr else None for tr in traces]
++            outputs = predict_many(self.policy, inputs, self.official, history=history)
+         else:
+             (img, state, instruction, delta), = inputs
+             if self.official:
+@@ -214,6 +216,8 @@
+         horizon = 32 if self.official else self.policy.action_horizon
+         if cmd.shape != (horizon, 7) or not np.isfinite(raw).all():
+             raise ValueError(f"Invalid action chunk, expected ({horizon}, 7)")
++        if "anticipation" in telemetry:
++            telemetry["forecast"] = forecast(cmd, trace[-1]["forecast"] if trace else None)
+         trace.append(dict(physical_step=step, contact_delta=round(delta, 5),
+                           gripper_cmd=float(cmd[0, -1]), **telemetry))
+         return {"actions": cmd}
+--- a/work/outputs/libero_config/config.yaml
++++ b/work/outputs/libero_config/config.yaml
+@@ -1,5 +1,5 @@
+-assets: /home/jmguo/code/LooSkip/Agent/FullEval/work/simulator/LIBERO/libero/libero/assets
+-bddl_files: /home/jmguo/code/LooSkip/Agent/FullEval/work/simulator/LIBERO/libero/libero/bddl_files
+-benchmark_root: /home/jmguo/code/LooSkip/Agent/FullEval/work/simulator/LIBERO/libero/libero
+-datasets: /home/jmguo/code/LooSkip/Agent/FullEval/work/simulator/datasets/libero_hdf5
+-init_states: /home/jmguo/code/LooSkip/Agent/FullEval/work/simulator/LIBERO/libero/libero/init_files
++assets: /home/jmguo/code/LooSkip/Agent/R03_full/work/simulator/LIBERO/libero/libero/assets
++bddl_files: /home/jmguo/code/LooSkip/Agent/R03_full/work/simulator/LIBERO/libero/libero/bddl_files
++benchmark_root: /home/jmguo/code/LooSkip/Agent/R03_full/work/simulator/LIBERO/libero/libero
++datasets: /home/jmguo/code/LooSkip/Agent/R03_full/work/simulator/datasets/libero_hdf5
++init_states: /home/jmguo/code/LooSkip/Agent/R03_full/work/simulator/LIBERO/libero/libero/init_files
+--- /dev/null
++++ b/worker.sh
+@@ -0,0 +1,4 @@
++set -e
++cd "$(dirname "$0")"
++source env.sh "$1"
++exec python -u "$R/evaluator.py" r03

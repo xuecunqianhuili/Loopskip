@@ -1,0 +1,288 @@
+{
+  "E": 8,
+  "G0_sha256": "9845abb402e6f7f2d8e0f6dd9871cfeb5fa97abddf76f1b7483e0fe6c2fcee6c",
+  "H": 8,
+  "Kv": 4,
+  "R11_gate_sha256": "638a8c88ba12cb50fff80304f9363b28b86c08dd5dc13e06264080bd512e57fe",
+  "R11_manifest_sha256": "decfd7d8dfe63abe649c61fc57ed360653e13ba7d9a9e45ac10016c27e2cb64d",
+  "X": [
+    "pool(V4)",
+    "pool(V4-V3)",
+    "masked_mean(text)",
+    "normalized_state"
+  ],
+  "backend": {
+    "cudnn_tf32": true,
+    "flash": true,
+    "math": true,
+    "matmul_tf32": false,
+    "mem_efficient": true,
+    "workspace": null
+  },
+  "dev_noise_42": "4003f7dd8a18b6232d37d926d88271271de8468ef5b0a15fd1fca19101fdf394",
+  "devices": [
+    {
+      "egl": 0,
+      "gpu": 0,
+      "pci": "0000:3d:00.0",
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "worker": 0
+    },
+    {
+      "egl": 1,
+      "gpu": 1,
+      "pci": "0000:42:00.0",
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "worker": 1
+    },
+    {
+      "egl": 2,
+      "gpu": 2,
+      "pci": "0000:61:00.0",
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "worker": 2
+    },
+    {
+      "egl": 3,
+      "gpu": 3,
+      "pci": "0000:67:00.0",
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "worker": 3
+    },
+    {
+      "egl": 4,
+      "gpu": 4,
+      "pci": "0000:ad:00.0",
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "worker": 4
+    },
+    {
+      "egl": 5,
+      "gpu": 5,
+      "pci": "0000:b1:00.0",
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "worker": 5
+    },
+    {
+      "egl": 6,
+      "gpu": 6,
+      "pci": "0000:d0:00.0",
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "worker": 6
+    },
+    {
+      "egl": 7,
+      "gpu": 7,
+      "pci": "0000:d3:00.0",
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "worker": 7
+    }
+  ],
+  "dimensions": [
+    1536,
+    1536,
+    4096,
+    8
+  ],
+  "entry": {
+    "src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+    "src/gates11.py": "ed19f7dec6c660727cfd1280286c4add8e239f546c086c7599720e8af72e9203",
+    "src/inference.py": "83f1c73ed6c16b3712679c144adbda9f7f784c3d7ddab8bd6b02a22e83931d12",
+    "src/paths11.py": "b913573e27da771e980ea7cb17cd289a96ed885fb15002df4107b95d3f30567b"
+  },
+  "errors": [
+    "mean normalized abs 8x6",
+    0.1,
+    "mean sign(1-2*g) mismatch 8",
+    "y=E(fast)-E(S)"
+  ],
+  "index": "d29c70482752afbfb2264bf6c9390b2211370762efb70a0203420de55ec492ec",
+  "index_sha256": "8fbeee705c4834382db4b3b47157a507013d63289d971abb470ef71f9d751e3d",
+  "masks": {
+    "text": "plans/text.json 128 bool excluding padding and before proprio",
+    "video": "all 392 current frame tokens"
+  },
+  "model": "C3",
+  "noise": [
+    "R12A-v1/main",
+    "flat canonical window key",
+    "SHA256 high 8 bytes big endian & (2**63-1)",
+    "CPU Generator FP32 [1,8,7]"
+  ],
+  "normalization": "native min/max",
+  "observation": "LeRobot RGB is already oriented. PyAV RGB24, float32 /255, bilinear antialias 224x224, main|wrist, *2-1. No clipping, augmentation or video latents.",
+  "path": "/home/jmguo/code/LooSkip/Agent/R09/weights/C_ep3_merged.pt",
+  "paths": {
+    "A": {
+      "K": 2,
+      "N": 2,
+      "action_blocks": 36,
+      "core": [
+        6,
+        6
+      ],
+      "d": 0.5,
+      "slots": [
+        0,
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    "B": {
+      "K": 2,
+      "N": 2,
+      "action_blocks": 30,
+      "core": [
+        6,
+        3
+      ],
+      "d": 0.5,
+      "slots": [
+        0,
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        24,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    "S": {
+      "K": 4,
+      "N": 5,
+      "action_blocks": 150,
+      "core": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "d": 0.2,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  },
+  "physical_schedule": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "precision": [
+    "fp32",
+    "bf16",
+    "eval",
+    "inference_mode",
+    "no graph",
+    "B4"
+  ],
+  "proprio_encoder_sha256": "fe3d227f2391e2f814f89699ebb621706cb672eeb68cd575c9e2ff6450d7fe37",
+  "sha256": "97b565b38afac3a67136cd635339ec099e2e3945b3ed4ecd577d933e28d0875d",
+  "signature": "9b5ba5dead1cd25e39f8298b1069a734811abae847426bfa2f3d04fe905c46ea",
+  "src": {
+    "env.sh": "65dd7b3cde87164e3a4b1e7fa7265ea664ed17886e2c05a5f81e5b2904588508",
+    "src/base12.py": "8e6a0b39b5342fa4ca3dc362d3665633de78b7fa7789e7672a09e6a579d0a9e3",
+    "src/index12.py": "fc2211e6d82af98225530cb287c6ed349dead5c4ec2041d4d10f2b084f3bdea1",
+    "src/pair12.py": "77a01ee17487ce8abae23ad2086a0ee542fa0eb18b7c6d4216d26fefe156d150",
+    "src/views12.py": "8ae6c6158c9532826ade58d5150690899d55cb1669b53679ca0cb252be26ae94"
+  },
+  "stat": [
+    2340197993,
+    1797878061655908928
+  ],
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "step": 6510,
+  "step_condition_sha256": "e157275ccf2faaf354642277a7b79443ffb35cb2add696e3b54a29e6a5c8c2ae",
+  "student_action_sha256": "d42c47567229b8c4345ef03e0c6b762d83648d6918d0fe1d923f213414cc27d8",
+  "taps": [
+    20,
+    26
+  ],
+  "text_cache_sha256": "e3635393541a4cc3e4e47c6f18c7bb84bab967115b985f22386c50b85c1eed3f",
+  "text_weights_sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+  "torch": "2.11.0+cu128",
+  "vae": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+  "version": "C3-9b5ba5dead1cd25e39f8",
+  "video_sha256": "38847946c20f06cd2bfe9027a534009474c7338308309433df461c1c79aaf848",
+  "views_sha256": "d9a81076f8a80408712d35999ddc100fc74238d1a1c82e4d4db87e4d1ed1dab0",
+  "visual": 30
+}
