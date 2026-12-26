@@ -1,0 +1,679 @@
+{
+  "session": "R02-1797348145",
+  "start": 1797348145,
+  "deadline": 1797379200,
+  "stop_training": 1797376500,
+  "stop_dispatch": 1797377700,
+  "drain": 1797378180,
+  "stop": 1797378300,
+  "timezone": "Asia/Shanghai",
+  "controller": 2903059,
+  "command": "bash ./launch.sh",
+  "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/control.log",
+  "export_code": 0,
+  "updated": "2026-12-16T07:10:21+08:00",
+  "phase": "closed",
+  "jobs": {
+    "00-tests": {
+      "lane": "tests",
+      "threads": 1,
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_wam_harness.py",
+        "tests/test_wam_throughput.py"
+      ],
+      "id": "00-tests",
+      "start": 1797348424,
+      "status": "ok",
+      "pid": 2904929,
+      "token": "R02-1797348145-35f41fb267b75736",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/00-tests.log",
+      "end": 1797348436,
+      "exit": 0
+    },
+    "01-pilot": {
+      "lane": "offline",
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "r02",
+        "pilot"
+      ],
+      "id": "01-pilot",
+      "start": 1797348485,
+      "status": "ok",
+      "pid": 3151812,
+      "token": "R02-1797348145-accf5707f621d61f",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/01-pilot.log",
+      "end": 1797348597,
+      "exit": 0
+    },
+    "02-train": {
+      "lane": "offline",
+      "needs": [
+        "01-pilot"
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "r02",
+        "train"
+      ],
+      "id": "02-train",
+      "start": 1797348605,
+      "status": "ok",
+      "pid": 3645123,
+      "token": "R02-1797348145-0401deb4ef251535",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/02-train.log",
+      "end": 1797352366,
+      "exit": 0
+    },
+    "10-campaign": {
+      "lane": "harness",
+      "kind": "pair",
+      "threads": 6,
+      "needs": [
+        "00-tests"
+      ],
+      "files": [
+        "raw/parity_ok.json"
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "../campaign.py"
+      ],
+      "id": "10-campaign",
+      "start": 1797348951,
+      "status": "ok",
+      "pid": 839776,
+      "token": "R02-1797348145-51e76af814df8540",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/10-campaign.log",
+      "end": 1797361454,
+      "exit": 0
+    },
+    "11-reset-check": {
+      "lane": "reset",
+      "threads": 1,
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "settle_audit",
+        "libero_object,libero_10",
+        "0",
+        "20",
+        "cold,sequence"
+      ],
+      "id": "11-reset-check",
+      "start": 1797350298,
+      "status": "ok",
+      "pid": 1913518,
+      "token": "R02-1797348145-747e6530c7364cc8",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/11-reset-check.log",
+      "end": 1797350564,
+      "exit": 0
+    },
+    "03-dev": {
+      "lane": "offline",
+      "needs": [
+        "02-train"
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "r02",
+        "dev"
+      ],
+      "id": "03-dev",
+      "start": 1797352366,
+      "status": "ok",
+      "pid": 2619997,
+      "token": "R02-1797348145-3a389c023d7789ad",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/03-dev.log",
+      "end": 1797353789,
+      "exit": 0
+    },
+    "04-dev-stats": {
+      "lane": "offline",
+      "needs": [
+        "03-dev"
+      ],
+      "threads": 1,
+      "argv": [
+        "python",
+        "-u",
+        "../stats.py",
+        "dev"
+      ],
+      "id": "04-dev-stats",
+      "start": 1797353789,
+      "status": "ok",
+      "pid": 2634126,
+      "token": "R02-1797348145-541b9bc75505bb3b",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/04-dev-stats.log",
+      "end": 1797353797,
+      "exit": 0
+    },
+    "05-freeze": {
+      "lane": "offline",
+      "needs": [
+        "04-dev-stats"
+      ],
+      "threads": 1,
+      "argv": [
+        "python",
+        "-u",
+        "../freeze.py"
+      ],
+      "id": "05-freeze",
+      "start": 1797353797,
+      "status": "ok",
+      "pid": 2634360,
+      "token": "R02-1797348145-dd3acd48268f87db",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/05-freeze.log",
+      "end": 1797353801,
+      "exit": 0
+    },
+    "06-test": {
+      "lane": "offline",
+      "needs": [
+        "05-freeze"
+      ],
+      "files": [
+        "raw/holdout.allowed"
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "r02",
+        "test"
+      ],
+      "id": "06-test",
+      "start": 1797353801,
+      "status": "ok",
+      "pid": 2634377,
+      "token": "R02-1797348145-8b7f43fe1e0b8a69",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/06-test.log",
+      "end": 1797355232,
+      "exit": 0
+    },
+    "12-replay": {
+      "lane": "replay",
+      "threads": 6,
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "r02_replay"
+      ],
+      "id": "12-replay",
+      "start": 1797353986,
+      "status": "ok",
+      "pid": 2636628,
+      "token": "R02-1797348145-fac9e39314b36b73",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/12-replay.log",
+      "end": 1797354050,
+      "exit": 0
+    },
+    "07-test-stats": {
+      "lane": "offline",
+      "needs": [
+        "06-test"
+      ],
+      "threads": 1,
+      "argv": [
+        "python",
+        "-u",
+        "../stats.py",
+        "test"
+      ],
+      "id": "07-test-stats",
+      "start": 1797355232,
+      "status": "ok",
+      "pid": 2649479,
+      "token": "R02-1797348145-8473bf542437679f",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/07-test-stats.log",
+      "end": 1797355244,
+      "exit": 0
+    },
+    "08-b1": {
+      "lane": "offline",
+      "needs": [
+        "07-test-stats"
+      ],
+      "threads": 6,
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "r02_latency"
+      ],
+      "id": "08-b1",
+      "start": 1797355244,
+      "status": "ok",
+      "pid": 2649558,
+      "token": "R02-1797348145-50b3972ffd989b4e",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/08-b1.log",
+      "end": 1797355522,
+      "exit": 0
+    },
+    "09-six": {
+      "lane": "offline",
+      "needs": [
+        "08-b1"
+      ],
+      "threads": 5,
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "parity",
+        "--six-only"
+      ],
+      "id": "09-six",
+      "start": 1797355522,
+      "status": "ok",
+      "pid": 2652889,
+      "token": "R02-1797348145-df6ae713e7e18f8c",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/09-six.log",
+      "end": 1797355570,
+      "exit": 0
+    },
+    "13-secondary": {
+      "lane": "secondary",
+      "threads": 6,
+      "needs": [
+        "09-six"
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "../parallel.py"
+      ],
+      "id": "13-secondary",
+      "start": 1797356145,
+      "status": "ok",
+      "pid": 2659367,
+      "token": "R02-1797348145-77382172c86cd358",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/13-secondary.log",
+      "end": 1797376193,
+      "exit": 0
+    },
+    "14-paced": {
+      "lane": "harness",
+      "kind": "pair",
+      "needs": [
+        "10-campaign"
+      ],
+      "files": [
+        "pause_campaign"
+      ],
+      "threads": 6,
+      "argv": [
+        "python",
+        "-u",
+        "../pacing.py"
+      ],
+      "id": "14-paced",
+      "start": 1797361454,
+      "status": "error",
+      "pid": 2729908,
+      "token": "R02-1797348145-f686593042d50e30",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/14-paced.log",
+      "end": 1797361458,
+      "exit": 1
+    },
+    "15-paced-fix": {
+      "lane": "harness",
+      "kind": "pair",
+      "needs": [
+        "10-campaign"
+      ],
+      "files": [
+        "pause_campaign"
+      ],
+      "threads": 6,
+      "argv": [
+        "python",
+        "-u",
+        "../pacing.py"
+      ],
+      "id": "15-paced-fix",
+      "start": 1797361929,
+      "status": "ok",
+      "pid": 2736788,
+      "token": "R02-1797348145-f3a58b614e97e366",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/15-paced-fix.log",
+      "end": 1797375896,
+      "exit": 0
+    },
+    "16-integrity": {
+      "lane": "audit",
+      "kind": "audit",
+      "threads": 1,
+      "needs": [
+        "15-paced-fix"
+      ],
+      "argv": [
+        "bash",
+        "../reproduce.sh",
+        "check"
+      ],
+      "id": "16-integrity",
+      "start": 1797375896,
+      "status": "ok",
+      "pid": 2884122,
+      "token": "R02-1797348145-42117d3908d92f04",
+      "log": "/home/jmguo/code/LooSkip/Agent/R02/raw/logs/16-integrity.log",
+      "end": 1797376030,
+      "exit": 0
+    }
+  },
+  "heartbeat": {
+    "time": "2026-12-16T07:10:21+08:00",
+    "unix": 1797376221,
+    "load": [
+      86.84423828125,
+      88.744140625,
+      91.2568359375
+    ],
+    "available_GiB": 3756.4,
+    "remaining_s": 1479,
+    "windows": {
+      "pilot": 12,
+      "dev": 640,
+      "train": 1280,
+      "test": 640
+    },
+    "native_rows": {
+      "ext20t03": 12,
+      "ext20t01": 12,
+      "jointfull_main00": 1,
+      "ext24t01": 12,
+      "jointfull_ext20t01": 1,
+      "cal200": 2,
+      "ext20t04": 12,
+      "rescue20t06_libero_object": 3,
+      "ext20t05": 12,
+      "ext20t02": 12,
+      "main00": 24,
+      "jointfull_ext24t01": 1,
+      "cal1500": 2,
+      "rescue20t06_libero_goal": 3,
+      "rescue20t06_libero_spatial": 3
+    },
+    "tails": {},
+    "errors": {
+      "14-paced": "error"
+    },
+    "recent_forecast": {},
+    "valid_commits": 108,
+    "psi60": 42.27,
+    "resource_hold_secondary": true,
+    "estimated_both_services_additional": 1,
+    "bench": {
+      "cal1500": {
+        "valid": 2,
+        "planned": 2,
+        "missing": 0,
+        "errors": 0,
+        "success": 2,
+        "wall_s": 313,
+        "episodes_h": 23.02,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 429611,
+        "attempts": 1
+      },
+      "cal200": {
+        "valid": 2,
+        "planned": 2,
+        "missing": 0,
+        "errors": 0,
+        "success": 2,
+        "wall_s": 298,
+        "episodes_h": 24.13,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 432227,
+        "attempts": 1
+      },
+      "ext20t01": {
+        "valid": 12,
+        "planned": 12,
+        "missing": 0,
+        "errors": 0,
+        "success": 11,
+        "wall_s": 1055,
+        "episodes_h": 40.97,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 2341696,
+        "attempts": 1
+      },
+      "ext20t02": {
+        "valid": 12,
+        "planned": 12,
+        "missing": 0,
+        "errors": 0,
+        "success": 12,
+        "wall_s": 880,
+        "episodes_h": 49.1,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 1589127,
+        "attempts": 1
+      },
+      "ext20t03": {
+        "valid": 12,
+        "planned": 12,
+        "missing": 0,
+        "errors": 0,
+        "success": 12,
+        "wall_s": 902,
+        "episodes_h": 47.91,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 1783661,
+        "attempts": 1
+      },
+      "ext20t04": {
+        "valid": 12,
+        "planned": 12,
+        "missing": 0,
+        "errors": 0,
+        "success": 10,
+        "wall_s": 1325,
+        "episodes_h": 32.6,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 2863874,
+        "attempts": 1
+      },
+      "ext20t05": {
+        "valid": 12,
+        "planned": 12,
+        "missing": 0,
+        "errors": 0,
+        "success": 12,
+        "wall_s": 4421,
+        "episodes_h": 9.77,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 1564589,
+        "attempts": 1
+      },
+      "ext24t01": {
+        "valid": 12,
+        "planned": 12,
+        "missing": 0,
+        "errors": 0,
+        "success": 11,
+        "wall_s": 1345,
+        "episodes_h": 32.12,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 3228058,
+        "attempts": 1
+      },
+      "jointfull_ext20t01": {
+        "valid": 1,
+        "planned": 1,
+        "missing": 0,
+        "errors": 0,
+        "success": 1,
+        "wall_s": 88,
+        "episodes_h": 40.91,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 114110,
+        "attempts": 1
+      },
+      "jointfull_ext24t01": {
+        "valid": 1,
+        "planned": 1,
+        "missing": 0,
+        "errors": 0,
+        "success": 0,
+        "wall_s": 1584,
+        "episodes_h": 2.27,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 405005,
+        "attempts": 1
+      },
+      "jointfull_main00": {
+        "valid": 1,
+        "planned": 1,
+        "missing": 0,
+        "errors": 0,
+        "success": 0,
+        "wall_s": 428,
+        "episodes_h": 8.42,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 923789,
+        "attempts": 1
+      },
+      "main00": {
+        "valid": 24,
+        "planned": 24,
+        "missing": 0,
+        "errors": 0,
+        "success": 23,
+        "wall_s": 2768,
+        "episodes_h": 31.21,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 5065153,
+        "attempts": 1
+      },
+      "rescue20t06_libero_goal": {
+        "valid": 3,
+        "planned": 3,
+        "missing": 0,
+        "errors": 0,
+        "success": 2,
+        "wall_s": 4031,
+        "episodes_h": 2.68,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 544227,
+        "attempts": 1
+      },
+      "rescue20t06_libero_object": {
+        "valid": 3,
+        "planned": 3,
+        "missing": 0,
+        "errors": 0,
+        "success": 3,
+        "wall_s": 3411,
+        "episodes_h": 3.17,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 503772,
+        "attempts": 1
+      },
+      "rescue20t06_libero_spatial": {
+        "valid": 3,
+        "planned": 3,
+        "missing": 0,
+        "errors": 0,
+        "success": 2,
+        "wall_s": 6506,
+        "episodes_h": 1.66,
+        "eta_s": 0,
+        "idle_s": 0,
+        "trace_bytes": 657869,
+        "attempts": 1
+      }
+    },
+    "offline": {
+      "train": {
+        "rate": 0.348,
+        "eta_s": 0
+      },
+      "dev": {
+        "rate": 0.47,
+        "eta_s": 0
+      },
+      "test": {
+        "rate": 0.4666,
+        "eta_s": 0
+      }
+    },
+    "unique_A_G6": 35,
+    "unique_triples": 35,
+    "planned_states": 35,
+    "paired_jobs_valid": 108,
+    "estimated_additional_triples": 1,
+    "estimated_additional_pairs": 2,
+    "elapsed_s_by_suite": {
+      "libero_spatial": 545.48,
+      "libero_object": 332.82,
+      "libero_goal": 413.12,
+      "libero_10": 561.04
+    },
+    "alerts": {}
+  },
+  "final_review": {
+    "as_of": "2026-12-16T07:48:06+08:00",
+    "closed": true,
+    "session_active": false,
+    "active_jobs": [],
+    "outstanding": 0,
+    "step_records": 19977,
+    "native_queues": 15,
+    "committed": 112,
+    "calibration": 4,
+    "development": 108,
+    "trios": 35,
+    "conditional_repeats": 3,
+    "native_errors": 0,
+    "native_retries": 0,
+    "controller_error_resolved": {
+      "14-paced": "15-paced-fix (pre-dispatch only)"
+    },
+    "forecast_superseded_by": "raw/campaign.jsonl paced_end 1797375896.914942, no further jobs authorized after cutoff",
+    "formal_result": null,
+    "model_fit": false,
+    "offline_sample_sizes": [
+      1280,
+      640,
+      640
+    ],
+    "holdout_runs": 1,
+    "weights_and_ledger_checks": "passed",
+    "last_original_snapshot": "2026-12-16T07:45:10+08:00",
+    "retained": "baseline A for comparison",
+    "next_queued": false
+  }
+}

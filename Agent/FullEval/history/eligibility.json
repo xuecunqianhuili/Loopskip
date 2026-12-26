@@ -1,0 +1,73 @@
+{
+  "j32": {
+    "plan": "Agent/FullEval/plans/j32.json",
+    "sha256": "ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad",
+    "historical_sources": [
+      "experiments/2026-12-15/05-ten-hour/source/iteration.py"
+    ],
+    "student_sha256": "c6eebce36a8f9e53bcb1008b46a480a07af4cc47a3503ed7ed814e96465e49aa",
+    "router_sha256": "73c4923781d8d6b015bcfc8d9ec514afb29fd47f94a8d95e4647f28bc8a13a29",
+    "H": 32,
+    "E": 10,
+    "N": 2,
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_mode": "auto"
+  },
+  "j8": {
+    "plan": "Agent/FullEval/plans/j8.json",
+    "sha256": "1f909c893a49c2022883164d962b6dd08d2eaa4464a3a2429897312b210f78ab",
+    "historical_sources": [
+      "outputs/wam_runs/plans/eval.yI402Ou9.jsonl#1"
+    ],
+    "student_sha256": "617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b",
+    "router_sha256": "ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142",
+    "H": 8,
+    "E": 8,
+    "N": 2,
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_mode": "auto"
+  },
+  "act8": {
+    "plan": "Agent/FullEval/plans/act8.json",
+    "sha256": "94bd907205a349aa1b8cf6b4c711e148390c679f79938feeee353509155971db",
+    "historical_sources": [
+      "Agent/R02/raw/bench/jointfull_ext20t01/plan.json",
+      "Agent/R02/raw/bench/jointfull_ext24t01/plan.json",
+      "Agent/R02/raw/bench/jointfull_main00/plan.json",
+      "Agent/R02/work/r02_infer.py"
+    ],
+    "student_sha256": "617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b",
+    "router_sha256": "ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142",
+    "H": 8,
+    "E": 8,
+    "N": 2,
+    "epsilon": [
+      0.08,
+      0.16
+    ],
+    "video_mode": "full30"
+  },
+  "fast8": {
+    "plan": "Agent/FullEval/plans/fast8.json",
+    "sha256": "65a3548c149cec9c854bf6c582f82d58e8cc2c3c7d7669a0389150993570a20c",
+    "historical_sources": [
+      "outputs/wam_runs/plans/eval.yI402Ou9.jsonl#4"
+    ],
+    "student_sha256": "617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b",
+    "router_sha256": "ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142",
+    "H": 8,
+    "E": 8,
+    "N": 2,
+    "epsilon": [
+      0.14,
+      0.28
+    ],
+    "video_mode": "auto"
+  }
+}

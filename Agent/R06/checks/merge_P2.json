@@ -1,0 +1,88 @@
+{
+  "utc": "2026-12-19T18:25:57.772388+00:00",
+  "fp32": true,
+  "tf32": false,
+  "k": 2,
+  "counts": {
+    "total": 1475377351,
+    "trainable": 8392704,
+    "sides": {
+      "video": 0,
+      "action": 0,
+      "second": 8257536,
+      "loop": 135168
+    },
+    "lora_modules": 60
+  },
+  "source": {
+    "ema_path": "/home/jmguo/code/LooSkip/Agent/R06/weights/P2_ep6_ema.pt",
+    "ema_sha256": "c6019f0e8a95fb89a07f2fe8c60a8598faa8212fa1dc7c61021677c84044911e",
+    "step": 13020,
+    "base_sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+    "source_model": "ep6"
+  },
+  "input": "two fixed cached clean LIBERO observations, windows 0 and 1",
+  "locked_before": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "stats": {
+    "beta2_mean": 0.4816063344478607,
+    "beta2_std": 0.01431109569966793,
+    "norm_B_re": 2.430976629257202,
+    "norm_e2": 0.7336581945419312,
+    "norm_loop_lora": 17.137693405151367
+  },
+  "second_copy_bytes": 201879552,
+  "factorized_vs_merged": {
+    "velocity": 7.152557373046875e-07,
+    "ode_n5": 5.885958671569824e-07,
+    "physical": 5.513429641723633e-07
+  },
+  "temporary_vs_merged": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "locked_after": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "serialization": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "k1_reloaded": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "status": "PASS",
+  "export": {
+    "name": "P2",
+    "path": "/home/jmguo/code/LooSkip/Agent/R06/weights/P2_merged.pt",
+    "sha256": "8579733c96a99e3c6b55b6174d6d47b791502ab647c3a2fb226328856e08f81b",
+    "size_bytes": 5869206373,
+    "counts": {
+      "total": 1467119815,
+      "trainable": 0,
+      "sides": {
+        "video": 0,
+        "action": 0,
+        "second": 0,
+        "loop": 0
+      },
+      "lora_modules": 0
+    },
+    "ema_path": "/home/jmguo/code/LooSkip/Agent/R06/weights/P2_ep6_ema.pt",
+    "ema_sha256": "c6019f0e8a95fb89a07f2fe8c60a8598faa8212fa1dc7c61021677c84044911e",
+    "step": 13020,
+    "base_sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+    "source_model": "ep6",
+    "kind": "merged_ema",
+    "merge_pass": true
+  }
+}

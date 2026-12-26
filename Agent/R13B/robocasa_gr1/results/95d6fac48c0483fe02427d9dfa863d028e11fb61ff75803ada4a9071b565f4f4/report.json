@@ -1,0 +1,522 @@
+{
+ "acceleration": {
+  "batch": 1,
+  "dynamic_batch": false,
+  "graph": "LoopedWAM-E prefill + N2 rollout",
+  "harness": {
+   "adapter_sha256": "2ff7f73dbcdde205d21402c8441f9b0d297589ac57cb1f57c3943915cbaa5e6a",
+   "assignment": "cell_ordinal_modulo",
+   "chunk_size": null,
+   "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+   "continuous_inference": false,
+   "dispatch": "PredictModelServer.predict",
+   "laas": false,
+   "license_sha256": "67bb161b5c65ba8be43632d7bd1bae71021a69fe61532a5f3ceb50050dc4fe54",
+   "max_batch_size": 1,
+   "packages": {
+    "exceptiongroup": "1.3.1",
+    "idna": "3.20",
+    "numpy": "1.26.4",
+    "typing_extensions": "4.16.0"
+   },
+   "python": "3.10.22",
+   "shard_ast_sha256": "42378602a82550bc1f1f300350ee908c61c806ed9fa5139fa737d7b54cb0a771",
+   "signature": "0c6d2cbabe31780eae1318ea3035eb9d751628193505c3f0ee101db18a82b290",
+   "source": "/home/shared/RoboSIM/vla-evaluation-harness",
+   "sources_sha256": {
+    "src/vla_eval/__init__.py": "7e80aab62f58239628a2a0abd6f6a75cb9b6cbca6666d7188e4ea222855776ff",
+    "src/vla_eval/_version.py": "330ac5ff8c460579710ac9d068448120da24f7e4171868b738b277fd07bf1397",
+    "src/vla_eval/model_servers/__init__.py": "0094a846b28df1dfe3559bac4f30f747e7d17287f6828b31577b7c7c61bcbb06",
+    "src/vla_eval/model_servers/base.py": "c32f89af26b3cc1abbee9af677a7583933784f0b442a6894c3da59c6a1436f9c",
+    "src/vla_eval/model_servers/chunking.py": "154f2e92a5cda3e8994705cb5565d51c3ef42a1cac1b5aee90c2d92f1746a710",
+    "src/vla_eval/model_servers/predict.py": "f40273a9ddccc368d0c2105bc82ebdd4ceea8f3ac354bca27e005867d26bbf7b",
+    "src/vla_eval/orchestrator.py": "f62db2a83576935364d7a5114d711c7dd76cd5e2d1fe21407b71bb16fb8cb7e3",
+    "src/vla_eval/specs.py": "57a7704eb197e53b095a100841bc57b6a8f2fa76f2539f5e8e0b48bee12c75d4",
+    "src/vla_eval/types.py": "5f5759a7b1c078b89392a65311304bbad4c28522450af699c95c95cc8777670a"
+   },
+   "wheels_sha256": {
+    "anyio-4.10.0-py3-none-any.whl": "60e474ac86736bbfd6f210f7a61218939c318f43f9972497381f1c5e930ed3d1",
+    "sniffio-1.3.1-py3-none-any.whl": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2"
+   }
+  },
+  "ultrafast": {
+   "api": "Rank.capture/launch/release",
+   "driver": "RUA/Lento-1.0/runtime/RUAInfer/ruainfer/models/ultrafast/graphs.py",
+   "mode": "single-GPU host launch",
+   "rev": "582229304b28c576f6187780c3dbcff95a3f6b34",
+   "sha256": "ccfc243570762d65acb62b7042dfcb9e9232c87c91c36289dbe96b27e3413030",
+   "width": null
+  }
+ },
+ "compared_with": null,
+ "excluded": [
+  {
+   "path": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/results/8e3fdb6a0569f3b208e732d245bef348e405e60604922e52aa9c0609bfa64a14/C",
+   "reason": "incomplete full result, missing 1100 extra 0"
+  }
+ ],
+ "latency": {
+  "source": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/checks/eval/95d6fac48c0483fe02427d9dfa863d028e11fb61ff75803ada4a9071b565f4f4/timing.json",
+  "summary": {
+   "E": {
+    "mean_ms": 422.83518557,
+    "n": 200,
+    "p50_ms": 389.89167699999996,
+    "p95_ms": 670.1994028999977
+   },
+   "F": {
+    "mean_ms": 424.57587524499996,
+    "n": 200,
+    "p50_ms": 390.555588,
+    "p95_ms": 613.1032245499972
+   },
+   "accelerated": {
+    "mean_ms": 148.684446875,
+    "n": 200,
+    "p50_ms": 142.0399685,
+    "p95_ms": 191.222634
+   }
+  }
+ },
+ "missing_baseline": true,
+ "model": {
+  "candidate": "F",
+  "checkpoint_sha256": "245ba2ef4bd1b342812275d07b57b5f8f5a45737b25c34307bc4989854068bb5",
+  "stats_sha256": "4c5e6d8b68c947665b0729cb7de3eaf7472f815e83428bc86ede5eeb7474c544",
+  "weights": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/weights/F10850_merged.pt"
+ },
+ "n": 1200,
+ "paired_interval": "95% percentile bootstrap, resample whole pairs within each task, 20000 draws, seed 42",
+ "per_condition": {
+  "tabletop": {
+   "mean": {
+    "planning": 9.816919548300842,
+    "plans": 60.0,
+    "seconds": 52.452595477591,
+    "steps": 720.0
+   },
+   "mean_success": {
+    "planning": 9.805756850989098,
+    "plans": 60.0,
+    "seconds": 52.218076445024074,
+    "steps": 720.0
+   },
+   "n": 1200,
+   "rate": 0.5183333333333333,
+   "successes": 622,
+   "tasks": {
+    "gr1_unified/PnPBottleToCabinetClose_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.75288487552316,
+      "plans": 60.0,
+      "seconds": 52.88464581044274,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.682618677388922,
+      "plans": 60.0,
+      "seconds": 52.448595687840886,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.62,
+     "successes": 31
+    },
+    "gr1_unified/PnPCanToDrawerClose_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.667542148580543,
+      "plans": 60.0,
+      "seconds": 50.913542354097586,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.709770748543654,
+      "plans": 60.0,
+      "seconds": 50.41360533472843,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.82,
+     "successes": 41
+    },
+    "gr1_unified/PnPCupToDrawerClose_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.72758452844806,
+      "plans": 60.0,
+      "seconds": 50.980084853195585,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.84185190841977,
+      "plans": 60.0,
+      "seconds": 50.74423271695351,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.42,
+     "successes": 21
+    },
+    "gr1_unified/PnPMilkToMicrowaveClose_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 8.426559441267745,
+      "plans": 60.0,
+      "seconds": 50.963547522176526,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 8.523492575123038,
+      "plans": 60.0,
+      "seconds": 50.29507200362753,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.44,
+     "successes": 22
+    },
+    "gr1_unified/PnPPotatoToMicrowaveClose_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.755898516215384,
+      "plans": 60.0,
+      "seconds": 53.26376076225541,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.721486670089265,
+      "plans": 60.0,
+      "seconds": 53.46619445506561,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.3,
+     "successes": 15
+    },
+    "gr1_unified/PnPWineToCabinetClose_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 8.423548214021139,
+      "plans": 60.0,
+      "seconds": 49.86870562040247,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 8.343496438541916,
+      "plans": 60.0,
+      "seconds": 50.20002478359966,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.5,
+     "successes": 25
+    },
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToBasketSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.314420925470767,
+      "plans": 60.0,
+      "seconds": 55.7574899647024,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.186941221998833,
+      "plans": 60.0,
+      "seconds": 56.00264976666895,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.54,
+     "successes": 27
+    },
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.50292797847651,
+      "plans": 60.0,
+      "seconds": 52.506340884097156,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.489293783521862,
+      "plans": 60.0,
+      "seconds": 52.46837009304727,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.4,
+     "successes": 20
+    },
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToPanSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.023927108420757,
+      "plans": 60.0,
+      "seconds": 50.18858044386027,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.042131424322372,
+      "plans": 60.0,
+      "seconds": 50.3500774038504,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.66,
+     "successes": 33
+    },
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToPotSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.231759706580778,
+      "plans": 60.0,
+      "seconds": 49.20492416066467,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.135475985983309,
+      "plans": 60.0,
+      "seconds": 49.561166920538135,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.6,
+     "successes": 30
+    },
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToTieredbasketSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.272318049714668,
+      "plans": 60.0,
+      "seconds": 48.495985584662996,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.369641637884863,
+      "plans": 60.0,
+      "seconds": 49.31036851522055,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.56,
+     "successes": 28
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlacematToBasketSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.316153869046829,
+      "plans": 60.0,
+      "seconds": 54.41399056214141,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.207538680474618,
+      "plans": 60.0,
+      "seconds": 53.82536864800014,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.46,
+     "successes": 23
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlacematToBowlSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.28356053371448,
+      "plans": 60.0,
+      "seconds": 55.82935689710779,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.000851782739307,
+      "plans": 60.0,
+      "seconds": 55.725373577936715,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.58,
+     "successes": 29
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlacematToPlateSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 8.66329278965015,
+      "plans": 60.0,
+      "seconds": 49.90974885839969,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 8.660604912518465,
+      "plans": 60.0,
+      "seconds": 49.484804349667684,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.48,
+     "successes": 24
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlacematToTieredshelfSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 8.882593451511347,
+      "plans": 60.0,
+      "seconds": 57.50284358160221,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 8.664385991739383,
+      "plans": 60.0,
+      "seconds": 57.62349903540727,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.34,
+     "successes": 17
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlateToBowlSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.857726090338547,
+      "plans": 60.0,
+      "seconds": 56.37108773902291,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.89971645376839,
+      "plans": 60.0,
+      "seconds": 57.292045540440206,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.6,
+     "successes": 30
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlateToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.55539232934243,
+      "plans": 60.0,
+      "seconds": 54.028828220758584,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.638928689470049,
+      "plans": 60.0,
+      "seconds": 55.05168526264606,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.34,
+     "successes": 17
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlateToPanSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 11.245147566553205,
+      "plans": 60.0,
+      "seconds": 54.07712614785647,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 11.348567007909878,
+      "plans": 60.0,
+      "seconds": 53.790155441412935,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.48,
+     "successes": 24
+    },
+    "gr1_unified/PosttrainPnPNovelFromPlateToPlateSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 11.330317151013297,
+      "plans": 60.0,
+      "seconds": 50.20542749879532,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 11.442389678070674,
+      "plans": 60.0,
+      "seconds": 50.53558215696125,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.66,
+     "successes": 33
+    },
+    "gr1_unified/PosttrainPnPNovelFromTrayToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.053826969164657,
+      "plans": 60.0,
+      "seconds": 47.48328140367987,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 8.937468306992042,
+      "plans": 60.0,
+      "seconds": 47.744184485043384,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.52,
+     "successes": 26
+    },
+    "gr1_unified/PosttrainPnPNovelFromTrayToPlateSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.6706336831511,
+      "plans": 60.0,
+      "seconds": 51.859387740119125,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.529247871353679,
+      "plans": 60.0,
+      "seconds": 51.94583712482709,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.6,
+     "successes": 30
+    },
+    "gr1_unified/PosttrainPnPNovelFromTrayToPotSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 9.253597464897902,
+      "plans": 60.0,
+      "seconds": 47.790034968914696,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 9.20587510446785,
+      "plans": 60.0,
+      "seconds": 47.9764862592706,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.66,
+     "successes": 33
+    },
+    "gr1_unified/PosttrainPnPNovelFromTrayToTieredbasketSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.152974593057298,
+      "plans": 60.0,
+      "seconds": 54.50196833670256,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.335391048635266,
+      "plans": 60.0,
+      "seconds": 55.1933126346535,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.52,
+     "successes": 26
+    },
+    "gr1_unified/PosttrainPnPNovelFromTrayToTieredshelfSplitA_GR1ArmsAndWaistFourierHands_Env": {
+     "mean": {
+      "planning": 10.241481175059453,
+      "plans": 60.0,
+      "seconds": 59.86160154652549,
+      "steps": 720.0
+     },
+     "mean_success": {
+      "planning": 10.243829113482635,
+      "plans": 60.0,
+      "seconds": 59.68484039723818,
+      "steps": 720.0
+     },
+     "n": 50,
+     "rate": 0.34,
+     "successes": 17
+    }
+   }
+  }
+ },
+ "records_digest": "100a3030beacb47c27b51d759991ef033f4d5fa599dd76c008633c46c6bf3e22",
+ "sig": "95d6fac48c0483fe02427d9dfa863d028e11fb61ff75803ada4a9071b565f4f4",
+ "status": "COMPLETE"
+}

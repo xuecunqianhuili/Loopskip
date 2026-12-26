@@ -1,0 +1,641 @@
+{
+  "model": "M1",
+  "micro": 8,
+  "accum": 2,
+  "find_unused_parameters": false,
+  "gradient_as_bucket_view": true,
+  "bucket_cap_bytes": 26214400,
+  "require_backward_grad_sync": [
+    false,
+    true
+  ],
+  "visual_sweeps": 1,
+  "shared_kv": true,
+  "token_count": 32,
+  "packed": true,
+  "all_shapes": {
+    "v1_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v1_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v2_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v2_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v3_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v3_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v4_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v4_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v5_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v5_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v6_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v6_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v7_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v7_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v8_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v8_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v9_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v9_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v10_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v10_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v11_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v11_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v12_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v12_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v13_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v13_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v14_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v14_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v15_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v15_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v16_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v16_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v17_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v17_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v18_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v18_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v19_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v19_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v20_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v20_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v21_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v21_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v22_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v22_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v23_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v23_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v24_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v24_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v25_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v25_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v26_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v26_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v27_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v27_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v28_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v28_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v29_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v29_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v30_v": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "v30_k": [
+      [
+        8,
+        "torch.bfloat16"
+      ]
+    ],
+    "a1": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a2": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a3": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a4": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a5": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a6": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a7": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a8": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a9": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a10": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a11": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a12": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a13": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a14": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a15": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a16": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a17": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a18": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a19": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a20": [
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ],
+      [
+        8,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a21": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a22": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a23": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a24": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a25": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a26": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a27": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a28": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a29": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ],
+    "a30": [
+      [
+        16,
+        32,
+        "torch.bfloat16"
+      ]
+    ]
+  },
+  "recompute": true,
+  "amp": "bf16",
+  "status": "PASS"
+}

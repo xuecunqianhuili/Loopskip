@@ -1,0 +1,2091 @@
+{
+  "status": "INTERIM",
+  "milestone": 20,
+  "training": {
+    "step": 63610,
+    "epoch": 30,
+    "lr_action": 1.1417199387469962e-06,
+    "lr_video": 2.2834398774939922e-07,
+    "loss_total": 0.0011376271722838283,
+    "loss_fm": 0.0028131231665611267,
+    "loss_sc": 0.00033082388108596206,
+    "grad_norm": 0.03891171142458916,
+    "step_sec": 1.1400002330192365,
+    "utc": "2026-12-21T07:46:50.431722+00:00",
+    "elapsed": 83049.11084891603,
+    "valid": 128,
+    "min_free_gib": 0.2237548828125,
+    "steps_s": 0.8324510660880692,
+    "eta_s": 1789.8949988759646,
+    "waiting": 19.62939221356646
+  },
+  "manifest": {
+    "files": {
+      "checkpoints/latest.pt": {
+        "sha256": "2788831fe6f09879ff7f4a402667175eb4b791ba1614855c7e4000ce8ddd4351",
+        "size_bytes": 9360205420,
+        "step": 63000,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/latest.pt"
+      },
+      "weights/H8_ep10_ema.pt": {
+        "sha256": "25d4df54c54f24f10cfd9f1a15574c1a37ee2c8d173444fab7b191dedf467943",
+        "size_bytes": 2340205481,
+        "step": 21700,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep10_ema.pt"
+      },
+      "checkpoints/H8_ep10_ema.pt": {
+        "sha256": "25d4df54c54f24f10cfd9f1a15574c1a37ee2c8d173444fab7b191dedf467943",
+        "size_bytes": 2340205481,
+        "step": 21700,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep10_ema.pt"
+      },
+      "weights/H8_ep15_ema.pt": {
+        "sha256": "db5f51c201e190a53999d78a071c9f9e99f4bd526700ea5096e5374218ac86f4",
+        "size_bytes": 2340205481,
+        "step": 32550,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep15_ema.pt"
+      },
+      "checkpoints/H8_ep15_ema.pt": {
+        "sha256": "db5f51c201e190a53999d78a071c9f9e99f4bd526700ea5096e5374218ac86f4",
+        "size_bytes": 2340205481,
+        "step": 32550,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep15_ema.pt"
+      },
+      "checkpoints/ckpt_ep15.pt": {
+        "sha256": "f69a4dc977f1e62d7d2a9a65d3324ef3ac2daeab2c2c60854417e7194a26b134",
+        "size_bytes": 9360205420,
+        "step": 32550,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/ckpt_ep15.pt"
+      },
+      "weights/H8_ep20_ema.pt": {
+        "sha256": "d14a86fff1332d7fd87746d692899666552e078a8b603e98333ef9030e0adbcc",
+        "size_bytes": 2340205481,
+        "step": 43400,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep20_ema.pt"
+      },
+      "checkpoints/H8_ep20_ema.pt": {
+        "sha256": "d14a86fff1332d7fd87746d692899666552e078a8b603e98333ef9030e0adbcc",
+        "size_bytes": 2340205481,
+        "step": 43400,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep20_ema.pt"
+      },
+      "weights/H8_ep25_ema.pt": {
+        "sha256": "38a3a7b60a031e10f06da77bece5b746b0cc3f2f6c0ee7c90751c97f9251b83e",
+        "size_bytes": 2340205481,
+        "step": 54250,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep25_ema.pt"
+      },
+      "checkpoints/H8_ep25_ema.pt": {
+        "sha256": "38a3a7b60a031e10f06da77bece5b746b0cc3f2f6c0ee7c90751c97f9251b83e",
+        "size_bytes": 2340205481,
+        "step": 54250,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep25_ema.pt"
+      }
+    },
+    "source_sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+    "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "horizon": 8
+  },
+  "gate": "PASS",
+  "ruler": {
+    "status": "PASS",
+    "sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+    "total": 20,
+    "H": 32,
+    "E": 8,
+    "N": 5,
+    "batch": 4,
+    "seed": 42,
+    "suite": "libero_10",
+    "init_identical": 20,
+    "mujoco_offsamples": 0,
+    "rgb_identical": 20,
+    "first_identical": 20,
+    "trajectory_identical": 20,
+    "successes": [
+      18,
+      18
+    ],
+    "success_difference": 0,
+    "success_discordant": 0,
+    "first_bitwise_rate": 1.0,
+    "trajectory_bitwise_rate": 1.0,
+    "compared_steps": 5761,
+    "bitwise_equal_steps": 5761,
+    "pairs": [
+      {
+        "rgb_identical": true,
+        "task_id": 0,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "e9e14cf04972e3f760c1b28869ff2518892dddaf63aa288eaaaedc7b236c9edd",
+          "e9e14cf04972e3f760c1b28869ff2518892dddaf63aa288eaaaedc7b236c9edd"
+        ],
+        "action_hashes": [
+          "f8e6e5898ea2923f99b4fe70d7a64350665771676fab36889cec61d54f3d3710",
+          "f8e6e5898ea2923f99b4fe70d7a64350665771676fab36889cec61d54f3d3710"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          263,
+          263
+        ],
+        "compared_steps": 263,
+        "equal_steps": 263
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 0,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "05d6cd3e74abf50ec8e57a99434ec8eadb568bbf4c6addcc378a036bea2a289e",
+          "05d6cd3e74abf50ec8e57a99434ec8eadb568bbf4c6addcc378a036bea2a289e"
+        ],
+        "action_hashes": [
+          "5a6c8a06d03045ed4f19d81d4b1dfe62be7de56c8938b8ada6cd06eb62182bae",
+          "5a6c8a06d03045ed4f19d81d4b1dfe62be7de56c8938b8ada6cd06eb62182bae"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          253,
+          253
+        ],
+        "compared_steps": 253,
+        "equal_steps": 253
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 1,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "794c88e5eaf8dabd4e93c27edc52c7d6e21c717ab28cb408d707472fe2772427",
+          "794c88e5eaf8dabd4e93c27edc52c7d6e21c717ab28cb408d707472fe2772427"
+        ],
+        "action_hashes": [
+          "ccbfaa7d14cbef92fe45eb3155f186dede720ecd08227bc74b5187487828d8a2",
+          "ccbfaa7d14cbef92fe45eb3155f186dede720ecd08227bc74b5187487828d8a2"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          234,
+          234
+        ],
+        "compared_steps": 234,
+        "equal_steps": 234
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 1,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "7e508356d4ad7eefa18b6bbe9b83d308e6c23d0c477dc9d8fefd78f02b0608a2",
+          "7e508356d4ad7eefa18b6bbe9b83d308e6c23d0c477dc9d8fefd78f02b0608a2"
+        ],
+        "action_hashes": [
+          "2cc1af7d96724096f53dc5ae9fc842232da562b209dea3c6f18de2dc298e56cd",
+          "2cc1af7d96724096f53dc5ae9fc842232da562b209dea3c6f18de2dc298e56cd"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          240,
+          240
+        ],
+        "compared_steps": 240,
+        "equal_steps": 240
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 2,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "7645bfd45c7d2d161ffbe7040dd538b202fcdfedc0c67a5ee3c18b18d8ac5512",
+          "7645bfd45c7d2d161ffbe7040dd538b202fcdfedc0c67a5ee3c18b18d8ac5512"
+        ],
+        "action_hashes": [
+          "f67f30cb5b3437845b95ce993a4dacbf1471c2e4bf9a179e0642fc274b2562be",
+          "f67f30cb5b3437845b95ce993a4dacbf1471c2e4bf9a179e0642fc274b2562be"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          227,
+          227
+        ],
+        "compared_steps": 227,
+        "equal_steps": 227
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 2,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "c575d8c56dc59f5b2b3690c20104e834380b340b33c5938616c51a67325b524f",
+          "c575d8c56dc59f5b2b3690c20104e834380b340b33c5938616c51a67325b524f"
+        ],
+        "action_hashes": [
+          "932072f8bb96edd99ccf60f1db8a4e86b75edd2801f62be604122c449cb99d38",
+          "932072f8bb96edd99ccf60f1db8a4e86b75edd2801f62be604122c449cb99d38"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          224,
+          224
+        ],
+        "compared_steps": 224,
+        "equal_steps": 224
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 3,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "3b66ea5610412bd2878fe7005b354b190dd89617249d00346c1607328f9f05b9",
+          "3b66ea5610412bd2878fe7005b354b190dd89617249d00346c1607328f9f05b9"
+        ],
+        "action_hashes": [
+          "1ac8a7b67a340b79b612bd70c3f9ecc1c8895c761636b8f2b247c5097c14525f",
+          "1ac8a7b67a340b79b612bd70c3f9ecc1c8895c761636b8f2b247c5097c14525f"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          223,
+          223
+        ],
+        "compared_steps": 223,
+        "equal_steps": 223
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 3,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "6ef0e2de6990652e635283fb52164d4868a16397de1560898bd8cfd29249b0c2",
+          "6ef0e2de6990652e635283fb52164d4868a16397de1560898bd8cfd29249b0c2"
+        ],
+        "action_hashes": [
+          "2e40f330cd93a02fb22837e05d930356125dbdccc070aaa92c9f70c370e151f2",
+          "2e40f330cd93a02fb22837e05d930356125dbdccc070aaa92c9f70c370e151f2"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          215,
+          215
+        ],
+        "compared_steps": 215,
+        "equal_steps": 215
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 4,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "d12a9fbf8677dab896924ba935446e3f0545ba921993429780ecff674c7d3e32",
+          "d12a9fbf8677dab896924ba935446e3f0545ba921993429780ecff674c7d3e32"
+        ],
+        "action_hashes": [
+          "9de515bead2fa9759b4dc475bac0d52c6e4674001fee26f6ff28f370a104e19f",
+          "9de515bead2fa9759b4dc475bac0d52c6e4674001fee26f6ff28f370a104e19f"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          225,
+          225
+        ],
+        "compared_steps": 225,
+        "equal_steps": 225
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 4,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "8e157eba0b57c2b15a9cf8d254ecd6fc3a5e15ce3412d464bcab821f4049ea32",
+          "8e157eba0b57c2b15a9cf8d254ecd6fc3a5e15ce3412d464bcab821f4049ea32"
+        ],
+        "action_hashes": [
+          "cd0fb46990df9a639488724c0a7220ae31598fe845a867b4352620d3830a4e0a",
+          "cd0fb46990df9a639488724c0a7220ae31598fe845a867b4352620d3830a4e0a"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          208,
+          208
+        ],
+        "compared_steps": 208,
+        "equal_steps": 208
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 5,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "b65def607c97d73a1c3cf5135d73da9490af0d813c647c6517f5d1aab7c52ff5",
+          "b65def607c97d73a1c3cf5135d73da9490af0d813c647c6517f5d1aab7c52ff5"
+        ],
+        "action_hashes": [
+          "fb1f6feb95ae6d306fa59438154437e1519c631513c226025952fe34e7378307",
+          "fb1f6feb95ae6d306fa59438154437e1519c631513c226025952fe34e7378307"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          163,
+          163
+        ],
+        "compared_steps": 163,
+        "equal_steps": 163
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 5,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "d3a154c8d424081a98ed969dc899378415eaaae4fc1e222df8fa047fe3155f22",
+          "d3a154c8d424081a98ed969dc899378415eaaae4fc1e222df8fa047fe3155f22"
+        ],
+        "action_hashes": [
+          "269f53817503e9640c623e1418f474ceb701561d71997bef88c515248c2a355e",
+          "269f53817503e9640c623e1418f474ceb701561d71997bef88c515248c2a355e"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          174,
+          174
+        ],
+        "compared_steps": 174,
+        "equal_steps": 174
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 6,
+        "init_state": 0,
+        "wins": [
+          false,
+          false
+        ],
+        "hashes": [
+          "86345b6a7ec73ccadbc64ee8724e92671cff63f7fde232676c3479397f33c5f0",
+          "86345b6a7ec73ccadbc64ee8724e92671cff63f7fde232676c3479397f33c5f0"
+        ],
+        "action_hashes": [
+          "30326428e1d433151742d2f0e99fd7ab42b9e139685e841878b9062b52fc6d1d",
+          "30326428e1d433151742d2f0e99fd7ab42b9e139685e841878b9062b52fc6d1d"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          700,
+          700
+        ],
+        "compared_steps": 700,
+        "equal_steps": 700
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 6,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "86f6f68837b8d2ec2cfae204b1623d681bbc3c58298ef05164a82377ce132eac",
+          "86f6f68837b8d2ec2cfae204b1623d681bbc3c58298ef05164a82377ce132eac"
+        ],
+        "action_hashes": [
+          "19d67e87783663a9a78c7eb3cd39d524377be91c6b9a62454080f458d3ead9a1",
+          "19d67e87783663a9a78c7eb3cd39d524377be91c6b9a62454080f458d3ead9a1"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          242,
+          242
+        ],
+        "compared_steps": 242,
+        "equal_steps": 242
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 7,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "b1abd8f2f2d3e36585ba9ce7fb3fba3840e844b7b413c2366f8cccd5a96a5d88",
+          "b1abd8f2f2d3e36585ba9ce7fb3fba3840e844b7b413c2366f8cccd5a96a5d88"
+        ],
+        "action_hashes": [
+          "b5974878e6114154e181fb35acc642555923b7c253f0f05cd4b8e5d3bf0acd5f",
+          "b5974878e6114154e181fb35acc642555923b7c253f0f05cd4b8e5d3bf0acd5f"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          225,
+          225
+        ],
+        "compared_steps": 225,
+        "equal_steps": 225
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 7,
+        "init_state": 1,
+        "wins": [
+          false,
+          false
+        ],
+        "hashes": [
+          "58007c6eac0bf947df9c0cd8484a6a63ac0d997328d2e67bea6a6192a485fc00",
+          "58007c6eac0bf947df9c0cd8484a6a63ac0d997328d2e67bea6a6192a485fc00"
+        ],
+        "action_hashes": [
+          "ff9d966e765d5fb658dd6b3c6cd81d225e870315cefa733ca9553441e10a0bee",
+          "ff9d966e765d5fb658dd6b3c6cd81d225e870315cefa733ca9553441e10a0bee"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          700,
+          700
+        ],
+        "compared_steps": 700,
+        "equal_steps": 700
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 8,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "3b9675dd4ca9f1017ff99317a184e554ab0d45350d166e2cd73be963a85e0782",
+          "3b9675dd4ca9f1017ff99317a184e554ab0d45350d166e2cd73be963a85e0782"
+        ],
+        "action_hashes": [
+          "f928b3f7220e1d5e6ad0ecb421cee8a53b8f5d0d6fe85f2e11532c13d6e70a81",
+          "f928b3f7220e1d5e6ad0ecb421cee8a53b8f5d0d6fe85f2e11532c13d6e70a81"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          382,
+          382
+        ],
+        "compared_steps": 382,
+        "equal_steps": 382
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 8,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "b4a6a948daba37a702674c000775d9a02c0457b9673cbe9109465e0b5c53cc44",
+          "b4a6a948daba37a702674c000775d9a02c0457b9673cbe9109465e0b5c53cc44"
+        ],
+        "action_hashes": [
+          "74fca5d19e4f1a0237286bc3533c6c1852acb0874423e8db9c6f0ff37cd8bb2c",
+          "74fca5d19e4f1a0237286bc3533c6c1852acb0874423e8db9c6f0ff37cd8bb2c"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          376,
+          376
+        ],
+        "compared_steps": 376,
+        "equal_steps": 376
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 9,
+        "init_state": 0,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "bc3dd9225fc61ba5e6a38f7d27bd0a30744cca75a2877b5449170bcc88cf4857",
+          "bc3dd9225fc61ba5e6a38f7d27bd0a30744cca75a2877b5449170bcc88cf4857"
+        ],
+        "action_hashes": [
+          "243dee26028203824fd3bcda5979b705bb92dd2adeb7d4697b33d23842c96401",
+          "243dee26028203824fd3bcda5979b705bb92dd2adeb7d4697b33d23842c96401"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          236,
+          236
+        ],
+        "compared_steps": 236,
+        "equal_steps": 236
+      },
+      {
+        "rgb_identical": true,
+        "task_id": 9,
+        "init_state": 1,
+        "wins": [
+          true,
+          true
+        ],
+        "hashes": [
+          "e75666e5cdd6016acd64842cfe396412f69763028cab6f928964d2a89e055981",
+          "e75666e5cdd6016acd64842cfe396412f69763028cab6f928964d2a89e055981"
+        ],
+        "action_hashes": [
+          "2fc11316a437d031a31af2b6b74160838ac9fad2e5e0ba67aa793d3fa30009f4",
+          "2fc11316a437d031a31af2b6b74160838ac9fad2e5e0ba67aa793d3fa30009f4"
+        ],
+        "first": true,
+        "trajectory": true,
+        "lengths": [
+          251,
+          251
+        ],
+        "compared_steps": 251,
+        "equal_steps": 251
+      }
+    ]
+  },
+  "scores": {
+    "H8_ep10_N5": {
+      "suites": {
+        "libero_spatial": {
+          "per_task": [
+            49,
+            48,
+            50,
+            50,
+            47,
+            45,
+            47,
+            50,
+            46,
+            49
+          ],
+          "successes": 481,
+          "trials": 500
+        },
+        "libero_object": {
+          "per_task": [
+            48,
+            50,
+            49,
+            50,
+            50,
+            50,
+            45,
+            49,
+            43,
+            48
+          ],
+          "successes": 482,
+          "trials": 500
+        },
+        "libero_goal": {
+          "per_task": [
+            42,
+            49,
+            46,
+            48,
+            49,
+            46,
+            46,
+            50,
+            50,
+            41
+          ],
+          "successes": 467,
+          "trials": 500
+        },
+        "libero_10": {
+          "per_task": [
+            48,
+            48,
+            40,
+            45,
+            38,
+            50,
+            43,
+            50,
+            38,
+            30
+          ],
+          "successes": 430,
+          "trials": 500
+        }
+      },
+      "successes": 1860,
+      "trials": 2000,
+      "H": 8,
+      "E": 8,
+      "N": 5,
+      "plan_id": "3aa7b247b7dce6609b6f24c58f63d12c5b507294b7716a9d89626c2ed7f8652e",
+      "weight": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep10_ema.pt",
+      "sha256": "25d4df54c54f24f10cfd9f1a15574c1a37ee2c8d173444fab7b191dedf467943",
+      "sqlite_checked": 40,
+      "started": 1797824767.8446963,
+      "ended": 1797827733.882612,
+      "wall_s": 2966.0379157066345,
+      "plans": 46042,
+      "mean_plans": 23.021,
+      "calls": 31942,
+      "incomplete_calls": 0,
+      "mean_active_slots": 1.4414250829628703,
+      "plans_per_s": 15.523065216457582,
+      "episodes_per_min": 40.45801281384192
+    },
+    "H8_ep15_N5": {
+      "suites": {
+        "libero_spatial": {
+          "per_task": [
+            50,
+            50,
+            50,
+            50,
+            47,
+            48,
+            49,
+            50,
+            47,
+            50
+          ],
+          "successes": 491,
+          "trials": 500
+        },
+        "libero_object": {
+          "per_task": [
+            47,
+            50,
+            50,
+            49,
+            50,
+            50,
+            47,
+            50,
+            44,
+            49
+          ],
+          "successes": 486,
+          "trials": 500
+        },
+        "libero_goal": {
+          "per_task": [
+            46,
+            47,
+            46,
+            47,
+            49,
+            46,
+            49,
+            50,
+            50,
+            49
+          ],
+          "successes": 479,
+          "trials": 500
+        },
+        "libero_10": {
+          "per_task": [
+            44,
+            50,
+            47,
+            50,
+            38,
+            50,
+            44,
+            49,
+            45,
+            41
+          ],
+          "successes": 458,
+          "trials": 500
+        }
+      },
+      "successes": 1914,
+      "trials": 2000,
+      "H": 8,
+      "E": 8,
+      "N": 5,
+      "plan_id": "24f07a7d1284a9cf9e61325b5afae13e8e7e794d0eafee1230bd01510cc057cc",
+      "weight": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep15_ema.pt",
+      "sha256": "db5f51c201e190a53999d78a071c9f9e99f4bd526700ea5096e5374218ac86f4",
+      "sqlite_checked": 40,
+      "started": 1797827743.1312287,
+      "ended": 1797830409.3466685,
+      "wall_s": 2666.2154397964478,
+      "plans": 42206,
+      "mean_plans": 21.103,
+      "calls": 29129,
+      "incomplete_calls": 0,
+      "mean_active_slots": 1.4489340519756944,
+      "plans_per_s": 15.829928583423932,
+      "episodes_per_min": 45.00761574209525
+    },
+    "H8_ep20_N5": {
+      "suites": {
+        "libero_spatial": {
+          "per_task": [
+            50,
+            48,
+            50,
+            50,
+            46,
+            46,
+            49,
+            47,
+            48,
+            50
+          ],
+          "successes": 484,
+          "trials": 500
+        },
+        "libero_object": {
+          "per_task": [
+            50,
+            50,
+            49,
+            50,
+            50,
+            50,
+            46,
+            50,
+            45,
+            49
+          ],
+          "successes": 489,
+          "trials": 500
+        },
+        "libero_goal": {
+          "per_task": [
+            50,
+            47,
+            45,
+            46,
+            49,
+            50,
+            49,
+            50,
+            50,
+            50
+          ],
+          "successes": 486,
+          "trials": 500
+        },
+        "libero_10": {
+          "per_task": [
+            45,
+            50,
+            49,
+            50,
+            42,
+            50,
+            43,
+            48,
+            47,
+            46
+          ],
+          "successes": 470,
+          "trials": 500
+        }
+      },
+      "successes": 1929,
+      "trials": 2000,
+      "H": 8,
+      "E": 8,
+      "N": 5,
+      "plan_id": "b16fae329b7c5d3547a588d60cff6c0233d933b9d38dac7478f8746057b6aa48",
+      "weight": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep20_ema.pt",
+      "sha256": "d14a86fff1332d7fd87746d692899666552e078a8b603e98333ef9030e0adbcc",
+      "sqlite_checked": 40,
+      "started": 1797830418.2999434,
+      "ended": 1797833024.2266057,
+      "wall_s": 2605.92666220665,
+      "plans": 40742,
+      "mean_plans": 20.371,
+      "calls": 28030,
+      "incomplete_calls": 0,
+      "mean_active_slots": 1.4535140920442384,
+      "plans_per_s": 15.634361699764966,
+      "episodes_per_min": 46.04887840488429
+    }
+  },
+  "pairs": {
+    "H8_ep15_N5 − H8_ep10_N5": {
+      "all": {
+        "paired": 2000,
+        "unmatched": 0,
+        "W": 100,
+        "L": 46,
+        "net": 54,
+        "p": 9.236846495694579e-06,
+        "both_win": 1814,
+        "both_fail": 40,
+        "A_matched": 1914,
+        "B_matched": 1860
+      },
+      "Long": {
+        "paired": 500,
+        "unmatched": 0,
+        "W": 50,
+        "L": 22,
+        "net": 28,
+        "p": 0.0012935849626762883,
+        "both_win": 408,
+        "both_fail": 20,
+        "A_matched": 458,
+        "B_matched": 430
+      }
+    },
+    "H8_ep20_N5 − H8_ep10_N5": {
+      "all": {
+        "paired": 2000,
+        "unmatched": 0,
+        "W": 116,
+        "L": 47,
+        "net": 69,
+        "p": 6.450352813011449e-08,
+        "both_win": 1813,
+        "both_fail": 24,
+        "A_matched": 1929,
+        "B_matched": 1860
+      },
+      "Long": {
+        "paired": 500,
+        "unmatched": 0,
+        "W": 54,
+        "L": 14,
+        "net": 40,
+        "p": 1.109725672785106e-06,
+        "both_win": 416,
+        "both_fail": 16,
+        "A_matched": 470,
+        "B_matched": 430
+      }
+    },
+    "H8_ep20_N5 − H8_ep15_N5": {
+      "all": {
+        "paired": 2000,
+        "unmatched": 0,
+        "W": 58,
+        "L": 43,
+        "net": 15,
+        "p": 0.16327926185142758,
+        "both_win": 1871,
+        "both_fail": 28,
+        "A_matched": 1929,
+        "B_matched": 1914
+      },
+      "Long": {
+        "paired": 500,
+        "unmatched": 0,
+        "W": 25,
+        "L": 13,
+        "net": 12,
+        "p": 0.07295138851623051,
+        "both_win": 445,
+        "both_fail": 17,
+        "A_matched": 470,
+        "B_matched": 458
+      }
+    }
+  },
+  "sqlite_checked": 140,
+  "tasks": [
+    {
+      "suite": "libero_spatial",
+      "task_id": 0,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 49,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 1,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 48,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 48
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 2,
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 3,
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 4,
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 47,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 46
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 5,
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 45,
+      "H8_ep15_N5": 48,
+      "H8_ep20_N5": 46
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 6,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 47,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 49
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 7,
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 47
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 8,
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 46,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 48
+    },
+    {
+      "suite": "libero_spatial",
+      "task_id": 9,
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 49,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 0,
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 48,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 1,
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 2,
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 49,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 49
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 3,
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 4,
+      "instruction": "pick up the ketchup and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 5,
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 6,
+      "instruction": "pick up the butter and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 45,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 46
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 7,
+      "instruction": "pick up the milk and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 49,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 8,
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 43,
+      "H8_ep15_N5": 44,
+      "H8_ep20_N5": 45
+    },
+    {
+      "suite": "libero_object",
+      "task_id": 9,
+      "instruction": "pick up the orange juice and place it in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 48,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 49
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 0,
+      "instruction": "open the middle drawer of the cabinet",
+      "trials": 50,
+      "H8_ep10_N5": 42,
+      "H8_ep15_N5": 46,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 1,
+      "instruction": "put the bowl on the stove",
+      "trials": 50,
+      "H8_ep10_N5": 49,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 47
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 2,
+      "instruction": "put the wine bottle on top of the cabinet",
+      "trials": 50,
+      "H8_ep10_N5": 46,
+      "H8_ep15_N5": 46,
+      "H8_ep20_N5": 45
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 3,
+      "instruction": "open the top drawer and put the bowl inside",
+      "trials": 50,
+      "H8_ep10_N5": 48,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 46
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 4,
+      "instruction": "put the bowl on top of the cabinet",
+      "trials": 50,
+      "H8_ep10_N5": 49,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 49
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 5,
+      "instruction": "push the plate to the front of the stove",
+      "trials": 50,
+      "H8_ep10_N5": 46,
+      "H8_ep15_N5": 46,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 6,
+      "instruction": "put the cream cheese in the bowl",
+      "trials": 50,
+      "H8_ep10_N5": 46,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 49
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 7,
+      "instruction": "turn on the stove",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 8,
+      "instruction": "put the bowl on the plate",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 9,
+      "instruction": "put the wine bottle on the rack",
+      "trials": 50,
+      "H8_ep10_N5": 41,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 0,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 48,
+      "H8_ep15_N5": 44,
+      "H8_ep20_N5": 45
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 1,
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 48,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 2,
+      "instruction": "turn on the stove and put the moka pot on it",
+      "trials": 50,
+      "H8_ep10_N5": 40,
+      "H8_ep15_N5": 47,
+      "H8_ep20_N5": 49
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 3,
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "trials": 50,
+      "H8_ep10_N5": 45,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 4,
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "trials": 50,
+      "H8_ep10_N5": 38,
+      "H8_ep15_N5": 38,
+      "H8_ep20_N5": 42
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 5,
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 50,
+      "H8_ep20_N5": 50
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 6,
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "trials": 50,
+      "H8_ep10_N5": 43,
+      "H8_ep15_N5": 44,
+      "H8_ep20_N5": 43
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 7,
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "trials": 50,
+      "H8_ep10_N5": 50,
+      "H8_ep15_N5": 49,
+      "H8_ep20_N5": 48
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 8,
+      "instruction": "put both moka pots on the stove",
+      "trials": 50,
+      "H8_ep10_N5": 38,
+      "H8_ep15_N5": 45,
+      "H8_ep20_N5": 47
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 9,
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "trials": 50,
+      "H8_ep10_N5": 30,
+      "H8_ep15_N5": 41,
+      "H8_ep20_N5": 46
+    }
+  ],
+  "long": {
+    "H8_ep10_N5": {
+      "trials": 500,
+      "short": 0,
+      "first100": {
+        "observed": 100.0,
+        "boundary_count": 12.0,
+        "inside_count": 87.0,
+        "boundary_mse": 0.002725506288728015,
+        "inside_mse": 0.0005722386286446566,
+        "translation_boundary": 0.005218042950366103,
+        "translation_inside": 0.0011063298238813998,
+        "rotation_boundary": 0.0002329696270899263,
+        "rotation_inside": 3.814743340791318e-05,
+        "jerk_2nd_mse": 0.0007737977639474322,
+        "jerk_3rd_mse": 0.002235387749146493,
+        "switches": 1.054
+      },
+      "failures": {
+        "observed": 100.0,
+        "boundary_count": 12.0,
+        "inside_count": 87.0,
+        "boundary_mse": 0.002603262259812799,
+        "inside_mse": 0.0004237237957868472,
+        "translation_boundary": 0.004928453040956428,
+        "translation_inside": 0.0007981396974520825,
+        "rotation_boundary": 0.0002780714786691708,
+        "rotation_inside": 4.930789412161177e-05,
+        "jerk_2nd_mse": 0.0008080145279017913,
+        "jerk_3rd_mse": 0.002360141800348837,
+        "switches": 0.9428571428571428
+      },
+      "per_task": [
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.003015286644820604,
+          "inside_mse": 0.000619473975926225,
+          "translation_boundary": 0.005908762163929441,
+          "translation_inside": 0.0012214836915412535,
+          "rotation_boundary": 0.000121811125711767,
+          "rotation_inside": 1.7464260311196336e-05,
+          "jerk_2nd_mse": 0.0007862804634110361,
+          "jerk_3rd_mse": 0.002259333278027212,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.003871631505037744,
+          "inside_mse": 0.0010132297396410078,
+          "translation_boundary": 0.0075854573611108325,
+          "translation_inside": 0.00200141101412001,
+          "rotation_boundary": 0.00015780564896465714,
+          "rotation_inside": 2.5048465162005392e-05,
+          "jerk_2nd_mse": 0.0009460357774104116,
+          "jerk_3rd_mse": 0.0026356058727685723,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.002369227368808733,
+          "inside_mse": 0.0006086333983940253,
+          "translation_boundary": 0.004090509332543976,
+          "translation_inside": 0.0010985328564975883,
+          "rotation_boundary": 0.0006479454050734898,
+          "rotation_inside": 0.0001187339402904624,
+          "jerk_2nd_mse": 0.0007971581833822579,
+          "jerk_3rd_mse": 0.002287277660094277,
+          "switches": 2.02
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0023358830156709888,
+          "inside_mse": 0.0002841629075473061,
+          "translation_boundary": 0.00443385640621505,
+          "translation_inside": 0.0005268894934591838,
+          "rotation_boundary": 0.0002379096251269271,
+          "rotation_inside": 4.143632163542852e-05,
+          "jerk_2nd_mse": 0.0005549899661943899,
+          "jerk_3rd_mse": 0.0016344801608384446,
+          "switches": 1.02
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0035168168198467125,
+          "inside_mse": 0.0006846250150140056,
+          "translation_boundary": 0.006856209421920586,
+          "translation_inside": 0.0013461100951910206,
+          "rotation_boundary": 0.00017742421777284048,
+          "rotation_inside": 2.3139934836990326e-05,
+          "jerk_2nd_mse": 0.0009918510175761317,
+          "jerk_3rd_mse": 0.002917682741466689,
+          "switches": 1.24
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.002517788554291954,
+          "inside_mse": 0.0005892275574387261,
+          "translation_boundary": 0.0048943011575493045,
+          "translation_inside": 0.0011633925407138744,
+          "rotation_boundary": 0.000141275951034604,
+          "rotation_inside": 1.5062574163577913e-05,
+          "jerk_2nd_mse": 0.0008367252733372263,
+          "jerk_3rd_mse": 0.0024599682851386435,
+          "switches": 1.0
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.00187382034156316,
+          "inside_mse": 0.000494860578814892,
+          "translation_boundary": 0.0035972016217856047,
+          "translation_inside": 0.0009709000235339725,
+          "rotation_boundary": 0.0001504390613407157,
+          "rotation_inside": 1.8821134095811642e-05,
+          "jerk_2nd_mse": 0.000507013022480576,
+          "jerk_3rd_mse": 0.0014944241789395906,
+          "switches": 1.0
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0033565751835488346,
+          "inside_mse": 0.0009559757496261642,
+          "translation_boundary": 0.0065535984704004615,
+          "translation_inside": 0.0018863833978036261,
+          "rotation_boundary": 0.00015955189669720663,
+          "rotation_inside": 2.5568101448702086e-05,
+          "jerk_2nd_mse": 0.0008664630079262404,
+          "jerk_3rd_mse": 0.0024190834818426017,
+          "switches": 1.1
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0010772825872997589,
+          "inside_mse": 0.00013917276627445683,
+          "translation_boundary": 0.0020035888702531284,
+          "translation_inside": 0.0002461332207623956,
+          "rotation_boundary": 0.0001509763043463895,
+          "rotation_inside": 3.2212311786518e-05,
+          "jerk_2nd_mse": 0.00039661860360882146,
+          "jerk_3rd_mse": 0.0011866170305241633,
+          "switches": 0.08
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0033207508663916597,
+          "inside_mse": 0.00033302459776975683,
+          "translation_boundary": 0.006256944697952652,
+          "translation_inside": 0.0006020619051910745,
+          "rotation_boundary": 0.00038455703483066575,
+          "rotation_inside": 6.398729034843926e-05,
+          "jerk_2nd_mse": 0.0010548423241472315,
+          "jerk_3rd_mse": 0.003059404801824736,
+          "switches": 1.0
+        }
+      ]
+    },
+    "H8_ep15_N5": {
+      "trials": 500,
+      "short": 0,
+      "first100": {
+        "observed": 100.0,
+        "boundary_count": 12.0,
+        "inside_count": 87.0,
+        "boundary_mse": 0.0021835783702459513,
+        "inside_mse": 0.0005752829523167694,
+        "translation_boundary": 0.0041816571128672165,
+        "translation_inside": 0.0011124757647584303,
+        "rotation_boundary": 0.00018549962762468624,
+        "rotation_inside": 3.8090139875108454e-05,
+        "jerk_2nd_mse": 0.0006470290168878725,
+        "jerk_3rd_mse": 0.0018491244269781628,
+        "switches": 1.084
+      },
+      "failures": {
+        "observed": 100.0,
+        "boundary_count": 12.0,
+        "inside_count": 87.0,
+        "boundary_mse": 0.002883696981626258,
+        "inside_mse": 0.0004525260156452813,
+        "translation_boundary": 0.005607330036295897,
+        "translation_inside": 0.0008713395749097072,
+        "rotation_boundary": 0.0001600639269566185,
+        "rotation_inside": 3.3712456380855516e-05,
+        "jerk_2nd_mse": 0.0008677592518071201,
+        "jerk_3rd_mse": 0.002544920640580233,
+        "switches": 1.0
+      },
+      "per_task": [
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0021778834314214175,
+          "inside_mse": 0.0006619073963477348,
+          "translation_boundary": 0.004268475489701854,
+          "translation_inside": 0.0013042640237025246,
+          "rotation_boundary": 8.729137314098094e-05,
+          "rotation_inside": 1.9550768992944955e-05,
+          "jerk_2nd_mse": 0.0006526892454359781,
+          "jerk_3rd_mse": 0.0018582677456274268,
+          "switches": 1.06
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.003069670845589022,
+          "inside_mse": 0.0010054369742336666,
+          "translation_boundary": 0.006012396840560517,
+          "translation_inside": 0.0019866330528960567,
+          "rotation_boundary": 0.00012694485061752665,
+          "rotation_inside": 2.4240895571276374e-05,
+          "jerk_2nd_mse": 0.000720849503393302,
+          "jerk_3rd_mse": 0.0019287396434343545,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0019395514116051266,
+          "inside_mse": 0.0006187629930875172,
+          "translation_boundary": 0.003308187754952408,
+          "translation_inside": 0.0011212084279826867,
+          "rotation_boundary": 0.0005709150682578447,
+          "rotation_inside": 0.00011631755819234794,
+          "jerk_2nd_mse": 0.0007257668732141157,
+          "jerk_3rd_mse": 0.0020968973375384966,
+          "switches": 2.06
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0017735639301744268,
+          "inside_mse": 0.0002956667291793986,
+          "translation_boundary": 0.0033625528402657706,
+          "translation_inside": 0.0005488010573681297,
+          "rotation_boundary": 0.00018457502008308366,
+          "rotation_inside": 4.2532400990667603e-05,
+          "jerk_2nd_mse": 0.0004350488286365354,
+          "jerk_3rd_mse": 0.0012685822601787458,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.002481648963979386,
+          "inside_mse": 0.0006831288989651419,
+          "translation_boundary": 0.004832183805955245,
+          "translation_inside": 0.0013431087086794816,
+          "rotation_boundary": 0.0001311141220035264,
+          "rotation_inside": 2.3149089250802456e-05,
+          "jerk_2nd_mse": 0.0007363720397863227,
+          "jerk_3rd_mse": 0.0021176572804699947,
+          "switches": 1.32
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.002002211731283429,
+          "inside_mse": 0.0005798847188923119,
+          "translation_boundary": 0.003889988730042119,
+          "translation_inside": 0.0011459659295855475,
+          "rotation_boundary": 0.00011443473252473924,
+          "rotation_inside": 1.38035081990766e-05,
+          "jerk_2nd_mse": 0.0007070306937904543,
+          "jerk_3rd_mse": 0.0020683891988765744,
+          "switches": 1.0
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0013261245582020925,
+          "inside_mse": 0.0005020128242489928,
+          "translation_boundary": 0.002538428665031061,
+          "translation_inside": 0.0009848070837952683,
+          "rotation_boundary": 0.00011382045137312386,
+          "rotation_inside": 1.921856470271709e-05,
+          "jerk_2nd_mse": 0.00040700167823542967,
+          "jerk_3rd_mse": 0.0011880609554317683,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.003493077561250073,
+          "inside_mse": 0.0009435332024006981,
+          "translation_boundary": 0.006863498992605411,
+          "translation_inside": 0.0018613884799334336,
+          "rotation_boundary": 0.00012265612989473493,
+          "rotation_inside": 2.5677924867962284e-05,
+          "jerk_2nd_mse": 0.0009069672270747598,
+          "jerk_3rd_mse": 0.00253715256118491,
+          "switches": 1.2
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0008432617185392465,
+          "inside_mse": 0.0001334653202082972,
+          "translation_boundary": 0.0015678808916865107,
+          "translation_inside": 0.00023345911102581874,
+          "rotation_boundary": 0.0001186425453919829,
+          "rotation_inside": 3.3471529390775654e-05,
+          "jerk_2nd_mse": 0.000330443665742576,
+          "jerk_3rd_mse": 0.000993523955265634,
+          "switches": 0.14
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0027287895504152925,
+          "inside_mse": 0.00032903046560393487,
+          "translation_boundary": 0.005172977117871267,
+          "translation_inside": 0.0005951217726153562,
+          "rotation_boundary": 0.00028460198295931913,
+          "rotation_inside": 6.293915859251357e-05,
+          "jerk_2nd_mse": 0.0008481204135692526,
+          "jerk_3rd_mse": 0.0024339733317737203,
+          "switches": 0.94
+        }
+      ]
+    },
+    "H8_ep20_N5": {
+      "trials": 500,
+      "short": 0,
+      "first100": {
+        "observed": 100.0,
+        "boundary_count": 12.0,
+        "inside_count": 87.0,
+        "boundary_mse": 0.001842226860038231,
+        "inside_mse": 0.0005970109971186879,
+        "translation_boundary": 0.0035185013318949914,
+        "translation_inside": 0.001153612568781911,
+        "rotation_boundary": 0.00016595238818147056,
+        "rotation_inside": 4.040942545546467e-05,
+        "jerk_2nd_mse": 0.0005922698327941734,
+        "jerk_3rd_mse": 0.0016772911437308378,
+        "switches": 1.184
+      },
+      "failures": {
+        "observed": 100.0,
+        "boundary_count": 12.0,
+        "inside_count": 87.0,
+        "boundary_mse": 0.002840881455052857,
+        "inside_mse": 0.0004962722580684121,
+        "translation_boundary": 0.00554168490908223,
+        "translation_inside": 0.0009637138780631539,
+        "rotation_boundary": 0.00014007800102348208,
+        "rotation_inside": 2.8830638073670052e-05,
+        "jerk_2nd_mse": 0.0009435861194455577,
+        "jerk_3rd_mse": 0.002784446698626119,
+        "switches": 1.3333333333333333
+      },
+      "per_task": [
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.002054854411762017,
+          "inside_mse": 0.0006895325503416064,
+          "translation_boundary": 0.004028006772842554,
+          "translation_inside": 0.0013598316825896037,
+          "rotation_boundary": 8.170205068148025e-05,
+          "rotation_inside": 1.9233418093608823e-05,
+          "jerk_2nd_mse": 0.0006937505142684337,
+          "jerk_3rd_mse": 0.001963128318673323,
+          "switches": 1.28
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.002869152171647043,
+          "inside_mse": 0.0010368555851052136,
+          "translation_boundary": 0.005635786441796931,
+          "translation_inside": 0.0020494381721973833,
+          "rotation_boundary": 0.00010251790149715523,
+          "rotation_inside": 2.4272998013043834e-05,
+          "jerk_2nd_mse": 0.0006824802344428115,
+          "jerk_3rd_mse": 0.001802899521358788,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.001800143127281852,
+          "inside_mse": 0.0006949376211334731,
+          "translation_boundary": 0.003030626143100133,
+          "translation_inside": 0.0012507791992951106,
+          "rotation_boundary": 0.0005696601114635711,
+          "rotation_inside": 0.00013909604297183566,
+          "jerk_2nd_mse": 0.0007266001217297798,
+          "jerk_3rd_mse": 0.0020704389708595425,
+          "switches": 2.38
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0013769808524633916,
+          "inside_mse": 0.0002986824979941785,
+          "translation_boundary": 0.0026021641022407516,
+          "translation_inside": 0.000555234672035861,
+          "rotation_boundary": 0.0001517976026860324,
+          "rotation_inside": 4.213032395249607e-05,
+          "jerk_2nd_mse": 0.00034547244681648186,
+          "jerk_3rd_mse": 0.0010008870051963382,
+          "switches": 1.0
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0024586375544786558,
+          "inside_mse": 0.0007039341927193507,
+          "translation_boundary": 0.004810857624317027,
+          "translation_inside": 0.0013859856001313944,
+          "rotation_boundary": 0.00010641748464028389,
+          "rotation_inside": 2.1882785307306527e-05,
+          "jerk_2nd_mse": 0.0007628110240921041,
+          "jerk_3rd_mse": 0.0021989367968249587,
+          "switches": 1.42
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.00149698205985255,
+          "inside_mse": 0.0005894387122696887,
+          "translation_boundary": 0.002895958847502299,
+          "translation_inside": 0.0011651920851387324,
+          "rotation_boundary": 9.800527220280074e-05,
+          "rotation_inside": 1.3685339400644991e-05,
+          "jerk_2nd_mse": 0.0005770795629144187,
+          "jerk_3rd_mse": 0.0016581031878425132,
+          "switches": 1.04
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.001077732719486676,
+          "inside_mse": 0.0005219976309272566,
+          "translation_boundary": 0.0020668447496932497,
+          "translation_inside": 0.0010247304350547068,
+          "rotation_boundary": 8.862068928010206e-05,
+          "rotation_inside": 1.9264826799806032e-05,
+          "jerk_2nd_mse": 0.0003803994701199278,
+          "jerk_3rd_mse": 0.0010976833933070643,
+          "switches": 1.0
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.00216030116985109,
+          "inside_mse": 0.0009697941095466015,
+          "translation_boundary": 0.004208222590102002,
+          "translation_inside": 0.001912699664409571,
+          "rotation_boundary": 0.00011237974960017805,
+          "rotation_inside": 2.688855468363197e-05,
+          "jerk_2nd_mse": 0.0007028826477586298,
+          "jerk_3rd_mse": 0.0019248589424596019,
+          "switches": 1.52
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0007462057406290285,
+          "inside_mse": 0.00012467807836892203,
+          "translation_boundary": 0.0013799358962460447,
+          "translation_inside": 0.00021547133767417734,
+          "rotation_boundary": 0.000112475585012012,
+          "rotation_inside": 3.388481906366669e-05,
+          "jerk_2nd_mse": 0.0002696541406908563,
+          "jerk_3rd_mse": 0.0007970460152946126,
+          "switches": 0.22
+        },
+        {
+          "observed": 100.0,
+          "boundary_count": 12.0,
+          "inside_count": 87.0,
+          "boundary_mse": 0.0023812787929300074,
+          "inside_mse": 0.0003402589927805875,
+          "translation_boundary": 0.004526610151108924,
+          "translation_inside": 0.000616762839292569,
+          "rotation_boundary": 0.00023594743475109,
+          "rotation_inside": 6.375514626860609e-05,
+          "jerk_2nd_mse": 0.000781568165108291,
+          "jerk_3rd_mse": 0.0022589292854916336,
+          "switches": 0.94
+        }
+      ]
+    }
+  },
+  "probes": {
+    "name": "IN_DIST_PROBE",
+    "indices": [
+      393,
+      3493,
+      7979,
+      6785,
+      12567,
+      15272,
+      16655,
+      20305,
+      23144,
+      22548,
+      30571,
+      33229,
+      36687,
+      36823,
+      41024,
+      41346,
+      44765,
+      42867,
+      52253,
+      49828,
+      56889,
+      55879,
+      61691,
+      66372,
+      72370,
+      71297,
+      77119,
+      80499,
+      85443,
+      84715,
+      91265,
+      89811,
+      95341,
+      98373,
+      107022,
+      101598,
+      113128,
+      112825,
+      115818,
+      118177,
+      121500,
+      124978,
+      131048,
+      128669,
+      133461,
+      138827,
+      141075,
+      143167,
+      147099,
+      147630,
+      152311,
+      149632,
+      154912,
+      155379,
+      160814,
+      157749,
+      166806,
+      164922,
+      172288,
+      171958,
+      183939,
+      181686,
+      187960,
+      193108,
+      197224,
+      196352,
+      214865,
+      207533,
+      217050,
+      221897,
+      236938,
+      230164,
+      244725,
+      240711,
+      257637,
+      255540,
+      263727,
+      262695,
+      274380,
+      275249
+    ],
+    "epochs": {
+      "5": {
+        "N2": {
+          "translation": {
+            "l1": 0.055816840274638936,
+            "mse": 0.005643123950857918
+          },
+          "rotation": {
+            "l1": 0.008403404047286263,
+            "mse": 0.00013883808365961517
+          },
+          "gripper": {
+            "l1": 0.00936040268279612,
+            "mse": 0.004506546710851338
+          }
+        },
+        "N5": {
+          "translation": {
+            "l1": 0.057132840354006474,
+            "mse": 0.005965279367746107
+          },
+          "rotation": {
+            "l1": 0.008147197742394023,
+            "mse": 0.00013598071468646892
+          },
+          "gripper": {
+            "l1": 0.006838545762002469,
+            "mse": 0.004705862123610633
+          }
+        }
+      },
+      "10": {
+        "N2": {
+          "translation": {
+            "l1": 0.04369990225576051,
+            "mse": 0.0034058898210357633
+          },
+          "rotation": {
+            "l1": 0.006908526061642798,
+            "mse": 9.602353428971315e-05
+          },
+          "gripper": {
+            "l1": 0.009256258560344578,
+            "mse": 0.004923739525478895
+          }
+        },
+        "N5": {
+          "translation": {
+            "l1": 0.04342051787423931,
+            "mse": 0.0033935857516060905
+          },
+          "rotation": {
+            "l1": 0.006667550845344768,
+            "mse": 9.117461863817894e-05
+          },
+          "gripper": {
+            "l1": 0.0066449969541281465,
+            "mse": 0.004699237540852049
+          }
+        }
+      },
+      "15": {
+        "N2": {
+          "translation": {
+            "l1": 0.030505704617181096,
+            "mse": 0.001714778941371707
+          },
+          "rotation": {
+            "l1": 0.005360778814300696,
+            "mse": 5.8304143209104104e-05
+          },
+          "gripper": {
+            "l1": 0.00672647268511355,
+            "mse": 0.002753341646223569
+          }
+        },
+        "N5": {
+          "translation": {
+            "l1": 0.029386682351196212,
+            "mse": 0.001691673600285806
+          },
+          "rotation": {
+            "l1": 0.00502756499519658,
+            "mse": 5.442243089542489e-05
+          },
+          "gripper": {
+            "l1": 0.006589040393009782,
+            "mse": 0.004693358696266624
+          }
+        }
+      },
+      "20": {
+        "N2": {
+          "translation": {
+            "l1": 0.02095275888013646,
+            "mse": 0.0008292008371229226
+          },
+          "rotation": {
+            "l1": 0.004319319021585007,
+            "mse": 3.7415058254493447e-05
+          },
+          "gripper": {
+            "l1": 0.003554033162072301,
+            "mse": 0.00015932156679935444
+          }
+        },
+        "N5": {
+          "translation": {
+            "l1": 0.019759265961813335,
+            "mse": 0.0007906598465711411
+          },
+          "rotation": {
+            "l1": 0.003996404226121797,
+            "mse": 3.3719831888253386e-05
+          },
+          "gripper": {
+            "l1": 0.0016363552771508695,
+            "mse": 4.257177068256457e-06
+          }
+        }
+      },
+      "25": {
+        "N2": {
+          "translation": {
+            "l1": 0.015259393540969767,
+            "mse": 0.0004288613423810657
+          },
+          "rotation": {
+            "l1": 0.0035877438614088913,
+            "mse": 2.5828090948938766e-05
+          },
+          "gripper": {
+            "l1": 0.002904694434255362,
+            "mse": 1.4216501830732753e-05
+          }
+        },
+        "N5": {
+          "translation": {
+            "l1": 0.014796475313293436,
+            "mse": 0.00042811697836083124
+          },
+          "rotation": {
+            "l1": 0.0032655713828172376,
+            "mse": 2.2871557996647083e-05
+          },
+          "gripper": {
+            "l1": 0.0017149454914033415,
+            "mse": 4.692120028826352e-06
+          }
+        }
+      }
+    }
+  },
+  "winner": null,
+  "winner_candidates": [
+    "H8_ep10_N5",
+    "H8_ep20_N5",
+    "H8_ep30_N5"
+  ]
+}

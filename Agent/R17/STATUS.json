@@ -1,0 +1,152 @@
+{
+  "stage": "DONE",
+  "pid": 1005838,
+  "started": "2026-12-25T13:12:37+08:00",
+  "active": {},
+  "roots": 2560,
+  "root_total": 2560,
+  "mothers": 2560,
+  "anchors": 7680,
+  "anchor_total": 7680,
+  "branches": 9323,
+  "branch_total": 9323,
+  "suffix_steps": 779177,
+  "suffix_steps_per_s": 109.44811233790978,
+  "waves": 500,
+  "error": null,
+  "eta": "2026-12-25T16:40:36+08:00",
+  "progress_at": "2026-12-25T16:40:36+08:00",
+  "wait_s": 1.643953561782837,
+  "retries": 0,
+  "detail": "2,000 局、独立分叉标签、拟合、计时与配对复核通过",
+  "heartbeat": "2026-12-25T16:40:36+08:00",
+  "episodes": 2000,
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 19852,
+      "util": 0,
+      "temp": 56
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 2348,
+      "util": 0,
+      "temp": 51
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 20360,
+      "util": 0,
+      "temp": 39
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 14594,
+      "util": 0,
+      "temp": 58
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 19752,
+      "util": 0,
+      "temp": 51
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 27960,
+      "util": 0,
+      "temp": 51
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 12675,
+      "util": 0,
+      "temp": 41
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 16953,
+      "util": 0,
+      "temp": 49
+    }
+  },
+  "children": {},
+  "model_step0": "PASS",
+  "official_fingerprints": 2000,
+  "initialization": "MJCF fixture roots restored before each native BDDL sample",
+  "native_reset": "PASS",
+  "smoke_waves": 4,
+  "empty_intervention": "PASS",
+  "last_failure": null,
+  "mother_total": 2560,
+  "anchor_cap": 7680,
+  "quarantine": [],
+  "group_wait_s": 0.002725839614868164,
+  "units_done": 2434,
+  "units_total": 2434,
+  "group_compute_s": 7119.1451671123505,
+  "group_start": "2026-12-25T14:00:15+08:00",
+  "group_per_h": 4714.442424217858,
+  "eta_basis": "实际结束时间",
+  "mother_steps": 406880,
+  "last_submission": {
+    "time": "2026-12-25T16:38:10+08:00",
+    "stage": "formal",
+    "wave": 49,
+    "gpu": 1,
+    "sha256": "347e6386b4ff05d8de1714b168c635b4048500310ca8adc709a98242ae58057d"
+  },
+  "main_pairs": 7680,
+  "dev_123": 1598,
+  "replayed_null": 45,
+  "labels": {
+    "train": {
+      "anchors": 5760,
+      "both_fail": 190,
+      "both_success": 5512,
+      "failure_roots": 33,
+      "new_failures": 35,
+      "nonzero_roots": 52,
+      "rescue_roots": 19,
+      "rescues": 23,
+      "roots": 1920
+    },
+    "dev": {
+      "anchors": 1920,
+      "both_fail": 47,
+      "both_success": 1848,
+      "failure_roots": 14,
+      "new_failures": 15,
+      "nonzero_roots": 23,
+      "rescue_roots": 9,
+      "rescues": 10,
+      "roots": 640
+    },
+    "dev123": {
+      "anchors": 1920,
+      "both_fail": 46,
+      "both_success": 1847,
+      "failure_roots": 14,
+      "new_failures": 16,
+      "nonzero_roots": 23,
+      "rescue_roots": 9,
+      "rescues": 11,
+      "roots": 640
+    }
+  },
+  "fit": {
+    "lambda": 1.0,
+    "G": -0.0015625,
+    "split_rate": 0.253125,
+    "signature": "37ac6f2545bf175faef16094550f6c3a6d7e1dd3e21433945b4f756b2a9cd2a7"
+  },
+  "deployment": "989b3791716bfb502137f16695b00381b92eded3b692d637c577835725623069",
+  "current_group": "formal",
+  "group_committed": 500,
+  "waves_per_h": 945.7390626529603,
+  "timing": "PASS",
+  "latency_rc": 0,
+  "result": 1944,
+  "long": 476
+}

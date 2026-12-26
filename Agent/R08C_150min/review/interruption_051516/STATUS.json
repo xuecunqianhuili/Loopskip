@@ -1,0 +1,56 @@
+{
+  "current": "D2",
+  "phase": "closed",
+  "session": "checks/session-1797824904572823940",
+  "phase_since": "2026-12-21T05:09:17.982541+00:00",
+  "formal_start": 330922.330486699,
+  "prior": 0,
+  "state": "BLOCKED_RESOURCE",
+  "updated": "2026-12-21T05:15:30.378414+00:00",
+  "remaining_s": 3452.5,
+  "remaining_gpu_s": 0,
+  "elapsed_s": 5547.46,
+  "deadline": {
+    "task": "R08-C",
+    "run_id": "R08C-1797824582",
+    "host": "gpu",
+    "uid": 1023,
+    "boot_id": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "source": "任务消息不含精确接单时刻，按首条服务器命令起算。",
+    "start": 1797824582.9151428,
+    "mono": 325747.263099907,
+    "received_utc": "2026-12-21T03:43:02.915143+00:00",
+    "deadline": 1797833582.9151428,
+    "deadline_utc": "2026-12-21T06:13:02.915143+00:00",
+    "no_new_utc": "2026-12-21T06:03:02.915143+00:00",
+    "stop_utc": "2026-12-21T06:08:02.915143+00:00",
+    "mono_deadline": 334747.263099907
+  },
+  "supervisor": {
+    "pid": 813170,
+    "start_ticks": "32595903",
+    "boot": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "run_id": "R08C-1797824582"
+  },
+  "valid": 4476,
+  "by_config": {
+    "D0": 2000,
+    "D1": 2000,
+    "D2": 476,
+    "D3": 0
+  },
+  "blocking": "R08 预约或资源条件不满足",
+  "episodes_hour": 4779.52,
+  "estimated_group_finish_utc": null,
+  "estimated_finish_utc": null,
+  "estimate_basis": "当前组实测速度，后续组按 B 历史墙钟及 G3 估算，未含等待",
+  "details": null,
+  "verified_groups": [
+    "D0",
+    "D1"
+  ],
+  "final_validation": "checks/final_validation.json",
+  "active_workers": [],
+  "return_sha256": "f8de83e5c3ebee28a09b3a3dc419f0d4abca16a59e2ae696182027b3ff0f6cd6",
+  "finished": "2026-12-21T05:15:30.395120+00:00"
+}

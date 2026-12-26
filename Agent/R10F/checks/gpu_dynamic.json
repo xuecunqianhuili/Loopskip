@@ -1,0 +1,3767 @@
+{
+  "status": "READ_ONLY_SNAPSHOT",
+  "scope": "R10F B4 single-worker historical evidence, dual-worker admission estimate only",
+  "utc": "2026-12-23T02:59:38.485820+00:00",
+  "beijing": "2026-12-23T10:59:38+08:00",
+  "window_start": "2026-12-23T02:49:38.485820+00:00",
+  "host": {
+    "affinity_cpus": 56,
+    "available_RAM_GiB": 3613.5,
+    "free_disk_GiB": 16088.3,
+    "psi_avg10_pct": {
+      "cpu": 5.4,
+      "memory": 0.0,
+      "io": 0.0
+    }
+  },
+  "device_snapshot": {
+    "utc": "2026-12-23T02:59:38.485820+00:00",
+    "start_utc": "2026-12-23T02:59:36.830402+00:00",
+    "devices": [
+      {
+        "ours": [],
+        "i": 0,
+        "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:3d:00.0",
+        "egl": 0,
+        "total_MiB": 81920,
+        "used_MiB": 54430,
+        "free_MiB": 26725,
+        "utilization_pct": 0,
+        "compute_entries": 3,
+        "graphics_entries": 4,
+        "samples": 34,
+        "min10_MiB": 18018,
+        "min10_utc": "2026-12-23T02:57:59.150230+00:00",
+        "max10_MiB": 30884,
+        "worker_groups_now": 0,
+        "current_admission": 2,
+        "conservative_10min": 1,
+        "at_transfer_start": 30884,
+        "transfer_minimum": 18018
+      },
+      {
+        "ours": [
+          [
+            3353236,
+            "C",
+            3542
+          ],
+          [
+            3402697,
+            "G",
+            6
+          ],
+          [
+            3402741,
+            "G",
+            692
+          ],
+          [
+            3402755,
+            "G",
+            690
+          ],
+          [
+            3402756,
+            "G",
+            760
+          ]
+        ],
+        "i": 1,
+        "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:42:00.0",
+        "egl": 1,
+        "total_MiB": 81920,
+        "used_MiB": 45856,
+        "free_MiB": 35299,
+        "utilization_pct": 0,
+        "compute_entries": 2,
+        "graphics_entries": 4,
+        "samples": 34,
+        "min10_MiB": 32324,
+        "min10_utc": "2026-12-23T02:55:34.068378+00:00",
+        "max10_MiB": 41033,
+        "worker_groups_now": 1,
+        "current_admission": null,
+        "conservative_10min": 2,
+        "at_transfer_start": 41033,
+        "transfer_minimum": 32324
+      },
+      {
+        "ours": [],
+        "i": 2,
+        "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:61:00.0",
+        "egl": 2,
+        "total_MiB": 81920,
+        "used_MiB": 67711,
+        "free_MiB": 13444,
+        "utilization_pct": 0,
+        "compute_entries": 2,
+        "graphics_entries": 0,
+        "samples": 34,
+        "min10_MiB": 4737,
+        "min10_utc": "2026-12-23T02:58:01.519821+00:00",
+        "max10_MiB": 13825,
+        "worker_groups_now": 0,
+        "current_admission": 1,
+        "conservative_10min": 0,
+        "at_transfer_start": 13444,
+        "transfer_minimum": 4737
+      },
+      {
+        "ours": [],
+        "i": 3,
+        "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:67:00.0",
+        "egl": 3,
+        "total_MiB": 81920,
+        "used_MiB": 64052,
+        "free_MiB": 17103,
+        "utilization_pct": 0,
+        "compute_entries": 2,
+        "graphics_entries": 0,
+        "samples": 31,
+        "min10_MiB": 8396,
+        "min10_utc": "2026-12-23T02:52:09.013381+00:00",
+        "max10_MiB": 17103,
+        "worker_groups_now": 0,
+        "current_admission": 1,
+        "conservative_10min": 0,
+        "at_transfer_start": 17103,
+        "transfer_minimum": 8396
+      },
+      {
+        "ours": [],
+        "i": 4,
+        "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:ad:00.0",
+        "egl": 4,
+        "total_MiB": 81920,
+        "used_MiB": 68942,
+        "free_MiB": 12213,
+        "utilization_pct": 0,
+        "compute_entries": 2,
+        "graphics_entries": 0,
+        "samples": 31,
+        "min10_MiB": 3506,
+        "min10_utc": "2026-12-23T02:57:59.150230+00:00",
+        "max10_MiB": 12272,
+        "worker_groups_now": 0,
+        "current_admission": 1,
+        "conservative_10min": 0,
+        "at_transfer_start": 12215,
+        "transfer_minimum": 3506
+      },
+      {
+        "ours": [
+          [
+            3353235,
+            "C",
+            3542
+          ],
+          [
+            3403822,
+            "G",
+            952
+          ],
+          [
+            3403823,
+            "G",
+            692
+          ],
+          [
+            3403824,
+            "G",
+            690
+          ],
+          [
+            3403825,
+            "G",
+            692
+          ]
+        ],
+        "i": 5,
+        "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:b1:00.0",
+        "egl": 5,
+        "total_MiB": 81920,
+        "used_MiB": 46732,
+        "free_MiB": 34422,
+        "utilization_pct": 0,
+        "compute_entries": 2,
+        "graphics_entries": 4,
+        "samples": 31,
+        "min10_MiB": 32326,
+        "min10_utc": "2026-12-23T02:57:59.150230+00:00",
+        "max10_MiB": 41035,
+        "worker_groups_now": 1,
+        "current_admission": null,
+        "conservative_10min": 2,
+        "at_transfer_start": 41035,
+        "transfer_minimum": 32326
+      },
+      {
+        "ours": [],
+        "i": 6,
+        "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:d0:00.0",
+        "egl": 6,
+        "total_MiB": 81920,
+        "used_MiB": 67888,
+        "free_MiB": 13266,
+        "utilization_pct": 0,
+        "compute_entries": 2,
+        "graphics_entries": 0,
+        "samples": 31,
+        "min10_MiB": 4560,
+        "min10_utc": "2026-12-23T02:58:01.519821+00:00",
+        "max10_MiB": 13268,
+        "worker_groups_now": 0,
+        "current_admission": 1,
+        "conservative_10min": 0,
+        "at_transfer_start": 13266,
+        "transfer_minimum": 4560
+      },
+      {
+        "ours": [],
+        "i": 7,
+        "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+        "model": "NVIDIA A800-SXM4-80GB",
+        "pci": "0000:d3:00.0",
+        "egl": 7,
+        "total_MiB": 81920,
+        "used_MiB": 74185,
+        "free_MiB": 6970,
+        "utilization_pct": 0,
+        "compute_entries": 3,
+        "graphics_entries": 0,
+        "samples": 31,
+        "min10_MiB": 6970,
+        "min10_utc": "2026-12-23T02:49:52.617050+00:00",
+        "max10_MiB": 6970,
+        "worker_groups_now": 0,
+        "current_admission": 0,
+        "conservative_10min": 0,
+        "at_transfer_start": 6970,
+        "transfer_minimum": 6970
+      }
+    ]
+  },
+  "history": [
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1220,
+      "line_sha256": "cbbb9855cff01522b05762ea5de137431f2506d222a46628b28bc1b17a4259f8",
+      "utc": "2026-12-23T02:49:52.617050+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13443,
+        8410,
+        12272,
+        41035,
+        13268,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1221,
+      "line_sha256": "5c3798389ef550e46899aeef4f598625468ca9655ad2fd754609c7334389132b",
+      "utc": "2026-12-23T02:50:55.086846+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13443,
+        8410,
+        12272,
+        41035,
+        13268,
+        6970
+      ]
+    },
+    {
+      "file": "logs/eval_admission.jsonl",
+      "line": 508,
+      "line_sha256": "3aa2eefb0b4864b3b0fbf2912ef8f976e74334236ab575d447b46f10273cda38",
+      "utc": "2026-12-23T02:51:01.045490+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13443,
+        8410,
+        12272,
+        41035,
+        13268,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1222,
+      "line_sha256": "e61f2584ed58eab355370dcbb2acce7b57a4209807e629042d98970d73f7b63a",
+      "utc": "2026-12-23T02:51:05.505228+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13443,
+        8410,
+        12272,
+        41035,
+        13268,
+        6970
+      ]
+    },
+    {
+      "file": "logs/eval_admission.jsonl",
+      "line": 509,
+      "line_sha256": "c7e813d31c702dba33f23171a10e156b86ece5905b92c5b345c6907b6b6ea5f7",
+      "utc": "2026-12-23T02:52:09.013381+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1223,
+      "line_sha256": "025ab048fe8bd6b03625edeb327cddeec68b940b9b06d8c9cd5b6dddc1dc1ae8",
+      "utc": "2026-12-23T02:52:14.929799+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1224,
+      "line_sha256": "29afc663f60dbcc7ca68234b45690d4c893531e6e679053eaba0a61bba02ddbb",
+      "utc": "2026-12-23T02:53:13.813273+00:00",
+      "free_MiB": [
+        22392,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1225,
+      "line_sha256": "4d1ba80a890a264976e8537f5ea42bd51255974fd978f5dc783453ced17d2fd9",
+      "utc": "2026-12-23T02:53:27.678561+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1226,
+      "line_sha256": "6cf88943b6bb0aa683ba48663cd80bb2fdd7e9ff7373fdfb6f57deb6d6939de8",
+      "utc": "2026-12-23T02:54:08.470103+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/eval_admission.jsonl",
+      "line": 510,
+      "line_sha256": "83b93e56b13b6e2571f478a822d08961df474700a1d7c20a9bfe7af43d393044",
+      "utc": "2026-12-23T02:54:11.143631+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1227,
+      "line_sha256": "0001567eef132558cbd8a27858b03354bf8869b370e4f30a6fe22dfca4ccb39c",
+      "utc": "2026-12-23T02:54:16.200143+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13441,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/eval_admission.jsonl",
+      "line": 511,
+      "line_sha256": "4e506740f843fa4b91807d947f6037b6a57daa16c8db7df4e9cef8a8b2ded921",
+      "utc": "2026-12-23T02:54:38.963216+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13825,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1228,
+      "line_sha256": "8cdd6f77aba5686fe9673b94e02b4d16314a2ab3c4296e66a3536072483c5f95",
+      "utc": "2026-12-23T02:54:42.285775+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13825,
+        8396,
+        12272,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F5_43 repeatA",
+      "utc": "2026-12-23T02:55:34.068378+00:00",
+      "free_MiB": [
+        22392,
+        32324,
+        5217,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F5_43 repeatA",
+      "utc": "2026-12-23T02:55:36.409536+00:00",
+      "free_MiB": [
+        22392,
+        32324,
+        5217,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F5_43 repeatA",
+      "utc": "2026-12-23T02:55:38.841851+00:00",
+      "free_MiB": [
+        22392,
+        32324,
+        5217,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1229,
+      "line_sha256": "861e0fe681623bb5ffad01fb93cf3838b525337520e5de9ee4d82983b3af0b08",
+      "utc": "2026-12-23T02:55:42.511834+00:00",
+      "free_MiB": [
+        22392,
+        35403,
+        7814,
+        8396,
+        12105,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1230,
+      "line_sha256": "b154a2fd23a7cac10221ff733df8d75eddcf0e5476f811609f76ab4a0661034f",
+      "utc": "2026-12-23T02:55:47.443699+00:00",
+      "free_MiB": [
+        22392,
+        41033,
+        13444,
+        8396,
+        12215,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1231,
+      "line_sha256": "c1efd8898cee2547a7b4524c50805ac572c65b1774120a662a324fece3ca86d7",
+      "utc": "2026-12-23T02:55:58.212562+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13444,
+        17103,
+        12215,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1232,
+      "line_sha256": "a62ab777f5682544f600109e04715e4ec75e7974a1ee3a326c6a123e8c23a0d1",
+      "utc": "2026-12-23T02:56:29.901982+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13444,
+        17103,
+        12215,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/eval/F3_42/transfer/1797994594914732847/execution.json",
+      "utc": "2026-12-23T02:56:34.914895+00:00",
+      "free_MiB": [
+        30884,
+        41033,
+        13444,
+        17103,
+        12215,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:57:38.345624+00:00",
+      "free_MiB": [
+        18232,
+        32539,
+        4951,
+        8610,
+        3722,
+        32540,
+        4774,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:57:40.677384+00:00",
+      "free_MiB": [
+        18232,
+        32539,
+        4951,
+        8610,
+        3720,
+        32540,
+        4774,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:57:43.203708+00:00",
+      "free_MiB": [
+        18232,
+        32539,
+        4951,
+        8610,
+        3720,
+        32540,
+        4774,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:57:45.484789+00:00",
+      "free_MiB": [
+        18232,
+        32539,
+        4951,
+        8610,
+        3720,
+        32540,
+        4774,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:57:47.805421+00:00",
+      "free_MiB": [
+        18232,
+        32539,
+        4951,
+        8610,
+        3720,
+        35178,
+        4774,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:57:59.150230+00:00",
+      "free_MiB": [
+        18018,
+        32324,
+        4765,
+        8400,
+        3506,
+        32326,
+        6049,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:58:01.519821+00:00",
+      "free_MiB": [
+        18018,
+        32324,
+        4737,
+        8396,
+        3506,
+        32326,
+        4560,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:58:03.920664+00:00",
+      "free_MiB": [
+        18018,
+        32324,
+        4737,
+        8396,
+        3506,
+        32326,
+        4560,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:58:06.290982+00:00",
+      "free_MiB": [
+        18018,
+        32324,
+        4737,
+        8396,
+        3506,
+        32326,
+        4560,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x / F3_42 transfer",
+      "utc": "2026-12-23T02:58:08.531574+00:00",
+      "free_MiB": [
+        18018,
+        32324,
+        4737,
+        8396,
+        3506,
+        32326,
+        4560,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1233,
+      "line_sha256": "47a210837e0378ac01d9635e8e12358699d5402d4916dbc05c140e175c140e21",
+      "utc": "2026-12-23T02:59:01.515526+00:00",
+      "free_MiB": [
+        26725,
+        41033,
+        13444,
+        17103,
+        12213,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "logs/monitor.jsonl",
+      "line": 1234,
+      "line_sha256": "58244f7452ba5b47bc11506af8edb0205ca221abcc1d9bd0aad37d66ffa85f2c",
+      "utc": "2026-12-23T02:59:12.462641+00:00",
+      "free_MiB": [
+        26725,
+        41033,
+        13444,
+        17103,
+        12213,
+        41035,
+        13266,
+        6970
+      ]
+    },
+    {
+      "file": "nvidia-smi -q -x",
+      "utc": "2026-12-23T02:59:38.485820+00:00",
+      "free_MiB": [
+        26725,
+        35299,
+        13444,
+        17103,
+        12213,
+        34422,
+        13266,
+        6970
+      ]
+    }
+  ],
+  "per_device_sample_maxgap_s": {
+    "0": 63.51,
+    "1": 63.51,
+    "2": 63.51,
+    "3": 63.51,
+    "4": 63.51,
+    "5": 63.51,
+    "6": 63.51,
+    "7": 63.51
+  },
+  "current_G4": {
+    "waves": 35,
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "peak_MiB": 4996.64404296875,
+    "reserved_MiB": 5112.0,
+    "entries": [
+      {
+        "file": "checks/repeat/C3_42/repeatA/wave_000.json",
+        "sha256": "b061d17961d3d2ffbcd7fa6881e40cb4de3665192c29a66f07f872fa37bb4f3c",
+        "gpu": 0,
+        "pid": 1255400,
+        "clients": [
+          1287873,
+          1287874,
+          1287875,
+          1287876
+        ],
+        "started": "2026-12-23T02:13:01.904468+00:00",
+        "end": "2026-12-23T02:13:56.160772+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C3_42/repeatA/wave_062.json",
+        "sha256": "fd03b831b37cd64a071a0f6d613fc7a22033febf5272049139b56f800d5e1851",
+        "gpu": 1,
+        "pid": 1805241,
+        "clients": [
+          1866822,
+          1866831,
+          1866880,
+          1866942
+        ],
+        "started": "2026-12-23T02:18:08.328861+00:00",
+        "end": "2026-12-23T02:18:56.629861+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C3_42/repeatA/wave_124.json",
+        "sha256": "9c7cf3af7cd9d495f3012663e1b3b07b35af9ddfd7e608ac6104a26679e73f49",
+        "gpu": 2,
+        "pid": 35291,
+        "clients": [
+          83706,
+          83707,
+          83748,
+          83765
+        ],
+        "started": "2026-12-23T02:37:53.205655+00:00",
+        "end": "2026-12-23T02:38:30.960260+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C3_43/repeatA/wave_000.json",
+        "sha256": "9fda61b7f7639cff71375cc19f5e1d6df4c402c29638dd2fc908dd8fa4f2b71a",
+        "gpu": 0,
+        "pid": 2100426,
+        "clients": [
+          2135440,
+          2135441,
+          2135442,
+          2135443
+        ],
+        "started": "2026-12-23T02:20:37.904317+00:00",
+        "end": "2026-12-23T02:21:36.822896+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C3_43/repeatA/wave_062.json",
+        "sha256": "b18baa73930eb16b68ae10a2602146de571df57bbcc8acd2fa9222ba3ebdab2f",
+        "gpu": 1,
+        "pid": 2100427,
+        "clients": [
+          2138153,
+          2138202,
+          2138211,
+          2138260
+        ],
+        "started": "2026-12-23T02:20:38.865281+00:00",
+        "end": "2026-12-23T02:21:21.645604+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C3_43/repeatA/wave_124.json",
+        "sha256": "afa101f827738f3efff741b92815e90e4447e1a809e754ea3cfdde340b955690",
+        "gpu": 2,
+        "pid": 533208,
+        "clients": [
+          580275,
+          580276,
+          580349,
+          580390
+        ],
+        "started": "2026-12-23T02:41:11.776394+00:00",
+        "end": "2026-12-23T02:41:49.368452+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C5_42/repeatA/wave_000.json",
+        "sha256": "d11a62dd051a78365569f79615d545e9c8ea0aaaaee0462aa7bc0afc7e016e68",
+        "gpu": 0,
+        "pid": 3159454,
+        "clients": [
+          3197007,
+          3197008,
+          3197009,
+          3197010
+        ],
+        "started": "2026-12-23T02:29:55.078461+00:00",
+        "end": "2026-12-23T02:30:49.907024+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C5_42/repeatA/wave_062.json",
+        "sha256": "c411e474b3f9a5e4e896a65020ffe054e6291d9069f9be77920d585aa3ce04fd",
+        "gpu": 1,
+        "pid": 3159455,
+        "clients": [
+          3197629,
+          3197630,
+          3197631,
+          3197650
+        ],
+        "started": "2026-12-23T02:29:55.323536+00:00",
+        "end": "2026-12-23T02:30:37.147930+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C5_42/repeatA/wave_124.json",
+        "sha256": "e6473482bd548fe55ba3d440a4a2b3e4d7af8cc1679f65251b0926acc18c5a97",
+        "gpu": 2,
+        "pid": 1761256,
+        "clients": [
+          1808216,
+          1808217,
+          1808218,
+          1808219
+        ],
+        "started": "2026-12-23T02:49:05.315915+00:00",
+        "end": "2026-12-23T02:49:44.191939+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C5_43/repeatA/wave_000.json",
+        "sha256": "51b38c5ef21890d95377ced4d9600a1d84b1e69afc33511e49131c41719c9dae",
+        "gpu": 0,
+        "pid": 2286807,
+        "clients": [
+          2338998,
+          2338999,
+          2339000,
+          2339001
+        ],
+        "started": "2026-12-23T02:52:27.944757+00:00",
+        "end": "2026-12-23T02:53:19.086238+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C5_43/repeatA/wave_062.json",
+        "sha256": "36ae8cf8efbb45db7b8d9a3d0e0e073bbfe50d517df1b2af77dc97306c462123",
+        "gpu": 1,
+        "pid": 2286808,
+        "clients": [
+          2339003,
+          2339004,
+          2339005,
+          2339006
+        ],
+        "started": "2026-12-23T02:52:27.957120+00:00",
+        "end": "2026-12-23T02:53:08.124159+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/C5_43/repeatA/wave_124.json",
+        "sha256": "3ab70a730ebb5bb14eba471790cf4661ac57f2e77667fd79eec8286b234ca20c",
+        "gpu": 2,
+        "pid": 2286809,
+        "clients": [
+          2341541,
+          2341542,
+          2341543,
+          2341544
+        ],
+        "started": "2026-12-23T02:52:28.744324+00:00",
+        "end": "2026-12-23T02:53:07.978495+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_000.json",
+        "sha256": "a05da1415dd11fb699234aaf2140c753a0c9e21964f5a79621ceec34872d42f0",
+        "gpu": 0,
+        "pid": 3063461,
+        "clients": [
+          3117230,
+          3117231,
+          3117232,
+          3117233
+        ],
+        "started": "2026-12-22T12:47:27.450975+00:00",
+        "end": "2026-12-22T12:48:42.461774+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_062.json",
+        "sha256": "208b2a709737037d47dc1faf8cb75a7d5ba181498ee6f6fdb5cde8c0b27e9ab7",
+        "gpu": 1,
+        "pid": 3063462,
+        "clients": [
+          3117573,
+          3117574,
+          3117575,
+          3117576
+        ],
+        "started": "2026-12-22T12:47:27.591694+00:00",
+        "end": "2026-12-22T12:48:43.649562+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_124.json",
+        "sha256": "0a6da16b754d4feb19ce73b1fb87d37ba50eb34baa065c21d7e24442c8f63f8c",
+        "gpu": 2,
+        "pid": 3063463,
+        "clients": [
+          3119209,
+          3119210,
+          3119211,
+          3119212
+        ],
+        "started": "2026-12-22T12:47:28.172816+00:00",
+        "end": "2026-12-22T12:48:28.421538+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_186.json",
+        "sha256": "a71406cb306130ca912a31a053b2730e24853a1a861c7407f42d8a2691dbe158",
+        "gpu": 3,
+        "pid": 3063464,
+        "clients": [
+          3118812,
+          3118826,
+          3118870,
+          3118871
+        ],
+        "started": "2026-12-22T12:47:28.027793+00:00",
+        "end": "2026-12-22T12:48:29.543098+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_248.json",
+        "sha256": "e91522cd698453c7efb056d7f2d1a226d303c2df3add1ece427e4df2f37a2778",
+        "gpu": 4,
+        "pid": 662583,
+        "clients": [
+          694835,
+          694836,
+          694837,
+          694838
+        ],
+        "started": "2026-12-23T02:07:41.135467+00:00",
+        "end": "2026-12-23T02:08:28.898754+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_310.json",
+        "sha256": "c393538f5e2d629ae844fbf721e8d672afefd113a7e0a38105de1a02f2c86a7e",
+        "gpu": 5,
+        "pid": 866934,
+        "clients": [
+          901583,
+          901602,
+          901603,
+          901604
+        ],
+        "started": "2026-12-23T02:09:30.781433+00:00",
+        "end": "2026-12-23T02:10:08.149633+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_372.json",
+        "sha256": "43d18eaa015df2a6414a1547b205219434b3080689147cfc33a6bc5bbaebc964",
+        "gpu": 6,
+        "pid": 3836671,
+        "clients": [
+          3878855,
+          3878856,
+          3878857,
+          3878858
+        ],
+        "started": "2026-12-23T00:47:32.473336+00:00",
+        "end": "2026-12-23T00:48:10.330052+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatA/wave_434.json",
+        "sha256": "e9d4093ee08c4390e2e62f0aafa7832f62255f7f63458f170d69688f34392176",
+        "gpu": 7,
+        "pid": 662640,
+        "clients": [
+          693028,
+          693029,
+          693030,
+          693031
+        ],
+        "started": "2026-12-23T02:07:40.504737+00:00",
+        "end": "2026-12-23T02:08:26.372221+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatB/wave_000.json",
+        "sha256": "29c145047ada6fe6614bafaecc94427831bac841aaaf8476a73b77a35a263f8a",
+        "gpu": 0,
+        "pid": 1084205,
+        "clients": [
+          1127762,
+          1127763,
+          1127765,
+          1127766
+        ],
+        "started": "2026-12-23T02:11:26.876241+00:00",
+        "end": "2026-12-23T02:12:22.052897+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatB/wave_062.json",
+        "sha256": "8d1adfb92a22b2635f19efc2ffe1b0786c036ce8cf23d0d4a1ba54cf5983d1e1",
+        "gpu": 1,
+        "pid": 1505132,
+        "clients": [
+          1543545,
+          1543546,
+          1543547,
+          1543548
+        ],
+        "started": "2026-12-23T02:15:14.750993+00:00",
+        "end": "2026-12-23T02:16:23.025930+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatB/wave_124.json",
+        "sha256": "47a4a461c35bb9805c8f66168b9a19fac07edbe8bae7e953c3b2a5ef1d50f66d",
+        "gpu": 2,
+        "pid": 4041046,
+        "clients": [
+          4084376,
+          4084377,
+          4084378,
+          4084379
+        ],
+        "started": "2026-12-23T02:36:31.397540+00:00",
+        "end": "2026-12-23T02:37:08.546055+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatB/wave_186.json",
+        "sha256": "28001d09f21e3212f8a931affaba6406867b7dee87e3c47723198a21db98f7d8",
+        "gpu": 3,
+        "pid": 3708934,
+        "clients": [
+          3755940,
+          3755941,
+          3755942,
+          3755943
+        ],
+        "started": "2026-12-23T02:34:11.061390+00:00",
+        "end": "2026-12-23T02:34:49.422595+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatB/wave_310.json",
+        "sha256": "27d2d73e31bccec78175486452558929f6e30b0ab052130a815a07c9edab4d4c",
+        "gpu": 5,
+        "pid": 1084206,
+        "clients": [
+          1127786,
+          1127787,
+          1127788,
+          1127789
+        ],
+        "started": "2026-12-23T02:11:27.498781+00:00",
+        "end": "2026-12-23T02:12:02.272700+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_42/repeatB/wave_372.json",
+        "sha256": "d892fd0bfc723addd163cefc8ddfdaed83e63a7dc55494e13056ad894ebe8f47",
+        "gpu": 6,
+        "pid": 355196,
+        "clients": [
+          399428,
+          399429,
+          399430,
+          399431
+        ],
+        "started": "2026-12-23T02:40:00.250604+00:00",
+        "end": "2026-12-23T02:40:38.115957+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_43/repeatA/wave_000.json",
+        "sha256": "fb9977df463ac167a09c4f66a0bd6ba57f0cc9eeda7c68fee457aa9ffbe5ff53",
+        "gpu": 0,
+        "pid": 2396054,
+        "clients": [
+          2434739,
+          2434740,
+          2434741,
+          2434742
+        ],
+        "started": "2026-12-23T02:23:17.704356+00:00",
+        "end": "2026-12-23T02:24:26.168718+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_43/repeatA/wave_062.json",
+        "sha256": "87bc013d537a7c7847ad3124727f4a7375e0b126898089966c3b80172c0c621c",
+        "gpu": 1,
+        "pid": 2396055,
+        "clients": [
+          2434734,
+          2434735,
+          2434736,
+          2434737
+        ],
+        "started": "2026-12-23T02:23:17.591115+00:00",
+        "end": "2026-12-23T02:24:31.570850+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F3_43/repeatA/wave_124.json",
+        "sha256": "15430143033ce600823cda81bd2e205add579f15fe5fc43fd2a3a8a044820815",
+        "gpu": 2,
+        "pid": 1047493,
+        "clients": [
+          1097957,
+          1097958,
+          1097959,
+          1097960
+        ],
+        "started": "2026-12-23T02:44:30.839699+00:00",
+        "end": "2026-12-23T02:45:08.780232+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F5_42/repeatA/wave_000.json",
+        "sha256": "e0f279e5bed327bae93b805ff09da02966940360fd0987eee7d3debafcbb4b4d",
+        "gpu": 0,
+        "pid": 2855098,
+        "clients": [
+          2893877,
+          2893878,
+          2893879,
+          2893880
+        ],
+        "started": "2026-12-23T02:27:19.493364+00:00",
+        "end": "2026-12-23T02:28:15.428130+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F5_42/repeatA/wave_062.json",
+        "sha256": "c1f35c6afa37e0f476fa8174cc5e4caed1ab5277fb489d4a62afe48bf268ebd0",
+        "gpu": 1,
+        "pid": 2855099,
+        "clients": [
+          2898553,
+          2898554,
+          2898555,
+          2898556
+        ],
+        "started": "2026-12-23T02:27:21.380572+00:00",
+        "end": "2026-12-23T02:28:06.184560+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F5_42/repeatA/wave_124.json",
+        "sha256": "8675971995421b78f4f79a52769e20d6a6facd1a1c7e946c226e6400e13dc301",
+        "gpu": 2,
+        "pid": 1396031,
+        "clients": [
+          1445475,
+          1445476,
+          1445477,
+          1445478
+        ],
+        "started": "2026-12-23T02:46:46.536840+00:00",
+        "end": "2026-12-23T02:47:25.353124+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F5_43/repeatA/wave_000.json",
+        "sha256": "afa0be102a9223ad58df28595b30d60618a789ac2d3658ef8c485dbe84397acc",
+        "gpu": 0,
+        "pid": 2690003,
+        "clients": [
+          2745618,
+          2745619,
+          2745620,
+          2745621
+        ],
+        "started": "2026-12-23T02:54:58.030813+00:00",
+        "end": "2026-12-23T02:55:50.517392+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F5_43/repeatA/wave_062.json",
+        "sha256": "603488395f8c15cf76a8ddc728e75a9cc7620533ed32eb57bbd12711d09d3a73",
+        "gpu": 1,
+        "pid": 2690004,
+        "clients": [
+          2743780,
+          2743808,
+          2743809,
+          2743810
+        ],
+        "started": "2026-12-23T02:54:57.490310+00:00",
+        "end": "2026-12-23T02:55:38.477623+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      },
+      {
+        "file": "checks/repeat/F5_43/repeatA/wave_124.json",
+        "sha256": "5fdaf8e8c7362a8b5ce0bd17e6639be0f91a780f56ce53d2f18f15145eff0316",
+        "gpu": 2,
+        "pid": 2690005,
+        "clients": [
+          2748542,
+          2748543,
+          2748544,
+          2748545
+        ],
+        "started": "2026-12-23T02:54:58.980995+00:00",
+        "end": "2026-12-23T02:55:39.199633+00:00",
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0
+      }
+    ]
+  },
+  "nvml": {
+    "command": "nvidia-smi -q -x",
+    "utc_after_queries": [
+      "2026-12-23T02:55:34.068378+00:00",
+      "2026-12-23T02:55:36.409536+00:00",
+      "2026-12-23T02:55:38.841851+00:00"
+    ],
+    "readings_equal": true,
+    "group": "F5_43 repeatA",
+    "samples": [
+      {
+        "gpu": 0,
+        "wave": 0,
+        "file": "checks/repeat/F5_43/repeatA/wave_000.json",
+        "worker_pid": 2690003,
+        "worker_type": "C",
+        "worker_MiB": 5622,
+        "clients": [
+          2745618,
+          2745619,
+          2745620,
+          2745621
+        ],
+        "client_type": "G",
+        "client_MiB": [
+          1022,
+          418,
+          694,
+          692
+        ],
+        "egl_MiB": 2826,
+        "total_MiB": 8448,
+        "actual_free_MiB": 22392
+      },
+      {
+        "gpu": 1,
+        "wave": 62,
+        "file": "checks/repeat/F5_43/repeatA/wave_062.json",
+        "worker_pid": 2690004,
+        "worker_type": "C",
+        "worker_MiB": 5622,
+        "clients": [
+          2743780,
+          2743808,
+          2743809,
+          2743810
+        ],
+        "client_type": "G",
+        "client_MiB": [
+          1022,
+          636,
+          690,
+          692
+        ],
+        "egl_MiB": 3040,
+        "total_MiB": 8662,
+        "actual_free_MiB": 32324
+      },
+      {
+        "gpu": 2,
+        "wave": 124,
+        "file": "checks/repeat/F5_43/repeatA/wave_124.json",
+        "worker_pid": 2690005,
+        "worker_type": "C",
+        "worker_MiB": 5622,
+        "clients": [
+          2748542,
+          2748543,
+          2748544,
+          2748545
+        ],
+        "client_type": "G",
+        "client_MiB": [
+          418,
+          692,
+          690,
+          760
+        ],
+        "egl_MiB": 2560,
+        "total_MiB": 8182,
+        "actual_free_MiB": 5217
+      }
+    ],
+    "peak_observed_worker_MiB": 5622,
+    "peak_observed_worker_plus_4_clients_MiB": 8662,
+    "accounting_mode": "Disabled",
+    "notes": "Live process_info/used_memory includes graphics processes. Values repeated at all three sample times, not high-water marks. No historical per-PID attribution."
+  },
+  "prior_formal": {
+    "R09": [
+      {
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0,
+        "waves": 3000
+      }
+    ],
+    "R10": [
+      {
+        "peak_MiB": 4996.64404296875,
+        "reserved_MiB": 5112.0,
+        "waves": 2000
+      }
+    ]
+  },
+  "source_sha256": {
+    "R10F/src/workerf.py": "f720fb70d2261beeee1c09bd0e946d322325b53396173c3cd8acfb22d481751c",
+    "R10F/src/monitor09.py": "3474b618e6cc953a3a81d530e1a9eeead63df8f46bf51a6d24dfcadd76824c2c",
+    "R10F/src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "R10F/src/dynworker.py": "b3e42c1131062fc8c40d5e5e9c9c70dbf2ef77d5adff73369c78c66f066c0c9b",
+    "R09/src/monitor09.py": "e0b69987c72f31406d01fc22b65a3092e2f6a2a4f42b3e79b781d033e17925ff",
+    "R09/src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "R09/src/eval09.py": "de498c02972e740c1885bb434524ff64edae94ff0647f1ad717541306ecf857d",
+    "R10/src/monitor09.py": "3474b618e6cc953a3a81d530e1a9eeead63df8f46bf51a6d24dfcadd76824c2c",
+    "R10/src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "R10/src/eval10.py": "a7778e51a6b9c2ff4f06331441810905be4870a6d3297fd9af92f770be66c536"
+  },
+  "dynamic_plan": "0535daa465c76389140d648bf228c0e22198bbd3ea3790fa443354d21606c2ef",
+  "transfer": {
+    "file": "logs/eval/F3_42/transfer/1797994594914732847/execution.json",
+    "attempt": "1797994594914732847",
+    "target_gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "utc": "2026-12-23T02:56:34.914895+00:00",
+    "readings": [
+      {
+        "utc": "2026-12-23T02:57:38.345624+00:00",
+        "devices": [
+          [
+            0,
+            18232,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                418
+              ],
+              [
+                3056160,
+                "G",
+                694
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32539,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                418
+              ],
+              [
+                3058026,
+                "G",
+                694
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4951,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                418
+              ],
+              [
+                3059314,
+                "G",
+                694
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8610,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                418
+              ],
+              [
+                3058041,
+                "G",
+                694
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3722,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                418
+              ],
+              [
+                3058031,
+                "G",
+                694
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32540,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                418
+              ],
+              [
+                3052899,
+                "G",
+                694
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4774,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                418
+              ],
+              [
+                3058973,
+                "G",
+                694
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:57:40.677384+00:00",
+        "devices": [
+          [
+            0,
+            18232,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                418
+              ],
+              [
+                3056160,
+                "G",
+                694
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32539,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                418
+              ],
+              [
+                3058026,
+                "G",
+                694
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4951,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                418
+              ],
+              [
+                3059314,
+                "G",
+                694
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8610,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                418
+              ],
+              [
+                3058041,
+                "G",
+                694
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3720,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                418
+              ],
+              [
+                3058031,
+                "G",
+                694
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32540,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                418
+              ],
+              [
+                3052899,
+                "G",
+                694
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4774,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                418
+              ],
+              [
+                3058973,
+                "G",
+                694
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:57:43.203708+00:00",
+        "devices": [
+          [
+            0,
+            18232,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                418
+              ],
+              [
+                3056160,
+                "G",
+                694
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32539,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                418
+              ],
+              [
+                3058026,
+                "G",
+                694
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4951,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                418
+              ],
+              [
+                3059314,
+                "G",
+                694
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8610,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                418
+              ],
+              [
+                3058041,
+                "G",
+                694
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3720,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                418
+              ],
+              [
+                3058031,
+                "G",
+                694
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32540,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                418
+              ],
+              [
+                3052899,
+                "G",
+                694
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4774,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                418
+              ],
+              [
+                3058973,
+                "G",
+                694
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:57:45.484789+00:00",
+        "devices": [
+          [
+            0,
+            18232,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                418
+              ],
+              [
+                3056160,
+                "G",
+                694
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32539,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                418
+              ],
+              [
+                3058026,
+                "G",
+                694
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4951,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                418
+              ],
+              [
+                3059314,
+                "G",
+                694
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8610,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                418
+              ],
+              [
+                3058041,
+                "G",
+                694
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3720,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                418
+              ],
+              [
+                3058031,
+                "G",
+                694
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32540,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                418
+              ],
+              [
+                3052899,
+                "G",
+                694
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4774,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                418
+              ],
+              [
+                3058973,
+                "G",
+                694
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:57:47.805421+00:00",
+        "devices": [
+          [
+            0,
+            18232,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                418
+              ],
+              [
+                3056160,
+                "G",
+                694
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32539,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                418
+              ],
+              [
+                3058026,
+                "G",
+                694
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4951,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                418
+              ],
+              [
+                3059314,
+                "G",
+                694
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8610,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                418
+              ],
+              [
+                3058041,
+                "G",
+                694
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3720,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                418
+              ],
+              [
+                3058031,
+                "G",
+                694
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            35178,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                6
+              ],
+              [
+                3052899,
+                "G",
+                6
+              ],
+              [
+                3052900,
+                "G",
+                276
+              ]
+            ]
+          ],
+          [
+            6,
+            4774,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                418
+              ],
+              [
+                3058973,
+                "G",
+                694
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:57:59.150230+00:00",
+        "devices": [
+          [
+            0,
+            18018,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                636
+              ],
+              [
+                3056160,
+                "G",
+                690
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32324,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                636
+              ],
+              [
+                3058026,
+                "G",
+                690
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4765,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                608
+              ],
+              [
+                3059314,
+                "G",
+                690
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8400,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                636
+              ],
+              [
+                3058041,
+                "G",
+                690
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3506,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                636
+              ],
+              [
+                3058031,
+                "G",
+                690
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32326,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                636
+              ],
+              [
+                3052899,
+                "G",
+                690
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            6049,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                500
+              ],
+              [
+                3058973,
+                "G",
+                462
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:58:01.519821+00:00",
+        "devices": [
+          [
+            0,
+            18018,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                636
+              ],
+              [
+                3056160,
+                "G",
+                690
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32324,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                636
+              ],
+              [
+                3058026,
+                "G",
+                690
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4737,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                636
+              ],
+              [
+                3059314,
+                "G",
+                690
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8396,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                636
+              ],
+              [
+                3058041,
+                "G",
+                690
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3506,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                636
+              ],
+              [
+                3058031,
+                "G",
+                690
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32326,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                636
+              ],
+              [
+                3052899,
+                "G",
+                690
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4560,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                636
+              ],
+              [
+                3058973,
+                "G",
+                690
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:58:03.920664+00:00",
+        "devices": [
+          [
+            0,
+            18018,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                636
+              ],
+              [
+                3056160,
+                "G",
+                690
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32324,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                636
+              ],
+              [
+                3058026,
+                "G",
+                690
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4737,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                636
+              ],
+              [
+                3059314,
+                "G",
+                690
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8396,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                636
+              ],
+              [
+                3058041,
+                "G",
+                690
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3506,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                636
+              ],
+              [
+                3058031,
+                "G",
+                690
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32326,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                636
+              ],
+              [
+                3052899,
+                "G",
+                690
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4560,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                636
+              ],
+              [
+                3058973,
+                "G",
+                690
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:58:06.290982+00:00",
+        "devices": [
+          [
+            0,
+            18018,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                636
+              ],
+              [
+                3056160,
+                "G",
+                690
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32324,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                636
+              ],
+              [
+                3058026,
+                "G",
+                690
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4737,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                636
+              ],
+              [
+                3059314,
+                "G",
+                690
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8396,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                636
+              ],
+              [
+                3058041,
+                "G",
+                690
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3506,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                636
+              ],
+              [
+                3058031,
+                "G",
+                690
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32326,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                636
+              ],
+              [
+                3052899,
+                "G",
+                690
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4560,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                636
+              ],
+              [
+                3058973,
+                "G",
+                690
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      },
+      {
+        "utc": "2026-12-23T02:58:08.531574+00:00",
+        "devices": [
+          [
+            0,
+            18018,
+            [
+              [
+                2998858,
+                "C",
+                5622
+              ],
+              [
+                3056158,
+                "G",
+                1022
+              ],
+              [
+                3056159,
+                "G",
+                636
+              ],
+              [
+                3056160,
+                "G",
+                690
+              ],
+              [
+                3056161,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            1,
+            32324,
+            [
+              [
+                2998859,
+                "C",
+                5622
+              ],
+              [
+                3058024,
+                "G",
+                1022
+              ],
+              [
+                3058025,
+                "G",
+                636
+              ],
+              [
+                3058026,
+                "G",
+                690
+              ],
+              [
+                3058027,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            2,
+            4737,
+            [
+              [
+                2998860,
+                "C",
+                5622
+              ],
+              [
+                3059256,
+                "G",
+                1022
+              ],
+              [
+                3059257,
+                "G",
+                636
+              ],
+              [
+                3059314,
+                "G",
+                690
+              ],
+              [
+                3059315,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            3,
+            8396,
+            [
+              [
+                2998861,
+                "C",
+                5622
+              ],
+              [
+                3058039,
+                "G",
+                1022
+              ],
+              [
+                3058040,
+                "G",
+                636
+              ],
+              [
+                3058041,
+                "G",
+                690
+              ],
+              [
+                3058042,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            4,
+            3506,
+            [
+              [
+                2998862,
+                "C",
+                5622
+              ],
+              [
+                3058029,
+                "G",
+                1022
+              ],
+              [
+                3058030,
+                "G",
+                636
+              ],
+              [
+                3058031,
+                "G",
+                690
+              ],
+              [
+                3058032,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            5,
+            32326,
+            [
+              [
+                2998863,
+                "C",
+                5622
+              ],
+              [
+                3052897,
+                "G",
+                1022
+              ],
+              [
+                3052898,
+                "G",
+                636
+              ],
+              [
+                3052899,
+                "G",
+                690
+              ],
+              [
+                3052900,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            6,
+            4560,
+            [
+              [
+                2998864,
+                "C",
+                5622
+              ],
+              [
+                3058971,
+                "G",
+                1022
+              ],
+              [
+                3058972,
+                "G",
+                636
+              ],
+              [
+                3058973,
+                "G",
+                690
+              ],
+              [
+                3058974,
+                "G",
+                692
+              ]
+            ]
+          ],
+          [
+            7,
+            6970,
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "recommended": {
+    "unit": "MiB",
+    "single_free": 12032,
+    "historical_B4_single_free": 12288,
+    "double_prelaunch_free": 24576,
+    "per_worker_budget_double": 9728,
+    "per_card_margin_double": 5120,
+    "second_after_first_steady_min": 14848,
+    "strict_5GiB_whole_card_single": 14848,
+    "admission": "No double counting. Require staging and fresh per-UUID reads. No transfer to GPUs that have not passed their deterministic gate.",
+    "validation": "One and two workers on the same device, one worker per complete B4 wave, check worker plus four EGL clients by PID during all phases and compare identical action trajectories."
+  }
+}

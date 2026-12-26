@@ -1,0 +1,141 @@
+{
+  "stage": "DONE",
+  "pid": 2806206,
+  "started": "2026-12-25T11:21:01+08:00",
+  "active": {},
+  "train": 30598,
+  "dev": 3372,
+  "shards": 957,
+  "step": 3720,
+  "best_epoch": 14,
+  "waves": 500,
+  "error": null,
+  "eta": "2026-12-25T12:39:37+08:00",
+  "progress_at": "2026-12-25T12:39:37+08:00",
+  "wait_s": 0.47540807723999023,
+  "detail": "全部 2000 局、离线指标、延迟及配对复核通过",
+  "heartbeat": "2026-12-25T12:39:37+08:00",
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 4920,
+      "util": 0,
+      "temp": 57
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 12651,
+      "util": 0,
+      "temp": 38
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 9904,
+      "util": 0,
+      "temp": 46
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 5432,
+      "util": 0,
+      "temp": 55
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 9662,
+      "util": 0,
+      "temp": 46
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 22302,
+      "util": 0,
+      "temp": 39
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 11261,
+      "util": 0,
+      "temp": 43
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 7549,
+      "util": 0,
+      "temp": 57
+    }
+  },
+  "children": {},
+  "probe": "PASS",
+  "retries": 0,
+  "training": {
+    "fold0": {
+      "pid": 1681555,
+      "step": 316,
+      "epoch": 4,
+      "loss": 0.0035633831284940243,
+      "cursor": 20113,
+      "n": 20113,
+      "device": "cpu",
+      "best_epoch": 0,
+      "status": "TRAINED"
+    },
+    "fold1": {
+      "pid": 1681555,
+      "step": 320,
+      "epoch": 4,
+      "loss": 0.00320483953692019,
+      "cursor": 20410,
+      "n": 20410,
+      "device": "cpu",
+      "best_epoch": 0,
+      "status": "TRAINED"
+    },
+    "fold2": {
+      "pid": 1681555,
+      "step": 324,
+      "epoch": 4,
+      "loss": 0.003713402198627591,
+      "cursor": 20673,
+      "n": 20673,
+      "device": "cpu",
+      "best_epoch": 0,
+      "status": "TRAINED"
+    },
+    "final": {
+      "pid": 1768840,
+      "step": 480,
+      "epoch": 4,
+      "loss": 0.002733322326093912,
+      "cursor": 30598,
+      "n": 30598,
+      "device": "cpu",
+      "best_epoch": 0,
+      "status": "TRAINED"
+    },
+    "gate": {
+      "pid": 2599826,
+      "step": 2280,
+      "epoch": 19,
+      "loss": 0.004844729322940111,
+      "cursor": 30598,
+      "n": 30598,
+      "device": "cpu",
+      "best_epoch": 14,
+      "status": "TRAINED"
+    }
+  },
+  "oof": 30598,
+  "missing": 21453,
+  "reused": 9145,
+  "filled": 21453,
+  "deployment": "4e4a4bcc474337887289caaf933206fdee2ae5b4f5d23c70b9d658bf83a7bfd1",
+  "current_group": "formal",
+  "group_committed": 500,
+  "group_wait_s": 0.003119230270385742,
+  "quarantine": [],
+  "eta_basis": "等待独立复核",
+  "waves_per_h": 417.8425663987956,
+  "timing": "PASS",
+  "latency_rc": 0
+}

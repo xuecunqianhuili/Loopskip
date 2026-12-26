@@ -1,0 +1,41 @@
+{
+  "episodes_sha256": {
+    "B0_42": "af06a489a51e20f2c10d95b31cbafd63a8e6bdfc89d7e45a9a7ebd3749498dbe",
+    "C_42": "78fba1fb90f160af97aa25693eb86d2e11e426c5df3febc229e81fcff69cf7fd",
+    "F_42": "d9667b6bfea7a22b4b02588d59a1293095a114fa32103cc26728fae648e33c40",
+    "B0_43": "b1911dedef343f59787bc260b1737614f204658cbb1c486820275e3b736d4d30",
+    "C_43": "23b66981b6bae2cd022f446de30930534a76101c6bdb910ed0abf3f334e8bf0c",
+    "F_43": "2ebf2e1d1097950355e263bbd7de3c84de7cb9d1eaa8d37a80e5fb1894b99cf5"
+  },
+  "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+  "bootstrap": {
+    "statistic": "100*(W-L)/n",
+    "repeats": 10000,
+    "seed": 42,
+    "draws": "PCG64 per task in suite order, then task ID, 10000x50 int64",
+    "interval": "percentile 2.5,97.5, linear",
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ]
+  },
+  "primary": {
+    "noise_seed": 42,
+    "comparison": "F-C",
+    "scope": "all",
+    "alpha": 0.05,
+    "test": "two-sided exact McNemar"
+  },
+  "pending_b1": false,
+  "tables": {
+    "summary": "f9356c0ea885d24cafa39a52f063376562c0ba9fbade0f5847ae0d62ff7049b6",
+    "paired": "95ee42779d8b6e06d7d4dd8b5d4e7c4277db21c41e7c10154deb00af86a62f2e",
+    "per_task": "7cc379de35dbaf94eb3aeaaa693a8eb45f87df68fed1184883645d6e2ec4cb77",
+    "transition": "367f5178347e48b2d68f0453e046b76e56c6fd54874d170c8e2928e914a0fb27",
+    "latency": "c34354a886b1e8674db05c90f6cc6957ad139fb0923e970f6244e5ecca9e4f39",
+    "index": "8cda770e5c507ba644a440741b8a5ef0eb8df82b61a96cad9a8e2d9ccdce90d8",
+    "long_first100": "cf45b575b4ebb2e7e292f058ea9d9306b89426db6b4217cbd4305ee846cad21d"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "beijing": "2026-12-22T20:33:05+08:00",
+  "stage": "EVAL",
+  "group": "C3_C42",
+  "phase": "repeatB",
+  "completed_groups": {
+    "C3_S42": 2000
+  },
+  "completed_waves": 0,
+  "committed_per_group": {
+    "C3_S42": 500
+  },
+  "total_formal_waves": 500,
+  "total_formal_episodes": 2000,
+  "valid_steps": 4342,
+  "throughput": 24.63252270826548,
+  "units": "episodes/h",
+  "eta_bjt": null,
+  "anomalies": [
+    "waiting GPU [7]"
+  ],
+  "recovery": {
+    "command": "bash reproduce_commands.sh resume",
+    "next_formal_wave_by_gpu": {
+      "0": 0,
+      "1": 62,
+      "2": 124,
+      "3": 186,
+      "4": 248,
+      "5": 310,
+      "6": 372,
+      "7": 434
+    },
+    "checkpoint": null,
+    "evidence": "logs/commands.jsonl"
+  },
+  "current": {
+    "case": "C3_C42",
+    "stage": "repeatB",
+    "utc": "2026-12-22T12:33:03.731991+00:00",
+    "completed_waves": 7,
+    "total_waves": 8,
+    "episodes": 28,
+    "valid_steps": 4342,
+    "waiting_gpus": [
+      7
+    ],
+    "wall_s": 4092.1509012220013,
+    "eta_s": 584.5929858888574,
+    "episodes_per_hour": 24.63252270826548
+  },
+  "gpu": {
+    "utc": "2026-12-22T12:33:07.483532+00:00",
+    "devices": [
+      {
+        "i": 0,
+        "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+        "pids": [
+          9545,
+          14422,
+          611314,
+          1387116,
+          3019110,
+          4075045
+        ],
+        "free_MiB": 14829,
+        "used_MiB": 66325,
+        "util": 0
+      },
+      {
+        "i": 1,
+        "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+        "pids": [
+          9546,
+          4075046
+        ],
+        "free_MiB": 34294,
+        "used_MiB": 46861,
+        "util": 0
+      },
+      {
+        "i": 2,
+        "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+        "pids": [
+          9547,
+          427159,
+          447258,
+          478000,
+          4075047
+        ],
+        "free_MiB": 10541,
+        "used_MiB": 70614,
+        "util": 0
+      },
+      {
+        "i": 3,
+        "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+        "pids": [
+          9548,
+          299407,
+          4075048
+        ],
+        "free_MiB": 20262,
+        "used_MiB": 60893,
+        "util": 0
+      },
+      {
+        "i": 4,
+        "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+        "pids": [
+          9549,
+          4075049
+        ],
+        "free_MiB": 34293,
+        "used_MiB": 46861,
+        "util": 0
+      },
+      {
+        "i": 5,
+        "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+        "pids": [
+          9550,
+          391997,
+          4075050
+        ],
+        "free_MiB": 11266,
+        "used_MiB": 69889,
+        "util": 0
+      },
+      {
+        "i": 6,
+        "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+        "pids": [
+          9551,
+          611314,
+          1387116,
+          4075051
+        ],
+        "free_MiB": 12798,
+        "used_MiB": 68357,
+        "util": 0
+      },
+      {
+        "i": 7,
+        "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+        "pids": [
+          9552,
+          15254,
+          2744852,
+          4075052
+        ],
+        "free_MiB": 2764,
+        "used_MiB": 78390,
+        "util": 0
+      }
+    ],
+    "eligible": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "exclusive": [],
+    "queued": [
+      1,
+      4
+    ],
+    "required_free_MiB": 10044
+  },
+  "manifest_sha256": "decfd7d8dfe63abe649c61fc57ed360653e13ba7d9a9e45ac10016c27e2cb64d",
+  "selection": {},
+  "host_load": [
+    57.322265625,
+    45.986328125,
+    42.12353515625
+  ],
+  "training_decision": {}
+}

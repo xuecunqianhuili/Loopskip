@@ -1,0 +1,570 @@
+{
+  "infrastructure_failures": [
+    {
+      "case": "C3_43",
+      "stage": "repeatA",
+      "wave": 372,
+      "attempt": "1797995182182522663",
+      "failed_gpu": 3,
+      "failed_worker": "3",
+      "failed_pid": 270179,
+      "cause": "CUDA OOM (VAE)",
+      "code": 1,
+      "receipt": "logs/eval/C3_43/repeatA/1797995182182522663/execution.json",
+      "events": "logs/eval/C3_43/repeatA/1797995182182522663/gpu3_events.jsonl",
+      "log": "logs/eval/C3_43/repeatA/1797995182182522663/gpu3.log",
+      "discarded_batches": 1,
+      "resolution": "recovered",
+      "accepted_gpu": 0,
+      "accepted_worker": 0,
+      "accepted_attempt": "1797995182182522663",
+      "accepted_pid": 270178,
+      "committed_sha256": "ad244706d201d59757bb6900cea756034192dd011626c40f8c2b9bc8c5f2b4e7"
+    },
+    {
+      "case": "C5_42",
+      "stage": "repeatA",
+      "wave": 186,
+      "attempt": "1797994884015954833",
+      "failed_gpu": 2,
+      "failed_worker": "2",
+      "failed_pid": 3723670,
+      "cause": "CUDA OOM (VAE)",
+      "code": 1,
+      "receipt": "logs/eval/C5_42/repeatA/1797994884015954833/execution.json",
+      "events": "logs/eval/C5_42/repeatA/1797994884015954833/gpu2_events.jsonl",
+      "log": "logs/eval/C5_42/repeatA/1797994884015954833/gpu2.log",
+      "discarded_batches": 0,
+      "resolution": "recovered",
+      "accepted_gpu": 5,
+      "accepted_worker": 5,
+      "accepted_attempt": "1797999284728925744",
+      "accepted_pid": 3276794,
+      "committed_sha256": "2c41c68a2e0248f70e0b0c8bec6e1fcc9500b2d0629866afb3874b650b12634f"
+    },
+    {
+      "case": "C5_43",
+      "stage": "repeatA",
+      "wave": 248,
+      "attempt": "1798002072532182486",
+      "failed_gpu": 3,
+      "failed_worker": "3",
+      "failed_pid": 4049514,
+      "cause": "CUDA OOM (VAE)",
+      "code": 1,
+      "receipt": "logs/eval/C5_43/repeatA/1798002072532182486/execution.json",
+      "events": "logs/eval/C5_43/repeatA/1798002072532182486/gpu3_events.jsonl",
+      "log": "logs/eval/C5_43/repeatA/1798002072532182486/gpu3.log",
+      "discarded_batches": 0,
+      "resolution": "recovered",
+      "accepted_gpu": 1,
+      "accepted_worker": 1,
+      "accepted_attempt": "1798002072532182486",
+      "accepted_pid": 4049510,
+      "committed_sha256": "66a89c01599cbfeaf45fb7730e9133fc81bd3b1a45429fbdf18266668b0f1538"
+    }
+  ],
+  "durations_sha256": "354a36bfea7910d9fc29bb9052f2d6401e27252e99637c74c02318b7afee43d8",
+  "queue_versions": {
+    "review/dyn_versions/aa0351010970d8083583b79e780024d457e0549daf04ed16f83775ae27592c73.txt": "aa0351010970d8083583b79e780024d457e0549daf04ed16f83775ae27592c73",
+    "review/dyn_versions/6ea679a969c13116a05ab34a37521f45bbb3a3454743ce6eceff32f0d66a7007.txt": "6ea679a969c13116a05ab34a37521f45bbb3a3454743ce6eceff32f0d66a7007",
+    "src/wavequeue.py": "6852e58ab6cb178816bf54edf67bbc14c65cad50998d3e07405db8559dd76550",
+    "src/dynpool.py": "d76e40ba2f4a939eb8f87bcbd2cf8fe84389d8a1b100a692cacd30425cac1bde",
+    "review/dyn_versions/f38e1cc86f4dd371c4499c096d75a6955cbe35eb05da9fd81dafec5b007cd337.txt": "f38e1cc86f4dd371c4499c096d75a6955cbe35eb05da9fd81dafec5b007cd337"
+  },
+  "transport": {
+    "dynamic_sha256": "a50785656c64a7e182fbd697d6d1c0a93cb344177e7d54e679b42f4cfdbd2d27",
+    "prior_repeat_files": 35,
+    "transfer_gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "repeat_migrated": 87,
+    "repeat_dynamic": 93,
+    "formal": {
+      "F3_42": {
+        "dynamic": 0,
+        "migrated": 0,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "workers": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "C3_42": {
+        "dynamic": 0,
+        "migrated": 0,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "workers": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "C3_43": {
+        "dynamic": 0,
+        "migrated": 0,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "workers": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "F3_43": {
+        "dynamic": 0,
+        "migrated": 0,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "workers": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "F5_42": {
+        "dynamic": 500,
+        "migrated": 400,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "workers": [
+          "0",
+          "0.1",
+          "1",
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "2",
+          "2.1",
+          "2.2",
+          "3",
+          "4",
+          "5",
+          "5.1",
+          "6",
+          "6.1"
+        ]
+      },
+      "C5_42": {
+        "dynamic": 500,
+        "migrated": 449,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "workers": [
+          "0",
+          "1",
+          "1.1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "5.1",
+          "6",
+          "7"
+        ]
+      },
+      "C5_43": {
+        "dynamic": 500,
+        "migrated": 414,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "workers": [
+          "0",
+          "1",
+          "1.1",
+          "2",
+          "3",
+          "3.1",
+          "5",
+          "5.1",
+          "6"
+        ]
+      },
+      "F5_43": {
+        "dynamic": 500,
+        "migrated": 438,
+        "physical_gpus": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "workers": [
+          "0",
+          "1",
+          "1.1",
+          "2",
+          "3",
+          "3.1",
+          "5",
+          "5.1",
+          "6"
+        ]
+      }
+    }
+  },
+  "status": "PASS",
+  "pending_b1": false,
+  "cases": [
+    "F3_42",
+    "C3_42",
+    "C3_43",
+    "F3_43",
+    "F5_42",
+    "C5_42",
+    "C5_43",
+    "F5_43"
+  ],
+  "episodes": 16000,
+  "new_episodes": 8000,
+  "reused": {
+    "F3_42": true,
+    "C3_42": true,
+    "C3_43": true,
+    "F3_43": true,
+    "F5_42": false,
+    "C5_42": false,
+    "C5_43": false,
+    "F5_43": false
+  },
+  "reference": {
+    "F3_42": {
+      "historical_success": 1940,
+      "current_success": 1940,
+      "reused": true,
+      "historical_sha256": "d9667b6bfea7a22b4b02588d59a1293095a114fa32103cc26728fae648e33c40"
+    },
+    "C3_42": {
+      "historical_success": 1946,
+      "current_success": 1946,
+      "reused": true,
+      "historical_sha256": "78fba1fb90f160af97aa25693eb86d2e11e426c5df3febc229e81fcff69cf7fd"
+    },
+    "C3_43": {
+      "historical_success": 1935,
+      "current_success": 1935,
+      "reused": true,
+      "historical_sha256": "23b66981b6bae2cd022f446de30930534a76101c6bdb910ed0abf3f334e8bf0c"
+    },
+    "F3_43": {
+      "historical_success": 1940,
+      "current_success": 1940,
+      "reused": true,
+      "historical_sha256": "2ebf2e1d1097950355e263bbd7de3c84de7cb9d1eaa8d37a80e5fb1894b99cf5"
+    }
+  },
+  "expected_per_case": 2000,
+  "unique_keys": 2000,
+  "waves": 4000,
+  "mismatched_state_or_frame": 0,
+  "boot_repeats": 10000,
+  "boot_seed": 42,
+  "mcnemar": "exact binomial integer coefficients",
+  "primary": "F5-F3_42",
+  "tables": {
+    "summary": "92131c23984dcbf2325fee6fb83b3e7b945f5ad917714c671bc188ea1b76d2b2",
+    "paired": "3f1787cb9f533814e240def98deeb7fe3659f58e2a0739f68ce937409bffd713",
+    "per_task": "3f4ac9f0214248f895fb607a252533a5857360e82afe4be228155e4d57266938",
+    "per_task_time": "1682fc1a134e2da24212856b9d6bc07aeb8716e01b589422f3c19ca91422ef21",
+    "historical_per_task_time": "af263fe5dc516cefb95c0fdd6f119216d137bee1dbb1c3a56d77236617a61d26",
+    "paired_time": "81398e8893310865e601b49fdf93ac03c52e2534af9caed7c15388b9e3fe26b4",
+    "transition": "e36c167a77b7c065b51d86b79f62b61a4ea5809b7cc9bf5aeb8c5cd6ec0e6c7d",
+    "noise_stability": "184d64287034c868fa082cb2200fcb00c6fd1179f2ad99e0ba527791a03a46aa",
+    "flip_comparison": "3604ad1d3d4efe1d057808976fa660f7b0d50ea979a5f45f3eb5502787e8dd9b",
+    "interaction": "03f802d641136407bfb0414d3233c0b203e219b01cf5f2b8f8f1f669e7d7f353",
+    "latency": "b2655ba489fdadbc3ec09a828e7d1f72e059ad15bd8ea7918a8823bb9b8564d5",
+    "index": "d18a529a2ef5b0588755446e6c1f0d3971207594816cd22a1709e8e51727397f",
+    "long_first100": "2cf4f8bf5517f567314c443211267547455fcc87e2ea884316f091d8f4e4b1f5",
+    "wave_devices": "d554995d2a583dc83e526b789c7728bec2173a8204f819f657c0841131847338"
+  },
+  "checked_rows": {
+    "wave_devices": 4000,
+    "summary": 8,
+    "latency": 8,
+    "index": 2000,
+    "long_first100": 4000,
+    "paired": 70,
+    "per_task": 400,
+    "per_task_time": 160,
+    "historical_per_task_time": 160,
+    "paired_time": 470,
+    "interaction": 94,
+    "transition": 224,
+    "noise_stability": 28,
+    "flip_comparison": 21
+  },
+  "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+  "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+  "episodes_sha256": {
+    "F3_42": "5372b4681cabc245ac110547000242cbeb5287b72049845cbf2df8073bfbd807",
+    "C3_42": "71f8aef7e23a3c28917a21bf3225095177c4b33af735c55f93aa86811b5dbb53",
+    "C3_43": "8a3f59046667dd0440949d71fe7e8efe651fa6ad7ac9323d9de1fa911272dcf1",
+    "F3_43": "44921f4b764554636a3929f04ad62356810e6a52b3fdb103a37b2b65229dd5c1",
+    "F5_42": "5a2e17aba59945d92f3858085bc6c8f9e4ff890a2b2ae19a4dd93949dc782894",
+    "C5_42": "f711a69f2f11bd4cbbdf868917b4686e844c54ee0ad7f2ee213e80a1446fc26a",
+    "C5_43": "6e92ed4e0fdb27452654b32c49c439078ef1bbe0971e17e97b5ffe03e7d9b1b3",
+    "F5_43": "4743622a01c6929d6a2c66b86560e5eb1a3ce0664e8a7df0e7583fd7f1ded8dc"
+  },
+  "weights": {
+    "C3": "97b565b38afac3a67136cd635339ec099e2e3945b3ed4ecd577d933e28d0875d",
+    "F3": "bc31ac59251dd0bc68474094662a3c37afb6046ed538c2ba645f38ed34db6e90",
+    "C5": "51d28ab8d0a54330eb173bd6f8976bd09934017381b9f28b5dab113196e81060",
+    "F5": "4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696"
+  },
+  "actual_dispatches": 130230,
+  "physical_traces_checked": 159764,
+  "missing_reference_episode_times": [
+    "F3_42",
+    "C3_42",
+    "C3_43",
+    "F3_43"
+  ],
+  "time_s": {
+    "F3_42": {
+      "selfcheck_execution_s": 711.136891547987,
+      "formal_new_s": 0,
+      "formal_elapsed_new_s": 0
+    },
+    "C3_42": {
+      "selfcheck_execution_s": 445.6066615390009,
+      "formal_new_s": 0,
+      "formal_elapsed_new_s": 0
+    },
+    "C3_43": {
+      "selfcheck_execution_s": 500.69478299201,
+      "formal_new_s": 0,
+      "formal_elapsed_new_s": 0
+    },
+    "F3_43": {
+      "selfcheck_execution_s": 494.0271254659747,
+      "formal_new_s": 0,
+      "formal_elapsed_new_s": 0
+    },
+    "F5_42": {
+      "selfcheck_execution_s": 411.63356473199383,
+      "formal_new_s": 3220.632465453993,
+      "formal_elapsed_new_s": 3220.642091597
+    },
+    "C5_42": {
+      "selfcheck_execution_s": 473.2320612039766,
+      "formal_new_s": 2456.6723785960057,
+      "formal_elapsed_new_s": 2456.680657725
+    },
+    "C5_43": {
+      "selfcheck_execution_s": 381.7532433860033,
+      "formal_new_s": 3612.7952208689967,
+      "formal_elapsed_new_s": 3612.806223976
+    },
+    "F5_43": {
+      "selfcheck_execution_s": 322.39489570200385,
+      "formal_new_s": 2582.0628626089892,
+      "formal_elapsed_new_s": 2582.090878247
+    }
+  },
+  "noise_sha256": {
+    "42": "4003f7dd8a18b6232d37d926d88271271de8468ef5b0a15fd1fca19101fdf394",
+    "43": "cee784ceb7e153922a4145a0514cc6b4165dfe3901b7265d77b973509cee1b65"
+  },
+  "b1_sha256": "c42c5fe94a79ec4778e36a3fa9d19b4bb847b8dfdcca3b0d6ea575bf81bc84c2",
+  "exclusive_b1": false,
+  "provenance": {
+    "plans/design.json": "6946d39364da39aaf22da629e7187d4a56e70bed3689039177592d767c413e55",
+    "plans/waves.json": "d24349c51fe5147d3f980bee0077eeb7b59a5ce0be5d92b850a8c141be3e46a3",
+    "plans/evalf.json": "aa1c2f544fa1670959a4b98cf301a7ec05337e614b9a2e8a513c28492289a799",
+    "checks/analysis.json": "dcb2bdc825f256c257b92b69ef661f3a27488e607a69e05e1bc12c7e28e843f1",
+    "checks/eval_tasks.json": "bd5ca929b706973a576e8c156a4d48c6418fa6c5f5091d0025ecf2f3649b733b",
+    "checks/G4.json": "b0c74b907a67f46f5b5758f4198af8108deabb189b5480ccd0d105de20b98787",
+    "checks/C5_lineage.json": "31a64b31e1d4284aa3cac65aa06c11b46c569de470a280fdfb47e7c8acf6552c",
+    "src/statsf.py": "eb0799f48b5305d16b9b7dc4b9d5932733add4dec3776a1d3553762827fb752e",
+    "src/verifyf.py": "2dbd825c1517a07e6077962068f00abc989b4abc4f10e1877a3383050d2d81af",
+    "src/reportf.py": "8b09bfe8513dd91be65c8fbe0e9ea30ba007f69b83251e487f1f072b6519f4a6",
+    "checks/deploy_C3_matrices.json": "a04545d9d390f1945eb51d27f501ae79ab74ebbdfd64c18adb801e26e769e678",
+    "checks/deploy_F3_matrices.json": "de4e4f0c688a7ba877313c6698f220b30c1ae698172b7bc70035637be9177bdd",
+    "checks/merge_F3.json": "fa0d4967c3d28b6b3a3e83ac8cb15bd331f9d3c0ac27f0dfb6cee5e924bbac3f",
+    "checks/deploy_C5_matrices.json": "80ce653be98f32fd0ca118e21107fe613055da49b8e31152d486101e52266fe9",
+    "checks/merge_C5.json": "b83d5287f4ace631dbd07bbc904dc3248bf8b00c8d1afc135100ffb4f9d856b5",
+    "checks/deploy_F5_matrices.json": "e7f94a24bf9fa389dffec4a7b475b04fcf8d213582939c70769309f9d408cf52",
+    "checks/merge_F5.json": "cc213d655d119d038d8a7108f2e61f8d52c3ef358fee4d04f8bb61dd42e5c6bf",
+    "checks/reuse_F3_42.json": "ce117fc63d097873140d17dd7761c61fa251a7b7d08083bd7085d8729b294536",
+    "checks/candidate_F3_42.json": "37a7736b2ae9d7d2a449e11609896757e1af5666d3e863b3288934bda879c1c4",
+    "results/F3_42/spec.json": "e3afe2aa824efb912bca52b34f68a00bbdc6e24be100e87a6bf0e3102c8b1132",
+    "results/F3_42/run.json": "2aee07553883a4c07e30a196233a26b4543265809310557e680ecb2914c2deef",
+    "checks/repeat_F3_42.json": "471b589a68a75a845125df54356062e134e947ba4256687fb5c3b9e54ffc8248",
+    "checks/restart_F3_42.json": "693e1fb18a6832a6221ad55b19c11c26f48b2ae7518ec7864e00ac67136db975",
+    "checks/G4_F3_42.json": "551bcfac6044e22c3de348ffaa3eb989bfc953b9c9e896eff95ebd14141dfad1",
+    "checks/reuse_C3_42.json": "bed354a2039fa1f8e69daeaa06ac0a0c95f113cbfd00711cbe742255d48b3c47",
+    "checks/candidate_C3_42.json": "1caf6de8cfe218e9a086973ff1d3e8f6f3d35a4ac7ae47cb8030068e204e13b5",
+    "results/C3_42/spec.json": "b33a56b2249ef5c2be739d451b6c761313e8b6dd4e4dad03817ab75ab720b9ef",
+    "results/C3_42/run.json": "ebc292ee24a647db6134360d066255a1c274c7de582a17674729fa16f9671ff2",
+    "checks/repeat_C3_42.json": "d1a6b0b80fab5b012833bd2cb93bba9c957e79a698c47647c35654043d4b4e9f",
+    "checks/restart_C3_42.json": "45843672f86e5dc78ff332f34722320c85994b393dc8c09098855e578bb78ead",
+    "checks/G4_C3_42.json": "ccd10d50d2da640328c70166f796ac07f939a844edd91564fd4259ae5b439c0e",
+    "checks/reuse_C3_43.json": "544f893c7a391aac9d9f48761996acdf74ba62e4c58d42a756451ebd224f47b7",
+    "checks/candidate_C3_43.json": "34f49908612099ce78e3e18c020639550c44852686839e446eb16ae8d04e46b3",
+    "results/C3_43/spec.json": "1d4d21dec961a6a36b0aa0d2b761c0eae87c5fa1fa9f1adececcf70077d45e84",
+    "results/C3_43/run.json": "2deefe5e71d47831b56b4af22f23a5c52640320d02eb38825d7c7a6b9e62b9b1",
+    "checks/repeat_C3_43.json": "b41b2dda5844d048d96aa6049b6682356b5414317ed48dc06dc9640a1265b219",
+    "checks/restart_C3_43.json": "dad0564d5651f530abcabadbd0a52c8b7e539eff78c55c0ca2675dd12c7d5611",
+    "checks/G4_C3_43.json": "6008dc32259c082133d1c3b9cb9b7154402bd2ae8156ee29912e43cb8b364cd6",
+    "checks/reuse_F3_43.json": "960c0ac67dc0384611e7cdf4beed79d7aa8f64db7a040aab44d859ee8d2e8fd4",
+    "checks/candidate_F3_43.json": "debb41f6375023c0433280902d2401238e3a2881ca6155c2d0a1d00d7afdb116",
+    "results/F3_43/spec.json": "fafd528f22722eee7ebd210f63bfb4a5445ca8062b0bfb27949b83ec4f697ffc",
+    "results/F3_43/run.json": "ddc76b65ce1bb876e88ef190525432de442eebc65d1a4f18d94558ff132d95b3",
+    "checks/repeat_F3_43.json": "495b00abebe49fbb886c6a25ca44108ac7a9105a485f06d631f4bf5b56222646",
+    "checks/restart_F3_43.json": "827bf84c0c1eeff5e8a4d49bbe9b8f8023af3ff71d4bca6302b96b49ef84b556",
+    "checks/G4_F3_43.json": "3ec1e2dfc0a1339e633be09a5eeca4a39b54bcd6909d09789660366614fc6296",
+    "results/F5_42/spec.json": "72a7e9741685412e50579bd268f10820d01282367876da85a9ff4d96b1848660",
+    "results/F5_42/run.json": "fcbd0c101bd09e0a96ae418d4e34d4824250ebc5e1a52a7d5ada5eecc7035ca0",
+    "checks/repeat_F5_42.json": "54af9f5392d25128eb51fbfc2800b42aa04e0c225c927267c800f9f4adcb33d3",
+    "checks/restart_F5_42.json": "252ccaf0d1a4d0d62673ce4d3abe786e89b433cb4545f1a3ce3f00579d95134d",
+    "checks/G4_F5_42.json": "2718ae455f8a4652674ba318b9b6ae077301f5e7047b3690be01db0010a9efe9",
+    "results/C5_42/spec.json": "a7e890b92de4744b3a4bdbaf1a8d8a38259178c3c58dae35eb115efac5063204",
+    "results/C5_42/run.json": "1c09458c17f591d6b3996270d13434defa9206338e72e8d5044999069d184140",
+    "checks/repeat_C5_42.json": "16c16d97d570d12af272eaec8021c9d3c1d8b500747cabb7eecf922255d5b948",
+    "checks/restart_C5_42.json": "600c33410a121fd4b22278acf74f3916fa9f999e3d0fc8cdc6f22f8810735a0f",
+    "checks/G4_C5_42.json": "cbf8051c37cb3574203b5ee59a1bd27dee5badf20ac7bfa3460b344ce2aca864",
+    "results/C5_43/spec.json": "7b450bd3ea7cbefe5d80ae57939bb7be502a7603b11e3fb7430cb6740d33b219",
+    "results/C5_43/run.json": "fcaf815988c162aeda3728dcc827902b0a5859d5338996034a260926a7709b32",
+    "checks/repeat_C5_43.json": "85f59a28847ba3219f43a8aefcfeb2922b378936d5f62a2bf944df296643b70e",
+    "checks/restart_C5_43.json": "2db60ad5416393cd47e5d2bd7e1d1c3b744ef0bfd8598b795ebfa581dc6b6f5e",
+    "checks/G4_C5_43.json": "eea3a5d95741bf30f17033cccc0a835d16c8cf5720558dc29fd98ee02928e958",
+    "results/F5_43/spec.json": "d5ebbf25c7ae4e1c5fa7f8e8d355042536a512a45789dbe0a1af5b1bbc8ca39e",
+    "results/F5_43/run.json": "f1ef9b0e77057c96f247bcf127449e3e2ce8d3032d4e51be8de44fc62235c5e7",
+    "checks/repeat_F5_43.json": "47e8d33a63ba7deffaf5eec0ef905e6d666e30c8940a2451a205aa0b5cc48dca",
+    "checks/restart_F5_43.json": "a0a56af96d8ce443115008cea9f4d22c7236d6288175d80d9cc8be23996b16cd",
+    "checks/G4_F5_43.json": "4c5e8293617c5d23932a4c45538dcff16257f5103869aba9e9e67f6a055d363f",
+    "plans/dynamic.json": "0535daa465c76389140d648bf228c0e22198bbd3ea3790fa443354d21606c2ef",
+    "plans/dynamic_request.md": "3ed0f323156f0653d7c0c18f267d3c4705b1eae5674bfe5b0f45d6566c7b1a13",
+    "src/dynproto.py": "11a6830e62ae441c3b0f118f49857eb5dea739505f4347b210f1a84a3fa4ab98",
+    "src/dynworker.py": "b3e42c1131062fc8c40d5e5e9c9c70dbf2ef77d5adff73369c78c66f066c0c9b",
+    "checks/transfer_gpu0.json": "343421f585b547c69890cefd93496f61bd924c25468ea7972cf3fc487291a92b",
+    "checks/transfer/F3_42/gpu0/wave_000.json": "38e4b78a95d93a704b111d6db31c5b1c440b78638cea4c04a0e32ed75d598cf3",
+    "checks/transfer/F3_42/gpu0/wave_062.json": "241b41506e1616539f7d92fe7446682abcc679b280484312e8877ef596446f7d",
+    "checks/transfer_gpu1.json": "e2991b4306fe184ea52a64a4dd808e2504476af4be17817af08a49bf6d4825fa",
+    "checks/transfer/F3_42/gpu1/wave_000.json": "2f0e382da17042e5da68067f64fd62c529f3df3738b7efec1335042096d3794c",
+    "checks/transfer/F3_42/gpu1/wave_062.json": "17540a291c8a65f724298a272eff2c197504eee35608d70b9ab3bc8ce660cd1b",
+    "checks/transfer_gpu2.json": "011c33556b32358aea7a7b9d73592b7f042724f3e9246f1cbf81538edde7fa12",
+    "checks/transfer/F3_42/gpu2/wave_000.json": "8f30ce96fc20cfa4acf8abb17fd9713ac8ff3ee9a74722b7a40f8bde0927a70c",
+    "checks/transfer/F3_42/gpu2/wave_062.json": "cd19ee065faec5544545a58277869dd483f7fd310625714b033ff72c9be137f5",
+    "checks/transfer_gpu3.json": "2fb6e9e4bd8c6b5be7a820c129e0618071789520446a03004118c581c60aefd8",
+    "checks/transfer/F3_42/gpu3/wave_000.json": "0d26fe4de6fa687f1f97be2b76e77dbc560dd03cc1a525a70023615b9c45ea3b",
+    "checks/transfer/F3_42/gpu3/wave_062.json": "411fa3c39db708c18c27548919e204e0a8ffb3332886afbf6371db0dca0a14db",
+    "checks/transfer_gpu4.json": "dca3da0f43c1e0aed59a5528a8eef6a5c55cb2b7bab52ce81031ea9bab2c818f",
+    "checks/transfer/F3_42/gpu4/wave_000.json": "5ed90382da7569c4231c8f832d2915ee174fce4a9395109ec6a739b02ac1f84f",
+    "checks/transfer/F3_42/gpu4/wave_062.json": "9bc85c151c2860829312255c695e026f0362138d2cfe9f1650fd8601d1a532fd",
+    "checks/transfer_gpu5.json": "d787839bb88b768de2a8b1bd0a7b5dea223e0f1812d388f6edfe8be1ea329165",
+    "checks/transfer/F3_42/gpu5/wave_000.json": "4015f3685babe59bb54a64d7bfde996cafc2a78708659ac6cfe53737f7e6fcf6",
+    "checks/transfer/F3_42/gpu5/wave_062.json": "b6e733b587c39452b6e0f6322bb7664496e6c25ee6ff225426dbda51ef1b13cd",
+    "checks/transfer_gpu6.json": "3e92a248a3c242a5be52040c6f1cdd19d0343250540f2ee69391609189cbe882",
+    "checks/transfer/F3_42/gpu6/wave_000.json": "2c2bf1934842f089dd4c8d92900a93f9d916341ef46beee492212d57547fcb71",
+    "checks/transfer/F3_42/gpu6/wave_062.json": "d3b9c1eebe183af56dc1a7edbff08d960a24ac378770e05ee4436f45f6edf76e",
+    "checks/transfer_gpu7.json": "cf073a57d6c816e31feee7e818bbca2b5a1f4fd751b5ee5540fa6c0fb6ad93c6",
+    "checks/transfer/F3_42/gpu7/wave_000.json": "d4ec24e181d5797bc74a1a2ad10d36017d487e88dcdb301f74f9bcbe1853b9bc",
+    "checks/transfer/F3_42/gpu7/wave_062.json": "9560ce20c24f553a8559a537800ab61ac6f42f5f7a436a9e007432977a968a9e",
+    "src/durationsf.py": "ad8de518d63ca56f0fd9da2ad9b5ed245227a30a9c2755c2490555e3cf90b2cf",
+    "checks/durations.json": "354a36bfea7910d9fc29bb9052f2d6401e27252e99637c74c02318b7afee43d8",
+    "review/dyn_versions/aa0351010970d8083583b79e780024d457e0549daf04ed16f83775ae27592c73.txt": "aa0351010970d8083583b79e780024d457e0549daf04ed16f83775ae27592c73",
+    "review/dyn_versions/6ea679a969c13116a05ab34a37521f45bbb3a3454743ce6eceff32f0d66a7007.txt": "6ea679a969c13116a05ab34a37521f45bbb3a3454743ce6eceff32f0d66a7007",
+    "src/wavequeue.py": "6852e58ab6cb178816bf54edf67bbc14c65cad50998d3e07405db8559dd76550",
+    "src/dynpool.py": "d76e40ba2f4a939eb8f87bcbd2cf8fe84389d8a1b100a692cacd30425cac1bde",
+    "review/dyn_versions/f38e1cc86f4dd371c4499c096d75a6955cbe35eb05da9fd81dafec5b007cd337.txt": "f38e1cc86f4dd371c4499c096d75a6955cbe35eb05da9fd81dafec5b007cd337",
+    "logs/eval/C3_43/repeatA/1797995182182522663/execution.json": "f7b8f5f92bcf4182d18fc6a9f0223b94d5bd6c6bf076f34f526ab4bb55bf1bde",
+    "logs/eval/C3_43/repeatA/1797995182182522663/gpu3.log": "44d485e435f81f709cab42bcabd1c1ebdb0bb7ca6160fbe3042ddd5be7b9af78",
+    "logs/eval/C3_43/repeatA/1797995182182522663/gpu3_events.jsonl": "e654fe1feefa7a9f927f981e60682f887cbcfb38f845a86368c084d99ed49d21",
+    "checks/repeat/C3_43/repeatA/wave_372.json": "ad244706d201d59757bb6900cea756034192dd011626c40f8c2b9bc8c5f2b4e7",
+    "logs/eval/C5_42/repeatA/1797994884015954833/execution.json": "bf40232a6e5e368737f450081c9ecaf3c81fa81804c28b15288a7bf70519f320",
+    "logs/eval/C5_42/repeatA/1797994884015954833/gpu2.log": "b5f7523a81152092f4c1bb39adab1d4f09e0c435a76259ed2ba259b13a082560",
+    "logs/eval/C5_42/repeatA/1797994884015954833/gpu2_events.jsonl": "f627dae36a5f2459afd4c69bdcced27adba51b6870224878f991813d1df9817a",
+    "checks/repeat/C5_42/repeatA/wave_186.json": "2c41c68a2e0248f70e0b0c8bec6e1fcc9500b2d0629866afb3874b650b12634f",
+    "logs/eval/C5_43/repeatA/1798002072532182486/execution.json": "2a04f33c5a340bea27d87554f23a490beae9cdb67767a96b67b75c32c41cc553",
+    "logs/eval/C5_43/repeatA/1798002072532182486/gpu3.log": "2f74c0dc3a91b506ed74606b4458d87c155e3821b89a887590206354d290af55",
+    "logs/eval/C5_43/repeatA/1798002072532182486/gpu3_events.jsonl": "b402361e0ae792330c9ee40989e741fc7dae16d7cc99871cd95801e949fb99df",
+    "checks/repeat/C5_43/repeatA/wave_248.json": "66a89c01599cbfeaf45fb7730e9133fc81bd3b1a45429fbdf18266668b0f1538"
+  }
+}

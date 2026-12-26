@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "R09-C historical replay only. This is not a fresh R10 gate.",
+  "source": "40df356828e26426710ba059828a6b81ce5da92b7274d44ebb4f58bedfb0d1ed",
+  "verifier_reference": "f21880c4094505a435f8aea064f219a2467648a425a79aa851dab0b240b4962c",
+  "current_stats": "c6f9c90050558656c3f52a43f30b811cb3c267354ac628c71e66523f1af26198",
+  "cases": {
+    "C3_42": {
+      "episodes": 2000,
+      "score": 1946,
+      "suites": {
+        "libero_spatial": 489,
+        "libero_object": 495,
+        "libero_goal": 490,
+        "libero_10": 472
+      },
+      "episodes_sha256": "78fba1fb90f160af97aa25693eb86d2e11e426c5df3febc229e81fcff69cf7fd",
+      "mapped_episode_count": 2000,
+      "wave_count": 500,
+      "checked_plan_commands": true,
+      "keys_sha256": "f7ee83a750c5a2f51de3f6f2d994abeb4077e34e1a31b564793fad92b87c8720"
+    },
+    "C3_43": {
+      "episodes": 2000,
+      "score": 1935,
+      "suites": {
+        "libero_spatial": 488,
+        "libero_object": 495,
+        "libero_goal": 486,
+        "libero_10": 466
+      },
+      "episodes_sha256": "23b66981b6bae2cd022f446de30930534a76101c6bdb910ed0abf3f334e8bf0c",
+      "mapped_episode_count": 2000,
+      "wave_count": 500,
+      "checked_plan_commands": true,
+      "keys_sha256": "e4ddaf7b31ff63ab0fcd8391fc93e61f2f940bc74f21f9fce30710dc54fbb03b"
+    }
+  },
+  "same_state_frame": true,
+  "keys": 2000,
+  "temporary_removed": true,
+  "wall_s": 49.504094347998034,
+  "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+  "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b"
+}

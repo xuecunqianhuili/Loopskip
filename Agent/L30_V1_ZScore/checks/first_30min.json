@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-17T14:26:34.338721+00:00",
+  "monitor_duration_s": 1815.658569574356,
+  "step": 350,
+  "recorded_rows": 36,
+  "progress": {
+    "model": "M1",
+    "step": 350,
+    "loss_total": 0.5465749382972718,
+    "loss_k1": 0.5466061234474182,
+    "loss_k2": 0.5465541481971741,
+    "grad_norm": 3.896477222442627,
+    "beta2_mean": 0.5000733137130737,
+    "beta2_std": 6.01616375206504e-05,
+    "norm_B_re": 0.07342294603586197,
+    "norm_A_re": 5.147617816925049,
+    "norm_e2": 0.01380065642297268,
+    "delta2_batch": 0.005705081392079592,
+    "lr": 1.6129032258064517e-05,
+    "effective_batch": 128,
+    "peak_alloc_gib": 29.31539011001587,
+    "data_wait_fraction": 0.0011558854706229193,
+    "wall_s": 1772.654480098001,
+    "unix": 1797517551.3346522,
+    "steps_per_second": 0.19744400498209347,
+    "eta_seconds": 108131.92328597806
+  },
+  "controller_alive": true,
+  "summary": "M1 only",
+  "model_updates": 21700,
+  "check_interval_s": 1800,
+  "watch_last": "2026-12-17T14:25:56.977005+00:00",
+  "no_nonfinite_values": true,
+  "stored_checkpoint_check": [
+    "snapshot_250.json"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,187 @@
+{
+  "id": {
+    "id": "R10-A-C3-C6-LoRA-13020",
+    "checkpoint": "7bcbfa68f1a9b2eeb0b3e7f38ea7073ad1f2605fadc421119fd3add89a405a3e",
+    "begin": 6510,
+    "end": 13020,
+    "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce"
+  },
+  "utc": "2026-12-22T08:28:20.658324+00:00",
+  "timezone": "UTC",
+  "stage": "COMPLETE",
+  "epoch": 6,
+  "step": 13020,
+  "final_step": 13020,
+  "steps_per_epoch": 2170,
+  "completed": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "train",
+    "G4_C3",
+    "merge_C6",
+    "G4_C6",
+    "G4",
+    "engineering",
+    "stats_validation",
+    "final_validation"
+  ],
+  "supervisor": 725558,
+  "supervisor_lock": "runtime/run.lock",
+  "driver": {
+    "stage": "TRAIN_DONE",
+    "utc": "2026-12-22T06:04:04.237556+00:00",
+    "driver": 2528452
+  },
+  "train": {
+    "step": 13020,
+    "epoch": 6,
+    "valid": 81,
+    "n_fm": 60,
+    "n_sc": 21,
+    "loss_main": 0.0010586507894374706,
+    "loss_fm": 0.002736178537209829,
+    "loss_sc": 0.00017454027242603756,
+    "grad_lora": 0.000261035660514608,
+    "clip_factor": 1.0,
+    "lr": 5e-06,
+    "next_lr": 5e-06,
+    "sample_sha256": "9faca92171e9c0f41d9fa920d0654bab515261d85a95fd219fc9939aae89204f",
+    "sec": 0.8349660779931583,
+    "peak_GiB": 4.9632182121276855,
+    "reserved_GiB": 4.98046875,
+    "utc": "2026-12-22T06:03:55.659552+00:00",
+    "steps_s": 1.1801538606113011,
+    "eta_s": 0.0,
+    "checkpoint": "/home/jmguo/code/LooSkip/Agent/R10/checkpoints/step_13020.pt",
+    "elapsed": 6755.923104029964
+  },
+  "throughput": null,
+  "throughput_units": null,
+  "checkpoint": "/home/jmguo/code/LooSkip/Agent/R10/checkpoints/step_13020.pt",
+  "last_eval_heartbeat": {
+    "case": "C6_43",
+    "stage": "formal",
+    "utc": "2026-12-22T08:16:17.279704+00:00",
+    "completed_waves": 500,
+    "total_waves": 500,
+    "episodes": 2000,
+    "wall_s": 3000.71854611805,
+    "eta_s": 0.0,
+    "episodes_per_hour": 2399.4253007548637
+  },
+  "formal_episodes": {
+    "C3_42": 2000,
+    "C3_43": 2000,
+    "C6_42": 2000,
+    "C6_43": 2000
+  },
+  "b1": "shared",
+  "resources": {
+    "utc": "2026-12-22T08:28:20.654348+00:00",
+    "devices": [
+      {
+        "i": 0,
+        "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+        "pids": [
+          9545,
+          14422
+        ],
+        "free_MiB": 31744,
+        "used_MiB": 49411,
+        "util": 0
+      },
+      {
+        "i": 1,
+        "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+        "pids": [
+          9546
+        ],
+        "free_MiB": 41145,
+        "used_MiB": 40009,
+        "util": 0
+      },
+      {
+        "i": 2,
+        "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+        "pids": [
+          9547
+        ],
+        "free_MiB": 41147,
+        "used_MiB": 40007,
+        "util": 0
+      },
+      {
+        "i": 3,
+        "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+        "pids": [
+          9548
+        ],
+        "free_MiB": 41147,
+        "used_MiB": 40007,
+        "util": 0
+      },
+      {
+        "i": 4,
+        "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+        "pids": [
+          9549,
+          1346291
+        ],
+        "free_MiB": 28212,
+        "used_MiB": 52943,
+        "util": 0
+      },
+      {
+        "i": 5,
+        "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+        "pids": [
+          9550
+        ],
+        "free_MiB": 41147,
+        "used_MiB": 40007,
+        "util": 0
+      },
+      {
+        "i": 6,
+        "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+        "pids": [
+          9551
+        ],
+        "free_MiB": 41147,
+        "used_MiB": 40007,
+        "util": 0
+      },
+      {
+        "i": 7,
+        "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+        "pids": [
+          9552,
+          15254
+        ],
+        "free_MiB": 23518,
+        "used_MiB": 57637,
+        "util": 0
+      }
+    ],
+    "eligible": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "exclusive": [],
+    "queued": [],
+    "required_free_MiB": 12288
+  },
+  "eta_current_phase_utc": null,
+  "next": "见 RETURN.md，独占 B1 精确延迟待补",
+  "stall": null,
+  "interval_s": 1180,
+  "report": "/home/jmguo/code/LooSkip/Agent/R10/RETURN.md"
+}

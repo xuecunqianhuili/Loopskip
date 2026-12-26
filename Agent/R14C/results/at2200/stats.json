@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "complete": false,
+  "cases": [
+    "BS5-90"
+  ],
+  "episodes": 2000,
+  "waves": 500,
+  "per_task_rows": 40,
+  "cases_pending": [
+    "BS2-42"
+  ],
+  "code_sha256": "49dec6f41992e0f92adef79f5a61bf3fa923daea06a95ed4762b6256a134c79a",
+  "baseline_sha256": "03fe3660ee2929af6efc8a3d533aa11e9542e60d82ac512c6abb4dce03b4e676",
+  "bootstrap": {
+    "rng": "numpy.PCG64",
+    "seed": 1420261224,
+    "draws": 10000,
+    "method": "Within each fixed task sample 50 paired initial states with replacement, shared draws across all contrasts, linear percentile 95% intervals in percentage points"
+  },
+  "paired": {
+    "keys": 2000,
+    "fingerprint_sha256": "9274283e70bc10f4df21c0569b6a4175ae9ba6f39f1099b0f346296c03bead51",
+    "contrasts": [
+      [
+        "BS5-90",
+        "P90-B"
+      ],
+      [
+        "BS5-90",
+        "F150"
+      ]
+    ],
+    "role": "exploratory",
+    "direct_input_hashes": [
+      "P90-B",
+      "P42",
+      "F60",
+      "BS5-90"
+    ],
+    "stable_state_RGB_only": [
+      "F150"
+    ],
+    "key": [
+      "suite",
+      "task_id",
+      "episode",
+      "initial_state_sha256"
+    ],
+    "verified": [
+      "wave",
+      "slot",
+      "first_frame_sha256",
+      "noise_sha256",
+      "protocol_sha256",
+      "topology_sha256",
+      "model_sha256",
+      "env_seed"
+    ]
+  },
+  "tables": {
+    "summary": "4d4b27105858f9245ef14c0cdd009aa27e3a30d1cd6b0acd537d79f3a587f027",
+    "per_task_time": "b2c9af49b427836bbf9aabcd54adb639a6bf5e15649b4c2511a7a7a904e64f28",
+    "index": "8292e4019ab172395cec332b72d1d1a33bd36a4379b9bc2eab88e6367167cee5",
+    "wave_devices": "f045aa2bf03b9d461111da6cd38eef2c36ff028275ccac68f1e6f1476b73d1ba",
+    "scope_times": "06dcffed20946258744ea917b9aa4815430882f835c83838d9c25d9725c53069",
+    "gpu_time": "3d46a76428bfdbad4fe67a19eed53e7793c15ceda0aa37d420b7222c1a449cbd",
+    "paired": "0b7f58729265830d658e5e0c33961465c18f89511654b5821f4c571b61f175cd",
+    "paired_time": "fb1a8bf76f3f8bc7071bff12643cf1ac9feaae8025e4119ff02fe09701a2aced"
+  },
+  "raw_checks": {
+    "BS5-90": "5b95aaa242465c8f7d57c4617c07da17a178a2958ef0612648a7178e19eaea13"
+  }
+}

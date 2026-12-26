@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+source ./env.sh
+case "${1:-inspect}" in
+  inspect|verify) exec "$TRAIN" src/masterf.py "${1:-inspect}" ;;
+  resume|eval)
+    nohup setsid --wait "$TRAIN" src/masterf.py "$1" </dev/null >>logs/master.log 2>&1 &
+    echo "R10F $1 PID $!  日志 $PWD/logs/master.log"
+    if [[ ! -f checks/G4.json ]] && flock -n runtime/g4dispatch.lock true; then
+        nohup setsid --wait "$TRAIN" src/g4dispatch.py monitor </dev/null >>logs/g4dispatch.log 2>&1 &
+    fi
+    if [[ ! -f checks/G4.json ]] && flock -n runtime/precheck.lock true; then
+        nohup setsid --wait "$TRAIN" src/precheckf.py monitor </dev/null >>logs/precheck.log 2>&1 &
+    fi
+    if [[ ! -f checks/G4.json ]] && flock -n runtime/rolling.lock true; then
+        nohup setsid --wait "$TRAIN" src/rollingf.py monitor </dev/null >>logs/rolling.log 2>&1 &
+    fi
+    ;;
+  *) echo "Usage $0 [inspect|resume|eval|verify]" >&2; exit 2 ;;
+esac

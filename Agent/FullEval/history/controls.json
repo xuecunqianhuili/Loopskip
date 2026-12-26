@@ -1,0 +1,98 @@
+{
+  "R01": {
+    "file": "Agent/R01/paired_windows.csv",
+    "sha256": "4fd9ac6fbc5488cd560f5c6cae2c58068b8c8bd8f957d97ea8698d9c06be2522",
+    "n": 80,
+    "tasks": 40,
+    "paths": [
+      "D",
+      "v05",
+      "v10"
+    ],
+    "oracle": 0.016081055706667347,
+    "fixed": {
+      "D": 0.019472865724918482,
+      "v05": 0.018184478880084266,
+      "v10": 0.01966873790083446
+    },
+    "A": 0.010710568546028447,
+    "state": 0.016026408997153747,
+    "replay": 0.016026409510966545,
+    "oracle_ac": 0.008166118871729572
+  },
+  "R02": {
+    "file": "Agent/R02/paired_windows.csv",
+    "sha256": "50a72490c88469dabb90eca55a0a61726eb16ac14a144c3d39225bf47df100ab",
+    "n": 640,
+    "tasks": 40,
+    "paths": [
+      "P00",
+      "P10",
+      "P01",
+      "P11"
+    ],
+    "oracle": 0.005792445670265112,
+    "fixed": {
+      "P00": 0.006341230648847956,
+      "P10": 0.006412821266672577,
+      "P01": 0.006498780520307016,
+      "P11": 0.006568425339916474
+    },
+    "A": 0.003548351916003458
+  },
+  "01_sources": {
+    "loopskip/wam/model.py": {
+      "then": "ff1d47fdbcbbff338ff1eb2c9d106b18bd015cb38bf6c826bc73ab531fea36dc",
+      "now": "937ec3dc81fef55b46590088202a79e17d46707845beeb07ce810cd0d9de2b44"
+    },
+    "loopskip/wam/policy.py": {
+      "then": "99d843a18b3f93d5c53b229ab34b4a2fe00e80d7c6aa0fdf620e5e16f01e1e72",
+      "now": "99d843a18b3f93d5c53b229ab34b4a2fe00e80d7c6aa0fdf620e5e16f01e1e72"
+    },
+    "loopskip/wam/eval_libero.py": {
+      "then": "6f31c57b1a7d43c1da33db7b8ea760e01fa926ffc0a616e53053cd67ed9608c4",
+      "now": "a640490ea1e5761565fddd73ed2d011a66c59a3028dc765848537c0ee2adccc3"
+    }
+  },
+  "R02_jointfull": {
+    "Agent/R02/raw/bench/jointfull_ext20t01/plan.json": {
+      "sha256": "15a3dcacba649e49e97a50ad38e2e61b18af5e262aa4e1160818be2ac5c350ca",
+      "job": [
+        {
+          "policy": "JointFull",
+          "suite": "libero_spatial",
+          "task": 1,
+          "init": 20,
+          "name": "JointFull_libero_spatial_t01_i20"
+        }
+      ],
+      "eval_id": "a70c8d8742634dfd8fbfa0c2d8d0baf5"
+    },
+    "Agent/R02/raw/bench/jointfull_ext24t01/plan.json": {
+      "sha256": "5eb0e42677aa339696a832a4512852deb7c9bfea49a664e43256770ef0272c61",
+      "job": [
+        {
+          "policy": "JointFull",
+          "suite": "libero_goal",
+          "task": 1,
+          "init": 24,
+          "name": "JointFull_libero_goal_t01_i24"
+        }
+      ],
+      "eval_id": "71e32dd403694d219badc3840310d522"
+    },
+    "Agent/R02/raw/bench/jointfull_main00/plan.json": {
+      "sha256": "2d994ac4718e7661a6c727d658d661415f434301d4d14ed9a265655c1b18bdb5",
+      "job": [
+        {
+          "policy": "JointFull",
+          "suite": "libero_10",
+          "task": 0,
+          "init": 20,
+          "name": "JointFull_libero_10_t00_i20"
+        }
+      ],
+      "eval_id": "0d18ae77912946b7a55cff9ae59b6b9f"
+    }
+  }
+}

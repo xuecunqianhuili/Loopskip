@@ -1,0 +1,161 @@
+{
+  "case": "P1_N5",
+  "source": "IN_DIST_PROBE",
+  "images": {
+    "train_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shape": [
+      4,
+      3,
+      224,
+      448
+    ],
+    "sha256": "59918e2bd90890b30c45d24b1b387394ea1a36b7a4238e346d2e2395fa834afc"
+  },
+  "graph": false,
+  "amp": "bf16",
+  "weights": "fp32",
+  "weights_sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+  "gpu": 3,
+  "same_input_repeat_equal": 16,
+  "tests": [
+    {
+      "input_index": 0,
+      "batch": 2,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.0018310551531612873,
+      "max_abs_first10": 0.006866455078125,
+      "mean_abs_first10": 0.0011145522585138679,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 0,
+      "batch": 3,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.0018310551531612873,
+      "max_abs_first10": 0.009613037109375,
+      "mean_abs_first10": 0.0015214005252346396,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 0,
+      "batch": 4,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.0018310551531612873,
+      "max_abs_first10": 0.00640869140625,
+      "mean_abs_first10": 0.0012602289207279682,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 1,
+      "batch": 2,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.003662109375,
+      "max_abs_first10": 0.010070785880088806,
+      "mean_abs_first10": 0.0015213127480819821,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 1,
+      "batch": 3,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.0036621089093387127,
+      "max_abs_first10": 0.0091552734375,
+      "mean_abs_first10": 0.0016182385152205825,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 1,
+      "batch": 4,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.005493163596838713,
+      "max_abs_first10": 0.00823974609375,
+      "mean_abs_first10": 0.001811441732570529,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 2,
+      "batch": 2,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.00732421875,
+      "max_abs_first10": 0.00732421875,
+      "mean_abs_first10": 0.001583850127644837,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 2,
+      "batch": 3,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.003662109375,
+      "max_abs_first10": 0.00732421875,
+      "mean_abs_first10": 0.0013868125388398767,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 2,
+      "batch": 4,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.00732421875,
+      "max_abs_first10": 0.01190185546875,
+      "mean_abs_first10": 0.001965362811461091,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 3,
+      "batch": 2,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.0054931640625,
+      "max_abs_first10": 0.00732421875,
+      "mean_abs_first10": 0.0012266096891835332,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 3,
+      "batch": 3,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.00732421875,
+      "max_abs_first10": 0.0091552734375,
+      "mean_abs_first10": 0.0016060926718637347,
+      "different_grip_sign": 0
+    },
+    {
+      "input_index": 3,
+      "batch": 4,
+      "reference": 1,
+      "exact_first10": false,
+      "exact_first": false,
+      "max_abs_first": 0.003662109375,
+      "max_abs_first10": 0.005035400390625,
+      "mean_abs_first10": 0.0010899605695158243,
+      "different_grip_sign": 0
+    }
+  ],
+  "peak_reserved_gib": 7.73828125,
+  "code_sha256": "5a893ae1c3b6013cb2a48d727f7a226cc743b14b84a9d34f6be46890cc76cc08"
+}

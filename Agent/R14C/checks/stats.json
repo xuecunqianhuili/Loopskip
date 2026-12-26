@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "complete": true,
+  "cases": [
+    "BS5-90",
+    "BS2-42"
+  ],
+  "episodes": 4000,
+  "waves": 1000,
+  "per_task_rows": 80,
+  "cases_pending": [],
+  "code_sha256": "49dec6f41992e0f92adef79f5a61bf3fa923daea06a95ed4762b6256a134c79a",
+  "baseline_sha256": "03fe3660ee2929af6efc8a3d533aa11e9542e60d82ac512c6abb4dce03b4e676",
+  "bootstrap": {
+    "rng": "numpy.PCG64",
+    "seed": 1420261224,
+    "draws": 10000,
+    "method": "Within each fixed task sample 50 paired initial states with replacement, shared draws across all contrasts, linear percentile 95% intervals in percentage points"
+  },
+  "paired": {
+    "keys": 2000,
+    "fingerprint_sha256": "9274283e70bc10f4df21c0569b6a4175ae9ba6f39f1099b0f346296c03bead51",
+    "contrasts": [
+      [
+        "BS5-90",
+        "P90-B"
+      ],
+      [
+        "BS2-42",
+        "P42"
+      ],
+      [
+        "BS5-90",
+        "F150"
+      ],
+      [
+        "BS2-42",
+        "F60"
+      ]
+    ],
+    "role": "exploratory",
+    "direct_input_hashes": [
+      "P90-B",
+      "P42",
+      "F60",
+      "BS5-90",
+      "BS2-42"
+    ],
+    "stable_state_RGB_only": [
+      "F150"
+    ],
+    "key": [
+      "suite",
+      "task_id",
+      "episode",
+      "initial_state_sha256"
+    ],
+    "verified": [
+      "wave",
+      "slot",
+      "first_frame_sha256",
+      "noise_sha256",
+      "protocol_sha256",
+      "topology_sha256",
+      "model_sha256",
+      "env_seed"
+    ]
+  },
+  "tables": {
+    "summary": "4747752aa411cb6d1ec8c4db7d265a6934a90c39d5f261f71a0efacdf42c1017",
+    "per_task_time": "36c9b1d858f01793c738ca65961d8762f8413cc7be04528818104cc4df00f956",
+    "index": "191c18438b533145612e350bce821ffc7d3d53a197d3bcdfcf448f7dcf214656",
+    "wave_devices": "696fef38805c24d001bff38059364d6df524e8627ef23b253ddf557d3af94c3c",
+    "scope_times": "30e1672e74a821cf02858c14f5351a1b1556889961e63c498cf435ec9938fb89",
+    "gpu_time": "f1cb9be025fa829e89faa99efa8066fc09f5a7728749f4f42719ed0021ac599d",
+    "paired": "c98dcc5415526c23d5312699daee30b2635e463ef748fb3807761866f464f488",
+    "paired_time": "467fae0ee771040d0b2d35e728b22906b6cc6ddf497bcaba2e63545108b4e163"
+  },
+  "raw_checks": {
+    "BS5-90": "5b95aaa242465c8f7d57c4617c07da17a178a2958ef0612648a7178e19eaea13",
+    "BS2-42": "9b90391edae5a69a3bce7875756e8f0af946a3446d19873089314204ec6a68ea"
+  }
+}

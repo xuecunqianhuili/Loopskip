@@ -1,0 +1,361 @@
+{
+  "checked_code_files": 25,
+  "checked_tensor_rows": 1215,
+  "duplicates": 0,
+  "episode_files": 2,
+  "episodes": 4000,
+  "groups": {
+    "A0": {
+      "batches": 10236,
+      "by_suite": {
+        "goal": {
+          "episodes": 500,
+          "success": 492
+        },
+        "long": {
+          "episodes": 500,
+          "success": 461
+        },
+        "object": {
+          "episodes": 500,
+          "success": 495
+        },
+        "spatial": {
+          "episodes": 500,
+          "success": 485
+        }
+      },
+      "episodes": 2000,
+      "file": "results/A0/episodes.jsonl",
+      "gates": {
+        "G1_examples": 3,
+        "G3_episodes": 112,
+        "G3_formal_mismatches": 0,
+        "G3_replay_mismatches": 0,
+        "G3_sha256": "c593fa49503e9cd401ea1da549cc27ce57ee9fb7bf66522199a30e2b1ae0ccc7",
+        "G3_trial": "checks/test-1797769585126519990/restart/A0",
+        "G3_workers": 7,
+        "evidence_sha256": {
+          "determinism": "1a0685edd0f7ebd8bd89995202e50a03ed3f57bb06cf75aeb3dffeb07c81ec7d",
+          "gates": "e13a8f9aec0a379f449ecd99db2ee55b80a1010f1ef8b12c2f255c054ae9decb",
+          "structure": "ff77df70108cd0f35618cb3d6a264790afabe4b78618b69fee84ed5f5aecd7a8"
+        },
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "noise_B4_G1": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566"
+      },
+      "hash_coverage": {
+        "actions_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "all_plans": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "commit_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "first_frame_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "first_plan": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "noise_hash": {
+          "available": 0,
+          "denominator": 2000
+        },
+        "planning_hashes": {
+          "available": 32904,
+          "denominator": 32904
+        },
+        "protocol_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "requests": {
+          "available": 32904,
+          "denominator": 32904
+        },
+        "stabilized_state_hash": {
+          "available": 2000,
+          "denominator": 2000
+        }
+      },
+      "padding": 8040,
+      "roles": {
+        "action": "E",
+        "proprio": "E",
+        "step_condition": "E",
+        "vae": "VAE",
+        "vision": "E"
+      },
+      "sha256": "9b5a06c1b61fb3fadc55b0f95508105b5a050431c5f60d5365d02f9da10241f6",
+      "signature": {
+        "code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+        "config": "95beba0d866ecbde9f687b2a1d9d659d6106be4b4ba9ca9bbdb95c21aab1be63",
+        "id": "A0",
+        "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+        "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+        "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+        "weights": "a52b0a2fb8246ae77c83a20bcd0a8a65e3195c520a1fefb205084f4cdce4fbca"
+      },
+      "spec": {
+        "action": "E",
+        "action_blocks": 60,
+        "d": 0.5,
+        "id": "A0",
+        "ka": [
+          4,
+          4
+        ],
+        "kv": 4,
+        "n": 2,
+        "read": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "vision": "E",
+        "vision_blocks": 30
+      },
+      "success": 1933,
+      "trace_hash": "5c4a40ea0b8afef97b8f5e0207906b737fbc54c6a9ea958025fa16eecd629a53",
+      "wave_commit_index_hash": "fb0e7e7326b24d945fc93f5abe27727e1354b5cc779035d5b058887628733683",
+      "waves": 500
+    },
+    "A1": {
+      "batches": 10407,
+      "by_suite": {
+        "goal": {
+          "episodes": 500,
+          "success": 491
+        },
+        "long": {
+          "episodes": 500,
+          "success": 453
+        },
+        "object": {
+          "episodes": 500,
+          "success": 499
+        },
+        "spatial": {
+          "episodes": 500,
+          "success": 490
+        }
+      },
+      "episodes": 2000,
+      "file": "results/A1/episodes.jsonl",
+      "gates": {
+        "G1_examples": 3,
+        "G3_episodes": 112,
+        "G3_formal_mismatches": 0,
+        "G3_replay_mismatches": 0,
+        "G3_sha256": "9f0866f3991d61dd5363b2923e21964741ee5964f131595b00685aa92c9d1da2",
+        "G3_trial": "checks/test-1797773212224736355/restart/A1",
+        "G3_workers": 7,
+        "evidence_sha256": {
+          "determinism": "ec9c625aad73b35d8753d347f7a8e4c89f87463a50561b3f442269b98aaeee34",
+          "gates": "57ffa74e7dc5e937e4d3596ef54ec12c02f60bb960cfd7a2749cf78655e9f9ac",
+          "structure": "34389f965a891b8d20a144774bb68d5fac6a296633680f64332a2e937371a3c8"
+        },
+        "gates": {
+          "G0": "PASS",
+          "G1": "PASS",
+          "G2": "PASS",
+          "G3": "PASS"
+        },
+        "noise_B4_G1": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566"
+      },
+      "hash_coverage": {
+        "actions_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "all_plans": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "commit_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "first_frame_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "first_plan": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "noise_hash": {
+          "available": 0,
+          "denominator": 2000
+        },
+        "planning_hashes": {
+          "available": 32989,
+          "denominator": 32989
+        },
+        "protocol_hash": {
+          "available": 2000,
+          "denominator": 2000
+        },
+        "requests": {
+          "available": 32989,
+          "denominator": 32989
+        },
+        "stabilized_state_hash": {
+          "available": 2000,
+          "denominator": 2000
+        }
+      },
+      "padding": 8639,
+      "roles": {
+        "action": "E",
+        "proprio": "E",
+        "step_condition": "E",
+        "vae": "VAE",
+        "vision": "E"
+      },
+      "sha256": "be7c10e99f5672d47bf4de21d54a025ceea2d6f521de35cd5d0d56e3207669ed",
+      "signature": {
+        "code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+        "config": "d4b88951b07cb980a2044c945eb6727af0fae9b399aa651369b4c72946038763",
+        "id": "A1",
+        "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+        "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+        "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+        "weights": "c4de254141879ff3afd0fdf04db9507ee9746d9a1123a532cbcb8bea83ebc21b"
+      },
+      "spec": {
+        "action": "E",
+        "action_blocks": 36,
+        "d": 0.5,
+        "id": "A1",
+        "ka": [
+          2,
+          2
+        ],
+        "kv": 4,
+        "n": 2,
+        "read": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "vision": "E",
+        "vision_blocks": 30
+      },
+      "success": 1933,
+      "trace_hash": "3f479f6a798c1a0b7486e7bb68b3ecf68702ce409a57470cc8e0839d65e8b5dd",
+      "wave_commit_index_hash": "fafd383e29663194b6ac6cc1cc82b067f3da820d76f90f84058a3b8a5184a85a",
+      "waves": 500
+    }
+  },
+  "historical_asset_manifests_match": true,
+  "history_hash": "454a7ed45b0c6def75d010c8a0c5c38fa84aec680f6726d13e5dc7ff0c3f9a3c",
+  "large_asset_bytes_rehashed": false,
+  "limitations": [
+    "历史逐局文件及正式波次未保存独立噪声哈希。已核验两组 G1 的 B4 噪声哈希、固定种子和调用源码，不能代替逐请求噪声比对。",
+    "历史环境指纹来自锁定清单。未加载模型、读取权重文件或扫描数据集，当前资产及环境由独立预检验证。"
+  ],
+  "matched_keys": {
+    "first_frame_hash": 2000,
+    "protocol_hash": 2000,
+    "slot": 2000,
+    "stabilized_state_hash": 2000,
+    "task_name": 2000,
+    "uuid": 2000,
+    "wave": 2000,
+    "worker": 2000
+  },
+  "missing": 0,
+  "noise_per_request_available": false,
+  "pairs": {
+    "all": {
+      "A0": 1933,
+      "A0_only": 39,
+      "A1": 1933,
+      "A1_only": 39,
+      "both_failure": 28,
+      "both_success": 1894,
+      "n": 2000
+    },
+    "goal": {
+      "A0": 492,
+      "A0_only": 7,
+      "A1": 491,
+      "A1_only": 6,
+      "both_failure": 2,
+      "both_success": 485,
+      "n": 500
+    },
+    "long": {
+      "A0": 461,
+      "A0_only": 26,
+      "A1": 453,
+      "A1_only": 18,
+      "both_failure": 21,
+      "both_success": 435,
+      "n": 500
+    },
+    "object": {
+      "A0": 495,
+      "A0_only": 1,
+      "A1": 499,
+      "A1_only": 5,
+      "both_failure": 0,
+      "both_success": 494,
+      "n": 500
+    },
+    "spatial": {
+      "A0": 485,
+      "A0_only": 5,
+      "A1": 490,
+      "A1_only": 10,
+      "both_failure": 5,
+      "both_success": 480,
+      "n": 500
+    }
+  },
+  "passed": true,
+  "roles": {
+    "action": 338,
+    "parent_action": 338,
+    "proprio": 2,
+    "step_condition": 4,
+    "vae": 194,
+    "vision": 339
+  },
+  "scope": "Historical records only. No current-runtime equivalence test or asset byte rehash.",
+  "source_sha256": {
+    "E": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+    "VAE": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "text": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+  },
+  "status": "PASS",
+  "waves": 1000
+}

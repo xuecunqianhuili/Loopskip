@@ -1,0 +1,62 @@
+{
+ "batch_plan": "fd64f0704eb9464f267041bf4ffa22a845e1101ecb87ce71dbdc8a4eb17ded22",
+ "beijing": "2026-12-26T02:49:10+08:00",
+ "checkpoint": {
+  "file": "update_10850.pt",
+  "sha256": "84d06bbeb16bfe0ef21ea27c67bc2e73df4a33fd10f6204f582c9e6960bb79db",
+  "state": "e62fe22ce285ff539a7c0b5cde0279c1236da24bb39efbb66fe495cac14e98fd",
+  "step": 10850
+ },
+ "cosine": -0.005137394182384014,
+ "delta_l2": 0.0012279324000701308,
+ "devices": [
+  {
+   "alloc_mib": 5480,
+   "pid": 1343122,
+   "reserved_mib": 6570,
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+  },
+  {
+   "alloc_mib": 5234,
+   "pid": 1343123,
+   "reserved_mib": 5308,
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+  }
+ ],
+ "endpoint": 4.5291184051166056e-05,
+ "eta_bjt": "2026-12-26T02:49:10+08:00",
+ "eta_s": 0.0,
+ "fm": 0.0026601770417376733,
+ "future": 0.5088584744741046,
+ "g_future": 0.3502585291862488,
+ "g_head": 0.2596176862716675,
+ "g_main": 0.0006531787803396583,
+ "global_step": 10850,
+ "gpu_hours": 27.09812659657554,
+ "job": "train-1798175753365374306",
+ "lambda": 0.0064260750575403916,
+ "loss": 0.004305865201530453,
+ "lr": [
+  5e-06,
+  3e-05
+ ],
+ "main": 0.0010359024508943548,
+ "n": 128,
+ "n_future": 126,
+ "n_sc": 32,
+ "positions": 1388800,
+ "sample_key": "253aa53936a3773c666a0481298e67e46e49cea3ddbcbeb8ff47115adb67f2b1",
+ "samples_s": 13.80595644581694,
+ "sc_local": 0.00013069868055026745,
+ "step": 10850,
+ "step_s": 18.099122866988182,
+ "unclipped_norms": [
+  0.002340423408895731,
+  0.0016683228313922882
+ ],
+ "valid_fraction": 0.984375,
+ "wait_and_encode_s": 0.03816712601110339,
+ "wall_s": 48776.62787383597,
+ "weighted_ratio": 3.445898222419456,
+ "zero_change_mse": 0.877056600555541
+}

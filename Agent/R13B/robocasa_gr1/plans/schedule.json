@@ -1,0 +1,301 @@
+{
+ "D": 29,
+ "E": 12,
+ "H": 32,
+ "Ka": 4,
+ "Kv": 4,
+ "V": 1,
+ "augmentation": "none",
+ "batch": 128,
+ "bench": "robocasa_gr1",
+ "calibration_zero_based": [
+  1720,
+  4196,
+  1779,
+  3767,
+  9963,
+  1563,
+  6910,
+  10265,
+  5198,
+  1727,
+  5570,
+  9374,
+  7459,
+  514,
+  3368,
+  3045
+ ],
+ "covered_episodes": 24000,
+ "epochs": 0.2306954517713949,
+ "eval_N": 2,
+ "future": 1322402,
+ "index": "03ada1638fcea9865393e5590a91a67795ce290abac6f90f8c356a19cc04db13",
+ "noise": 42,
+ "norm": "E original",
+ "planner": "69a2984426036dd14c6a54096ed8a3e557f9d22e2ffc3acd062c35be9b9bf29e",
+ "positions": 1388800,
+ "probe_zero_based": 1720,
+ "repeat_fraction": 0.0,
+ "revision": "ea7ac0b68f87da62f1e726771bba0fe74300802f",
+ "rms": 3072,
+ "rms_method": "up to 128 valid scheduled pairs per stratum spread over episodes, RMS over views and space per channel",
+ "seed": 42,
+ "sha256": {
+  "anchors.npy": "3a38456ae143f8c28cede1fc423e592a889fff6d228f71e9e9f676c4077a2cf0",
+  "rms.npy": "27328b68a0331c54842501613327cef4a70d5eb8daa32ccd8c5473d0c7a43774",
+  "windows.npy": "fd64f0704eb9464f267041bf4ffa22a845e1101ecb87ce71dbdc8a4eb17ded22"
+ },
+ "step_denominator": [
+  8,
+  5,
+  4,
+  2
+ ],
+ "steps": 10850,
+ "strata": {
+  "PnPBottleToCabinetClose|tabletop": {
+   "covered_eps": 1000,
+   "draws": 81372,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 352726,
+   "unique": 81372,
+   "valid_future": 78639
+  },
+  "PnPCanToDrawerClose|tabletop": {
+   "covered_eps": 1000,
+   "draws": 73743,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 319656,
+   "unique": 73743,
+   "valid_future": 70969
+  },
+  "PnPCupToDrawerClose|tabletop": {
+   "covered_eps": 1000,
+   "draws": 61374,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 266040,
+   "unique": 61374,
+   "valid_future": 58596
+  },
+  "PnPMilkToMicrowaveClose|tabletop": {
+   "covered_eps": 1000,
+   "draws": 87662,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 379992,
+   "unique": 87662,
+   "valid_future": 84904
+  },
+  "PnPPotatoToMicrowaveClose|tabletop": {
+   "covered_eps": 1000,
+   "draws": 101376,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 439435,
+   "unique": 101376,
+   "valid_future": 98589
+  },
+  "PnPWineToCabinetClose|tabletop": {
+   "covered_eps": 1000,
+   "draws": 109136,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 473076,
+   "unique": 109136,
+   "valid_future": 106406
+  },
+  "PosttrainPnPNovelFromCuttingboardToBasketSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 55207,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 239307,
+   "unique": 55207,
+   "valid_future": 52419
+  },
+  "PosttrainPnPNovelFromCuttingboardToCardboardboxSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 46000,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 199398,
+   "unique": 46000,
+   "valid_future": 43199
+  },
+  "PosttrainPnPNovelFromCuttingboardToPanSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 48422,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 209896,
+   "unique": 48422,
+   "valid_future": 45645
+  },
+  "PosttrainPnPNovelFromCuttingboardToPotSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 44604,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 193347,
+   "unique": 44604,
+   "valid_future": 41839
+  },
+  "PosttrainPnPNovelFromCuttingboardToTieredbasketSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 50846,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 220405,
+   "unique": 50846,
+   "valid_future": 48095
+  },
+  "PosttrainPnPNovelFromPlacematToBasketSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 55030,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 238539,
+   "unique": 55030,
+   "valid_future": 52323
+  },
+  "PosttrainPnPNovelFromPlacematToBowlSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 47714,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 206826,
+   "unique": 47714,
+   "valid_future": 44901
+  },
+  "PosttrainPnPNovelFromPlacematToPlateSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 44918,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 194706,
+   "unique": 44918,
+   "valid_future": 42156
+  },
+  "PosttrainPnPNovelFromPlacematToTieredshelfSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 53259,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 230861,
+   "unique": 53259,
+   "valid_future": 50578
+  },
+  "PosttrainPnPNovelFromPlateToBowlSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 47672,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 206643,
+   "unique": 47672,
+   "valid_future": 44927
+  },
+  "PosttrainPnPNovelFromPlateToCardboardboxSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 46075,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 199723,
+   "unique": 46075,
+   "valid_future": 43386
+  },
+  "PosttrainPnPNovelFromPlateToPanSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 48439,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 209968,
+   "unique": 48439,
+   "valid_future": 45607
+  },
+  "PosttrainPnPNovelFromPlateToPlateSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 45089,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 195446,
+   "unique": 45089,
+   "valid_future": 42333
+  },
+  "PosttrainPnPNovelFromTrayToCardboardboxSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 46025,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 199505,
+   "unique": 46025,
+   "valid_future": 43232
+  },
+  "PosttrainPnPNovelFromTrayToPlateSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 45155,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 195734,
+   "unique": 45155,
+   "valid_future": 42296
+  },
+  "PosttrainPnPNovelFromTrayToPotSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 44784,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 194126,
+   "unique": 44784,
+   "valid_future": 42030
+  },
+  "PosttrainPnPNovelFromTrayToTieredbasketSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 51368,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 222664,
+   "unique": 51368,
+   "valid_future": 48601
+  },
+  "PosttrainPnPNovelFromTrayToTieredshelfSplitA|tabletop": {
+   "covered_eps": 1000,
+   "draws": 53530,
+   "episodes": 1000,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 232039,
+   "unique": 53530,
+   "valid_future": 50732
+  }
+ },
+ "unique": 1388800,
+ "valid_windows": 5732058,
+ "windows": 6020058
+}

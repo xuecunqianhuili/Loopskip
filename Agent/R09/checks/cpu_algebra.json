@@ -1,0 +1,296 @@
+{
+  "scope": "CPU B4 FP32 numerical identity only",
+  "isolation": {
+    "status": "PASS",
+    "frozen_sha256": "df67858ec969d8420230e253d8a01f8023669c6b11e4c4e714e2e8ce851ac849",
+    "arms": {
+      "C": {
+        "main_gradient": 0.0027424825821071863,
+        "future_gradient": 0.0,
+        "head_gradient": 1.84600031375885,
+        "h4_shape": [
+          4,
+          8,
+          512
+        ],
+        "layers": {
+          "blocks.3.self_attn.q": 16,
+          "blocks.3.self_attn.k": 16,
+          "blocks.3.self_attn.v": 16,
+          "blocks.3.self_attn.o": 16,
+          "blocks.4.self_attn.q": 16,
+          "blocks.4.self_attn.k": 16,
+          "blocks.4.self_attn.v": 16,
+          "blocks.4.self_attn.o": 16,
+          "blocks.5.self_attn.q": 16,
+          "blocks.5.self_attn.k": 16,
+          "blocks.5.self_attn.v": 16,
+          "blocks.5.self_attn.o": 16,
+          "blocks.6.self_attn.q": 16,
+          "blocks.6.self_attn.k": 16,
+          "blocks.6.self_attn.v": 16,
+          "blocks.6.self_attn.o": 16,
+          "blocks.7.self_attn.q": 16,
+          "blocks.7.self_attn.k": 16,
+          "blocks.7.self_attn.v": 16,
+          "blocks.7.self_attn.o": 16,
+          "blocks.8.self_attn.q": 16,
+          "blocks.8.self_attn.k": 16,
+          "blocks.8.self_attn.v": 16,
+          "blocks.8.self_attn.o": 16
+        },
+        "LoRA_gradient_per_factor": {
+          "blocks.3.self_attn.q.A": null,
+          "blocks.3.self_attn.q.B": null,
+          "blocks.3.self_attn.k.A": null,
+          "blocks.3.self_attn.k.B": null,
+          "blocks.3.self_attn.v.A": null,
+          "blocks.3.self_attn.v.B": null,
+          "blocks.3.self_attn.o.A": null,
+          "blocks.3.self_attn.o.B": null,
+          "blocks.4.self_attn.q.A": null,
+          "blocks.4.self_attn.q.B": null,
+          "blocks.4.self_attn.k.A": null,
+          "blocks.4.self_attn.k.B": null,
+          "blocks.4.self_attn.v.A": null,
+          "blocks.4.self_attn.v.B": null,
+          "blocks.4.self_attn.o.A": null,
+          "blocks.4.self_attn.o.B": null,
+          "blocks.5.self_attn.q.A": null,
+          "blocks.5.self_attn.q.B": null,
+          "blocks.5.self_attn.k.A": null,
+          "blocks.5.self_attn.k.B": null,
+          "blocks.5.self_attn.v.A": null,
+          "blocks.5.self_attn.v.B": null,
+          "blocks.5.self_attn.o.A": null,
+          "blocks.5.self_attn.o.B": null,
+          "blocks.6.self_attn.q.A": null,
+          "blocks.6.self_attn.q.B": null,
+          "blocks.6.self_attn.k.A": null,
+          "blocks.6.self_attn.k.B": null,
+          "blocks.6.self_attn.v.A": null,
+          "blocks.6.self_attn.v.B": null,
+          "blocks.6.self_attn.o.A": null,
+          "blocks.6.self_attn.o.B": null,
+          "blocks.7.self_attn.q.A": null,
+          "blocks.7.self_attn.q.B": null,
+          "blocks.7.self_attn.k.A": null,
+          "blocks.7.self_attn.k.B": null,
+          "blocks.7.self_attn.v.A": null,
+          "blocks.7.self_attn.v.B": null,
+          "blocks.7.self_attn.o.A": null,
+          "blocks.7.self_attn.o.B": null,
+          "blocks.8.self_attn.q.A": null,
+          "blocks.8.self_attn.q.B": null,
+          "blocks.8.self_attn.k.A": null,
+          "blocks.8.self_attn.k.B": null,
+          "blocks.8.self_attn.v.A": null,
+          "blocks.8.self_attn.v.B": null,
+          "blocks.8.self_attn.o.A": null,
+          "blocks.8.self_attn.o.B": null
+        }
+      },
+      "F": {
+        "main_gradient": 0.0027424825821071863,
+        "future_gradient": 0.029992369934916496,
+        "head_gradient": 1.84600031375885,
+        "h4_shape": [
+          4,
+          8,
+          512
+        ],
+        "layers": {
+          "blocks.3.self_attn.q": 16,
+          "blocks.3.self_attn.k": 16,
+          "blocks.3.self_attn.v": 16,
+          "blocks.3.self_attn.o": 16,
+          "blocks.4.self_attn.q": 16,
+          "blocks.4.self_attn.k": 16,
+          "blocks.4.self_attn.v": 16,
+          "blocks.4.self_attn.o": 16,
+          "blocks.5.self_attn.q": 16,
+          "blocks.5.self_attn.k": 16,
+          "blocks.5.self_attn.v": 16,
+          "blocks.5.self_attn.o": 16,
+          "blocks.6.self_attn.q": 16,
+          "blocks.6.self_attn.k": 16,
+          "blocks.6.self_attn.v": 16,
+          "blocks.6.self_attn.o": 16,
+          "blocks.7.self_attn.q": 16,
+          "blocks.7.self_attn.k": 16,
+          "blocks.7.self_attn.v": 16,
+          "blocks.7.self_attn.o": 16,
+          "blocks.8.self_attn.q": 16,
+          "blocks.8.self_attn.k": 16,
+          "blocks.8.self_attn.v": 16,
+          "blocks.8.self_attn.o": 16
+        },
+        "LoRA_gradient_per_factor": {
+          "blocks.3.self_attn.q.A": 0.0,
+          "blocks.3.self_attn.q.B": 0.0023159196134656668,
+          "blocks.3.self_attn.k.A": 0.0,
+          "blocks.3.self_attn.k.B": 0.0009641766082495451,
+          "blocks.3.self_attn.v.A": 0.0,
+          "blocks.3.self_attn.v.B": 0.0040145269595086575,
+          "blocks.3.self_attn.o.A": 0.0,
+          "blocks.3.self_attn.o.B": 0.004863277077674866,
+          "blocks.4.self_attn.q.A": 0.0,
+          "blocks.4.self_attn.q.B": 0.0030262130312621593,
+          "blocks.4.self_attn.k.A": 0.0,
+          "blocks.4.self_attn.k.B": 0.0013907054672017694,
+          "blocks.4.self_attn.v.A": 0.0,
+          "blocks.4.self_attn.v.B": 0.004152823705226183,
+          "blocks.4.self_attn.o.A": 0.0,
+          "blocks.4.self_attn.o.B": 0.006421894300729036,
+          "blocks.5.self_attn.q.A": 0.0,
+          "blocks.5.self_attn.q.B": 0.002918813843280077,
+          "blocks.5.self_attn.k.A": 0.0,
+          "blocks.5.self_attn.k.B": 0.0009670553263276815,
+          "blocks.5.self_attn.v.A": 0.0,
+          "blocks.5.self_attn.v.B": 0.0047129369340837,
+          "blocks.5.self_attn.o.A": 0.0,
+          "blocks.5.self_attn.o.B": 0.007006641011685133,
+          "blocks.6.self_attn.q.A": 0.0,
+          "blocks.6.self_attn.q.B": 0.0025630067102611065,
+          "blocks.6.self_attn.k.A": 0.0,
+          "blocks.6.self_attn.k.B": 0.001107667456381023,
+          "blocks.6.self_attn.v.A": 0.0,
+          "blocks.6.self_attn.v.B": 0.00945032574236393,
+          "blocks.6.self_attn.o.A": 0.0,
+          "blocks.6.self_attn.o.B": 0.012527004815638065,
+          "blocks.7.self_attn.q.A": 0.0,
+          "blocks.7.self_attn.q.B": 0.004900974687188864,
+          "blocks.7.self_attn.k.A": 0.0,
+          "blocks.7.self_attn.k.B": 0.001571386936120689,
+          "blocks.7.self_attn.v.A": 0.0,
+          "blocks.7.self_attn.v.B": 0.006968982983380556,
+          "blocks.7.self_attn.o.A": 0.0,
+          "blocks.7.self_attn.o.B": 0.012781480327248573,
+          "blocks.8.self_attn.q.A": 0.0,
+          "blocks.8.self_attn.q.B": 0.005293651483952999,
+          "blocks.8.self_attn.k.A": 0.0,
+          "blocks.8.self_attn.k.B": 0.002515398198738694,
+          "blocks.8.self_attn.v.A": 0.0,
+          "blocks.8.self_attn.v.B": 0.009117566049098969,
+          "blocks.8.self_attn.o.A": 0.0,
+          "blocks.8.self_attn.o.B": 0.009657363407313824
+        }
+      },
+      "action_permuted": 3.7610161304473877,
+      "delta_permuted": 3.7792282104492188,
+      "reference": 3.7610161304473877
+    },
+    "empty_aux_zero": true
+  },
+  "comparison": {
+    "status": "PASS",
+    "threshold": 0.0001,
+    "relative_l2": 5.708887584887634e-08,
+    "comparison": {
+      "step": 862,
+      "valid": 4,
+      "valid_aux": 4,
+      "g_main": 0.0006856206455267966,
+      "g_future": 0.007498092483729124,
+      "ratio": 0.09143934234134812
+    },
+    "gradient_delta_norm": 0.007498092018067837,
+    "expected_norm": 0.007498092483729124,
+    "sequences": {
+      "only": [
+        {
+          "loss": 0.0007683956064283848,
+          "gradient": "b172bc295a3583c5456c1ba91e47e0b4748d22874f550479523b1c80720e099f",
+          "lora": "342acd994493e55220e6823d44472316144bf5a96b4b53f3bfba6e98f4424617",
+          "ema": "04ea532055276d8e81b01dc7512bb62262f7a1ac0551a0264bcaea163ffbec0c",
+          "optimizer": "47ced849b02728e683eb8542c908867b045ae8ff6e452d67911a71e925ce97dc"
+        },
+        {
+          "loss": 0.0007683197618462145,
+          "gradient": "6abc2df26d94fa3eb30daf81ba8bcadffdbaa7ce10ab6b7200dd25629ff1a3fa",
+          "lora": "6ae6a422dec1158a343e9c33d7942349041cc3df2ca445d2db0f7a1fdb710d43",
+          "ema": "0e370eab4b86c305e2bf7f6e7457540ad2907a4d566d904f7fc345f759da5994",
+          "optimizer": "31c379519fce8e7696da9dd2b3c514f038d61dada55fafb0f79925419d611db8"
+        },
+        {
+          "loss": 0.0007681699353270233,
+          "gradient": "9bc01eba285b8a7a04672de0ee424d3b78c526422448117914229f459ebd932a",
+          "lora": "0fbe25b0c2d8c03930e47d9addd594962a37e7ead8f454bcc57cea035ae47cf3",
+          "ema": "045c49a8d2308a1674160c9000c5d2cc83e16ff92e8e78092c56843afd6c4152",
+          "optimizer": "5f23eebbf16f6a37cebbd517f6499165436795ab2fd07a2d3568bccf46e5a1b0"
+        }
+      ],
+      "C": [
+        {
+          "loss": 0.0007683956064283848,
+          "gradient": "b172bc295a3583c5456c1ba91e47e0b4748d22874f550479523b1c80720e099f",
+          "lora": "342acd994493e55220e6823d44472316144bf5a96b4b53f3bfba6e98f4424617",
+          "ema": "04ea532055276d8e81b01dc7512bb62262f7a1ac0551a0264bcaea163ffbec0c",
+          "optimizer": "47ced849b02728e683eb8542c908867b045ae8ff6e452d67911a71e925ce97dc"
+        },
+        {
+          "loss": 0.0007683197618462145,
+          "gradient": "6abc2df26d94fa3eb30daf81ba8bcadffdbaa7ce10ab6b7200dd25629ff1a3fa",
+          "lora": "6ae6a422dec1158a343e9c33d7942349041cc3df2ca445d2db0f7a1fdb710d43",
+          "ema": "0e370eab4b86c305e2bf7f6e7457540ad2907a4d566d904f7fc345f759da5994",
+          "optimizer": "31c379519fce8e7696da9dd2b3c514f038d61dada55fafb0f79925419d611db8"
+        },
+        {
+          "loss": 0.0007681699353270233,
+          "gradient": "9bc01eba285b8a7a04672de0ee424d3b78c526422448117914229f459ebd932a",
+          "lora": "0fbe25b0c2d8c03930e47d9addd594962a37e7ead8f454bcc57cea035ae47cf3",
+          "ema": "045c49a8d2308a1674160c9000c5d2cc83e16ff92e8e78092c56843afd6c4152",
+          "optimizer": "5f23eebbf16f6a37cebbd517f6499165436795ab2fd07a2d3568bccf46e5a1b0"
+        }
+      ],
+      "C0": [
+        {
+          "loss": 0.0007683956064283848,
+          "gradient": "b172bc295a3583c5456c1ba91e47e0b4748d22874f550479523b1c80720e099f",
+          "lora": "342acd994493e55220e6823d44472316144bf5a96b4b53f3bfba6e98f4424617",
+          "ema": "04ea532055276d8e81b01dc7512bb62262f7a1ac0551a0264bcaea163ffbec0c",
+          "optimizer": "47ced849b02728e683eb8542c908867b045ae8ff6e452d67911a71e925ce97dc"
+        },
+        {
+          "loss": 0.0007683197618462145,
+          "gradient": "6abc2df26d94fa3eb30daf81ba8bcadffdbaa7ce10ab6b7200dd25629ff1a3fa",
+          "lora": "6ae6a422dec1158a343e9c33d7942349041cc3df2ca445d2db0f7a1fdb710d43",
+          "ema": "0e370eab4b86c305e2bf7f6e7457540ad2907a4d566d904f7fc345f759da5994",
+          "optimizer": "31c379519fce8e7696da9dd2b3c514f038d61dada55fafb0f79925419d611db8"
+        },
+        {
+          "loss": 0.0007681699353270233,
+          "gradient": "9bc01eba285b8a7a04672de0ee424d3b78c526422448117914229f459ebd932a",
+          "lora": "0fbe25b0c2d8c03930e47d9addd594962a37e7ead8f454bcc57cea035ae47cf3",
+          "ema": "045c49a8d2308a1674160c9000c5d2cc83e16ff92e8e78092c56843afd6c4152",
+          "optimizer": "5f23eebbf16f6a37cebbd517f6499165436795ab2fd07a2d3568bccf46e5a1b0"
+        }
+      ],
+      "F0": [
+        {
+          "loss": 0.0007683956064283848,
+          "gradient": "b172bc295a3583c5456c1ba91e47e0b4748d22874f550479523b1c80720e099f",
+          "lora": "342acd994493e55220e6823d44472316144bf5a96b4b53f3bfba6e98f4424617",
+          "ema": "04ea532055276d8e81b01dc7512bb62262f7a1ac0551a0264bcaea163ffbec0c",
+          "optimizer": "47ced849b02728e683eb8542c908867b045ae8ff6e452d67911a71e925ce97dc"
+        },
+        {
+          "loss": 0.0007683197618462145,
+          "gradient": "6abc2df26d94fa3eb30daf81ba8bcadffdbaa7ce10ab6b7200dd25629ff1a3fa",
+          "lora": "6ae6a422dec1158a343e9c33d7942349041cc3df2ca445d2db0f7a1fdb710d43",
+          "ema": "0e370eab4b86c305e2bf7f6e7457540ad2907a4d566d904f7fc345f759da5994",
+          "optimizer": "31c379519fce8e7696da9dd2b3c514f038d61dada55fafb0f79925419d611db8"
+        },
+        {
+          "loss": 0.0007681699353270233,
+          "gradient": "9bc01eba285b8a7a04672de0ee424d3b78c526422448117914229f459ebd932a",
+          "lora": "0fbe25b0c2d8c03930e47d9addd594962a37e7ead8f454bcc57cea035ae47cf3",
+          "ema": "045c49a8d2308a1674160c9000c5d2cc83e16ff92e8e78092c56843afd6c4152",
+          "optimizer": "5f23eebbf16f6a37cebbd517f6499165436795ab2fd07a2d3568bccf46e5a1b0"
+        }
+      ]
+    },
+    "world": 1,
+    "frozen_unchanged": true
+  }
+}

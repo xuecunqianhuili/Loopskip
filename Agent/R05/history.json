@@ -1,0 +1,555 @@
+{
+  "start_bjt": "2026-12-17T10:44:21+08:00",
+  "budget_hours": 10,
+  "reserve_minutes": 20,
+  "threshold": 1970,
+  "base": "E3",
+  "decisions": [
+    {
+      "name": "A",
+      "parent": "E3",
+      "E": 5,
+      "N": 2,
+      "mode": "router",
+      "intervention": "每5步取图重规划，保持路由池化前10",
+      "reason": "执行更短的预测段能否纠正长序列误差。E3 失败 87 局，其中 Long 55 局",
+      "forecast_min": [
+        42,
+        65
+      ],
+      "time": "2026-12-17T10:47:12.170578+08:00"
+    },
+    {
+      "name": "B",
+      "parent": "E3",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": null,
+      "options": {},
+      "intervention": "只改为五步去噪，Joint 每步重选",
+      "reason": "A 相对 E3 净减 62，故恢复 E=10。E3 每局 16.74 规划、每请求 170.49 ms，A 每局 35.80 规划、44.32 分。按 E3 规划数与约 2.5 倍去噪次数，考虑共享视觉开销，估 38–65 分。检验五步策略能否改善总成功。",
+      "forecast_min": [
+        38,
+        65
+      ],
+      "time": "2026-12-17T11:34:28+08:00"
+    },
+    {
+      "name": "C",
+      "parent": "B",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": "overlap",
+      "options": {},
+      "intervention": "只在重叠前三步按 1/2、1/3、1/6 旧权重衔接平移，夹爪意图冲突时本规划不融合",
+      "reason": "A 退化，B 净增 4 但去掉 Long 9 为零。B 有 31,302 个相邻步可比的边界，平移跳变 0.13715 对 0.05901，幅度比 2.324，夹爪稳定时仍 2.261，Long 4/6/8 合并 3.141，E3 与 B 共败组 4.507。未证明跳变有害。以目前总分最高 B 为父，不再调 E 或 N。假设对齐后边界跳变和失败均减少；若只改善平滑性而未增分便撤回。每局约 16.76 次规划，同样 N=5、51.26 动作层/规划，无新模型计算，B 实耗 34.73 分。",
+      "forecast_min": [
+        32,
+        50
+      ],
+      "time": "2026-12-17T12:11:27+08:00"
+    },
+    {
+      "name": "D",
+      "parent": "E3",
+      "E": 10,
+      "N": 2,
+      "mode": "router",
+      "variant": "overlap",
+      "options": {},
+      "intervention": "原始 32/10、两步 Joint 仅加入 C 的平移衔接",
+      "reason": "在 B 上的收益跨任务为正。E3 边界平移跳变 0.15271 更大，检验同一干预能否在原始协议改善，保留更低成本的部署机会。D 对 E3 识别衔接影响，C 对 D 与 B 对 E3 共同观察去噪和动态路由变化。不叠加新调参。E3 每局约 16.74 规划，原 24.96 分，C 每局 16.57 规划 30.69 分，衔接 CPU 均值 0.146 ms。",
+      "forecast_min": [
+        23,
+        37
+      ],
+      "time": "2026-12-17T12:43:49+08:00"
+    },
+    {
+      "name": "E",
+      "parent": "C",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": "nondecreasing",
+      "options": {},
+      "intervention": "保留 C，Joint 在同一规划内只维持或加深，下一次规划清零",
+      "reason": "训练同轨共用一个挡，在线逐步换挡。C 中 6,408/33,137 规划出现降挡，覆盖 71/73 个失败局。原序列累计最大挡将影响 7,326 步，估加 40,459 个动作块（2.37%），原实耗 30.69 分、每局 16.57 规划。检验保留已选较深计算能否增加总成功。若持平或退化则撤回。C 和 E 都用原视觉、N=5 与同一平移衔接。",
+      "forecast_min": [
+        30,
+        47
+      ],
+      "time": "2026-12-17T13:11:14+08:00"
+    },
+    {
+      "name": "F",
+      "parent": "C",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": "escape",
+      "options": {},
+      "intervention": "仅当最近六个非初始重规划位置直径小于 3 cm 时，对固定 CPU 初噪声取反",
+      "reason": "C/D/E 共败 18 局，其中 11 局为 Long 4/6/8。相对 C，D 的 65 个新败与 E 的 45 个新败只重合 9 局（Long 6、Spatial 2、Goal 1），各自独有 56、36。C 每次从同一初噪声去噪，接近静止时可能重复动作。只检查一个持续 50 步的厘米级停滞定义，C 62/73 失败、49/1927 成功及 16/18 共败触发，60 个失败触发后还有至少 100 步。D、E 分别覆盖 73/90、60/82 个失败。触发与时长相关，不能认定因果。按原种子在停滞期间取反，无额外采样或重试。若无净增则撤回，按实际触发和解除情况复查。父组每局 16.57 规划、51.47 块/规划、30.69 分，E 32.52 分。",
+      "forecast_min": [
+        30,
+        48
+      ],
+      "time": "2026-12-17T13:49:10+08:00"
+    },
+    {
+      "name": "G",
+      "parent": "C",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": "rotation",
+      "options": {},
+      "intervention": "仅将 C 衔接扩展至局部旋转增量，沿用同一组三步权重和夹爪冲突旁路",
+      "reason": "C/E/F 共败 30 局，其中 Long 16（4、6 各 6、7 局）、Spatial 9、Goal 5。E/F 相对 C 新败分别 45 和 32，重合 11（5 Long、4 Goal、各 1 Spatial/Object），独有 34 和 21。C 在 30,945 处边界旋转命令跳变是相邻步的 3.155 倍，夹爪命令稳定且末端仍移动的 24,821 处仍为 3.054 倍。首 60 步失败局跳变比值不高于成功局，现象普遍但未证明有害。假设对旋转增量作同样衔接能降低跳变且净增，否则撤回。C 每局 16.57 规划、N=5 每规划 51.47 动作块、实耗 30.69 分。E/F 均在 33 分以内。",
+      "forecast_min": [
+        30,
+        48
+      ],
+      "time": "2026-12-17T14:24:02+08:00"
+    },
+    {
+      "name": "H",
+      "parent": "C",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": "grip_hold",
+      "options": {},
+      "intervention": "仅对上块末三步刚切换、原计划还将保持三步、当前首步却反转的夹爪，延续上块命令三步",
+      "reason": "C/F/G 共败 34 局（Long 17，其中 Long 4/6 共 13，Spatial 10、Goal 6、Object 1）。F/G 相对 C 新败 32 与 44，重合 14（Goal 6、Long 5、Object 2、Spatial 1），独有 18 和 30。C 中上块最后 1 至 3 步换夹爪命令、下一块首步立即反转共 631 次，旧预测 631 次都希望再维持至少 3 步。覆盖 55/73 失败（54 局首次出现后还有至少 100 步）、176/1927 成功。47 个失败和 33 个成功曾重复触发。沿用 C 的三步衔接区间，仅在上述冲突时保护已启动的抓放，可能损失正常纠偏。若总分不增则撤回。每局约 16.57 规划、51.47 动作块/规划、C 为 30.69 分、G 33.81 分。",
+      "forecast_min": [
+        30,
+        48
+      ],
+      "time": "2026-12-17T15:01:21+08:00"
+    },
+    {
+      "name": "I",
+      "parent": "C",
+      "E": 10,
+      "N": 5,
+      "mode": "router",
+      "variant": "last_request",
+      "options": {},
+      "intervention": "每局首块沿用 C，后续取本次 Joint 首挡与上次末步实时建议的较深者，按当前视觉掩码裁剪后整块同挡。保存当前真实去噪路径上的末步建议",
+      "reason": "C/G/H 共败 37 局（Long 20、Spatial 9、Goal 7、Object 1），Long 4/6 占 15。G/H 各自新增失败 44/32，共同新增 14（10 Long、2 Goal、Spatial 与 Object 各 1），独有 30/18。单靠执行后纠偏缺少支持。C 33,125 个规划换挡，E 只消除降挡，尚未直接检验训练的整块同挡。照搬首挡会减少 746,332 块，C 后续规划 31,137 次仅 249 次首末挡相同，改用历史末步建议；相邻末挡相同 19,160 次（61.53%，两边缘分布独立期望 39.54%），相差不超过一挡 30,314 次，四套件均比独立期望更一致。B 也为 61.60%。仅为覆盖依据。冻结轨迹投影改变 117,175 次，预计累计多 691,923 块（+40.6%），C 每局 16.57 规划、51.47 块/规划、30.69 分。若同挡动态执行仍未增分或坍缩则撤回。",
+      "forecast_min": [
+        34,
+        55
+      ],
+      "time": "2026-12-17T16:06:20+08:00"
+    }
+  ],
+  "outcomes": [
+    {
+      "name": "A",
+      "parent": "E3",
+      "time": "2026-12-17T11:34:28+08:00",
+      "success": 1851,
+      "dynamic": true,
+      "W": 58,
+      "L": 120,
+      "net": -62,
+      "top_task": "libero_10/2",
+      "top_task_delta": 4,
+      "without_top": -66,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": -5,
+        "libero_object": -22,
+        "libero_goal": -16,
+        "libero_10": -19
+      },
+      "cost": {
+        "plans_per_episode": 35.7965,
+        "action_per_control": 3.5491113,
+        "video_per_control": 5.91333698,
+        "action_per_plan": 17.565754,
+        "total_ms": 202.479168,
+        "p95_ms": 290.292,
+        "elapsed_s": 2659.114
+      },
+      "cost_delta": {
+        "plans_per_episode": 19.0615,
+        "action_per_control": 1.820908,
+        "video_per_control": 2.928094,
+        "action_per_plan": 0.697364,
+        "total_ms": 31.987752,
+        "p95_ms": 47.546,
+        "elapsed_s": 1161.449
+      },
+      "conclusion": "四套件均退化。控制步平均动作和视觉层数约翻倍，撤回 E=5。",
+      "plan": "a868295788cb8a5d63524bef34fcf321c7a541949bef28fd7be06d80ccf5c6ab",
+      "git": "d6da4c05091315a77804ea7bc4dedfb2a8c5793b",
+      "status": "discard"
+    },
+    {
+      "name": "B",
+      "parent": "E3",
+      "time": "2026-12-17T12:11:27+08:00",
+      "success": 1917,
+      "dynamic": true,
+      "W": 63,
+      "L": 59,
+      "net": 4,
+      "top_task": "libero_10/9",
+      "top_task_delta": 4,
+      "without_top": 0,
+      "evidence": "weak",
+      "by_suite": {
+        "libero_spatial": 1,
+        "libero_object": 0,
+        "libero_goal": -1,
+        "libero_10": 4
+      },
+      "cost": {
+        "plans_per_episode": 16.756,
+        "action_per_control": 5.25880351,
+        "video_per_control": 2.98668454,
+        "action_per_plan": 51.26486,
+        "total_ms": 304.174344,
+        "p95_ms": 463.775,
+        "elapsed_s": 2083.797
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.021,
+        "action_per_control": 3.5306,
+        "video_per_control": 0.001442,
+        "action_per_plan": 34.39647,
+        "total_ms": 133.682928,
+        "p95_ms": 221.029,
+        "elapsed_s": 586.132
+      },
+      "conclusion": "本轮动态最高，净增全来自 Long 9，证据弱。保留作已测父配置，不继续调 N。",
+      "plan": "90bd85f010da0d5a4400fb21b6c6bbeb89b43cc4655f00d28e7f3da145d28eb7",
+      "git": "884eab648a842b4f703a31ff8a5fdc08f69bdb81",
+      "status": "keep"
+    },
+    {
+      "name": "C",
+      "parent": "B",
+      "time": "2026-12-17T12:43:49+08:00",
+      "success": 1927,
+      "dynamic": true,
+      "W": 49,
+      "L": 39,
+      "net": 10,
+      "top_task": "libero_10/8",
+      "top_task_delta": 4,
+      "without_top": 6,
+      "evidence": "follow",
+      "by_suite": {
+        "libero_spatial": -6,
+        "libero_object": 5,
+        "libero_goal": 6,
+        "libero_10": 5
+      },
+      "cost": {
+        "plans_per_episode": 16.5685,
+        "action_per_control": 5.28103569,
+        "video_per_control": 2.98932788,
+        "action_per_plan": 51.474998,
+        "total_ms": 297.746777,
+        "p95_ms": 463.137,
+        "elapsed_s": 1841.63
+      },
+      "cost_delta": {
+        "plans_per_episode": -0.1875,
+        "action_per_control": 0.022232,
+        "video_per_control": 0.002643,
+        "action_per_plan": 0.210138,
+        "total_ms": -6.427567,
+        "p95_ms": -0.638,
+        "elapsed_s": -242.167
+      },
+      "conclusion": "净增 10，除去贡献最大的 Long 8 仍 +6。衔接后规划边界平移跳变从 0.1372 降至 0.0894，但 Spatial −6、Long 6 −5。保留。",
+      "plan": "bc639cc440f49893f21128814cf1e89e87b6b6761486c7445ad34ee1ee9b6746",
+      "git": "531c0a1b8e76bbdafe7fad8811eb4ce29033af2b",
+      "status": "keep"
+    },
+    {
+      "name": "D",
+      "parent": "E3",
+      "time": "2026-12-17T13:11:14+08:00",
+      "success": 1910,
+      "dynamic": true,
+      "W": 48,
+      "L": 51,
+      "net": -3,
+      "top_task": "libero_10/9",
+      "top_task_delta": 6,
+      "without_top": -9,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": -4,
+        "libero_object": 3,
+        "libero_goal": 0,
+        "libero_10": -2
+      },
+      "cost": {
+        "plans_per_episode": 16.9645,
+        "action_per_control": 1.74692193,
+        "video_per_control": 2.98994116,
+        "action_per_plan": 17.045065,
+        "total_ms": 172.6731,
+        "p95_ms": 246.513,
+        "elapsed_s": 1529.597
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.2295,
+        "action_per_control": 0.018719,
+        "video_per_control": 0.004698,
+        "action_per_plan": 0.176675,
+        "total_ms": 2.181684,
+        "p95_ms": 3.767,
+        "elapsed_s": 31.932
+      },
+      "conclusion": "两步协议衔接只降跳变，成功数 −3。B→C 与 E3→D 的衔接净增之差为 13，单次结果不能证明交互。仅保留 C。",
+      "plan": "676dd138f9b5dadcb7be6dde8c869c5f7d4791330c72d3f78bb345c025b83ea1",
+      "git": "0352146063cfccdeae4752290f897f292c270037",
+      "status": "discard"
+    },
+    {
+      "name": "E",
+      "parent": "C",
+      "time": "2026-12-17T13:49:10+08:00",
+      "success": 1918,
+      "dynamic": true,
+      "W": 36,
+      "L": 45,
+      "net": -9,
+      "top_task": "libero_10/2",
+      "top_task_delta": 3,
+      "without_top": -12,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": -2,
+        "libero_object": -1,
+        "libero_goal": -6,
+        "libero_10": 0
+      },
+      "cost": {
+        "plans_per_episode": 16.667,
+        "action_per_control": 5.41205016,
+        "video_per_control": 2.98782368,
+        "action_per_plan": 52.762375,
+        "total_ms": 306.924913,
+        "p95_ms": 468.043,
+        "elapsed_s": 1950.92
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.0985,
+        "action_per_control": 0.131014,
+        "video_per_control": -0.001504,
+        "action_per_plan": 1.287377,
+        "total_ms": 9.178136,
+        "p95_ms": 4.906,
+        "elapsed_s": 109.29
+      },
+      "conclusion": "限制降挡实际改变 6,368 次规划的 7,258 次选择。相对 C 负 9 局，撤回。",
+      "plan": "b507d01e114072378c0d1cd355a0674261698dab114a9744457bc8d172f6b8a6",
+      "git": "87d040d16a9666d2801b3f69d0625e60b7236c41",
+      "status": "discard"
+    },
+    {
+      "name": "F",
+      "parent": "C",
+      "time": "2026-12-17T14:24:02+08:00",
+      "success": 1917,
+      "dynamic": true,
+      "W": 22,
+      "L": 32,
+      "net": -10,
+      "top_task": "libero_spatial/6",
+      "top_task_delta": 2,
+      "without_top": -12,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": -1,
+        "libero_object": -3,
+        "libero_goal": -10,
+        "libero_10": 4
+      },
+      "cost": {
+        "plans_per_episode": 16.7295,
+        "action_per_control": 5.25460691,
+        "video_per_control": 2.98539088,
+        "action_per_plan": 51.244628,
+        "total_ms": 297.662284,
+        "p95_ms": 457.268,
+        "elapsed_s": 1916.71
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.161,
+        "action_per_control": -0.026429,
+        "video_per_control": -0.003937,
+        "action_per_plan": -0.23037,
+        "total_ms": -0.084493,
+        "p95_ms": -5.869,
+        "elapsed_s": 75.08
+      },
+      "conclusion": "实测 127 局、1,549 次停滞触发，与 SQL 复算完全相符。C 到 F 挽回 22 里 15 局在 F 从未触发，32 个新败中 5 局同样未触发。相对 C 净减 10，撤回。",
+      "plan": "82564889a7600aad931d790b0d1c1f994d878b62573aca74150e97cae4dd0b76",
+      "git": "6e069e440d139eea7764187dff6db437f9543a82",
+      "status": "discard"
+    },
+    {
+      "name": "G",
+      "parent": "C",
+      "time": "2026-12-17T15:01:21+08:00",
+      "success": 1912,
+      "dynamic": true,
+      "W": 29,
+      "L": 44,
+      "net": -15,
+      "top_task": "libero_spatial/6",
+      "top_task_delta": 2,
+      "without_top": -17,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": 0,
+        "libero_object": -4,
+        "libero_goal": -6,
+        "libero_10": -5
+      },
+      "cost": {
+        "plans_per_episode": 16.791,
+        "action_per_control": 5.28441913,
+        "video_per_control": 2.98620854,
+        "action_per_plan": 51.549759,
+        "total_ms": 305.679086,
+        "p95_ms": 465.386,
+        "elapsed_s": 2028.495
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.2225,
+        "action_per_control": 0.003383,
+        "video_per_control": -0.003119,
+        "action_per_plan": 0.074761,
+        "total_ms": 7.932309,
+        "p95_ms": 2.249,
+        "elapsed_s": 186.865
+      },
+      "conclusion": "边界旋转跳变与相邻步比值从 3.155 降到 1.977，但净减 15 局，撤回。",
+      "plan": "bbcbcd80e6c46f0a9b3382d68f85542d28bd68987dc6809efdf2d7fbc2c5b97b",
+      "git": "976f5f642f9770ab70c7b555a8199b2968826a2c",
+      "status": "discard"
+    },
+    {
+      "name": "H",
+      "parent": "C",
+      "time": "2026-12-17T16:06:20+08:00",
+      "success": 1921,
+      "dynamic": true,
+      "W": 26,
+      "L": 32,
+      "net": -6,
+      "top_task": "libero_10/9",
+      "top_task_delta": 3,
+      "without_top": -9,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": 3,
+        "libero_object": -1,
+        "libero_goal": -9,
+        "libero_10": 1
+      },
+      "cost": {
+        "plans_per_episode": 16.5895,
+        "action_per_control": 5.25521136,
+        "video_per_control": 2.99023914,
+        "action_per_plan": 51.212454,
+        "total_ms": 285.073089,
+        "p95_ms": 443.176,
+        "elapsed_s": 3555.581
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.021,
+        "action_per_control": -0.025824,
+        "video_per_control": 0.000911,
+        "action_per_plan": -0.262544,
+        "total_ms": -12.673688,
+        "p95_ms": -19.961,
+        "elapsed_s": 1713.951
+      },
+      "conclusion": "仅日志布尔值序列化故障导致控制器退出 2，恢复退出 0，原 1311 局 EID 全部保留。482 次延续、261 局触发。58 个翻转中 55 局在首次干预前已分叉或从未干预。净减 6，撤回。",
+      "plan": "545f2514801ab57717d6660ab481b45d71d9f4145dcb538febe8c69b4e76d914",
+      "git": "e41cef1782c15845413dd16213c1e1dbca403781",
+      "status": "discard"
+    },
+    {
+      "name": "I",
+      "parent": "C",
+      "time": "2026-12-17T16:45:14+08:00",
+      "success": 1906,
+      "dynamic": true,
+      "W": 40,
+      "L": 61,
+      "net": -21,
+      "top_task": "libero_spatial/6",
+      "top_task_delta": 3,
+      "without_top": -24,
+      "evidence": "negative",
+      "by_suite": {
+        "libero_spatial": 2,
+        "libero_object": -10,
+        "libero_goal": -9,
+        "libero_10": -4
+      },
+      "cost": {
+        "plans_per_episode": 16.852,
+        "action_per_control": 7.41859708,
+        "video_per_control": 2.98369173,
+        "action_per_plan": 72.356634,
+        "total_ms": 380.964929,
+        "p95_ms": 593.935,
+        "elapsed_s": 2191.468
+      },
+      "cost_delta": {
+        "plans_per_episode": 0.2835,
+        "action_per_control": 2.137561,
+        "video_per_control": -0.005636,
+        "action_per_plan": 20.881636,
+        "total_ms": 83.218152,
+        "p95_ms": 130.798,
+        "elapsed_s": 349.838
+      },
+      "conclusion": "实际后续 31,704 次规划均整块同挡。每规划 72.36 块，比 C 多 40.6%。净减 21 局，撤回。",
+      "plan": "096a1ffb089d9e22c15e71c7f714034de101317b9f2d83376dcaf0cd9d43b64c",
+      "git": "cc17949b2d2829356336e26ce26e980f6f7ac0a1",
+      "status": "discard"
+    }
+  ],
+  "recovery": [
+    {
+      "time": "2026-12-17T15:46:23+08:00",
+      "name": "H",
+      "run": "1797490908286007761",
+      "status": "INCOMPLETE",
+      "exit": 2,
+      "valid": 1311,
+      "missing": 689,
+      "errors": 2168,
+      "reason": "NumPy bool_ 无法序列化，所有错误均为 model_act。仅在动作处理返回后把 trace.hold 转换到 Python bool，400 个混合请求的动作逐位相同。冻结计划与策略代码散列不变。原 1311 局 EID 留存于 raw/H_restart.json。只补缺失和异常。",
+      "logger": "80292fe47f36f05bbf7935616b0ea54929ce306602eb9a13ef9037d1475bceac"
+    }
+  ],
+  "stop": {
+    "time": "2026-12-17T16:45:14+08:00",
+    "reason": "no_supported_next_intervention",
+    "detail": "C 后六组均未刷新最佳。C、H、I 共败 25 局，其中 Long 16（4/6 共 13）、Spatial 5、Goal 3、Object 1。H 与 I 相对 C 的新增失败重合 13（Long 8、Goal 3、另两套件各 1），另外分别有 19、48。平移之外，旋转、夹爪约束或加深均未保住原成功。C 的 73 个失败只有 12 个用过快速视觉。早期动作分叉广泛存在，无法从闭环记录判定纠偏方向。没有足够证据支持另一组新的部署干预或定向训练，余下预算不用于扫参。",
+    "best": "C",
+    "repeat": false,
+    "criterion": 1970,
+    "success": 1927,
+    "remaining": 43
+  }
+}

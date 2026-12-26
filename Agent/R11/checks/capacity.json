@@ -1,0 +1,24 @@
+{
+  "policy_observed_MiB": 5628,
+  "B4_reserved_MiB": 5112,
+  "egl_4_observed_delta_MiB": 2599,
+  "headroom_MiB": 452,
+  "required_free_MiB": 9472,
+  "sample": "checks/egl_size2.json",
+  "admission": "physical UUID, 90s retries, no reassignment",
+  "initial_requirement": 9250,
+  "worker_plus_egl_peak_MiB": 8956,
+  "driver_variation_MiB": 64,
+  "source": "logs/eval_memory.jsonl",
+  "measured_peaks_MiB": {
+    "0": 8602,
+    "1": 8662,
+    "2": 8382,
+    "3": 8382,
+    "4": 8956,
+    "5": 8662,
+    "6": 8742,
+    "7": 8662
+  },
+  "reason": "All 500 S42 waves covered. Includes allocator reserve, 4 EGL children, driver variation and >=5% of the largest measured process group as headroom."
+}

@@ -1,0 +1,71 @@
+{
+  "current": "D3",
+  "phase": "closed",
+  "session": "checks/session-1797841916414912951",
+  "phase_since": "2026-12-21T09:08:40.468075+00:00",
+  "differences": 0,
+  "state": "COMPLETE",
+  "updated": "2026-12-21T09:09:09.588432+00:00",
+  "remaining_s": 3857.7,
+  "remaining_gpu_s": 0,
+  "elapsed_s": 5142.29,
+  "deadline": {
+    "task": "R08-C D3",
+    "run_id": "R08C-D3-1797839007",
+    "host": "gpu",
+    "uid": 1023,
+    "boot_id": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "source": "用户单独授权继续补 D3，按本次首条服务器命令计时，承接上次单轮 150 分钟上限，首轮时限及部分结果原样留存。",
+    "start": 1797839007.3030677,
+    "mono": 340171.65,
+    "received_utc": "2026-12-21T07:43:27.303068+00:00",
+    "deadline": 1797848007.3030677,
+    "deadline_utc": "2026-12-21T10:13:27.303068+00:00",
+    "no_new_utc": "2026-12-21T10:03:27.303068+00:00",
+    "stop_utc": "2026-12-21T10:08:27.303068+00:00",
+    "mono_deadline": 349171.65,
+    "prior_run_id": "R08C-1797824582"
+  },
+  "supervisor": {
+    "pid": 1377221,
+    "start_ticks": "34307785",
+    "boot": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "run_id": "R08C-D3-1797839007"
+  },
+  "valid": 8000,
+  "by_config": {
+    "D0": 2000,
+    "D1": 2000,
+    "D2": 2000,
+    "D3": 2000
+  },
+  "blocking": "",
+  "episodes_hour": 0,
+  "estimated_group_finish_utc": null,
+  "estimated_finish_utc": null,
+  "estimate_basis": "当前组实测速度，后续组按 B 历史墙钟及 G3 估算，未含等待",
+  "details": null,
+  "last_progress": {
+    "current": "D3",
+    "phase": "finished",
+    "session": "checks/session-1797841916414912951",
+    "phase_since": "2026-12-21T09:08:40.468075+00:00",
+    "differences": 0
+  },
+  "completed_group_episodes": 8000,
+  "incomplete_groups": [],
+  "permit_revoked": true,
+  "verified_groups": [
+    "D0",
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "final_validation": "checks/final_validation.json",
+  "active_workers": [],
+  "return_sha256": "e8db1f672f83dc0776ab075c245624425b949a2c16ad8c83c197e715213ed209",
+  "finished": "2026-12-21T09:09:09.624552+00:00",
+  "first_window_status": "TIMEBOX_PARTIAL",
+  "first_window": "D3_supplement/first_window/STATUS.json",
+  "elapsed_s_combined": 13565.28
+}

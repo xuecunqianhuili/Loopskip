@@ -1,0 +1,49 @@
+Thu Dec 17 12:45:59 UTC 2026
+90abcd412fb41598a4292b3224ef90a0bcf3a873
+ M README.md
+ M configs/wam_libero/stage1_wam_skip.yaml
+ M configs/wam_libero/stage2_wam_router.yaml
+ M loopskip/wam/collect_results.py
+ M loopskip/wam/eval_libero.py
+ M loopskip/wam/latency_profiler.py
+ M loopskip/wam/model.py
+ M loopskip/wam/policy.py
+ M loopskip/wam/router.py
+ M loopskip/wam/stage2.py
+ M loopskip/wam/train.py
+ M results/libero/README.md
+ M scripts/wam_libero/01_prepare_data_and_teacher.sh
+ M scripts/wam_libero/04_eval_all_libero.sh
+ M scripts/wam_libero/05_profile_latency_3090.sh
+ M tests/test_wam_and_core.py
+51aac2536c4857275a66f0229ad02a1351a5c341
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda1      ext4   63T   43T   17T  72% /home
+/dev/sdb4      ext4  847G  440G  364G  55% /
+no server running on /tmp/tmux-1023/default
+No Sockets found in /run/screen/S-jmguo.
+
+ylu        21561   21556    02:59:24 /home/ylu/miniconda3/envs/easywam/bin/python3.10 /home/ylu/miniconda3/envs/easywam/bin/accelerate launch --config_file scripts/accelerate_configs/accelerate_zero2_ds_clip3.yaml --num_
+ylu        21818   21561    02:59:13 /home/ylu/miniconda3/envs/easywam/bin/python3.10 /home/ylu/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/_inductor/compile_worker/__main__.py --pickler=torch._inductor.co
+ylu        21934   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21935   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21936   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21937   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21938   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21939   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21940   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+ylu        21941   21561    02:59:12 /home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_clip3_mot_joint_wan22/2026-12-16_08-35-43 wandb.name=li
+0, GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c, 00000000:3D:00.0, 41165 MiB, 81920 MiB, 0 %
+GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c, 21934, 41148 MiB
+1, GPU-b52291c1-4c9f-6409-5d80-880108141b1e, 00000000:42:00.0, 41151 MiB, 81920 MiB, 0 %
+GPU-b52291c1-4c9f-6409-5d80-880108141b1e, 21935, 41134 MiB
+2, GPU-e846c8a6-3b0e-d274-498f-784b1717edce, 00000000:61:00.0, 41169 MiB, 81920 MiB, 0 %
+GPU-e846c8a6-3b0e-d274-498f-784b1717edce, 21936, 41152 MiB
+3, GPU-07690882-4a11-05d3-1d37-985ed2ea27a8, 00000000:67:00.0, 41163 MiB, 81920 MiB, 0 %
+GPU-07690882-4a11-05d3-1d37-985ed2ea27a8, 21937, 41146 MiB
+4, GPU-4d2d1cdb-a9d9-d437-1711-670c48251819, 00000000:AD:00.0, 41187 MiB, 81920 MiB, 0 %
+GPU-4d2d1cdb-a9d9-d437-1711-670c48251819, 21938, 41170 MiB
+5, GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2, 00000000:B1:00.0, 41131 MiB, 81920 MiB, 0 %
+GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2, 21939, 41114 MiB
+6, GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a, 00000000:D0:00.0, 41125 MiB, 81920 MiB, 0 %
+GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a, 21940, 41108 MiB

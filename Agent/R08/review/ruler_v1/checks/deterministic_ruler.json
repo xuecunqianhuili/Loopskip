@@ -1,0 +1,506 @@
+{
+  "status": "FAIL",
+  "sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+  "total": 20,
+  "H": 32,
+  "E": 8,
+  "N": 5,
+  "batch": 4,
+  "seed": 42,
+  "suite": "libero_10",
+  "init_identical": 20,
+  "first_identical": 16,
+  "trajectory_identical": 14,
+  "successes": [
+    18,
+    18
+  ],
+  "success_difference": 0,
+  "success_discordant": 2,
+  "first_bitwise_rate": 0.8,
+  "trajectory_bitwise_rate": 0.7,
+  "compared_steps": 5303,
+  "bitwise_equal_steps": 3720,
+  "pairs": [
+    {
+      "task_id": 0,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "e9e14cf04972e3f760c1b28869ff2518892dddaf63aa288eaaaedc7b236c9edd",
+        "e9e14cf04972e3f760c1b28869ff2518892dddaf63aa288eaaaedc7b236c9edd"
+      ],
+      "action_hashes": [
+        "acb0f8169c08adca13d4e1363174cb6723f6e5658c44935297b4a04ab3880bd3",
+        "acb0f8169c08adca13d4e1363174cb6723f6e5658c44935297b4a04ab3880bd3"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        255,
+        255
+      ],
+      "compared_steps": 255,
+      "equal_steps": 255
+    },
+    {
+      "task_id": 0,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "05d6cd3e74abf50ec8e57a99434ec8eadb568bbf4c6addcc378a036bea2a289e",
+        "05d6cd3e74abf50ec8e57a99434ec8eadb568bbf4c6addcc378a036bea2a289e"
+      ],
+      "action_hashes": [
+        "bfb46d8c7c52a7b50383681cd9812ebffe82ec23a0dbf8ba5d6a7b9eebba64b4",
+        "bfb46d8c7c52a7b50383681cd9812ebffe82ec23a0dbf8ba5d6a7b9eebba64b4"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        243,
+        243
+      ],
+      "compared_steps": 243,
+      "equal_steps": 243
+    },
+    {
+      "task_id": 1,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "794c88e5eaf8dabd4e93c27edc52c7d6e21c717ab28cb408d707472fe2772427",
+        "794c88e5eaf8dabd4e93c27edc52c7d6e21c717ab28cb408d707472fe2772427"
+      ],
+      "action_hashes": [
+        "7549ff2f6b9834aa6705daf208984501327508f14a8a3a1e72a33e5449d3380b",
+        "7549ff2f6b9834aa6705daf208984501327508f14a8a3a1e72a33e5449d3380b"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        234,
+        234
+      ],
+      "compared_steps": 234,
+      "equal_steps": 234
+    },
+    {
+      "task_id": 1,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "7e508356d4ad7eefa18b6bbe9b83d308e6c23d0c477dc9d8fefd78f02b0608a2",
+        "7e508356d4ad7eefa18b6bbe9b83d308e6c23d0c477dc9d8fefd78f02b0608a2"
+      ],
+      "action_hashes": [
+        "a94f1223bcc426ad8c7735b7c9761813aaac2e98caa1874cd587abe82971785d",
+        "a94f1223bcc426ad8c7735b7c9761813aaac2e98caa1874cd587abe82971785d"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        248,
+        248
+      ],
+      "compared_steps": 248,
+      "equal_steps": 248
+    },
+    {
+      "task_id": 2,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "7645bfd45c7d2d161ffbe7040dd538b202fcdfedc0c67a5ee3c18b18d8ac5512",
+        "7645bfd45c7d2d161ffbe7040dd538b202fcdfedc0c67a5ee3c18b18d8ac5512"
+      ],
+      "action_hashes": [
+        "0378d140be5b9afd9cc32b90bf493d6220fac892dff238fc3c3084fd55385b69",
+        "d3c170ae60c7807b11badc1be776ebbe4c07f3475162bea3d39b689077850297"
+      ],
+      "first": false,
+      "trajectory": false,
+      "lengths": [
+        244,
+        238
+      ],
+      "compared_steps": 238,
+      "equal_steps": 0
+    },
+    {
+      "task_id": 2,
+      "init_state": 1,
+      "wins": [
+        true,
+        false
+      ],
+      "hashes": [
+        "c575d8c56dc59f5b2b3690c20104e834380b340b33c5938616c51a67325b524f",
+        "c575d8c56dc59f5b2b3690c20104e834380b340b33c5938616c51a67325b524f"
+      ],
+      "action_hashes": [
+        "1aee73495427098c4f6d261260c43ffe6d629c053367ff9710cb7ca222bb3e9d",
+        "b1cdaf4bdf6a5ae17b9a2b404ef71d250868f77f28a4b134f2cd2fe5b18a1daf"
+      ],
+      "first": false,
+      "trajectory": false,
+      "lengths": [
+        239,
+        700
+      ],
+      "compared_steps": 239,
+      "equal_steps": 0
+    },
+    {
+      "task_id": 3,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "3b66ea5610412bd2878fe7005b354b190dd89617249d00346c1607328f9f05b9",
+        "3b66ea5610412bd2878fe7005b354b190dd89617249d00346c1607328f9f05b9"
+      ],
+      "action_hashes": [
+        "c313b5352cf7428c3e513fdb6d80e3fa83d44c50b07623173eb72aa81d92ddaf",
+        "54831444272785389796fbbb31d38fabbe6660c75788125246648beba40a55c9"
+      ],
+      "first": true,
+      "trajectory": false,
+      "lengths": [
+        208,
+        209
+      ],
+      "compared_steps": 208,
+      "equal_steps": 48
+    },
+    {
+      "task_id": 3,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "6ef0e2de6990652e635283fb52164d4868a16397de1560898bd8cfd29249b0c2",
+        "6ef0e2de6990652e635283fb52164d4868a16397de1560898bd8cfd29249b0c2"
+      ],
+      "action_hashes": [
+        "eb70586f2e55c5b7f37e1b4205cb03f1e17843c00fb8d0f697e2cb6a5691b3f0",
+        "ce30a4dd724b0e0468a12d1880fab18525501631a784797dfc04c4a103947231"
+      ],
+      "first": true,
+      "trajectory": false,
+      "lengths": [
+        219,
+        219
+      ],
+      "compared_steps": 219,
+      "equal_steps": 64
+    },
+    {
+      "task_id": 4,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "d12a9fbf8677dab896924ba935446e3f0545ba921993429780ecff674c7d3e32",
+        "d12a9fbf8677dab896924ba935446e3f0545ba921993429780ecff674c7d3e32"
+      ],
+      "action_hashes": [
+        "34c9babcec522ec0e8007f3b70c7b04c760a9fc7180a2cbb5de009be47d00a5a",
+        "34c9babcec522ec0e8007f3b70c7b04c760a9fc7180a2cbb5de009be47d00a5a"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        228,
+        228
+      ],
+      "compared_steps": 228,
+      "equal_steps": 228
+    },
+    {
+      "task_id": 4,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "8e157eba0b57c2b15a9cf8d254ecd6fc3a5e15ce3412d464bcab821f4049ea32",
+        "8e157eba0b57c2b15a9cf8d254ecd6fc3a5e15ce3412d464bcab821f4049ea32"
+      ],
+      "action_hashes": [
+        "74001e3964646b225fd3cc892db16ef344a97eea0d6402a2522b30fda244a218",
+        "74001e3964646b225fd3cc892db16ef344a97eea0d6402a2522b30fda244a218"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        209,
+        209
+      ],
+      "compared_steps": 209,
+      "equal_steps": 209
+    },
+    {
+      "task_id": 5,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "b65def607c97d73a1c3cf5135d73da9490af0d813c647c6517f5d1aab7c52ff5",
+        "b65def607c97d73a1c3cf5135d73da9490af0d813c647c6517f5d1aab7c52ff5"
+      ],
+      "action_hashes": [
+        "83033d1ea4d298cfd22f84528edbcb26cb65498d4ad8603ca28d731fc78c71bd",
+        "83033d1ea4d298cfd22f84528edbcb26cb65498d4ad8603ca28d731fc78c71bd"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        164,
+        164
+      ],
+      "compared_steps": 164,
+      "equal_steps": 164
+    },
+    {
+      "task_id": 5,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "d3a154c8d424081a98ed969dc899378415eaaae4fc1e222df8fa047fe3155f22",
+        "d3a154c8d424081a98ed969dc899378415eaaae4fc1e222df8fa047fe3155f22"
+      ],
+      "action_hashes": [
+        "85083d201e34ea790889caa9feb3ec09aad581aca7f1dd4c1e66f11b9c349a27",
+        "85083d201e34ea790889caa9feb3ec09aad581aca7f1dd4c1e66f11b9c349a27"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        163,
+        163
+      ],
+      "compared_steps": 163,
+      "equal_steps": 163
+    },
+    {
+      "task_id": 6,
+      "init_state": 0,
+      "wins": [
+        false,
+        false
+      ],
+      "hashes": [
+        "86345b6a7ec73ccadbc64ee8724e92671cff63f7fde232676c3479397f33c5f0",
+        "86345b6a7ec73ccadbc64ee8724e92671cff63f7fde232676c3479397f33c5f0"
+      ],
+      "action_hashes": [
+        "4248b85986118df791a52a5f2ffb1a967cdb0906828e996576394bd35c6fbfd6",
+        "4248b85986118df791a52a5f2ffb1a967cdb0906828e996576394bd35c6fbfd6"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        700,
+        700
+      ],
+      "compared_steps": 700,
+      "equal_steps": 700
+    },
+    {
+      "task_id": 6,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "86f6f68837b8d2ec2cfae204b1623d681bbc3c58298ef05164a82377ce132eac",
+        "86f6f68837b8d2ec2cfae204b1623d681bbc3c58298ef05164a82377ce132eac"
+      ],
+      "action_hashes": [
+        "2445426a3d2acb13ea5bc926cf794562b4dfcd9863ce90f75663b8fe59c09187",
+        "2445426a3d2acb13ea5bc926cf794562b4dfcd9863ce90f75663b8fe59c09187"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        211,
+        211
+      ],
+      "compared_steps": 211,
+      "equal_steps": 211
+    },
+    {
+      "task_id": 7,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "b1abd8f2f2d3e36585ba9ce7fb3fba3840e844b7b413c2366f8cccd5a96a5d88",
+        "b1abd8f2f2d3e36585ba9ce7fb3fba3840e844b7b413c2366f8cccd5a96a5d88"
+      ],
+      "action_hashes": [
+        "9e6dc06b14fe7925177deaf58453d774796018ee2b066c5228224046ebc0eef9",
+        "9e6dc06b14fe7925177deaf58453d774796018ee2b066c5228224046ebc0eef9"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        234,
+        234
+      ],
+      "compared_steps": 234,
+      "equal_steps": 234
+    },
+    {
+      "task_id": 7,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "58007c6eac0bf947df9c0cd8484a6a63ac0d997328d2e67bea6a6192a485fc00",
+        "58007c6eac0bf947df9c0cd8484a6a63ac0d997328d2e67bea6a6192a485fc00"
+      ],
+      "action_hashes": [
+        "0ea4afc3fbc566f0ddf48a7dda784660f0a53c3d7355c7d2a36463e07e5ad6b4",
+        "0ea4afc3fbc566f0ddf48a7dda784660f0a53c3d7355c7d2a36463e07e5ad6b4"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        234,
+        234
+      ],
+      "compared_steps": 234,
+      "equal_steps": 234
+    },
+    {
+      "task_id": 8,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "3b9675dd4ca9f1017ff99317a184e554ab0d45350d166e2cd73be963a85e0782",
+        "3b9675dd4ca9f1017ff99317a184e554ab0d45350d166e2cd73be963a85e0782"
+      ],
+      "action_hashes": [
+        "5eabe318f806b4bc2d4311a8e3d75aeef2f354df8de3cf12a076a5e19559bf5e",
+        "bd53fb1b034d3c069d0cfc8d2809d59aa3992609b3935a74ccee028d8545eb15"
+      ],
+      "first": false,
+      "trajectory": false,
+      "lengths": [
+        411,
+        402
+      ],
+      "compared_steps": 402,
+      "equal_steps": 0
+    },
+    {
+      "task_id": 8,
+      "init_state": 1,
+      "wins": [
+        false,
+        true
+      ],
+      "hashes": [
+        "b4a6a948daba37a702674c000775d9a02c0457b9673cbe9109465e0b5c53cc44",
+        "b4a6a948daba37a702674c000775d9a02c0457b9673cbe9109465e0b5c53cc44"
+      ],
+      "action_hashes": [
+        "a125433b5c1ad8001a6a9ccb97fd76a3324f955f8f945a727c6e336f4ef429df",
+        "5093eeb22be79f62434246fde65051c575ec1b52b19f318bc72244bd29d14fb5"
+      ],
+      "first": false,
+      "trajectory": false,
+      "lengths": [
+        700,
+        389
+      ],
+      "compared_steps": 389,
+      "equal_steps": 0
+    },
+    {
+      "task_id": 9,
+      "init_state": 0,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "bc3dd9225fc61ba5e6a38f7d27bd0a30744cca75a2877b5449170bcc88cf4857",
+        "bc3dd9225fc61ba5e6a38f7d27bd0a30744cca75a2877b5449170bcc88cf4857"
+      ],
+      "action_hashes": [
+        "add10435e060621392f87a097092ab5af982129ca4c67122f208fb17394b9e02",
+        "add10435e060621392f87a097092ab5af982129ca4c67122f208fb17394b9e02"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        235,
+        235
+      ],
+      "compared_steps": 235,
+      "equal_steps": 235
+    },
+    {
+      "task_id": 9,
+      "init_state": 1,
+      "wins": [
+        true,
+        true
+      ],
+      "hashes": [
+        "e75666e5cdd6016acd64842cfe396412f69763028cab6f928964d2a89e055981",
+        "e75666e5cdd6016acd64842cfe396412f69763028cab6f928964d2a89e055981"
+      ],
+      "action_hashes": [
+        "49cb0173ddd17f0e94f4e9b931d7544a067659997fd5b8e1995205cfa806ebea",
+        "49cb0173ddd17f0e94f4e9b931d7544a067659997fd5b8e1995205cfa806ebea"
+      ],
+      "first": true,
+      "trajectory": true,
+      "lengths": [
+        250,
+        250
+      ],
+      "compared_steps": 250,
+      "equal_steps": 250
+    }
+  ]
+}

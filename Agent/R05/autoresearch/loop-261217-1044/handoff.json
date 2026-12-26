@@ -1,0 +1,43 @@
+{
+  "version": "2.1.0",
+  "loop_id": "loop-261217-1044",
+  "status": "COMPLETE",
+  "verdict": "FAIL",
+  "mode": "classic",
+  "updated_at": "2026-12-17T18:37:38+08:00",
+  "config": {
+    "goal": "LIBERO ≥ 1970/2000 with actual dynamic core skipping",
+    "metric": "success",
+    "metric_direction": "higher_is_better",
+    "guard": "2000 unique valid trials, dynamic routes and real block traces",
+    "frozen_weights": true
+  },
+  "baseline": 1913,
+  "iterations": 9,
+  "best_metric": 1927,
+  "best_config": "C",
+  "best_commit": "531c0a1b8e76bbdafe7fad8811eb4ce29033af2b",
+  "results": "loop-results.tsv",
+  "stop": {
+    "time": "2026-12-17T16:45:14+08:00",
+    "reason": "no_supported_next_intervention",
+    "detail": "C 后六组均未刷新最佳。C、H、I 共败 25 局，其中 Long 16（4/6 共 13）、Spatial 5、Goal 3、Object 1。H 与 I 相对 C 的新增失败重合 13（Long 8、Goal 3、另两套件各 1），另外分别有 19、48。平移之外，旋转、夹爪约束或加深均未保住原成功。C 的 73 个失败只有 12 个用过快速视觉。早期动作分叉广泛存在，无法从闭环记录判定纠偏方向。没有足够证据支持另一组新的部署干预或定向训练，余下预算不用于扫参。",
+    "best": "C",
+    "repeat": false,
+    "criterion": 1970,
+    "success": 1927,
+    "remaining": 43
+  },
+  "findings": [
+    "C vs B W49 L39",
+    "C vs E3 W66 L52",
+    "C vs E1 W53 L49, weak"
+  ],
+  "artifacts": [
+    "../../RETURN.md",
+    "../../manifest.json",
+    "../../history.json"
+  ],
+  "pending": [],
+  "next_run_authorized": false
+}

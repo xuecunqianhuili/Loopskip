@@ -1,0 +1,54 @@
+{
+ "limit_mib": 20305,
+ "prior": {
+  "alloc_mib": 3793,
+  "pid": 2541883,
+  "reserved_mib": 4234,
+  "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+ },
+ "recompute": false,
+ "tests": [
+  {
+   "peak_mib": 3660,
+   "ranks": [
+    {
+     "alloc_mib": 3493,
+     "pid": 2541883,
+     "reserved_mib": 3660,
+     "seconds_per_micro": 4.377841313005774,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    },
+    {
+     "alloc_mib": 3249,
+     "pid": 2541884,
+     "reserved_mib": 3380,
+     "seconds_per_micro": 4.384090562991332,
+     "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+    }
+   ],
+   "recompute": true,
+   "worst_s": 4.384090562991332
+  },
+  {
+   "peak_mib": 5532,
+   "ranks": [
+    {
+     "alloc_mib": 5447,
+     "pid": 2541883,
+     "reserved_mib": 5532,
+     "seconds_per_micro": 3.972172783498536,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    },
+    {
+     "alloc_mib": 5202,
+     "pid": 2541884,
+     "reserved_mib": 5274,
+     "seconds_per_micro": 3.971751516510267,
+     "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+    }
+   ],
+   "recompute": false,
+   "worst_s": 3.972172783498536
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "synthetic_only": true,
+  "scoreable_trials": 0,
+  "spawned_processes": 0,
+  "cuda_initialized": false,
+  "private_workspace_removed": true,
+  "sources": {
+    "src/rollingf.py": "2d76aea4e485d26e344cb123480df7d2ed805c9bf7e7607ae0b96488902e0161",
+    "src/evalf.py": "0f6ee32a5ad5b5fae110ce4bdf457ff46398bcbbcc3270f1c80ef60e7533811d",
+    "src/protocol09.py": "32041166bd7bbc874f3a3273d5efa2aaeb3200234196ec441d22dd675bb7bdad",
+    "src/protocolf.py": "fb8024c2d836500995c5ca59d0f98f8924acbb1c51ca27037c7cd965e1d1e29b",
+    "src/workerf.py": "f720fb70d2261beeee1c09bd0e946d322325b53396173c3cd8acfb22d481751c",
+    "plans/evalf.json": "aa1c2f544fa1670959a4b98cf301a7ec05337e614b9a2e8a513c28492289a799",
+    "plans/waves.json": "d24349c51fe5147d3f980bee0077eeb7b59a5ce0be5d92b850a8c141be3e46a3",
+    "review/test_rolling.py": "7540c495d1d140258d8eeca5203d4798defba382b0d30fdb3afe51e24f39d40a"
+  },
+  "source_sha256": "2d76aea4e485d26e344cb123480df7d2ed805c9bf7e7607ae0b96488902e0161",
+  "tested": "rollingf.waiting/eligible/start with isolated fake workers and clock, native committed/restart/launch/publish",
+  "skipped": "live controller, real processes, actual GPU and real environment selfchecks",
+  "lock_contention_deferred": true,
+  "history_fallback_only": true,
+  "no_admission_no_launch": true,
+  "admissions": [
+    {
+      "gpus": [
+        0,
+        1
+      ],
+      "sec": 0,
+      "utc": "2026-12-23T02:50:48.753971+00:00"
+    },
+    {
+      "gpus": [
+        2,
+        3
+      ],
+      "sec": 60,
+      "utc": "2026-12-23T02:50:48.846857+00:00"
+    },
+    {
+      "gpus": [
+        4,
+        5
+      ],
+      "sec": 120,
+      "utc": "2026-12-23T02:50:49.146473+00:00"
+    }
+  ],
+  "preserved_after_first": 375,
+  "prior_incomplete_worker_waves": 5,
+  "corruption_rejected": [
+    "restart",
+    "wave_sha256",
+    "adapter_sha256"
+  ],
+  "noninfra_failure_classified": true,
+  "infrastructure_exit_75": true,
+  "relaunch_no_duplicates": true,
+  "formal_fallback_all_ready": true,
+  "synthetic_wave_count": 500,
+  "synthetic_rows": 2000,
+  "worker_seconds": 980,
+  "interval_union_s": 450,
+  "manager_net_execution_s": 450,
+  "full_elapsed_s": 600.0,
+  "gap_s": 150.0,
+  "start_stop_sampled_on_poll_boundary": true
+}

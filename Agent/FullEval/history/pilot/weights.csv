@@ -1,0 +1,33 @@
+path,bytes,sha256,category,identity,horizon,prefix,step,train_checkpoint,router_epoch,epsilon_training,video_gate,gears
+checkpoints/LoopedWAM/libero/LoopedWAM/policy.pt,2338586905,d6ff6e142c674165008b82ab665b277d274811014cdf0ae49cbbef50cacf37ab,official,,32,10,23862,,,,,
+checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json,973,d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4,stats,,,,,,,,,
+checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt,2761409574,1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8,official,,32,10,21700,,,,,
+data/prepared/libero/dataset_stats.json,972,8e0fc69f64b2e0152daec9859a92e7cb7c46a3fcf4c25cf48900604820430e53,stats,,,,,,,,,
+experiments/2026-12-15/02-gear-comparison/checkpoints/resume_20750.pt,1692150944,,resume,4d34df7d10934b7dbbf1712e11602117,8,8,20750,,,,,
+experiments/2026-12-15/02-gear-comparison/checkpoints/snapshot_20750.pt,2763428306,,student,4d34df7d10934b7dbbf1712e11602117,8,8,20750,,,,,
+experiments/2026-12-15/04-throughput/runs/before_graph_1000.pt,1692150944,,resume,b1e2b44825b941028bacb659a07b904e,32,10,1000,,,,,
+experiments/2026-12-15/04-throughput/runs/export_test/snapshot_1000.pt,2763419421,,student,6dba758ae3e4896d669874572f8f4f3f,32,10,1000,,,,,
+experiments/2026-12-15/05-ten-hour/checkpoints/ema_4340.pt,2763419421,c6eebce36a8f9e53bcb1008b46a480a07af4cc47a3503ed7ed814e96465e49aa,student,15bd96a62c456c2cf3507b6d8d8978d2,32,10,4340,,,,,
+experiments/2026-12-15/05-ten-hour/checkpoints/resume_2170.pt,1692150944,,resume,b1e2b44825b941028bacb659a07b904e,32,10,2170,,,,,
+experiments/2026-12-15/05-ten-hour/checkpoints/resume_4340.pt,1692150944,b07b59e5226fde2cbc42ef1a129aaf7a8df4a2368cc6f6b45be4da9a7c52de1f,resume,b1e2b44825b941028bacb659a07b904e,32,10,4340,,,,,
+experiments/2026-12-15/05-ten-hour/outputs/router/joint.pt,3045585,73c4923781d8d6b015bcfc8d9ec514afb29fd47f94a8d95e4647f28bc8a13a29,joint,15bd96a62c456c2cf3507b6d8d8978d2,32,10,,/home/jmguo/code/LooSkip/experiments/2026-12-15/05-ten-hour/checkpoints/ema_4340.pt,10,"[0.096641, 0.193283]",True,"[0, 1, 2, 3, 4, 5, 6]"
+outputs/wam_libero/h8_e8_stage1_skip7/epoch_05.pt,2763422340,a61d25d83ad83194d79dc19502760fae5d2af5109ad0542d4164e2470428e446,student,4d34df7d10934b7dbbf1712e11602117,8,8,10850,,,,,
+outputs/wam_libero/h8_e8_stage1_skip7/epoch_10.pt,2763422340,,student,4d34df7d10934b7dbbf1712e11602117,8,8,21700,,,,,
+outputs/wam_libero/h8_e8_stage1_skip7/final.pt,2763419229,617fd1a9ccd8a1437507b8c4497b3c13443276e6f0d61e72d336d1c0a92ce44b,student,4d34df7d10934b7dbbf1712e11602117,8,8,21700,,,,,
+outputs/wam_libero/h8_e8_stage1_skip7/latest.pt,1692150944,,resume,4d34df7d10934b7dbbf1712e11602117,8,8,21700,,,,,
+outputs/wam_libero/h8_e8_stage2_routers/joint.pt,3045547,ac3f4f6df6c0fdfd4b521c111fe3f85550833adae33bb3bf7136445ac1364142,joint,4d34df7d10934b7dbbf1712e11602117,8,8,,outputs/wam_libero/h8_e8_stage1_skip7/final.pt,8,"[0.0496, 0.099201]",True,"[0, 1, 2, 3, 4, 5, 6]"
+outputs/wam_libero/h8_e8_stage2_routers/loop.pt,2932129,0049552a9fb57807795ff3d5f46d3f620e8ebbd656af3f6ce6d64fdefdff404b,loop,4d34df7d10934b7dbbf1712e11602117,8,8,,outputs/wam_libero/h8_e8_stage1_skip7/final.pt,13,"[0.08, 0.16]",False,"[3, 4, 5, 6]"
+outputs/wam_libero/h8_e8_stage2_routers/skip.pt,2932129,e2c03da881dfa9c03a922829ce9ceb11d647c69ca8ad4f2ff95a547d04ae9bdb,skip,4d34df7d10934b7dbbf1712e11602117,8,8,,outputs/wam_libero/h8_e8_stage1_skip7/final.pt,12,"[0.08, 0.16]",False,"[0, 1, 2, 3]"
+outputs/wam_libero/h8_e8_stage2_routers/state.pt,1879539,e1c7f68cd013904adee6f4eb10af99a023d8cf84cda98642041e27ed11d994d6,state,4d34df7d10934b7dbbf1712e11602117,8,8,,outputs/wam_libero/h8_e8_stage1_skip7/final.pt,8,"[0.0496, 0.099201]",False,"[0, 1, 2, 3, 4, 5, 6]"
+outputs/wam_libero/stage1_skip7/latest.pt,1692150944,,resume,b1e2b44825b941028bacb659a07b904e,32,10,4340,,,,,
+outputs/wam_runs/gear_review/resume_20750.pt,1692150944,,resume,4d34df7d10934b7dbbf1712e11602117,8,8,20750,,,,,
+outputs/wam_runs/gear_review/snapshot_20750.pt,2763428306,,student,4d34df7d10934b7dbbf1712e11602117,8,8,20750,,,,,
+outputs/wam_runs/sanity/s1/epoch_01.pt,2763422276,,student,bffeaa82d0b24d468ebf1f37667f27b0,8,8,6,,,,,
+outputs/wam_runs/sanity/s1/final.pt,2763419165,,student,bffeaa82d0b24d468ebf1f37667f27b0,8,8,6,,,,,
+outputs/wam_runs/sanity/s1/latest.pt,1692150944,,resume,bffeaa82d0b24d468ebf1f37667f27b0,8,8,6,,,,,
+outputs/wam_runs/sanity/s2/joint.pt,3044983,,joint,bffeaa82d0b24d468ebf1f37667f27b0,8,8,,outputs/wam_runs/sanity/s1/final.pt,1,"[0.157891, 0.315783]",True,"[0, 1, 2, 3, 4, 5, 6]"
+outputs/wam_runs/sanity/s2/loop.pt,2931709,,loop,bffeaa82d0b24d468ebf1f37667f27b0,8,8,,outputs/wam_runs/sanity/s1/final.pt,1,"[1.063554, 2.127109]",False,"[3, 4, 5, 6]"
+outputs/wam_runs/sanity/s2/skip.pt,2931709,,skip,bffeaa82d0b24d468ebf1f37667f27b0,8,8,,outputs/wam_runs/sanity/s1/final.pt,1,"[0.0667, 0.1334]",False,"[0, 1, 2, 3]"
+outputs/wam_runs/sanity/s2/state.pt,1879055,,state,bffeaa82d0b24d468ebf1f37667f27b0,8,8,,outputs/wam_runs/sanity/s1/final.pt,1,"[0.157891, 0.315783]",False,"[0, 1, 2, 3, 4, 5, 6]"
+outputs/wam_runs/upgrade/pre_accel_3000.pt,1692150944,,resume,4d34df7d10934b7dbbf1712e11602117,8,8,3000,,,,,
+outputs/wam_runs/upgrade/pre_rounding_3250.pt,1692150944,,resume,4d34df7d10934b7dbbf1712e11602117,8,8,3250,,,,,

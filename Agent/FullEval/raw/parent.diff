@@ -1,0 +1,2336 @@
+diff --git a/README.md b/README.md
+index d6f6578..adef297 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # LooSkip
+ 
++**LIBERO-40 主实验**请先读 [LoopSkip 实验说明](docs/LoopSkip_LIBERO.md)，再按[实验清单](results/libero/README.md)运行。两种动作时域共用示范和预训练教师，学生与路由器分开训练。
++
+ 一套共享 12 个物理 DiT 块的动作策略实验框架。先训练七挡主干，冻结 EMA 权重，再由离线 Oracle 监督三层 MLP。完整依据、上游源码路径、PDF 逐页对照与旧版审计复查见 [RESEARCH.md](RESEARCH.md)。
+ 
+ ## 快速运行
+@@ -123,8 +125,8 @@ Gate 1 查浅挡达到静态 12 层简单任务成绩的 95%、深挡比单环
+ 
+ ## 基于预训练 LoopedWAM 底座的双级快慢系统（LIBERO-40 主实验）
+ 
+-除轻量从头训练主干外，`loopskip/wam/` 在冻结/预训练 `LoopedWAM`（~575M 双专家 WAM，`Pre 3 + Core 6×4 + Coda 3 = 30` 虚拟层）之上实现了 **7 挡跳层+循环动作专家（`4/6/9/12/18/24/30` 层）+ `12L/30L` 快慢感知 Prefill 联动 + 免重训误差预测型 2D 路由器（`WAMDepthRouter` & `VideoFastGate`）**，保持 `third_git/LoopedWAM` 上游目录零侵入修改：
++`loopskip/wam/` 复用预训练 LoopedWAM。官方 LIBERO 权重中两个专家合计约 584.5M 个参数。视觉专家可运行 12 或 30 层，动作专家可运行 4、6、9、12、18、24 或 30 层。推理时由 `VideoFastGate` 和 `WAMDepthRouter` 选择计算深度。
+ 
+-- 一键脚本位于 `scripts/wam_libero/01_*.sh` 至 `05_*.sh`，配置位于 `configs/wam_libero/`。
+-- LIBERO 遵循官方 `32` 步预测、前 `10` 步执行、四套件 40 任务 × 50 初始状态评测协议。
++- 基础配置位于 `configs/wam_libero/`，本次两组对照使用 `scripts/wam_libero/06_horizon_study.sh` 生成并归档实际配置。
++- 比较 LoopedWAM 的 32 步预测、10 步执行与 8 步预测、8 步执行。正式评测覆盖四套件 40 任务，每任务 50 个官方初态。
+ - 全部实验日志、逐局深度轨迹、分模块 3090 墙钟延迟及配对显著性结果统一写入版本控制目录 [results/libero/](results/libero/README.md)，跑完后执行 `python -m loopskip.wam.collect_results results/libero` 自动汇总校验。
+diff --git a/configs/wam_libero/stage1_wam_skip.yaml b/configs/wam_libero/stage1_wam_skip.yaml
+index 5647f75..151b7a7 100644
+--- a/configs/wam_libero/stage1_wam_skip.yaml
++++ b/configs/wam_libero/stage1_wam_skip.yaml
+@@ -24,3 +24,6 @@ checkpoint_every: 1000
+ log_every: 50
+ checkpoint_blocks: false
+ deterministic: false
++dense_first_frame: true
++compile_teacher: true
++adaptive_checkpointing: true
+diff --git a/configs/wam_libero/stage2_wam_router.yaml b/configs/wam_libero/stage2_wam_router.yaml
+index a7fcb01..bbbb23f 100644
+--- a/configs/wam_libero/stage2_wam_router.yaml
++++ b/configs/wam_libero/stage2_wam_router.yaml
+@@ -20,7 +20,10 @@ prefix_weight: 2.0
+ gripper_weight: 5.0
+ contact_weight: 25.0
+ epsilon: [0.08, 0.16]   # Tight at clean tau->0 (0.08), looser at noisy tau->1 (0.16)
+-target_depth: 12.0      # Auto-calibrates epsilon scale so training-set Oracle averages ~12L
++target_depth: 12.0
++# At 12 layers Skip is at its maximum and Loop at its minimum.
++# Both use the fixed deployment epsilon above for Oracle labels.
++calibrate_families: [joint, state]
+ 
+ # Router architecture & optimization
+ width: 256
+diff --git a/loopskip/wam/collect_results.py b/loopskip/wam/collect_results.py
+index d3106e3..f17e616 100644
+--- a/loopskip/wam/collect_results.py
++++ b/loopskip/wam/collect_results.py
+@@ -19,7 +19,22 @@ matplotlib.use("Agg")
+ import matplotlib.pyplot as plt
+ 
+ 
+-EXPECTED_SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
++from .eval_libero import wilson_ci95
++from .experiment_audit import SUITES as EXPECTED_SUITES, audit_artifacts, required_runs, run_problem, valid_timing
++
++
++def horizon_score(summary: dict) -> dict:
++    """Require the complete, equally weighted LIBERO protocol before declaring success."""
++    suites = summary.get("suites", {})
++    if set(suites) != set(EXPECTED_SUITES) or any(
++        v.get("tasks_completed") != 10 or v.get("trials") != 500 for v in suites.values()
++    ):
++        return {"status": "incomplete"}
++    counts = {name: suites[name]["successes"] for name in EXPECTED_SUITES}
++    wins = sum(counts.values())
++    return {"status": "complete", "successes": wins, "trials": 2000,
++            "suite_percent": {name: count/5 for name, count in counts.items()},
++            "macro_percent": wins/20, "meets_98_5": wins >= 1970}
+ 
+ 
+ def load_episode_map(run_dir: Path) -> Dict[Tuple[str, int, int], Tuple[str, int]]:
+@@ -28,7 +43,7 @@ def load_episode_map(run_dir: Path) -> Dict[Tuple[str, int, int], Tuple[str, int
+     for suite in EXPECTED_SUITES:
+         for tf in sorted((run_dir / suite).glob("task*.json")):
+             data = json.loads(tf.read_text())
+-            t_id = int(data["task_id"])
++            t_id = int(data["task_id"] if "task_id" in data else data["task"])
+             for ep in data.get("episodes", []):
+                 key = (suite, t_id, int(ep["episode"]))
+                 pairs[key] = (ep.get("initial_state_sha256", ""), int(bool(ep["success"])))
+@@ -38,11 +53,14 @@ def load_episode_map(run_dir: Path) -> Dict[Tuple[str, int, int], Tuple[str, int
+ def paired_test(left_dir: Path, right_dir: Path) -> dict:
+     left, right = load_episode_map(left_dir), load_episode_map(right_dir)
+     common = sorted(set(left).intersection(right))
+-    if not common:
+-        return {"status": "no_overlapping_episodes"}
+-    mismatched_states = sum(
+-        1 for k in common if left[k][0] and right[k][0] and left[k][0] != right[k][0]
+-    )
++    if not common or len(common) != len(left) or len(common) != len(right):
++        return {"left": left_dir.name, "right": right_dir.name, "status": "episode_set_mismatch"}
++    if any(not left[k][0] or not right[k][0] for k in common):
++        return {"left": left_dir.name, "right": right_dir.name, "status": "missing_initial_state_hash"}
++    mismatched_states = sum(1 for k in common if left[k][0] != right[k][0])
++    if mismatched_states:
++        return {"left": left_dir.name, "right": right_dir.name, "status": "initial_state_mismatch",
++                "initial_state_mismatches": mismatched_states}
+     diffs = np.array([left[k][1] - right[k][1] for k in common], dtype=np.float64)
+     wins, losses = int((diffs > 0).sum()), int((diffs < 0).sum())
+     pval = float(binomtest(wins, wins + losses).pvalue) if (wins + losses) > 0 else 1.0
+@@ -66,12 +84,13 @@ def paired_test(left_dir: Path, right_dir: Path) -> dict:
+ 
+ def load_latency_index(lat_dir: Path) -> Dict[Tuple[str, int], dict]:
+     index = {}
+-    for jf in sorted(lat_dir.glob("*.jsonl")):
++    for jf in lat_dir.glob("latency_breakdown.jsonl"):
+         for line in jf.read_text().splitlines():
+             if not line.strip():
+                 continue
+             row = json.loads(line)
+-            index[(str(row.get("tag") or row["mode"]), int(row["steps"]))] = row
++            if valid_timing(row):
++                index[(str(row["tag"]), int(row["steps"]))] = row
+     return index
+ 
+ 
+@@ -125,29 +144,52 @@ def main():
+             continue
+         summaries.append((sp.parent, json.loads(sp.read_text())))
+ 
++    plan = required_runs()
++    run_errors = dict.fromkeys(plan, "missing summary")
++    routing = {}
+     rows = []
+     for run_dir, s in summaries:
++        if run_dir.name in plan and run_dir.parent.name == plan[run_dir.name]:
++            try:
++                issue = run_problem(run_dir, s, routing)
++            except (KeyError, ValueError, TypeError, OSError) as exc:
++                issue = str(exc) or "invalid data"
++            if issue:
++                run_errors[run_dir.name] = issue
++            else:
++                del run_errors[run_dir.name]
+         ov = s.get("overall", {})
+         suites = s.get("suites", {})
+         tag = s.get("experiment_tag") or run_dir.name
+         steps = int(s.get("steps", 2))
+-        lat = lat_index.get((tag, steps)) or lat_index.get((str(s.get("mode")), steps)) or {}
++        lat = lat_index.get((tag, steps), {})
++        trials = sum(v.get("trials", 0) for v in suites.values())
++        successes = sum(v.get("successes", 0) for v in suites.values())
++        ci = ov.get("wilson_ci95") or wilson_ci95(successes, trials) or [None, None]
++        if run_dir.parent.name == "baselines":
++            # Nominal depths follow the upstream execution schedule, not measured telemetry.
++            depth = 6 + 6*int(s["action_loops"])
++            ov = dict(mean_action_depth=depth, mean_video_depth=30, action_blocks_per_chunk=steps*depth)
+         rows.append(
+             {
+                 "category": run_dir.parent.name,
+                 "experiment_tag": tag,
+-                "mode": s.get("mode"),
++                "protocol_complete": tag in plan and tag not in run_errors,
++                "suite_count": len(suites),
++                "mode": s.get("mode", "official"),
++                "action_horizon": s.get("action_horizon", 32),
++                "executed_actions": s.get("executed_actions", 10),
+                 "steps": steps,
+                 "video_mode": s.get("video_mode"),
+                 "epsilon": json.dumps(s.get("epsilon")),
+-                "trials_total": ov.get("trials"),
+-                "macro_success": ov.get("macro_success_rate"),
++                "trials_total": ov.get("trials", trials),
++                "macro_success": ov.get("macro_success_rate", s.get("average")),
+                 "spatial_success": suites.get("libero_spatial", {}).get("success_rate"),
+                 "object_success": suites.get("libero_object", {}).get("success_rate"),
+                 "goal_success": suites.get("libero_goal", {}).get("success_rate"),
+                 "long10_success": suites.get("libero_10", {}).get("success_rate"),
+-                "wilson_ci95_low": (ov.get("wilson_ci95") or [None, None])[0],
+-                "wilson_ci95_high": (ov.get("wilson_ci95") or [None, None])[1],
++                "wilson_ci95_low": ci[0],
++                "wilson_ci95_high": ci[1],
+                 "mean_action_depth": ov.get("mean_action_depth"),
+                 "mean_video_depth": ov.get("mean_video_depth"),
+                 "action_blocks_per_chunk": ov.get("action_blocks_per_chunk"),
+@@ -170,33 +212,69 @@ def main():
+ 
+         # Pareto plot (Success vs Latency or Active Blocks)
+         fig, ax = plt.subplots(figsize=(8, 5), constrained_layout=True)
+-        use_ms = any(r["isolated_3090_ms"] is not None for r in rows)
+-        for r in rows:
+-            if r["mode"] == "oracle" or r["macro_success"] is None:
+-                continue
+-            x_val = r["isolated_3090_ms"] if use_ms else (r["rollout_chunk_ms"] or r["action_blocks_per_chunk"])
++        full = [r for r in rows if r["protocol_complete"] and r["trials_total"] == 2000
++                and r["mode"] != "oracle" and r["macro_success"] is not None]
++        use_ms = any(r["isolated_3090_ms"] is not None for r in full)
++        points = []
++        for r in full:
++            x_val = r["isolated_3090_ms"] if use_ms else r["rollout_chunk_ms"]
+             if x_val is None:
+                 continue
+-            ax.scatter(x_val, r["macro_success"] * 100.0, s=45)
+-            ax.annotate(f"{r['experiment_tag']}(N={r['steps']})", (x_val, r["macro_success"] * 100.0), fontsize=7.5)
+-        ax.set_xlabel("Isolated 3090 Latency (ms/chunk)" if use_ms else "Observed Latency (ms) / Blocks")
++            points.append((x_val, r["macro_success"] * 100, r["experiment_tag"]))
++        frontier = []
++        for x, y, label in sorted(points, key=lambda p: (p[0], -p[1])):
++            ax.scatter(x, y, color="#34768a", s=35)
++            if not frontier or y > frontier[-1][1]:
++                frontier.append((x, y))
++                ax.annotate(label, (x, y), xytext=(3, 5), textcoords="offset points", fontsize=8)
++        if frontier:
++            ax.plot(*zip(*frontier), color="#147353", lw=1.3)
++        else:
++            ax.text(.5, .5, "Awaiting complete LIBERO-40 runs", transform=ax.transAxes, ha="center")
++        ax.set_xlabel("Isolated 3090 latency (ms/chunk)" if use_ms else "Observed rollout latency (ms/chunk)")
+         ax.set_ylabel("LIBERO-40 Macro Success Rate (%)")
+-        ax.set_ylim(0, 105)
++        if points:
++            ax.set_ylim(max(0, min(y for _, y, _ in points) - 2), 102)
+         ax.grid(True, alpha=0.25)
+         fig.savefig(out_dir / "pareto_frontier.png", dpi=180)
+         plt.close(fig)
+ 
+     # Automatic paired comparisons against full Gear-6 references of matching step count
++    def protocol(s):
++        return (s.get("action_horizon", 32), s.get("executed_actions", 10), int(s.get("steps", 2)),
++                tuple(sorted(s.get("suites", {}))), s.get("overall", {}).get("trials"))
++
+     refs_by_steps = {
+-        int(s.get("steps", 2)): d
++        protocol(s): d
+         for d, s in summaries
+         if str(s.get("mode")) == "6" and s.get("video_mode") in ("full30", "auto")
+     }
+     paired_results = []
+     for run_dir, s in summaries:
+-        st = int(s.get("steps", 2))
++        st = protocol(s)
+         if st in refs_by_steps and run_dir != refs_by_steps[st]:
+             paired_results.append(paired_test(run_dir, refs_by_steps[st]))
++    by_tag = {d.name: (d, s) for d, s in summaries}
++    scores = {}
++    for prefix, h, executed in (("h8_e8_", 8, 8), ("", 32, 10)):
++        tag = prefix + "joint2d_dual_balanced_n2"
++        s = by_tag.get(tag, (None, {}))[1]
++        key = f"{h}/{executed}"
++        if not s:
++            scores[key] = {"status": "pending"}
++        elif tag in run_errors:
++            scores[key] = {"status": "incomplete", "reason": run_errors[tag]}
++        elif (s.get("action_horizon"), s.get("executed_actions"), s.get("mode"), s.get("steps"),
++              s.get("video_mode"), s.get("epsilon")) != (h, executed, "router", 2, "auto", [0.08, 0.16]):
++            scores[key] = {"status": "protocol_mismatch"}
++        else:
++            scores[key] = horizon_score(s)
++    (out_dir / "horizon_comparison.json").write_text(json.dumps(scores, indent=2))
++    for name, (d, s) in by_tag.items():
++        if name.startswith("h8_e8_") and name[6:] in by_tag:
++            ref, other = by_tag[name[6:]]
++            if protocol(s)[2:] == protocol(other)[2:]:
++                paired_results.append(paired_test(d, ref))
+     (out_dir / "paired_comparisons.json").write_text(json.dumps(paired_results, indent=2))
+ 
+     # Render waveform plots for dynamic routing runs
+@@ -209,13 +287,10 @@ def main():
+     audit = {
+         "completed_runs_found": len(rows),
+         "latency_entries_found": len(lat_index),
+-        "paired_comparisons_computed": len(paired_results),
++        "paired_comparisons_computed": sum("mcnemar_exact_p" in r for r in paired_results),
++        "closed_loop_routing": routing,
+         "waveforms_plotted": waveforms,
+-        "missing_checklist": [
+-            cat
+-            for cat in ("baselines", "static_gears", "dynamic_routing", "latency_3090")
+-            if not any((root / cat).rglob("*.json*"))
+-        ],
++        **audit_artifacts(root, run_errors, lat_index, paired_results),
+     }
+     (out_dir / "audit_status.json").write_text(json.dumps(audit, indent=2))
+     print(json.dumps(audit, indent=2), flush=True)
+diff --git a/loopskip/wam/eval_libero.py b/loopskip/wam/eval_libero.py
+index dc1037a..f5b37e5 100644
+--- a/loopskip/wam/eval_libero.py
++++ b/loopskip/wam/eval_libero.py
+@@ -2,15 +2,18 @@
+ 
+ Follows the exact FastWAM / LoopedWAM LIBERO evaluation protocol:
+   - 4 suites (`libero_spatial`, `libero_object`, `libero_goal`, `libero_10`) x 10 tasks x 50 official initial states
+-  - ACTION_HORIZON = 32 predicted actions, EXECUTED_ACTIONS = 10 executed before replanning
++  - Prediction and replanning horizons are stored in the checkpoint (32/10 or 8/8).
+   - SETTLING_STEPS = 30 open-gripper settling steps, MAX_STEPS = 400 (Spatial/Object/Goal) or 700 (Long)
+   - Saves task-level JSONs, episode traces, Action Jerk (2nd/3rd diff), depth histograms, latency breakdown, and summary.json
+ """
+ from __future__ import annotations
+ 
+ import argparse
+-import hashlib
+ import json
++import gc
++import sys
++from concurrent.futures import ProcessPoolExecutor
++from queue import Empty
+ import math
+ import multiprocessing as mp
+ import os
+@@ -24,7 +27,6 @@ import numpy as np
+ SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
+ MAX_STEPS = {"libero_spatial": 400, "libero_object": 400, "libero_goal": 400, "libero_10": 700}
+ SETTLING_STEPS = 30
+-EXECUTED_ACTIONS = 10
+ NOOP = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0]
+ RESOLUTION = 256
+ 
+@@ -56,17 +58,23 @@ def camera_images(obs):
+     )
+ 
+ 
+-def format_observation(obs):
++def format_views(views):
+     import torch
+     from torchvision.transforms.functional import resize
+ 
+     views = [
+         resize(torch.from_numpy(view).permute(2, 0, 1).float() / 255.0, [224, 224], antialias=True)
+-        for view in camera_images(obs)
++        for view in views
+     ]
+-    image = (torch.cat(views, dim=-1) * 2.0 - 1.0).contiguous()
+-    state = np.concatenate([obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"]])
+-    return image, state
++    return (torch.cat(views, dim=-1) * 2.0 - 1.0).contiguous()
++
++
++def observation_state(obs):
++    return np.concatenate([obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"]])
++
++
++def format_observation(obs):
++    return format_views(camera_images(obs)), observation_state(obs)
+ 
+ 
+ def to_libero_actions(chunk: np.ndarray) -> np.ndarray:
+@@ -83,113 +91,36 @@ def action_diff_mse(actions: List[List[float]], order: int):
+ 
+ 
+ def run_task(policy, suite_name: str, task_id: int, args) -> dict:
+-    import random
+-    import torch
+-    from libero.libero import benchmark, get_libero_path
+-    from libero.libero.envs import OffScreenRenderEnv
+-
+-    random.seed(args.seed)
+-    np.random.seed(args.seed)
+-    torch.manual_seed(args.seed)
+-
+-    task = benchmark.get_benchmark_dict()[suite_name]().get_task(task_id)
+-    initial_states = torch.load(
+-        Path(get_libero_path("init_states")) / task.problem_folder / task.init_states_file,
+-        map_location="cpu",
+-        weights_only=False,
+-    )
+-    env = OffScreenRenderEnv(
+-        bddl_file_name=str(Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file),
+-        camera_heights=RESOLUTION,
+-        camera_widths=RESOLUTION,
+-    )
+-    env.seed(args.seed)
++    from .harness import evaluate_task
+ 
+-    episodes = []
+-    gear_hist = np.zeros(7, dtype=np.int64)
+-    all_action_depths, all_video_depths = [], []
+-    timing_acc = {k: [] for k in ("vae_ms", "video_prefill_ms", "router_ms", "action_denoise_ms", "total_ms")}
++    return task_statistics(policy, suite_name, task_id, args, evaluate_task(policy, suite_name, task_id, args))
+ 
+-    try:
+-        for ep_idx in range(args.trials):
+-            policy.reset_episode(ep_idx)
+-            env.reset()
+-            obs = env.set_init_state(initial_states[ep_idx])
+-            for _ in range(SETTLING_STEPS):
+-                obs, _, done, _ = env.step(NOOP)
+-
+-            sim_state = np.asarray(env.get_sim_state(), dtype=np.float64)
+-            init_sha256 = hashlib.sha256(sim_state.tobytes()).hexdigest()
+-
+-            frames, pending, trace, executed_actions = [], [], [], []
+-            prev_grip = obs["robot0_gripper_qpos"].copy()
+-            steps, done = 0, False
+-            max_env_steps = args.max_steps or MAX_STEPS[suite_name]
+-
+-            while steps < max_env_steps:
+-                if not pending:
+-                    image, state = format_observation(obs)
+-                    contact_delta = float(np.linalg.norm(obs["robot0_gripper_qpos"] - prev_grip))
+-                    raw_chunk, telem = policy.infer_with_telemetry(
+-                        image, state, task.language, contact_delta=contact_delta, sync_timing=False
+-                    )
+-                    cmd_chunk = to_libero_actions(raw_chunk)
+-                    pending = cmd_chunk[:EXECUTED_ACTIONS].tolist()
+-
+-                    for g in telem["action_gears"]:
+-                        gear_hist[g] += 1
+-                    all_action_depths.extend(telem["action_depths"])
+-                    all_video_depths.append(telem["video_depth"])
+-                    for k in timing_acc:
+-                        timing_acc[k].append(telem[k])
+-
+-                    trace.append(
+-                        {
+-                            "physical_step": steps,
+-                            "contact_delta": round(contact_delta, 5),
+-                            "gripper_cmd": float(pending[0][-1]),
+-                            **telem,
+-                        }
+-                    )
+-
+-                if args.videos > 0 and ep_idx < args.videos:
+-                    frames.append(np.concatenate(camera_images(obs), axis=1))
+-
+-                act = pending.pop(0)
+-                prev_grip = obs["robot0_gripper_qpos"].copy()
+-                executed_actions.append(act)
+-                obs, _, done, _ = env.step(act)
+-                steps += 1
+-                if done:
+-                    break
+-
+-            ep_act_depths = [d for row in trace for d in row["action_depths"]]
+-            ep_vid_depths = [row["video_depth"] for row in trace]
+-            fast12_frac = float(np.mean([row["video_mode"] == "fast12" for row in trace])) if trace else 0.0
+-            episodes.append(
+-                {
+-                    "episode": ep_idx,
+-                    "seed": args.seed,
+-                    "initial_state_sha256": init_sha256,
+-                    "success": bool(done),
+-                    "steps": steps,
+-                    "mean_action_depth": round(float(np.mean(ep_act_depths)), 3) if ep_act_depths else None,
+-                    "mean_video_depth": round(float(np.mean(ep_vid_depths)), 3) if ep_vid_depths else None,
+-                    "fast12_video_fraction": round(fast12_frac, 4),
+-                    "jerk_2nd_mse": action_diff_mse(executed_actions, 2),
+-                    "jerk_3rd_mse": action_diff_mse(executed_actions, 3),
+-                    "trace": trace,
+-                }
+-            )
+ 
+-            if frames:
+-                import imageio.v2 as imageio
++def task_statistics(policy, suite_name, task_id, args, recorded):
++    instruction, episodes, provenance = recorded
++    if args.official:
++        successes = sum(int(e["success"]) for e in episodes)
++        return dict(suite=suite_name, task=task_id, instruction=instruction, seed=args.seed,
++                    successes=successes, trials=len(episodes), episodes=episodes,
++                    run_config=args.run_config, evaluator=provenance)
+ 
+-                vpath = Path(args.out) / "videos" / suite_name / f"task{task_id:02d}_ep{ep_idx:03d}_succ{int(done)}.mp4"
+-                vpath.parent.mkdir(parents=True, exist_ok=True)
+-                imageio.mimwrite(vpath, frames, fps=20)
+-    finally:
+-        env.close()
++    gear_hist = np.zeros(7, dtype=np.int64)
++    all_action_depths, all_video_depths = [], []
++    timing_acc = {k: [] for k in ("vae_ms", "video_prefill_ms", "router_ms", "action_denoise_ms", "total_ms")}
++    for episode in episodes:
++        trace = episode["trace"]
++        depths = [d for row in trace for d in row["action_depths"]]
++        video = [row["video_depth"] for row in trace]
++        episode.update(mean_action_depth=round(float(np.mean(depths)), 3),
++                       mean_video_depth=round(float(np.mean(video)), 3),
++                       fast12_video_fraction=round(float(np.mean([r["video_mode"] == "fast12" for r in trace])), 4))
++        all_action_depths.extend(depths)
++        all_video_depths.extend(video)
++        for row in trace:
++            for gear in row["action_gears"]:
++                gear_hist[gear] += 1
++            for k in timing_acc:
++                timing_acc[k].append(row[k])
+ 
+     succ_count = sum(int(e["success"]) for e in episodes)
+     jerks2 = [e["jerk_2nd_mse"] for e in episodes if e["jerk_2nd_mse"] is not None]
+@@ -197,8 +128,12 @@ def run_task(policy, suite_name: str, task_id: int, args) -> dict:
+     return {
+         "suite": suite_name,
+         "task_id": task_id,
+-        "task_name": task.name,
+-        "instruction": task.language,
++        "action_horizon": policy.action_horizon,
++        "executed_actions": policy.exec_prefix,
++        "run_config": args.run_config,
++        "task_name": provenance["task_name"],
++        "instruction": instruction,
++        "evaluator": provenance,
+         "seed": args.seed,
+         "trials": len(episodes),
+         "successes": succ_count,
+@@ -215,41 +150,67 @@ def run_task(policy, suite_name: str, task_id: int, args) -> dict:
+     }
+ 
+ 
+-def worker(gpu: str, args, queue: mp.Queue) -> None:
++def worker(gpu: str, plans, finished) -> None:
+     os.environ["CUDA_VISIBLE_DEVICES"] = str(gpu)
+     os.environ["MUJOCO_EGL_DEVICE_ID"] = str(gpu)
+     os.environ["PYOPENGL_PLATFORM"] = "egl"
+     os.environ["MUJOCO_GL"] = "egl"
+-
+-    from .policy import WAMSkipPolicy
+-
+-    policy = WAMSkipPolicy(
+-        args.checkpoint,
+-        args.dataset_stats,
+-        args.vae,
+-        args.wan,
+-        benchmark="libero",
+-        router_path=args.router,
+-        mode=args.mode,
+-        steps=args.steps,
+-        video_mode=args.video_mode,
+-        decision_mode=args.decision_mode,
+-        epsilon=args.epsilon,
+-        video_threshold=args.video_threshold,
+-        cost_lambda=args.cost_lambda,
+-        contact_weight=args.contact_weight,
+-        gripper_weight=args.gripper_weight,
+-        oracle_family=args.oracle_family,
+-        fixed_noise=not args.rolling_noise,
+-        seed=args.seed,
+-        backend=args.backend,
+-        device="cuda",
+-        text_cache=args.text_cache,
+-    )
+-    while (item := queue.get()) is not None:
+-        suite_name, task_id = item
+-        result = run_task(policy, suite_name, task_id, args)
+-        path = Path(args.out) / suite_name / f"task{task_id:02d}.json"
++    # Keep both CUDA and the CPU simulation pool alive across the campaign.
++    ctx = mp.get_context("spawn")
++    size = max(args.envs_per_gpu for args, _ in plans)
++    with ProcessPoolExecutor(size, mp_context=ctx) as pool:
++        for job, (args, queue) in enumerate(plans):
++            run_config(gpu, args, queue, pool)
++            gc.collect()
++            finished.put((job, gpu))
++
++
++def run_config(gpu, args, queue, pool):
++    print(f"GPU {gpu} loading {args.out}, envs={args.envs_per_gpu}", flush=True)
++    if args.official:
++        from loopedwam.policy import Policy
++
++        policy = Policy(args.checkpoint, args.dataset_stats, args.vae, args.wan, benchmark="libero",
++                        action_loops=args.action_loops, steps=args.steps, seed=args.seed, text_cache=args.text_cache)
++        if not policy.elastic:
++            args.envs_per_gpu = 1
++    else:
++        from .policy import WAMSkipPolicy
++
++        policy = WAMSkipPolicy(
++            args.checkpoint,
++            args.dataset_stats,
++            args.vae,
++            args.wan,
++            benchmark="libero",
++            router_path=args.router,
++            mode=args.mode,
++            steps=args.steps,
++            video_mode=args.video_mode,
++            decision_mode=args.decision_mode,
++            epsilon=args.epsilon,
++            video_threshold=args.video_threshold,
++            cost_lambda=args.cost_lambda,
++            contact_weight=args.contact_weight,
++            gripper_weight=args.gripper_weight,
++            oracle_family=args.oracle_family,
++            fixed_noise=not args.rolling_noise,
++            seed=args.seed,
++            backend=args.backend,
++            device="cuda",
++            text_cache=args.text_cache,
++        )
++    def tasks():
++        if args.envs_per_gpu > 1:
++            from .harness import parallel_tasks
++            for suite, task, recorded in parallel_tasks(policy, args, queue, pool):
++                yield suite, task, task_statistics(policy, suite, task, args, recorded)
++        else:
++            while (item := queue.get()) is not None:
++                yield item[0], item[1], run_task(policy, *item, args)
++
++    for suite_name, task_id, result in tasks():
++        path = task_path(args, suite_name, task_id)
+         path.parent.mkdir(parents=True, exist_ok=True)
+         tmp = path.with_suffix(".tmp")
+         tmp.write_text(json.dumps(result, indent=2))
+@@ -260,9 +221,9 @@ def worker(gpu: str, args, queue: mp.Queue) -> None:
+                     "gpu": gpu,
+                     "suite": suite_name,
+                     "task_id": task_id,
+-                    "success_rate": round(result["success_rate"], 4),
+-                    "mean_action_depth": result["mean_action_depth"],
+-                    "mean_video_depth": result["mean_video_depth"],
++                    "success_rate": round(result["successes"] / result["trials"], 4),
++                    "mean_action_depth": result.get("mean_action_depth"),
++                    "mean_video_depth": result.get("mean_video_depth"),
+                 }
+             ),
+             flush=True,
+@@ -276,6 +237,66 @@ def git_revision() -> str:
+         return "unknown"
+ 
+ 
++def task_path(args, suite, task_id):
++    name = f"task{task_id}.json" if args.official else f"task{task_id:02d}.json"
++    return Path(args.out) / suite / name
++
++
++def compatible_task(args, suite, task_id, result):
++    if (result.get("suite") != suite or result.get("task", result.get("task_id")) != task_id
++            or result.get("trials") != args.trials or result.get("seed") != args.seed
++            or [e["episode"] for e in result["episodes"]] != list(range(args.trials))
++            or sum(int(e["success"]) for e in result["episodes"]) != result.get("successes")):
++        return False
++    if "run_config" in result:
++        return result["run_config"] == args.run_config
++    # Only two native jobs were already under way when the harness was introduced.
++    native = {"teacher_loopedwam_n10": ("LoopedWAM", 4, 10), "loopedwam_e_ka1_n2": ("LoopedWAM-E", 1, 2)}
++    return (args.official and args.trials == 50 and args.seed == 42 and args.max_steps is None
++            and native.get(Path(args.out).name) == (Path(args.checkpoint).parent.name, args.action_loops, args.steps))
++
++
++def check_worker_exits(args, exits):
++    """A worker may fail at startup before taking any item from the shared queue."""
++    failed = {gpu: code for gpu, code in exits.items() if code != 0}
++    if not failed:
++        return
++    for suite in args.suites:
++        limit = args.max_steps or MAX_STEPS[suite]
++        for task in args.tasks:
++            path = task_path(args, suite, task)
++            try:
++                result = json.loads(path.read_text())
++                if not compatible_task(args, suite, task, result) or not all(
++                    isinstance(ep["success"], bool) and 0 < ep["steps"] <= limit
++                    for ep in result["episodes"]
++                ):
++                    raise ValueError("incomplete or incompatible episodes")
++            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
++                raise SystemExit(
++                    f"Rollout worker exits {failed}, invalid task {path} ({exc}). "
++                    "Completed tasks are preserved for resume."
++                ) from exc
++    print(f"Warning: rollout worker exits {failed}. All requested tasks verified, summarizing.", flush=True)
++
++
++def summarize_official(args):
++    suites, sources = {}, {}
++    for suite in args.suites:
++        rows = [json.loads(task_path(args, suite, t).read_text()) for t in args.tasks]
++        for row in rows:
++            source = row.get("evaluator", {}).get("framework", "native_loopedwam")
++            sources[source] = sources.get(source, 0) + 1
++        successes, trials = sum(r["successes"] for r in rows), sum(r["trials"] for r in rows)
++        suites[suite] = dict(success_rate=successes / trials, successes=successes, trials=trials,
++                             per_task=[r["successes"] / r["trials"] for r in rows])
++    summary = dict(checkpoint=args.checkpoint, action_loops=args.action_loops, steps=args.steps,
++                   seed=args.seed, suites=suites, evaluator_tasks=sources,
++                   average=float(np.mean([s["success_rate"] for s in suites.values()])))
++    (Path(args.out) / "summary.json").write_text(json.dumps(summary, indent=2))
++    print(json.dumps(summary), flush=True)
++
++
+ def summarize(args) -> None:
+     import torch
+ 
+@@ -286,7 +307,7 @@ def summarize(args) -> None:
+     hist_total = np.zeros(7, dtype=np.int64)
+ 
+     for suite_name in args.suites:
+-        task_files = sorted((out / suite_name).glob("task*.json"))
++        task_files = [out / suite_name / f"task{t:02d}.json" for t in args.tasks]
+         results = [json.loads(p.read_text()) for p in task_files]
+         s_succ = sum(r["successes"] for r in results)
+         s_trials = sum(r["trials"] for r in results)
+@@ -318,6 +339,8 @@ def summarize(args) -> None:
+         "experiment_tag": args.tag or out.name,
+         "git_commit": git_revision(),
+         "torch_version": torch.__version__,
++        "action_horizon": results[0]["action_horizon"],
++        "executed_actions": results[0]["executed_actions"],
+         "checkpoint": str(Path(args.checkpoint).resolve()),
+         "router": str(Path(args.router).resolve()) if args.router else None,
+         "mode": args.mode,
+@@ -348,9 +371,11 @@ def summarize(args) -> None:
+     print(json.dumps(summary["overall"], indent=2), flush=True)
+ 
+ 
+-def main():
++def prepare_run(argv):
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("--checkpoint", required=True)
++    p.add_argument("--official", action="store_true", help="Run the original fixed 32/10 LoopedWAM policy")
++    p.add_argument("--action-loops", type=int, default=4, choices=(1, 2, 4))
+     p.add_argument("--router", help="Trained WAMDepthRouter (.pt) for --mode router")
+     p.add_argument("--dataset-stats", help="Defaults to dataset_stats.json next to checkpoint")
+     p.add_argument("--vae", default="checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth")
+@@ -374,10 +399,18 @@ def main():
+     p.add_argument("--trials", type=int, default=50)
+     p.add_argument("--max-steps", type=int, help="Optional step cap override for quick smoke runs")
+     p.add_argument("--gpus", default="0")
++    p.add_argument("--envs-per-gpu", type=int, default=int(os.getenv("WAM_ENVS_PER_GPU", "1")))
++    p.add_argument("--max-batch-size", type=int, default=int(os.getenv("WAM_MAX_BATCH", "8")))
++    p.add_argument("--batch-wait-ms", type=float, default=float(os.getenv("WAM_BATCH_WAIT_MS", "15")))
++    p.add_argument("--fast-render", action=argparse.BooleanOptionalAction, default=os.getenv("WAM_FAST_RENDER") == "1")
+     p.add_argument("--videos", type=int, default=0, help="Number of episodes per task to save MP4 videos")
+     p.add_argument("--tag", default="")
+     p.add_argument("--out", required=True, help="Target results directory (e.g., results/libero/dynamic_routing/joint_n2)")
+-    args = p.parse_args()
++    args = p.parse_args(argv)
++    if min(args.envs_per_gpu, args.max_batch_size) < 1 or args.batch_wait_ms < 0:
++        p.error("Invalid number of environments or batch settings")
++    if args.rolling_noise or args.backend == "compile":
++        args.envs_per_gpu = 1
+ 
+     args.suites = [s.strip() for s in args.suites.split(",") if s.strip()]
+     args.dataset_stats = args.dataset_stats or str(Path(args.checkpoint).with_name("dataset_stats.json"))
+@@ -387,27 +420,85 @@ def main():
+     from loopskip.data.libero_datamodule import benchmark_module
+ 
+     benchmark_module()
+-    task_ids = args.tasks if args.tasks is not None else list(range(10))
+-    todo = [
+-        (s, t)
+-        for s in args.suites
+-        for t in task_ids
+-        if not (Path(args.out) / s / f"task{t:02d}.json").exists()
+-    ]
+-    if todo:
+-        ctx = mp.get_context("spawn")
++    args.tasks = args.tasks if args.tasks is not None else list(range(10))
++    if len(set(args.tasks)) != len(args.tasks) or not set(args.tasks) <= set(range(10)) or not 1 <= args.trials <= 50:
++        p.error("Use distinct task IDs 0..9 and 1..50 official initial states")
++    # Resume only within the same protocol, including weights, seeds and episode limits.
++    runtime = ("out", "gpus", "tasks", "suites", "videos", "envs_per_gpu", "max_batch_size",
++               "batch_wait_ms", "fast_render")
++    params = {k: v for k, v in vars(args).items() if k not in runtime}
++    for key in ("checkpoint", "router", "dataset_stats", "vae"):
++        if params[key]:
++            path = Path(params[key]).resolve()
++            params[key] = [str(path), path.stat().st_size, path.stat().st_mtime_ns]
++    args.run_config = json.loads(json.dumps(params))
++    todo = []
++    for suite in args.suites:
++        for task in args.tasks:
++            path = task_path(args, suite, task)
++            if not path.exists():
++                todo.append((suite, task))
++            elif not compatible_task(args, suite, task, json.loads(path.read_text())):
++                p.error(f"Incompatible run in {path}, select a separate output directory")
++    return args, todo
++
++
++def finish(args):
++    if args.official:
++        summarize_official(args)
++    else:
++        summarize(args)
++
++
++def main():
++    argv = sys.argv[1:]
++    runs = [argv]
++    if len(argv) == 2 and argv[0] == "--plan":
++        runs = [json.loads(line) for line in Path(argv[1]).read_text().splitlines() if line.strip()]
++    ctx = mp.get_context("spawn")
++    plans, outputs, gpus = [], set(), None
++    for run_args in runs:
++        args, todo = prepare_run(run_args)
++        if not todo:
++            if not (Path(args.out) / "summary.json").exists():
++                finish(args)
++            continue
++        devices = [g.strip() for g in args.gpus.split(",") if g.strip()]
++        if not devices or len(set(devices)) != len(devices) or (gpus and devices != gpus):
++            raise SystemExit("Use a single list of distinct GPUs for a plan")
++        if Path(args.out).resolve() in outputs:
++            raise SystemExit(f"Duplicate output directory {args.out}")
++        outputs.add(Path(args.out).resolve())
++        gpus = devices
+         queue = ctx.Queue()
+-        gpus = [g.strip() for g in args.gpus.split(",") if g.strip()]
+         for item in todo + [None] * len(gpus):
+             queue.put(item)
+-        workers = [ctx.Process(target=worker, args=(gpu, args, queue)) for gpu in gpus]
+-        for w in workers:
+-            w.start()
+-        for w in workers:
+-            w.join()
+-        if any(w.exitcode for w in workers):
+-            raise SystemExit("One or more rollout workers failed; completed tasks are preserved for resume")
+-    summarize(args)
++        plans.append((args, queue))
++
++    if not plans:
++        return
++    finished = ctx.Queue()
++    workers = [ctx.Process(target=worker, args=(gpu, plans, finished)) for gpu in gpus]
++    for w in workers:
++        w.start()
++    completed = [set() for _ in plans]
++    # Each queue has one sentinel per GPU. A faster GPU can start the next
++    # configuration while the other finishes its last shards.
++    while any(w.is_alive() for w in workers):
++        try:
++            idx, gpu = finished.get(timeout=2)
++        except Empty:
++            continue
++        completed[idx].add(gpu)
++        if len(completed[idx]) == len(gpus):
++            finish(plans[idx][0])
++    for w in workers:
++        w.join()
++    exits = {gpu: w.exitcode for gpu, w in zip(gpus, workers)}
++    for (args, _), done in zip(plans, completed):
++        if len(done) < len(gpus):
++            check_worker_exits(args, exits)
++            finish(args)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/loopskip/wam/latency_profiler.py b/loopskip/wam/latency_profiler.py
+index 4d6413f..22be953 100644
+--- a/loopskip/wam/latency_profiler.py
++++ b/loopskip/wam/latency_profiler.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ 
+ import argparse
+ import json
++import re
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -22,12 +23,11 @@ def profile(args) -> None:
+     images = [torch.from_numpy(rng.uniform(-1.0, 1.0, size=(3, 224, 448)).astype(np.float32)) for _ in range(total_obs)]
+     states = [rng.normal(size=(8,)).astype(np.float32) for _ in range(total_obs)]
+     contacts = [float(0.05 if (i % 5 == 0) else 0.001) for i in range(total_obs)]
+-    instructions = [
+-        "pick up the black bowl between the plate and the ramekin and place it on the plate",
+-        "put both the alphabet soup and the tomato sauce in the basket",
+-        "turn on the stove and put the moka pot on it",
+-        "open the middle drawer of the cabinet",
+-    ]
++    from loopedwam.data.text import DEFAULT_PROMPT, prompt_path
++    prompts = json.loads(Path(args.prompts).read_text())
++    if not prompts or not args.text_cache or not all(prompt_path(args.text_cache, p).is_file() for p in prompts):
++        raise ValueError("Precompute all LIBERO text embeddings before timing")
++    instructions = [p.removeprefix(DEFAULT_PROMPT.format(task="")) for p in prompts]
+ 
+     for steps in args.steps:
+         for mode in args.modes:
+@@ -46,6 +46,7 @@ def profile(args) -> None:
+                 video_threshold=args.video_threshold,
+                 cost_lambda=args.cost_lambda,
+                 backend=args.backend,
++                seed=args.seed,
+                 device=str(device),
+                 text_cache=args.text_cache,
+             )
+@@ -57,11 +58,13 @@ def profile(args) -> None:
+                     policy.infer_with_telemetry(images[0], states[0], instructions[0], contacts[0], sync_timing=True)
+                 policy.mode = "router"
+ 
+-            if device.type == "cuda":
+-                torch.cuda.reset_peak_memory_stats(device)
++            for prompt in prompts:
++                policy.text(prompt)
+ 
+             records = []
+             for idx in range(total_obs):
++                if idx == args.warmup and device.type == "cuda":
++                    torch.cuda.reset_peak_memory_stats(device)
+                 _, telem = policy.infer_with_telemetry(
+                     images[idx],
+                     states[idx],
+@@ -76,7 +79,10 @@ def profile(args) -> None:
+             gears = [g for r in records for g in r["action_gears"]]
+             hist = np.bincount(gears, minlength=7).tolist()
+             row = {
+-                "tag": args.tag or mode,
++                "tag": re.sub(r"_n\d+$", f"_n{steps}", args.tag or mode),
++                "action_horizon": policy.action_horizon,
++                "executed_actions": policy.exec_prefix,
++                "stimulus": "synthetic_images_and_state_cached_libero_prompts",
+                 "mode": mode,
+                 "router_family": policy.router.family if policy.router is not None else None,
+                 "steps": steps,
+@@ -86,6 +92,7 @@ def profile(args) -> None:
+                 "video_threshold": args.video_threshold if mode == "router" else None,
+                 "backend": args.backend,
+                 "batch_size": 1,
++                "warmup": args.warmup,
+                 "runs": args.runs,
+                 "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
+                 "torch_version": torch.__version__,
+@@ -106,6 +113,7 @@ def profile(args) -> None:
+             with out.open("a") as f:
+                 f.write(json.dumps(row) + "\n")
+             print(json.dumps(row), flush=True)
++            del policy
+ 
+ 
+ def main():
+@@ -115,7 +123,8 @@ def main():
+     p.add_argument("--dataset-stats")
+     p.add_argument("--vae", default="checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth")
+     p.add_argument("--wan", default="checkpoints/Wan2.1-T2V-1.3B")
+-    p.add_argument("--text-cache")
++    p.add_argument("--text-cache", default="data/prepared/libero/text")
++    p.add_argument("--prompts", default="data/prepared/libero/prompts.json")
+     p.add_argument("--modes", nargs="+", default=["0", "1", "2", "3", "4", "5", "6", "router"])
+     p.add_argument("--steps", type=int, nargs="+", default=[2, 5, 10])
+     p.add_argument("--video-mode", default="auto", choices=("auto", "full30", "fast12"))
+@@ -129,10 +138,12 @@ def main():
+     p.add_argument("--runs", type=int, default=100)
+     p.add_argument("--seed", type=int, default=42)
+     p.add_argument("--tag", default="")
+-    p.add_argument("--output", default="results/libero/latency_3090/latency_breakdown.jsonl")
++    p.add_argument("--output", default="outputs/wam_libero/latency_debug.jsonl")
+     args = p.parse_args()
+     if "router" in args.modes and not args.router:
+         args.modes = [m for m in args.modes if m != "router"]
++    if not args.modes or args.runs <= 0 or args.warmup < 0:
++        p.error("Supply valid modes, router weights if needed, and a positive number of runs")
+     profile(args)
+ 
+ 
+diff --git a/loopskip/wam/model.py b/loopskip/wam/model.py
+index 73905c8..0ca63a8 100644
+--- a/loopskip/wam/model.py
++++ b/loopskip/wam/model.py
+@@ -52,7 +52,7 @@ from loopedwam.models.loopedwam import (  # noqa: E402
+     load_checkpoint,
+     masked_action_loss,
+ )
+-from loopedwam.models.wan_video_dit import sinusoidal_embedding_1d  # noqa: E402
++from loopedwam.models.wan_video_dit import flash_attention, modulate, sinusoidal_embedding_1d  # noqa: E402
+ 
+ 
+ # 7 Nested Action Compute Gears: 3 Intra-Loop Skip gears (<1x) + 4 Looped gears (1x..4x)
+@@ -119,6 +119,20 @@ class ZeroInitConditionTable(nn.Module):
+         return self.table[index]
+ 
+ 
++def dense_action_block(mot, block, x, freqs, tmod, context_mask, video_k, video_v, text_k, text_v):
++    """The first frame and current actions are fully visible. Text contains padding."""
++    io = mot._build_expert_attention_io(mot.mixtures["action"], block, x, freqs, tmod)
++    # SDPA under BF16 autocast consumes BF16 keys. Cast only the action suffix
++    # when the frozen video prefix has already been converted.
++    action_k = io[1].to(video_k.dtype)
++    mixed = flash_attention(io[0], torch.cat((video_k, action_k), 1), torch.cat((video_v, io[2]), 1), block.num_heads)
++    x = block.gate(io[3], io[4], block.self_attn.o(mixed))
++    ca = block.cross_attn
++    q = ca.norm_q(ca.q(block.norm3(x)))
++    x = x + ca.o(flash_attention(q, text_k, text_v, ca.num_heads, ctx_mask=context_mask.unsqueeze(1)))
++    return block.gate(x, io[7], block.ffn(modulate(block.norm2(x), io[5], io[6])))
++
++
+ def prefill_video_cache_subset(
+     mot: LoopMoT,
+     video_tokens: torch.Tensor,
+@@ -126,7 +140,7 @@ def prefill_video_cache_subset(
+     video_t_mod: torch.Tensor,
+     video_context: torch.Tensor,
+     video_context_mask: torch.Tensor,
+-    video_attention_mask: torch.Tensor,
++    video_attention_mask: Optional[torch.Tensor],
+     slots: Sequence[int] = VIDEO_FULL_SLOTS,
+ ) -> Tuple[List[Optional[torch.Tensor]], List[Optional[torch.Tensor]]]:
+     """Run clean observation through selected virtual layers (30L full or 12L fast) into a 30-slot KV list."""
+@@ -139,7 +153,8 @@ def prefill_video_cache_subset(
+         phys_idx = schedule[slot][1]
+         block = expert.blocks[phys_idx]
+         io = mot._build_expert_attention_io(expert, block, x, video_freqs, video_t_mod)
+-        mixed = mot._mixed_attention(*io[:3], video_attention_mask)
++        mixed = (flash_attention(*io[:3], mot.num_heads) if video_attention_mask is None
++                 else mot._mixed_attention(*io[:3], video_attention_mask))
+         keys[slot] = io[1]
+         values[slot] = io[2]
+         x = mot._post(block, io, mixed, video_context, video_context_mask)
+@@ -153,18 +168,30 @@ class LoopedWAMSkip(nn.Module):
+         self,
+         parent: LoopedWAM,
+         *,
++        action_horizon: int = ACTION_HORIZON,
+         end_prefix: int = 10,
+         gripper_loss: bool = True,
+         enable_fast_video: bool = True,
+         checkpoint_blocks: bool = False,
++        checkpoint_above: int = 0,
+         seed: int = 42,
+     ):
+         super().__init__()
+         self.parent = parent.requires_grad_(False).eval()
++        self.action_horizon = int(action_horizon)
+         self.end_prefix = int(end_prefix)
++        if not 1 <= self.end_prefix <= self.action_horizon <= ACTION_HORIZON:
++            raise ValueError("Expected 1 <= end_prefix <= action_horizon <= 32")
+         self.gripper_loss = bool(gripper_loss)
+         self.enable_fast_video = bool(enable_fast_video)
+         self.checkpoint_blocks = bool(checkpoint_blocks)
++        self.checkpoint_above = int(checkpoint_above)
++        self.dense_first_frame = False
++        self.teacher_block = None
++        self.teacher_graph = None
++        self.compact_kv = False
++        self.activation_budget = None
++        self.keep_layers = 0
+ 
+         action = copy.deepcopy(parent.action_expert).requires_grad_(True)
+         width = action.hidden_dim
+@@ -227,7 +254,7 @@ class LoopedWAMSkip(nn.Module):
+         ]
+ 
+     @torch.no_grad()
+-    def prefill(self, sample: dict, video_mode: str = "full30"):
++    def prefill(self, sample: dict, video_mode: str = "full30", *, teacher: bool = False):
+         """Encode first-frame video KV cache in either 30-layer full mode or 12-layer fast mode."""
+         if video_mode not in ("full30", "fast12"):
+             raise ValueError(f"Unknown video_mode {video_mode!r}; expected 'full30' or 'fast12'")
+@@ -245,17 +272,24 @@ class LoopedWAMSkip(nn.Module):
+             fuse_vae_embedding_in_latents=True,
+         )
+         n = video[0].shape[1]
+-        attention = parent._build_mot_attention_mask(n, ACTION_HORIZON, video[9], latents.device)
++        horizon = ACTION_HORIZON if teacher else self.action_horizon
++        dense = self.dense_first_frame and n == video[9]
++        attention = None if dense else parent._build_mot_attention_mask(n, horizon, video[9], latents.device)
+         slots = VIDEO_FULL_SLOTS if video_mode == "full30" else VIDEO_FAST_SLOTS
+         keys, values = prefill_video_cache_subset(
+-            parent.mot, video[0], video[5], video[2], video[3], video[4], attention[:n, :n], slots=slots
++            parent.mot, video[0], video[5], video[2], video[3], video[4],
++            None if dense else attention[:n, :n], slots=slots
+         )
+-        return context, mask, keys, values, attention[n:, :]
++        if dense and self.compact_kv and torch.is_autocast_enabled() and torch.get_autocast_dtype("cuda") == torch.bfloat16:
++            for slot in slots:
++                keys[slot] = keys[slot].bfloat16()
++                values[slot] = values[slot].bfloat16()
++        return context, mask, keys, values, None if dense else attention[n:, :]
+ 
+-    @staticmethod
+-    def conditioning(expert, context: torch.Tensor, mask: torch.Tensor):
++    def conditioning(self, expert, context: torch.Tensor, mask: torch.Tensor):
+         embedded = expert.text_embedding(context)
+-        return embedded, mask[:, None, :].expand(-1, ACTION_HORIZON, -1), cache_text_kv(expert, embedded)
++        horizon = ACTION_HORIZON if expert is self.parent.action_expert else self.action_horizon
++        return embedded, mask[:, None, :].expand(-1, horizon, -1), cache_text_kv(expert, embedded)
+ 
+     def base_tmod(
+         self,
+@@ -276,6 +310,19 @@ class LoopedWAMSkip(nn.Module):
+             tmod = tmod + self.step_condition(tau.new_full(tau.shape, d)) + self.video_mode_condition(v_idx).to(tmod)
+         return tmod
+ 
++    def _run_slot(self, mot, index, slot, x, freqs, tmod, context_mask, keys, values, mask, text_kv,
++                  teacher, recompute):
++        if mask is None:
++            fn = self.teacher_block if teacher and self.teacher_block is not None else dense_action_block
++            args = (mot, mot.mixtures["action"].blocks[index], x, freqs, tmod, context_mask,
++                    keys[slot], values[slot], *text_kv[index])
++        else:
++            fn = partial(_block, mot, index, slot)
++            args = (x, freqs, tmod, context_mask, keys, values, mask, text_kv)
++        if recompute:
++            return checkpoint(fn, *args, use_reentrant=False, preserve_rng_state=False)
++        return fn(*args)
++
+     def forward_prelude_slot0(
+         self,
+         z: torch.Tensor,
+@@ -292,10 +339,9 @@ class LoopedWAMSkip(nn.Module):
+         keys, values, attn_mask = cache
+         freqs = expert.get_freqs(z.shape[1])
+         x0 = expert.action_encoder(z)
+-        fn = partial(_block, mot, 0, 0)
+-        args = (x0, freqs, tmod_base, ctx_mask, keys, values, attn_mask, text_kv)
+-        use_ckpt = self.checkpoint_blocks and not teacher and torch.is_grad_enabled()
+-        return checkpoint(fn, *args, use_reentrant=False) if use_ckpt else fn(*args)
++        use_ckpt = self.checkpoint_blocks and self.keep_layers == 0 and not teacher and torch.is_grad_enabled()
++        return self._run_slot(mot, 0, 0, x0, freqs, tmod_base, ctx_mask, keys, values,
++                              attn_mask, text_kv, teacher, use_ckpt)
+ 
+     def forward_gear_tail(
+         self,
+@@ -307,7 +353,7 @@ class LoopedWAMSkip(nn.Module):
+         gear: int = 6,
+         teacher: bool = False,
+     ) -> torch.Tensor:
+-        """Run remaining slots `ACTION_GEAR_SLOTS[gear][1:]` and project velocity `[B, 32, action_dim]`."""
++        """Run remaining slots and project velocity [B, horizon, action_dim]."""
+         if gear not in ACTION_GEAR_SLOTS:
+             raise ValueError(f"gear must be in 0..6, got {gear}")
+         mot = self.parent.mot if teacher else self.student
+@@ -327,14 +373,13 @@ class LoopedWAMSkip(nn.Module):
+ 
+         x = x_after_slot0
+         use_ckpt = self.checkpoint_blocks and not teacher and torch.is_grad_enabled()
+-        for slot in ACTION_GEAR_SLOTS[gear][1:]:
++        for layer, slot in enumerate(ACTION_GEAR_SLOTS[gear][1:], 1):
+             if keys[slot] is None:
+                 raise RuntimeError(f"Gear {gear} requested uncomputed video cache slot {slot}")
+             phys_idx = schedule[slot][1]
+             slot_tmod = tmod_coda if slot >= 27 else tmod_core
+-            fn = partial(_block, mot, phys_idx, slot)
+-            args = (x, freqs, slot_tmod, ctx_mask, keys, values, attn_mask, text_kv)
+-            x = checkpoint(fn, *args, use_reentrant=False) if use_ckpt else fn(*args)
++            x = self._run_slot(mot, phys_idx, slot, x, freqs, slot_tmod, ctx_mask, keys, values,
++                               attn_mask, text_kv, teacher, use_ckpt and layer >= self.keep_layers)
+         return expert.post(x)
+ 
+     def velocity(
+@@ -391,9 +436,18 @@ class LoopedWAMSkip(nn.Module):
+         video_mode: Optional[str] = None,
+     ):
+         """Distillation loss for one `(gear in 0..6, steps N in {2, 5, 10})` setting."""
++        if self.activation_budget is not None:
++            self.keep_layers = self.activation_budget // steps
++            self.checkpoint_blocks = ACTION_GEAR_DEPTHS[gear] > self.keep_layers
++        elif self.checkpoint_above:
++            self.checkpoint_blocks = ACTION_GEAR_DEPTHS[gear] * steps > self.checkpoint_above
+         # Always compute 30-layer teacher trajectory on full30 video cache
+-        context, mask, full_keys, full_values, attention = self.prefill(sample, video_mode="full30")
+-        full_cache = (full_keys, full_values, attention)
++        h = self.action_horizon
++        context, mask, full_keys, full_values, attention = self.prefill(sample, video_mode="full30", teacher=True)
++        teacher_cache = (full_keys, full_values, attention)
++        # Video tokens precede actions. Only the teacher sees the remaining action tokens.
++        video_tokens = full_keys[0].shape[1]
++        full_cache = (full_keys, full_values, None if attention is None else attention[:h, :video_tokens + h])
+ 
+         # When `enable_fast_video` is active and gear is in {0..3}, train half the updates on 12-layer fast video cache
+         # (which is an exact slice of the 1-loop video forward pass).
+@@ -404,8 +458,8 @@ class LoopedWAMSkip(nn.Module):
+                 video_mode = "full30"
+ 
+         if video_mode == "fast12":
+-            _, _, fast_keys, fast_values, _ = self.prefill(sample, video_mode="fast12")
+-            student_cache = (fast_keys, fast_values, attention)
++            _, _, fast_keys, fast_values, fast_attention = self.prefill(sample, video_mode="fast12")
++            student_cache = (fast_keys, fast_values, fast_attention)
+         else:
+             student_cache = full_cache
+ 
+@@ -413,7 +467,10 @@ class LoopedWAMSkip(nn.Module):
+             teacher_condition = self.conditioning(self.parent.action_expert, context, mask)
+ 
+         def teacher_fn(z_in: torch.Tensor, t_in: torch.Tensor) -> torch.Tensor:
+-            return self.velocity(z_in, t_in, teacher_condition, full_cache, teacher=True)
++            return self.velocity(z_in, t_in, teacher_condition, teacher_cache, teacher=True)
++
++        if self.teacher_graph is not None and attention is None:
++            teacher_fn = self.teacher_graph.bind(self, teacher_condition, teacher_cache, noise)
+ 
+         student_condition = self.conditioning(self.student_action, context, mask)
+ 
+@@ -427,7 +484,8 @@ class LoopedWAMSkip(nn.Module):
+                 endpoint = endpoint + (grid[j + 1] - grid[j]) * velocities[-1]
+ 
+         n = int(steps)
+-        z = noise
++        z = noise[:, :h]
++        pad = sample["action_is_pad"][:, :h]
+         local = z.new_zeros(len(z))
+         for j in range(n):
+             if j <= n - 3:
+@@ -439,15 +497,17 @@ class LoopedWAMSkip(nn.Module):
+                 target = (
+                     velocities[0]
+                     if stop == 1
+-                    else ((states[stop] - z.detach()) / (grid[stop] - grid[start])).detach()
++                    else ((states[stop] - noise.detach()) / (grid[stop] - grid[start])).detach()
+                 )
+             else:
+-                target = teacher_target(teacher_fn, z, tau, next_tau)
++                # Lift the student's current prefix to the teacher's native 32-token trajectory.
++                teacher_z = z if h == ACTION_HORIZON else torch.cat((z.detach(), states[start][:, h:]), dim=1)
++                target = teacher_target(teacher_fn, teacher_z, tau, next_tau)
+             v = self.velocity(
+                 z, current_tau, student_condition, student_cache,
+                 teacher=False, gear=gear, d=1.0 / n, video_mode=video_mode,
+             )
+-            local = local + masked_action_loss(v, target, sample["action_is_pad"]) / n
++            local = local + masked_action_loss(v, target[:, :h], pad) / n
+             z = z + (grid[stop] - grid[start]) * v
+ 
+         end, grip = endpoint_losses(
+@@ -456,13 +516,16 @@ class LoopedWAMSkip(nn.Module):
+         )
+ 
+         # Native full-depth (Gear 6, full30, d=0) flow-matching anchor locks System-2 ceiling
+-        clean = sample["action"]
++        clean = sample["action"][:, :h]
++        anchor_noise = anchor_noise[:, :h]
+         noisy = anchor_tau[:, None, None] * anchor_noise + (1.0 - anchor_tau[:, None, None]) * clean
++        if self.activation_budget is not None:
++            self.checkpoint_blocks = self.activation_budget == 0
+         v_anchor = self.velocity(
+             noisy, anchor_tau, student_condition, full_cache,
+             teacher=False, gear=6, d=0.0, video_mode="full30",
+         )
+-        anchor = masked_action_loss(v_anchor, anchor_noise - clean, sample["action_is_pad"])
++        anchor = masked_action_loss(v_anchor, anchor_noise - clean, pad)
+         anchor = anchor * self.parent.train_action_scheduler.training_weight(anchor_tau * 1000.0)
+ 
+         components = dict(local=local, end=end, grip=grip, anchor=anchor)
+@@ -479,6 +542,7 @@ def load_wam_skip(path, vae_path, *, device: str = "cuda", use_ema: bool = True)
+     cfg = payload.get("loopskip_config", payload.get("transport_config", {}))
+     policy = LoopedWAMSkip(
+         parent,
++        action_horizon=cfg.get("action_horizon", ACTION_HORIZON),
+         end_prefix=cfg.get("end_prefix", 10),
+         gripper_loss=cfg.get("gripper_loss", True),
+         enable_fast_video=cfg.get("enable_fast_video", True),
+@@ -499,6 +563,7 @@ def wam_skip_payload(
+     ema_trainable: Optional[dict] = None,
+ ) -> dict:
+     """Self-contained checkpoint compatible with LoopedWAM loader + LoopSkip 7-gear/EMA metadata."""
++    config = dict(config, action_horizon=policy.action_horizon, end_prefix=policy.end_prefix)
+     trainable = policy.trainable_state_dict()
+     export_action = ema_trainable["student_action"] if ema_trainable is not None else trainable["student_action"]
+     mot = dict(teacher_payload["mot"])
+diff --git a/loopskip/wam/policy.py b/loopskip/wam/policy.py
+index 89159a1..8b7b0d2 100644
+--- a/loopskip/wam/policy.py
++++ b/loopskip/wam/policy.py
+@@ -14,7 +14,6 @@ ensure_loopedwam_path()
+ 
+ from loopedwam.data.normalizer import MODES, load_normalizers  # noqa: E402
+ from loopedwam.data.text import DEFAULT_PROMPT, PromptEncoder  # noqa: E402
+-from loopedwam.models.loopedwam import ACTION_HORIZON  # noqa: E402
+ 
+ from .model import (  # noqa: E402
+     ACTION_GEAR_DEPTHS,
+@@ -67,6 +66,8 @@ class WAMSkipPolicy:
+         self.normalizer = load_normalizers(dataset_stats, MODES[benchmark])
+         self.text = PromptEncoder(wan_dir, str(self.device), text_cache)
+         self.action_dim = self.model.parent.action_dim
++        self.action_horizon = self.model.action_horizon
++        self.exec_prefix = self.model.end_prefix
+ 
+         self.mode = str(mode)
+         self.steps = int(steps)
+@@ -87,8 +88,11 @@ class WAMSkipPolicy:
+         self.video_gate = None
+         if router_path:
+             self.router, self.video_gate, self.router_meta = load_wam_router(
+-                router_path, device=self.device, expected_identity=None
++                router_path, device=self.device, expected_identity=self.payload.get("identity")
+             )
++            cfg = self.router_meta["config"]
++            if (cfg.get("action_horizon", 32), cfg.get("exec_prefix", 10)) != (self.action_horizon, self.exec_prefix):
++                raise ValueError("Router and student prediction/execution horizons must match")
+         elif self.mode == "router":
+             raise ValueError("mode='router' requires --router checkpoint path")
+ 
+@@ -122,7 +126,7 @@ class WAMSkipPolicy:
+         contact_delta: float = 0.0,
+         sync_timing: bool = False,
+     ) -> Tuple[np.ndarray, dict]:
+-        """Predict denormalized `[32, A]` action chunk and detailed per-step routing & latency telemetry."""
++        """Predict a denormalized [horizon, A] action chunk with routing and latency telemetry."""
+         proprio = self.normalizer["state"].forward(torch.as_tensor(np.asarray(raw_state, dtype=np.float32)))
+         context, ctx_mask = self.text(DEFAULT_PROMPT.format(task=instruction))
+ 
+@@ -130,7 +134,7 @@ class WAMSkipPolicy:
+             gen = torch.Generator(device="cpu").manual_seed(self.seed)
+         else:
+             gen = self._rolling_gen
+-        noise = torch.randn((1, ACTION_HORIZON, self.action_dim), generator=gen, dtype=torch.float32)
++        noise = torch.randn((1, self.action_horizon, self.action_dim), generator=gen, dtype=torch.float32)
+ 
+         img = image.unsqueeze(0) if image.ndim == 3 else image
+         prop_gpu = proprio.reshape(1, 1, -1).to(self.device, dtype=torch.float32)
+@@ -153,6 +157,7 @@ class WAMSkipPolicy:
+             # 2. Optional pre-prefill 1D VideoFastGate (decides 12L fast vs 30L full Video Prefill)
+             t_r0 = time.perf_counter_ns()
+             active_vmode = "full30"
++            video_gate_used = False
+             if self.video_mode in ("full30", "fast12"):
+                 active_vmode = self.video_mode
+             elif self.video_mode == "auto":
+@@ -160,6 +165,7 @@ class WAMSkipPolicy:
+                     active_vmode = "fast12"
+                 elif self.mode == "router" and self.video_gate is not None and self.model.enable_fast_video:
+                     vg_feat = wam_video_gate_features(latents, prop_gpu[:, 0], contact_t)
++                    video_gate_used = True
+                     if bool(self.video_gate.should_use_fast12(vg_feat, self.video_threshold).item()):
+                         active_vmode = "fast12"
+             if sync_timing:
+@@ -237,10 +243,11 @@ class WAMSkipPolicy:
+                         g: self.model.forward_gear_tail(x1, tmod_base, cond, cache, gear=g, teacher=False)
+                         for g in set(allowed) | {6}
+                     }
+-                    pad_mask = torch.zeros((1, ACTION_HORIZON), dtype=torch.bool, device=self.device)
++                    pad_mask = torch.zeros((1, self.action_horizon), dtype=torch.bool, device=self.device)
+                     # Evaluate full 7-gear vector (fill unrequested slots with Gear 6)
+                     full_preds = {g: preds.get(g, preds[6]) for g in range(7)}
+-                    errs = compute_wam_gear_errors(full_preds, preds[6], pad_mask, gripper_weight=self.gripper_weight)
++                    errs = compute_wam_gear_errors(full_preds, preds[6], pad_mask, exec_prefix=self.exec_prefix,
++                                                 gripper_weight=self.gripper_weight)
+                     allowed_t = torch.tensor(allowed, dtype=torch.long, device=self.device)
+                     idx, _ = choose_oracle_gears(
+                         errs, tau, contact_t, allowed_t, epsilon=self.epsilon, contact_weight=self.contact_weight
+@@ -254,7 +261,8 @@ class WAMSkipPolicy:
+                         else:
+                             t_rj = time.perf_counter_ns()
+                             d_t = tau.new_full((1,), d_val)
+-                            j_feat = wam_joint_features(x1, values[0], prop_gpu[:, 0], tau, d_t, contact_t)
++                            j_feat = wam_joint_features(x1, values[0], prop_gpu[:, 0], tau, d_t, contact_t,
++                                                        exec_prefix=self.exec_prefix)
+                             gear = int(
+                                 self.router.select_gear(
+                                     j_feat,
+@@ -287,6 +295,8 @@ class WAMSkipPolicy:
+ 
+         actions_norm = z[0].float().cpu()
+         denorm = self.normalizer["action"].backward(actions_norm[None])[0].numpy()
++        if denorm.shape != (self.action_horizon, self.action_dim) or not np.isfinite(denorm).all():
++            raise ValueError("Invalid action chunk")
+         if sync_timing:
+             self._sync()
+         total_ms = (time.perf_counter_ns() - t_total0) / 1e6
+@@ -295,6 +305,7 @@ class WAMSkipPolicy:
+         action_depths = [ACTION_GEAR_DEPTHS[g] for g in selected_gears]
+         telemetry = {
+             "video_mode": active_vmode,
++            "video_gate_used": video_gate_used,
+             "video_depth": video_depth,
+             "action_gears": selected_gears,
+             "action_depths": action_depths,
+diff --git a/loopskip/wam/router.py b/loopskip/wam/router.py
+index 194c876..e982e86 100644
+--- a/loopskip/wam/router.py
++++ b/loopskip/wam/router.py
+@@ -49,8 +49,12 @@ def wam_joint_features(
+     exec_prefix: int = 10,
+ ) -> torch.Tensor:
+     """Decoupled 2D features: executed action prefix + lookahead actions + video context + state + (tau, d, contact)."""
++    if not 1 <= exec_prefix <= action_slot0.size(1):
++        raise ValueError("Invalid executed action count")
+     exec_pool = action_slot0[:, :exec_prefix].float().mean(dim=1)
+-    tail_pool = action_slot0[:, exec_prefix:].float().mean(dim=1)
++    # 8/8 replans without a lookahead tail. The mean of an empty slice would be NaN.
++    tail = action_slot0[:, exec_prefix:]
++    tail_pool = tail.float().mean(dim=1) if tail.size(1) else torch.zeros_like(exec_pool)
+     vid_pool = video_slot0_v.float().mean(dim=1)
+     state = proprio.float().reshape(len(action_slot0), -1)
+     scalars = torch.stack(
+diff --git a/loopskip/wam/stage2.py b/loopskip/wam/stage2.py
+index 9bc822e..2944879 100644
+--- a/loopskip/wam/stage2.py
++++ b/loopskip/wam/stage2.py
+@@ -10,6 +10,7 @@ from __future__ import annotations
+ 
+ import argparse
+ import json
++import os
+ import random
+ from pathlib import Path
+ from typing import Dict, List, Optional, Sequence, Tuple
+@@ -23,7 +24,8 @@ from loopskip.upstream import ensure_loopedwam_path
+ 
+ ensure_loopedwam_path()
+ 
+-from loopedwam.data.latents import LatentCache  # noqa: E402
++from .observations import observation_cache
++from .training_log import align_training_log
+ from loopedwam.data.windows import Windows  # noqa: E402
+ 
+ from .model import ACTION_GEAR_DEPTHS, load_wam_skip  # noqa: E402
+@@ -47,8 +49,9 @@ def compute_wam_gear_errors(
+     exec_prefix: int = 10,
+     prefix_weight: float = 2.0,
+     gripper_weight: float = 5.0,
++    gears: Sequence[int] = tuple(range(7)),
+ ) -> torch.Tensor:
+-    """Contact- & executed-prefix-weighted RMS velocity discrepancy `[B, 7]` against Gear-6 full30 reference.
++    """Weighted RMS velocity discrepancy against Gear-6 full30 in the requested gear order.
+ 
+     Normalizing by active weighted element count prevents trajectory-tail padding from shrinking errors
+     on final placement/insertion frames.
+@@ -66,7 +69,7 @@ def compute_wam_gear_errors(
+     denom = weights.sum(dim=(1, 2)).clamp_min(1.0)
+ 
+     cols = []
+-    for g in range(7):
++    for g in gears:
+         diff_sq = (predictions[g].float() - ref).square()
+         rms = ((diff_sq * weights).sum(dim=(1, 2)) / denom).sqrt()
+         cols.append(rms)
+@@ -149,18 +152,25 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
+     np.random.seed(seed)
+ 
+     policy, payload = load_wam_skip(cfg["checkpoint"], cfg["vae"], device=str(device), use_ema=True)
++    if (cfg.get("action_horizon", 32), cfg.get("exec_prefix", 10)) != (policy.action_horizon, policy.end_prefix):
++        raise ValueError("Router and student prediction/execution horizons must match")
+     backbone_id = payload.get("identity", str(Path(cfg["checkpoint"]).resolve()))
+     windows = Windows(cfg["data"], cfg.get("text"))
+-    cache = LatentCache(cfg.get("latents") or Path(cfg["data"]) / "latents", len(windows), windows.latent_shape)
++    cache = observation_cache(cfg, windows)
+ 
+-    # Episode-disjoint train / val split (90% / 10% by episode index)
+-    num_eps = len(windows.episode_starts)
+-    val_eps = set(range(max(1, num_eps - max(1, num_eps // 10)), num_eps))
++    # The upstream index is ordered by suite and task. Hold out entire episodes
++    # per instruction so validation covers all 40 tasks instead of only LIBERO-10.
++    rng = np.random.default_rng(seed)
++    prompts = windows.prompt_id[windows.episode_starts]
++    val_eps = set()
++    for task in np.unique(prompts):
++        group = np.flatnonzero(prompts == task)
++        if len(group) >= 2:
++            val_eps.update(rng.choice(group, size=max(1, len(group) // 10), replace=False).tolist())
+     train_indices, val_indices = [], []
+     for idx in range(len(windows)):
+         (val_indices if int(windows.episode_of[idx]) in val_eps else train_indices).append(idx)
+ 
+-    rng = np.random.default_rng(seed)
+     max_train = int(cfg.get("max_train_windows", 0))
+     max_val = int(cfg.get("max_val_windows", 0))
+     if max_train and len(train_indices) > max_train:
+@@ -196,9 +206,9 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
+             batch = windows.batch(chunk_idx)
+             contacts = compute_window_contacts(windows, chunk_idx).to(device)
+             sample = {
+-                "action": batch["action"].to(device),
++                "action": batch["action"][:, :policy.action_horizon].to(device),
+                 "proprio": batch["proprio"][:, None].to(device),
+-                "action_is_pad": batch["action_is_pad"].to(device),
++                "action_is_pad": batch["action_is_pad"][:, :policy.action_horizon].to(device),
+                 "context": batch["context"].to(device),
+                 "context_mask": batch["context_mask"].to(device),
+                 "first_frame_latents": cache.read(chunk_idx, frames=1).to(device),
+@@ -244,13 +254,14 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
+                         video_mode="fast12", native_timestep=nat_vec,
+                     )
+                     fast_video_err = compute_wam_gear_errors(
+-                        {g: v_fast3 for g in range(7)},
++                        {3: v_fast3},
+                         preds[6],
+                         sample["action_is_pad"],
+                         exec_prefix=int(cfg.get("exec_prefix", 10)),
+                         prefix_weight=float(cfg.get("prefix_weight", 2.0)),
+                         gripper_weight=float(cfg.get("gripper_weight", 5.0)),
+-                    )[:, 3]
++                        gears=(3,),
++                    )[:, 0]
+ 
+                     d_tensor = tau.new_full(tau.shape, d_val)
+                     joint_feat = wam_joint_features(
+@@ -273,9 +284,11 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
+ 
+             if (b_idx + 1) % shard_batches == 0:
+                 flush_buf()
++                print(f"Oracle {split} {b_idx+1}/{num_batches}", flush=True)
+         flush_buf()
+ 
+     manifest = {
++        "validation_episodes": sorted(val_eps),
+         "backbone_identity": backbone_id,
+         "checkpoint": str(Path(cfg["checkpoint"]).resolve()),
+         "files": manifest_files,
+@@ -287,6 +300,8 @@ def extract_oracle_shards(cfg: dict, device: torch.device) -> dict:
+ 
+ 
+ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
++    random.seed(int(cfg.get("seed", 42)))
++    torch.manual_seed(int(cfg.get("seed", 42)))
+     out_dir = Path(cfg["output"])
+     manifest = json.loads((out_dir / "labels_manifest.json").read_text())
+     shards_dir = out_dir / "shards"
+@@ -303,7 +318,10 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+ 
+     epsilon = list(cfg.get("epsilon", [0.08, 0.16]))
+     contact_weight = float(cfg.get("contact_weight", 25.0))
+-    if cfg.get("target_depth") is not None:
++    # A 12-layer average forces G3 at either endpoint of the restricted gear sets.
++    calibrate = cfg.get("target_depth") is not None and family in cfg.get("calibrate_families", ("joint", "state"))
++    label_mode = "target_depth" if calibrate else "fixed"
++    if calibrate:
+         epsilon = calibrate_epsilon_for_target_depth(
+             shards_dir, files["train"], router.gears.cpu().tolist(), epsilon, contact_weight, float(cfg["target_depth"])
+         )
+@@ -315,8 +333,34 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+     tag = str(cfg.get("tag", ""))
+     name = f"{family}{tag}"
+     log_path = out_dir / f"{name}_train.jsonl"
++    align_training_log(log_path)
+     best_loss = float("inf")
+     save_path = out_dir / f"{name}.pt"
++    # Keep immutable features and targets resident for this family only. On a
++    # smaller device retain the original streaming path with identical shuffling.
++    shard_bytes = sum((shards_dir / fn).stat().st_size for split in files.values() for fn in split)
++    resident = (device.type == "cuda" and shard_bytes * 2 + 2**30 < torch.cuda.mem_get_info(device)[0]
++                and os.getenv("WAM_STREAM_SHARDS") != "1")
++    cached = {}
++
++    def features(fname):
++        if fname in cached:
++            return cached[fname]
++        rows = torch.load(shards_dir / fname, map_location="cpu", weights_only=True)
++        x = rows[feat_key].to(device)
++        tau = rows["tau"].to(device)
++        contact = rows["contact"].to(device)
++        oracle_idx, penalized = choose_oracle_gears(
++            rows["errors"].to(device), tau, contact, router.gears, epsilon=epsilon, contact_weight=contact_weight
++        )
++        vg_inputs = vg_targets = None
++        if video_gate is not None:
++            vg_inputs = rows["video_gate"].to(device)
++            vg_targets = encode_error_target(rows["fast_video_err"].to(device) * (1.0 + contact_weight * contact))
++        result = x, tau, oracle_idx, encode_error_target(penalized), vg_inputs, vg_targets
++        if resident:
++            cached[fname] = result
++        return result
+ 
+     for ep in range(1, epochs + 1):
+         stats = {}
+@@ -331,16 +375,10 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+ 
+             tot_reg, tot_ce, tot_vid, correct, count = 0.0, 0.0, 0.0, 0, 0
+             hist = torch.zeros(7, dtype=torch.long)
++            oracle_hist, class_hist, balanced_hist = (torch.zeros_like(hist) for _ in range(3))
++            class_correct = fast_count = 0
+             for fname in shard_names:
+-                rows = torch.load(shards_dir / fname, map_location="cpu", weights_only=True)
+-                x = rows[feat_key].to(device)
+-                tau = rows["tau"].to(device)
+-                contact = rows["contact"].to(device)
+-                err = rows["errors"].to(device)
+-                oracle_idx, penalized = choose_oracle_gears(
+-                    err, tau, contact, router.gears, epsilon=epsilon, contact_weight=contact_weight
+-                )
+-                target_log_err = encode_error_target(penalized)
++                x, tau, oracle_idx, target_log_err, vg_inputs, vg_targets = features(fname)
+                 order = torch.randperm(len(x), device=device) if training else torch.arange(len(x), device=device)
+ 
+                 for idx in order.split(batch_size):
+@@ -351,12 +389,8 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+                         loss = reg_loss + 0.5 * ce_loss
+                         v_loss = torch.zeros((), device=device)
+                         if video_gate is not None:
+-                            vg_in = rows["video_gate"].to(device)[idx]
+-                            vg_target = encode_error_target(
+-                                rows["fast_video_err"].to(device)[idx] * (1.0 + contact_weight * contact[idx])
+-                            )
+-                            vg_pred = video_gate(vg_in)
+-                            v_loss = F.smooth_l1_loss(encode_error_target(vg_pred), vg_target)
++                            vg_pred = video_gate(vg_inputs[idx])
++                            v_loss = F.smooth_l1_loss(encode_error_target(vg_pred), vg_targets[idx])
+                             loss = loss + 0.5 * v_loss
+                     if training:
+                         opt.zero_grad(set_to_none=True)
+@@ -367,12 +401,25 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+                     tot_reg += float(reg_loss.detach()) * n
+                     tot_ce += float(ce_loss.detach()) * n
+                     tot_vid += float(v_loss.detach()) * n
+-                    chosen_g = router.select_gear(
+-                        x[idx], tau[idx], decision_mode="error_threshold", epsilon=tuple(epsilon)
+-                    )
+-                    oracle_g = router.gears[oracle_idx[idx]]
+-                    correct += int((chosen_g == oracle_g).sum().item())
+-                    hist += torch.bincount(chosen_g.detach().cpu(), minlength=7)
++                    with torch.no_grad():
++                        # Keep the original post-update threshold metric separate from CE accuracy.
++                        chosen_g = router.select_gear(x[idx], tau[idx], epsilon=tuple(epsilon))
++                        oracle_g = router.gears[oracle_idx[idx]]
++                        class_g = router.gears[logits.argmax(dim=1)]
++                        chosen, oracle, predicted = torch.stack((chosen_g, oracle_g, class_g)).cpu()
++                        correct += int((chosen == oracle).sum())
++                        class_correct += int((predicted == oracle).sum())
++                        hist += torch.bincount(chosen, minlength=7)
++                        oracle_hist += torch.bincount(oracle, minlength=7)
++                        class_hist += torch.bincount(predicted, minlength=7)
++                        if video_gate is not None:
++                            fast_count += int((vg_pred <= 0.12).sum())
++                        if not training:
++                            # Offline full30 features only. State does not receive tau at deployment.
++                            balanced = router.select_gear(
++                                x[idx], None if family == "state" else tau[idx], epsilon=(0.08, 0.16)
++                            )
++                            balanced_hist += torch.bincount(balanced.cpu(), minlength=7)
+                     count += n
+ 
+             depths_vec = torch.tensor(ACTION_GEAR_DEPTHS, dtype=torch.float32)
+@@ -381,12 +428,23 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+                 "ce_loss": round(tot_ce / max(1, count), 6),
+                 "video_gate_loss": round(tot_vid / max(1, count), 6),
+                 "agreement_acc": round(correct / max(1, count), 4),
++                "class_acc": round(class_correct / max(1, count), 4),
++                "class_gear_histogram": class_hist.tolist(),
++                "oracle_gear_histogram": oracle_hist.tolist(),
+                 "mean_selected_depth": round(float((hist.float() * depths_vec).sum() / max(1, count)), 2),
+                 "gear_histogram": hist.tolist(),
+                 "samples": count,
+             }
+-
+-        row = {"epoch": ep, "family": family, "epsilon": epsilon, **stats}
++            if video_gate is not None:
++                stats[split]["gate_fast12_fraction_at_0_12"] = round(fast_count / max(1, count), 4)
++            if not training:
++                stats[split]["balanced_full30_gear_histogram"] = balanced_hist.tolist()
++            stats[split]["single_gear"] = [
++                key for key, bins in stats[split].items()
++                if key.endswith("gear_histogram") and count and max(bins) == count
++            ]
++
++        row = {"epoch": ep, "family": family, "label_mode": label_mode, "epsilon": epsilon, **stats}
+         with log_path.open("a") as f:
+             f.write(json.dumps(row) + "\n")
+         print(json.dumps(row), flush=True)
+@@ -398,7 +456,7 @@ def fit_router_and_gate(cfg: dict, family: str, device: torch.device) -> Path:
+                 save_path,
+                 router,
+                 manifest["backbone_identity"],
+-                dict(cfg, calibrated_epsilon=epsilon, family=family),
++                dict(cfg, calibrated_epsilon=epsilon, family=family, label_mode=label_mode),
+                 row,
+                 video_gate=video_gate,
+             )
+@@ -412,6 +470,7 @@ def main():
+     p.add_argument("--family", choices=("joint", "state", "skip", "loop", "all"))
+     p.add_argument("--target-depth", type=float)
+     p.add_argument("--tag", type=str)
++    p.add_argument("--pending", action="store_true", help="Reuse complete extraction and family outputs")
+     args = p.parse_args()
+ 
+     cfg = yaml.safe_load(Path(args.config).read_text())
+@@ -424,13 +483,22 @@ def main():
+ 
+     device = torch.device(cfg.get("device", "cuda" if torch.cuda.is_available() else "cpu"))
+     op = cfg.get("operation", "both")
+-    if op in ("extract", "both"):
+-        extract_oracle_shards(cfg, device)
++    out_dir = Path(cfg["output"])
++    if op in ("extract", "both") and not (args.pending and (out_dir / "labels_manifest.json").is_file()):
++        extract_oracle_shards(dict(cfg, operation="extract"), device)
+     if op in ("fit", "both"):
+         fam = args.family or cfg.get("family", "all")
+         families = ("joint", "state", "skip", "loop") if fam == "all" else (fam,)
+         for f_name in families:
+-            fit_router_and_gate(cfg, f_name, device)
++            name = f_name + str(cfg.get("tag", ""))
++            log = out_dir / f"{name}_train.jsonl"
++            if args.pending and log.is_file() and (out_dir / f"{name}.pt").is_file():
++                lines = log.read_text().splitlines()
++                if len(lines) == int(cfg.get("epochs", 15)) and all(
++                    json.loads(line)["epoch"] == i for i, line in enumerate(lines, 1)
++                ):
++                    continue
++            fit_router_and_gate(dict(cfg, operation="fit"), f_name, device)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/loopskip/wam/train.py b/loopskip/wam/train.py
+index 45cd8da..3f7515f 100644
+--- a/loopskip/wam/train.py
++++ b/loopskip/wam/train.py
+@@ -31,15 +31,40 @@ from loopedwam.data.plans import elastic_batches, elastic_noise, updates_per_epo
+ from loopedwam.data.windows import Windows  # noqa: E402
+ from loopedwam.models.loopedwam import load_checkpoint  # noqa: E402
+ from loopedwam.utils import atomic_save, lr_factor  # noqa: E402
++from .observations import observation_cache
++from .throughput import FrozenTeacherGraph, prefetch_one
++from .training_log import align_training_log
+ 
+ from .model import (  # noqa: E402
++    FAST_COMPATIBLE_GEARS,
+     WAM_SKIP_SCHEDULES,
+     LoopedWAMSkip,
+     balanced_gear_step_sequence,
++    dense_action_block,
+     wam_skip_payload,
+ )
+ 
+ 
++def activation_budget(available_gib, horizon, batch):
++    """Budget for retained action layers. Reserve headroom for DDP, the anchor and co-tenants."""
++    # Probe estimates for 32 windows per rank, rounded up for fragmentation.
++    per_layer = 0.15 if horizon == 8 else 0.22
++    layers = (available_gib - 20) * 32 / (batch * per_layer)
++    return min(300, max(0, int(layers // 10) * 10))
++
++
++def refresh_budget(policy, cfg, device, rank, world):
++    free = torch.cuda.mem_get_info(device)[0] + torch.cuda.memory_reserved(device)
++    capacity = torch.tensor(free, dtype=torch.int64, device=device)
++    if world > 1:
++        dist.all_reduce(capacity, op=dist.ReduceOp.MIN)
++    gib = capacity.item() / 2**30
++    budget = activation_budget(gib, policy.action_horizon, cfg["microbatch"])
++    if budget != policy.activation_budget and rank == 0:
++        print(json.dumps(dict(min_available_gib=round(gib, 2), activation_budget=budget)), flush=True)
++    policy.activation_budget = budget
++
++
+ def make_batch(windows: Windows, cache: LatentCache, indices):
+     real = [max(i, 0) for i in indices]
+     batch = windows.batch(real)
+@@ -97,10 +122,14 @@ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument("--config", required=True, help="YAML configuration file")
+     p.add_argument("--resume", action="store_true", help="Resume from <output>/latest.pt")
++    p.add_argument("--stop-after-epoch", type=int, help="Stop after saving that epoch, keeping the original LR schedule")
+     p.add_argument("--deterministic", action="store_true", help="Enable strict deterministic CUDA kernels")
+     args = p.parse_args()
+ 
+     cfg = yaml.safe_load(Path(args.config).read_text())
++    stop_epoch = args.stop_after_epoch if args.stop_after_epoch is not None else int(cfg["epochs"])
++    if not 1 <= stop_epoch <= int(cfg["epochs"]):
++        p.error("--stop-after-epoch must be within the configured training schedule")
+     rank, world, local = (int(os.environ.get(k, d)) for k, d in (("RANK", 0), ("WORLD_SIZE", 1), ("LOCAL_RANK", 0)))
+     if args.deterministic or cfg.get("deterministic", False):
+         torch.use_deterministic_algorithms(True)
+@@ -122,17 +151,19 @@ def main():
+         raise SystemExit("global_batch must be divisible by world_size * microbatch")
+ 
+     windows = Windows(cfg["data"], cfg.get("text"))
+-    cache = LatentCache(cfg.get("latents") or Path(cfg["data"]) / "latents", len(windows), windows.latent_shape)
++    cache = observation_cache(cfg, windows)
+     if not cache.complete():
+         raise SystemExit("Incomplete VAE latent cache; run LoopedWAM precompute_latents.py first")
+ 
+     teacher, teacher_payload = load_checkpoint(cfg["teacher"], cfg["vae"], device=device)
+     policy = LoopedWAMSkip(
+         teacher,
++        action_horizon=cfg.get("action_horizon", 32),
+         end_prefix=cfg.get("end_prefix", 10),
+         gripper_loss=cfg.get("gripper_loss", True),
+         enable_fast_video=cfg.get("enable_fast_video", True),
+         checkpoint_blocks=cfg.get("checkpoint_blocks", False),
++        checkpoint_above=cfg.get("checkpoint_above", 0),
+         seed=seed,
+     ).to(device)
+ 
+@@ -153,6 +184,8 @@ def main():
+     epoch0, micro0, update = 0, 0, 0
+     if args.resume:
+         state = torch.load(out / "latest.pt", map_location="cpu", weights_only=False)
++        if (state.get("action_horizon", 32), state.get("end_prefix", 10)) != (policy.action_horizon, policy.end_prefix):
++            raise ValueError("Cannot resume a different prediction/execution horizon")
+         policy.load_trainable_state_dict(state)
+         opt.load_state_dict(state["optimizer"])
+         if rank == 0 and "ema_trainable" in state and state["ema_trainable"] is not None:
+@@ -166,6 +199,28 @@ def main():
+         if world > 1
+         else policy
+     )
++    accelerated = device.type == "cuda" and cfg.get("first_frame_only", False) and not (
++        args.deterministic or cfg.get("deterministic", False) or os.getenv("WAM_EAGER") == "1"
++    )
++    policy.dense_first_frame = accelerated and cfg.get("dense_first_frame", False)
++    if policy.dense_first_frame and cfg.get("compile_teacher", False) and os.getenv("WAM_NO_COMPILE") != "1":
++        # Only the frozen block is compiled. Reuse one graph across physical blocks and timesteps.
++        # Keep eager BF16 rounding at fused operator boundaries in the distillation target.
++        policy.teacher_block = torch.compile(
++            dense_action_block, dynamic=False, fullgraph=True, options={"emulate_precision_casts": True}
++        )
++    adaptive = accelerated and cfg.get("adaptive_checkpointing", False)
++    prefetch = accelerated and os.getenv("WAM_PREFETCH", "1") == "1"
++    policy.compact_kv = policy.dense_first_frame and os.getenv("WAM_COMPACT_KV", "1") == "1"
++    if policy.compact_kv and os.getenv("WAM_TEACHER_GRAPH", "0") == "1":
++        policy.teacher_graph = FrozenTeacherGraph()
++    if rank == 0:
++        print(json.dumps(dict(resumed=args.resume, start_update=update, identity=identity,
++                              dense_first_frame=policy.dense_first_frame, compile_teacher=policy.teacher_block is not None,
++                              emulate_precision_casts=policy.teacher_block is not None,
++                              compact_kv=policy.compact_kv, teacher_graph=policy.teacher_graph is not None,
++                              prefetch=prefetch, adaptive_checkpointing=adaptive, world_size=world)), flush=True)
++    start_update = update
+ 
+     size, epochs = len(windows), int(cfg["epochs"])
+     total = updates_per_epoch(size, cfg["global_batch"]) * epochs
+@@ -177,8 +232,8 @@ def main():
+     scale, offset = normalizer.scale.to(device), normalizer.offset.to(device)
+     config_meta = dict(cfg, schedules=list(WAM_SKIP_SCHEDULES), identity=identity)
+ 
+-    def save_ckpt(name: str, ep: int, next_micro: int):
+-        if rank == 0:
++    def save_ckpt(name: str, ep: int, next_micro: int, *, missing_only: bool = False):
++        if rank == 0 and (not missing_only or not (out / name).is_file()):
+             ema_state = ema.state_dict() if ema is not None else None
+             if name == "latest.pt":
+                 atomic_save(
+@@ -186,6 +241,8 @@ def main():
+                         **policy.trainable_state_dict(),
+                         ema_trainable=ema_state,
+                         optimizer=opt.state_dict(),
++                        action_horizon=policy.action_horizon,
++                        end_prefix=policy.end_prefix,
+                         epoch=ep,
+                         next_micro=next_micro,
+                         update=update,
+@@ -208,28 +265,50 @@ def main():
+         if world > 1:
+             dist.barrier()
+ 
++    # latest.pt is committed before the epoch export. Recover an interrupted export
++    # even when the restored epoch already equals the requested epoch count.
++    if args.resume and epoch0 and micro0 == 0:
++        if epoch0 in cfg.get("save_epochs", [epochs]) or epoch0 == epochs:
++            save_ckpt(f"epoch_{epoch0:02d}.pt", epoch0, 0, missing_only=True)
++        if epoch0 == epochs:
++            save_ckpt("final.pt", epoch0, 0, missing_only=True)
++    if rank == 0:
++        align_training_log(out / "metrics.jsonl", update)
+     log_file = (out / "metrics.jsonl").open("a") if rank == 0 else None
+     policy.train()
+-    for epoch in range(epoch0, epochs):
++    for epoch in range(epoch0, stop_epoch):
+         start = micro0 if epoch == epoch0 else 0
+         logs, started = {}, time.time()
+-        for micro, indices in enumerate(
+-            elastic_batches(size, cfg["microbatch"], world, rank, seed, epoch, start), start
+-        ):
++        def prepare(indices):
++            batch = make_batch(windows, cache, indices)
++            noise = elastic_noise(indices, epoch, seed, windows.action_dim)
++            fast = bool(int(noise[2][0].item() * 1000) % 2)
++            if prefetch:
++                batch = {k: v.pin_memory() for k, v in batch.items()}
++                noise = tuple(t.pin_memory() for t in noise)
++            return batch, noise, fast
++
++        indices = elastic_batches(size, cfg["microbatch"], world, rank, seed, epoch, start)
++        batches = prefetch_one(indices, prepare) if prefetch else map(prepare, indices)
++        for micro, (batch, noise, fast) in enumerate(batches, start):
+             group = micro // accumulation
+             count = min(cfg["global_batch"], size - group * cfg["global_batch"])
+             boundary = (micro + 1) % accumulation == 0 or micro + 1 == micros_per_epoch
+             if micro % accumulation == 0:
++                if adaptive and (update == start_update or update % 21 == 0):
++                    refresh_budget(policy, cfg, device, rank, world)
++                if device.type == "cuda":
++                    torch.cuda.reset_peak_memory_stats(device)
+                 sched_name = sequence[update]
+                 gear, steps = WAM_SKIP_SCHEDULES[sched_name]
+-            sample = {k: v.to(device, non_blocking=True) for k, v in make_batch(windows, cache, indices).items()}
++            sample = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
+             sample.update(action_scale=scale, action_offset=offset)
+-            noise, anchor_noise, anchor_tau = elastic_noise(indices, epoch, seed, windows.action_dim)
++            video_mode = "fast12" if fast and policy.enable_fast_video and gear in FAST_COMPATIBLE_GEARS else "full30"
+             sync = runner.no_sync() if world > 1 and not boundary else contextlib.nullcontext()
+             with sync:
+                 with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+                     loss, components = runner(
+-                        sample, gear, steps, noise.to(device), anchor_noise.to(device), anchor_tau.to(device)
++                        sample, gear, steps, *(t.to(device, non_blocking=True) for t in noise), video_mode=video_mode
+                     )
+                 (loss * world / count).backward()
+             for key, value in components.items():
+@@ -259,17 +338,26 @@ def main():
+                     gear=gear,
+                     steps=steps,
+                     lr_action=opt.param_groups[1]["lr"],
++                    lr_cond=opt.param_groups[0]["lr"],
++                    activation_budget=policy.activation_budget,
++                    peak_mib=round(torch.cuda.max_memory_allocated(device) / 2**20) if device.type == "cuda" else None,
++                    dense_first_frame=policy.dense_first_frame,
++                    compile_teacher=policy.teacher_block is not None,
++                    compact_kv=policy.compact_kv, prefetch=prefetch, video_mode=video_mode,
++                    teacher_graph=policy.teacher_graph is not None,
++                    teacher_replays=policy.teacher_graph.replays if policy.teacher_graph is not None else 0,
++                    emulate_precision_casts=policy.teacher_block is not None,
+                     grad_norm=float(grad),
+                     seconds=round(time.time() - started, 3),
+                     **{k: float(v) / count for k, v in zip(logs, reduced)},
+                 )
+                 log_file.write(json.dumps(record) + "\n")
+                 log_file.flush()
+-                if update <= 10 or update % int(cfg.get("log_every", 50)) == 0:
++                if update <= start_update + 10 or update % int(cfg.get("log_every", 50)) == 0:
+                     print(json.dumps(record), flush=True)
+             logs, started = {}, time.time()
+             epoch_done = micro + 1 == micros_per_epoch
+-            if update % int(cfg.get("checkpoint_every", 1000)) == 0 or epoch_done:
++            if update % int(cfg.get("checkpoint_every", 1000)) == 0 or epoch_done or (adaptive and update == start_update + 21):
+                 save_ckpt("latest.pt", epoch + int(epoch_done), 0 if epoch_done else micro + 1)
+             if epoch_done and (epoch + 1 in cfg.get("save_epochs", [epochs]) or epoch + 1 == epochs):
+                 save_ckpt(f"epoch_{epoch + 1:02d}.pt", epoch + 1, 0)
+diff --git a/results/libero/README.md b/results/libero/README.md
+index 3df4062..2570130 100644
+--- a/results/libero/README.md
++++ b/results/libero/README.md
+@@ -1,5 +1,49 @@
+ # LIBERO 实验运行清单与数据回传规范（供 Jiemin 执行）
+ 
++框架、模块训练、各组差异和统计口径见 [LoopSkip 实验说明](../../docs/LoopSkip_LIBERO.md)。本次按下方双时域流程执行。后面的五步流程保留单组运行入口，两套流程共用部分输出路径，请勿并发重复启动。
++
++## 预测 8 步、执行 8 步与 32/10 对照
++
++两组都使用同一份官方 LoopedWAM 教师、示范、初始状态和噪声种子。每次重规划生成一个动作块。教师保持原生 32 步，8/8 学生仅对 8 个动作做注意力、去噪和回归。蒸馏中间步用同一时刻的教师轨迹补齐教师输入的后 24 步。8/8 没有额外的前瞻动作，路由器该部分特征置零。32/10 学生保留 22 步前瞻。两组分别训练权重、提取 Oracle 和拟合路由器，按任务留出整条示范验证。
++
++主比较使用联合路由、自动视觉深度、2 个去噪步及阈值 0.08/0.16。两组另测 G1、G6 和 fast 阈值。每组 4 套件各 10 任务，每任务 50 个官方初态。四套件成功率等权平均达到 98.5% 需要至少 1970/2000 局成功。快速测试、未完成的套件和教师结果不计入学生达标判断。8/8 文件名或实验名以 `h8_e8_` 开头，32/10 保留原名。结果汇总在 `paired_stats_and_plots/master_table.csv`，初态不一致时跳过对应的配对检验。
++
++本次使用首帧缓存。设置 `OBS_ONLY=1` 后，准备脚本会抽取首批样本，用上游九帧输入验证首帧编码逐元素一致。训练脚本按配置每 250 个更新保存一次恢复点。已有数据、配置和运行中作业时无需重复准备。全新工作区先执行 `bash init_workspace.sh`，确保仿真代码也已检出。
++
++### 当前服务器的闭环评测和训练监控
++
++官方基线和学生共用 `loopskip.wam.eval_libero` 入口。脚本在 `easywam` 中加载 `/home/shared/RoboSIM/vla-evaluation-harness/src`，使用框架的 Python API、同步执行器、动作缓冲和逐步记录。每张卡对应一个本机服务，使用随机回环端口。直接调用模块前先从项目根目录执行 `source scripts/wam_libero/harness_env.sh`。如在相同基础环境中新建工作区，可用下列命令补齐本机额外依赖。
++
++```bash
++python -m pip install --target outputs/wam_runs/harness_deps \
++    'anyio==4.16.0' 'jsonargparse[signatures]==4.54.0' 'lazyregistry==0.4.0' 'rich==15.0.0'
++```
++
++每任务保留一份原有格式的 JSON。新增的 `evaluator` 给出框架版本、`eval_id` 和记录目录。原始 SQLite、逐步动作和状态 JSONL 位于 `outputs/wam_runs/harness/<实验名>/<套件>/taskNN/`。只有齐全且没有框架错误的任务才进入汇总。中断后复用已完成的任务。迁移前的教师 40 个任务及 LoopedWAM-E Kₐ=1 的 Spatial 任务 0–6 均来自上游原生评测器，保留原文件。混合来源的汇总在 `evaluator_tasks` 中分开计数。检查 3090 延迟仍使用第 5 步的独立计时脚本。
++
++首帧训练时使用 PyTorch SDPA、教师动作块编译和按卡上可用显存调整的重计算策略。每步指标见 `outputs/wam_libero/*/metrics.jsonl`。运行 `python scripts/wam_libero/inspect_training.py` 可刷新 `outputs/wam_runs/inspection/training.json` 以及同目录中的损失和耗时图。检查 `invalid_lines` 和 `bad_block_starts` 是否为空。前者标记非有限值和更新编号等异常，后者标记未覆盖全部 21 种组合的分组。
++
++```bash
++# 训练环境
++OBS_ONLY=1 CUDA_VISIBLE_DEVICES=0,1,2,3 GPUS=4 bash scripts/wam_libero/01_prepare_data_and_teacher.sh
++study=scripts/wam_libero/06_horizon_study.sh
++for h in 8 32; do
++    OBS_ONLY=1 bash "$study" configure "$h"
++    CUDA_VISIBLE_DEVICES=0,1,2,3 GPUS=4 bash "$study" train "$h"
++    ROUTER_GPU=4 bash "$study" route "$h"
++done
++# 切换至 LIBERO 仿真环境
++for h in 8 32; do
++    EVAL_GPUS=4,5,7 bash "$study" paired "$h"
++done
++EVAL_GPUS=4,5,7 bash "$study" core 32
++EVAL_GPUS=4,5,7 bash "$study" full 32
++```
++
++32/10 的 `paired` 先执行 `quick`。`core` 复用已有同配置任务结果，再补官方基线和消融。`full` 补全逐项归档要求，已有的子集会补测其余套件。之后在独占 RTX 3090 上执行第 5 步。若只需要跑全量、无需中间表，可以省去 `core`。
++
++主实验的四套件成功率、宏平均和达标状态见 `paired_stats_and_plots/horizon_comparison.json`。每组主实验完成后自动更新。另见 `env_and_hardware/horizon_study.json` 中的运行环境和代码版本。
++
+ 本目录 **`results/libero/`** 受 Git 版本控制（已自动忽略 `.mp4` 大视频文件与 `outputs/` 模型权重，仅保留全部 `.json` / `.jsonl` / `.csv` / `.png` 实验数据）。跑完实验后直接将 `results/libero/` 提交推送回仓库，即可直接用于论文第 4 章图表与显著性分析。
+ 
+ ---
+@@ -20,12 +64,15 @@ GPUS=4 bash scripts/wam_libero/02_train_stage1_a800.sh
+ # 3. [单卡] Stage 2：提取接触感知离线 Oracle，训练免重训误差预测型 2D Router、1D State、Skip、Loop 与 VideoFastGate
+ ROUTER_GPU=0 bash scripts/wam_libero/03_train_stage2_routers.sh
+ 
+-# 4a. [多卡仿真 · 先跑 1.5 小时快速验喜报] 只测 Spatial + LIBERO-10 × 20 局（4 组核心对照）
++# 4a. 只测 Spatial 与 LIBERO-10，每任务 20 局，共 4 组
+ TIER=quick EVAL_GPUS=0,1,2,3,4,5 bash scripts/wam_libero/04_eval_all_libero.sh
+ 
+-# 4b. [多卡仿真 · 确认有效后跑精简论文全套 (~8h)] 5 组四套件全量主表 + 4 组 Spatial+Long 核心消融（默认 TIER=core；若需全量 24 组设 TIER=full）
++# 4b. 6 组四套件主表与 4 组 Spatial + Long 子集
+ TIER=core EVAL_GPUS=0,1,2,3,4,5 bash scripts/wam_libero/04_eval_all_libero.sh
+ 
++# 4c. 24 组四套件正式实验，含 4 个官方基线
++TIER=full EVAL_GPUS=0,1,2,3,4,5 bash scripts/wam_libero/04_eval_all_libero.sh
++
+ # 5. [独占单张空闲 RTX 3090] 测量 Batch=1 真实墙钟延迟及 VAE / Video Prefill / Router / Action 分项耗时
+ PROFILE_GPU=7 bash scripts/wam_libero/05_profile_latency_3090.sh
+ ```
+@@ -34,14 +81,14 @@ PROFILE_GPU=7 bash scripts/wam_libero/05_profile_latency_3090.sh
+ 
+ ## 二、必须落盘并回传的数据目录清单
+ 
+-请确认以下子目录内均已生成对应结果文件（最后运行 `python -m loopskip.wam.collect_results results/libero` 检查 `missing_checklist` 为空数组 `[]`）：
++最后运行 `python -m loopskip.wam.collect_results results/libero`。审查范围包含 24 组 32/10 正式实验、4 组 quick、4 组 8/8、两套训练日志和 41 项 3090 计时。检查 `audit_status.json` 中的 `missing_checklist`、`run_problems` 和 `missing_timing_tags`，三者均为空才表示归档清单齐全。只跑单组或仍有实验在进行时会显示缺项。
+ 
+ 1. **`env_and_hardware/`**
+-   * `eval_host_manifest.json`：Git commit、PyTorch/CUDA 版本、评测与计时 GPU 型号。
++   * `eval_host_manifest.json` 记录评测机器，`profile_host_manifest.json` 记录独占计时机器，`horizon_study.json` 记录本次配置和来源。
+ 2. **`training_logs/`**
+    * `stage1_skip7_metrics.jsonl` 与 `stage1_wam_skip.yaml`：Stage 1 每步的 `local` / `end` / `grip` / `anchor` 损失、梯度范数与耗时。
+ 3. **`oracle_and_router_fit/`**
+-   * `joint_train.jsonl`、`state_train.jsonl`、`skip_train.jsonl`、`loop_train.jsonl`、`labels_manifest.json`：各路由器的误差回归损失、Oracle 一致率、验证集平均选中层数与 7 挡分布直方图。
++   * `joint_train.jsonl`、`state_train.jsonl`、`skip_train.jsonl`、`loop_train.jsonl`、`labels_manifest.json` 记录回归损失、分类准确率、Oracle 一致率、平均深度和挡位分布。两个时域均仅对 Joint 和 State 校准 12 层目标。Skip 和 Loop 的 `label_mode` 为 `fixed`，`epsilon` 为 `[0.08, 0.16]`。用 `single_gear` 排查标签或预测是否集中在同一挡位。
+ 4. **`baselines/`**
+    * `teacher_loopedwam_n10/`（官方 30L 教师，`N=10`）
+    * `loopedwam_e_ka{1,2,4}_n2/`（官方 `LoopedWAM-E` 三个固定循环预算，`N=2`）
+diff --git a/scripts/wam_libero/01_prepare_data_and_teacher.sh b/scripts/wam_libero/01_prepare_data_and_teacher.sh
+index d9b632f..187323d 100755
+--- a/scripts/wam_libero/01_prepare_data_and_teacher.sh
++++ b/scripts/wam_libero/01_prepare_data_and_teacher.sh
+@@ -15,9 +15,13 @@ echo "[3/4] Indexing LIBERO training windows and normalization statistics..."
+ PYTHONPATH=third_git/LoopedWAM/src python third_git/LoopedWAM/scripts/prepare_data.py \
+   --benchmark libero --root data/libero/lerobot_v30 --out data/prepared/libero
+ 
+-echo "[4/4] Precomputing frozen T5 instruction embeddings and Wan2.1 VAE video latents (~42 GB)..."
++echo "[4/4] Precomputing frozen T5 instruction embeddings and Wan2.1 VAE latents..."
+ PYTHONPATH=third_git/LoopedWAM/src python third_git/LoopedWAM/scripts/precompute_text_embeds.py \
+   --data data/prepared/libero --wan checkpoints/Wan2.1-T2V-1.3B
+-PYTHONPATH=third_git/LoopedWAM/src torchrun --standalone --nproc_per_node="${GPUS:-4}" \
+-  third_git/LoopedWAM/scripts/precompute_latents.py \
+-  --data data/prepared/libero --vae checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
++if [[ "${OBS_ONLY:-0}" == 1 ]]; then
++  torchrun --standalone --nproc_per_node="${GPUS:-4}" -m loopskip.wam.observations
++else
++  PYTHONPATH=third_git/LoopedWAM/src torchrun --standalone --nproc_per_node="${GPUS:-4}" \
++    third_git/LoopedWAM/scripts/precompute_latents.py \
++    --data data/prepared/libero --vae checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth
++fi
+diff --git a/scripts/wam_libero/04_eval_all_libero.sh b/scripts/wam_libero/04_eval_all_libero.sh
+index 49368c2..53dad4d 100755
+--- a/scripts/wam_libero/04_eval_all_libero.sh
++++ b/scripts/wam_libero/04_eval_all_libero.sh
+@@ -2,14 +2,13 @@
+ set -euo pipefail
+ cd "$(dirname "$0")/../.."
+ 
+-# Three evaluation tiers to save GPU hours:
+-#   TIER=quick : ~1.5h fast validation (Spatial + Long, 20 trials/task, 4 key runs) — run this FIRST!
+-#   TIER=core  : ~8h paper main table (5 full 40-task runs) + 4 focused ablations on Spatial+Long (DEFAULT)
+-#   TIER=full  : ~24h exhaustive 24-run sweep across all 7 static gears, 4 thresholds, N=5/10, and all ablations
+-TIER="${TIER:-core}"
++# quick = 4 smaller runs, core = 6 complete + 4 focused runs, full = 24 complete runs.
++export TIER="${TIER:-core}"
++case "$TIER" in quick|core|full) ;; *) echo "Unknown TIER=$TIER" >&2; exit 2;; esac
+ 
+-export MUJOCO_GL=egl
+-export PYOPENGL_PLATFORM=egl
++source scripts/wam_libero/harness_env.sh
++python -c 'from loopskip.data.libero_datamodule import benchmark_module; benchmark_module()'
++export LIBERO_CONFIG_PATH="$PWD/outputs/libero_config"
+ 
+ GPUS="${EVAL_GPUS:-0,1,2,3,4,5}"
+ CKPT="${CKPT:-outputs/wam_libero/stage1_skip7/final.pt}"
+@@ -20,34 +19,51 @@ VAE="${VAE:-checkpoints/Wan2.1-T2V-1.3B/Wan2.1_VAE.pth}"
+ WAN="${WAN:-checkpoints/Wan2.1-T2V-1.3B}"
+ 
+ mkdir -p results/libero/env_and_hardware
+-python -c '
+-import json, os, platform, subprocess, torch
++CUDA_VISIBLE_DEVICES="$GPUS" python -c '
++import json, os, platform, subprocess, sys, torch
++from importlib.metadata import version
+ info = {
++    "evaluation_framework": "vla-evaluation-harness",
++    "harness_root": os.environ["WAM_HARNESS_ROOT"],
+     "tier": os.environ.get("TIER", "core"),
+     "git_commit": subprocess.getoutput("git rev-parse HEAD"),
++    "gpu_ids": os.environ.get("EVAL_GPUS", "0,1,2,3,4,5"),
++    "robosuite": version("robosuite"),
++    "mujoco": version("mujoco"),
+     "python": platform.python_version(),
+     "torch": torch.__version__,
+     "cuda": torch.version.cuda,
+-    "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())] if torch.cuda.is_available() else [],
++    "gpus": [],
+ }
++# A missing device must not block validation of already completed task files.
++# Each new worker still initializes its own assigned GPU before taking a task.
++try:
++    info["gpus"] = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
++except (RuntimeError, torch.cuda.DeferredCudaCallError) as exc:
++    info["gpu_query_error"] = str(exc)
++    print("Evaluation GPU inventory failed:", exc, file=sys.stderr)
+ with open("results/libero/env_and_hardware/eval_host_manifest.json", "w") as f:
+     json.dump(info, f, indent=2)
+ '
+ 
++if [[ ${MANIFEST_ONLY:-0} == 1 ]]; then exit 0; fi
++source scripts/wam_libero/eval_plan.sh
++wam_plan_start
+ BASE_ARGS=(--dataset-stats "$STATS" --vae "$VAE" --wan "$WAN" --text-cache "$TEXT_CACHE" --gpus "$GPUS")
+ 
+ if [[ "$TIER" == "quick" ]]; then
+-  echo "=== [TIER=quick] 1.5h Fast Sanity Gate (libero_spatial + libero_10, 20 trials/task) ==="
++  echo "=== [TIER=quick] Spatial + Long sanity checks ==="
+   Q_ARGS=("${BASE_ARGS[@]}" --suites "libero_spatial,libero_10" --trials "${TRIALS:-20}")
+   for G in 1 3 6; do
+-    python -m loopskip.wam.eval_libero --checkpoint "$CKPT" "${Q_ARGS[@]}" \
++    wam_plan_add --checkpoint "$CKPT" "${Q_ARGS[@]}" \
+       --mode "$G" --steps 2 --video-mode full30 --tag "quick_static_g${G}_n2" \
+       --out "results/libero/static_gears/quick_static_g${G}_n2"
+   done
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${Q_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${Q_ARGS[@]}" \
+     --mode router --steps 2 --video-mode auto --epsilon 0.08 0.16 --videos 1 \
+     --tag "quick_joint2d_dual_balanced_n2" \
+     --out "results/libero/dynamic_routing/quick_joint2d_dual_balanced_n2"
++  wam_plan_finish
+   python -m loopskip.wam.collect_results results/libero
+   exit 0
+ fi
+@@ -57,27 +73,36 @@ FULL_ARGS=("${BASE_ARGS[@]}" --trials "$TRIALS")
+ SUB_ARGS=("${BASE_ARGS[@]}" --suites "libero_spatial,libero_10" --trials "$TRIALS")
+ 
+ echo "=== [1/4] Official Pretrained Baselines (4 suites x 50 trials) ==="
+-if [[ -f checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt ]]; then
++if [[ ${SKIP_OFFICIAL:-0} == 0 ]]; then
++  test -s checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt
+   KA_LIST=(1 4)
+   [[ "$TIER" == "full" ]] && KA_LIST=(1 2 4)
+   for KA in "${KA_LIST[@]}"; do
+-    PYTHONPATH=third_git/LoopedWAM/src python third_git/LoopedWAM/experiments/libero/eval_libero.py \
++    wam_plan_add --official \
++      --text-cache "$TEXT_CACHE" \
+       --checkpoint checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt --action-loops "$KA" --steps 2 \
+       --gpus "$GPUS" --trials "$TRIALS" --out "results/libero/baselines/loopedwam_e_ka${KA}_n2"
+   done
+ fi
+-if [[ "$TIER" == "full" && -f checkpoints/LoopedWAM/libero/LoopedWAM/policy.pt ]]; then
+-  PYTHONPATH=third_git/LoopedWAM/src python third_git/LoopedWAM/experiments/libero/eval_libero.py \
++if [[ "$TIER" == "full" && ${SKIP_OFFICIAL:-0} == 0 ]]; then
++  test -s checkpoints/LoopedWAM/libero/LoopedWAM/policy.pt
++  wam_plan_add --official \
++    --text-cache "$TEXT_CACHE" \
+     --checkpoint checkpoints/LoopedWAM/libero/LoopedWAM/policy.pt --steps 10 \
+     --gpus "$GPUS" --trials "$TRIALS" --out results/libero/baselines/teacher_loopedwam_n10
+ fi
+ 
++if [[ ${OFFICIAL_ONLY:-0} == 1 ]]; then
++  wam_plan_finish
++  python -m loopskip.wam.collect_results results/libero
++  exit 0
++fi
+ echo "=== [2/4] Unified LoopedWAM-Skip Static Gears ==="
+ # In core tier: evaluate Gear-1 (6L fast) and Gear-6 (30L slow ceiling) across all 4 suites; full tier runs all 0..6
+ GEAR_LIST=(1 6)
+ [[ "$TIER" == "full" ]] && GEAR_LIST=(0 1 2 3 4 5 6)
+ for G in "${GEAR_LIST[@]}"; do
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" "${FULL_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" "${FULL_ARGS[@]}" \
+     --mode "$G" --steps 2 --video-mode full30 --tag "static_g${G}_n2" \
+     --out "results/libero/static_gears/static_g${G}_n2"
+ done
+@@ -87,7 +112,7 @@ SWEEP_LIST=("0.08 0.16 balanced" "0.14 0.28 fast")
+ [[ "$TIER" == "full" ]] && SWEEP_LIST=("0.04 0.08 tight" "0.08 0.16 balanced" "0.14 0.28 fast" "0.22 0.40 ultrafast")
+ for SCALE in "${SWEEP_LIST[@]}"; do
+   read -r E0 E1 LABEL <<< "$SCALE"
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${FULL_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${FULL_ARGS[@]}" \
+     --mode router --steps 2 --video-mode auto --epsilon "$E0" "$E1" --videos 1 \
+     --tag "joint2d_dual_${LABEL}_n2" \
+     --out "results/libero/dynamic_routing/joint2d_dual_${LABEL}_n2"
+@@ -95,7 +120,7 @@ done
+ 
+ if [[ "$TIER" == "full" ]]; then
+   for N in 5 10; do
+-    python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${FULL_ARGS[@]}" \
++    wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${FULL_ARGS[@]}" \
+       --mode router --steps "$N" --video-mode auto --epsilon 0.08 0.16 \
+       --tag "joint2d_dual_balanced_n${N}" \
+       --out "results/libero/dynamic_routing/joint2d_dual_balanced_n${N}"
+@@ -107,29 +132,30 @@ AB_ARGS=("${SUB_ARGS[@]}")
+ [[ "$TIER" == "full" ]] && AB_ARGS=("${FULL_ARGS[@]}")
+ 
+ for FAM in state skip loop; do
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/${FAM}.pt" "${AB_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/${FAM}.pt" "${AB_ARGS[@]}" \
+     --mode router --steps 2 --video-mode full30 --epsilon 0.08 0.16 \
+     --tag "${FAM}_full30_n2" \
+     --out "results/libero/dynamic_routing/${FAM}_full30_n2"
+ done
+ 
+-python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${AB_ARGS[@]}" \
++wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${AB_ARGS[@]}" \
+   --mode router --steps 2 --video-mode full30 --epsilon 0.08 0.16 \
+   --tag "ablation_action_only_full30_n2" \
+   --out "results/libero/ablations/ablation_action_only_full30_n2"
+ 
+ if [[ "$TIER" == "full" ]]; then
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" "${AB_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" "${AB_ARGS[@]}" \
+     --mode oracle --steps 2 --video-mode full30 --epsilon 0.08 0.16 \
+     --tag "oracle_n2" --out "results/libero/dynamic_routing/oracle_n2"
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${AB_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${AB_ARGS[@]}" \
+     --mode router --steps 2 --video-mode auto --decision-mode classify \
+     --tag "ablation_discrete_ce_router_n2" \
+     --out "results/libero/ablations/ablation_discrete_ce_router_n2"
+-  python -m loopskip.wam.eval_libero --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${AB_ARGS[@]}" \
++  wam_plan_add --checkpoint "$CKPT" --router "$ROUTER_DIR/joint.pt" "${AB_ARGS[@]}" \
+     --mode router --steps 2 --video-mode auto --epsilon 0.08 0.16 --rolling-noise \
+     --tag "ablation_rolling_noise_n2" \
+     --out "results/libero/ablations/ablation_rolling_noise_n2"
+ fi
+ 
++wam_plan_finish
+ python -m loopskip.wam.collect_results results/libero
+diff --git a/scripts/wam_libero/05_profile_latency_3090.sh b/scripts/wam_libero/05_profile_latency_3090.sh
+index 52977ad..0138628 100755
+--- a/scripts/wam_libero/05_profile_latency_3090.sh
++++ b/scripts/wam_libero/05_profile_latency_3090.sh
+@@ -4,6 +4,17 @@ cd "$(dirname "$0")/../.."
+ 
+ # Run on an EXCLUSIVE idle RTX 3090 (default GPU 7) for clean Batch=1 wall-clock latency measurements
+ export CUDA_VISIBLE_DEVICES="${PROFILE_GPU:-7}"
++check_idle_3090() {
++  local gpu_name other_pids
++  gpu_name=$(nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --query-gpu=name --format=csv,noheader)
++  if [[ "$gpu_name" != "NVIDIA GeForce RTX 3090" ]]; then
++    echo "Expected an exclusive RTX 3090, found $gpu_name. No official timing file written." >&2
++    return 1
++  fi
++  other_pids=$(nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --query-compute-apps=pid --format=csv,noheader)
++  if [[ -n "$other_pids" ]]; then echo "GPU is in use" >&2; return 1; fi
++}
++check_idle_3090
+ 
+ CKPT="${CKPT:-outputs/wam_libero/stage1_skip7/final.pt}"
+ ROUTER_DIR="${ROUTER_DIR:-outputs/wam_libero/stage2_routers}"
+@@ -14,9 +25,10 @@ WAN="${WAN:-checkpoints/Wan2.1-T2V-1.3B}"
+ OUT="results/libero/latency_3090/latency_breakdown.jsonl"
+ 
+ mkdir -p results/libero/latency_3090 results/libero/env_and_hardware
+-rm -f "$OUT"
++partial=$(mktemp "$OUT.XXXXXX.tmp")
++trap 'rm -f "$partial"' EXIT
+ 
+-COMMON=(--checkpoint "$CKPT" --dataset-stats "$STATS" --vae "$VAE" --wan "$WAN" --text-cache "$TEXT_CACHE" --backend compile --warmup 20 --runs 100 --output "$OUT")
++COMMON=(--checkpoint "$CKPT" --dataset-stats "$STATS" --vae "$VAE" --wan "$WAN" --text-cache "$TEXT_CACHE" --backend compile --warmup 20 --runs 100 --output "$partial")
+ 
+ # 1. Static Gears 0..6 (both full30 and fast12 video prefill for gears 0..3)
+ for G in 0 1 2 3 4 5 6; do
+@@ -42,5 +54,20 @@ for FAM in state skip loop; do
+     --modes router --steps 2 --video-mode full30 --epsilon 0.08 0.16 --tag "${FAM}_full30_n2"
+ done
+ 
++check_idle_3090
++python - "$partial" <<'PY'
++import json, sys, subprocess
++from pathlib import Path
++from loopskip.wam.experiment_audit import required_timings, valid_timing
++rows = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
++if len(rows) != 41 or {r["tag"] for r in rows} != required_timings() or not all(
++    valid_timing(r) and r["tag"].endswith(f'_n{r["steps"]}') for r in rows
++):
++    raise SystemExit("Unexpected 3090 tags, hardware, batch or horizon")
++Path("results/libero/env_and_hardware/profile_host_manifest.json").write_text(json.dumps(
++    dict(gpu=rows[0]["gpu_name"], torch=rows[0]["torch_version"], batch_size=1,
++         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()), indent=2))
++PY
++mv "$partial" "$OUT"
+ python -m loopskip.wam.collect_results results/libero
+ echo "Latency profiling complete -> $OUT and results/libero/paired_stats_and_plots/master_table.csv"
+diff --git a/tests/test_wam_and_core.py b/tests/test_wam_and_core.py
+index 49c86e2..e6ce54a 100644
+--- a/tests/test_wam_and_core.py
++++ b/tests/test_wam_and_core.py
+@@ -3,6 +3,7 @@ from pathlib import Path
+ import json
+ 
+ import torch
++import pytest
+ from torch import nn
+ 
+ from loopskip.eval.gates import evaluate as eval_gates
+@@ -10,7 +11,7 @@ from loopskip.eval.oracle_labeller import errors as native_oracle_errors
+ from loopskip.flow.losses import objective
+ from loopskip.models.elastic_dit import DEPTHS, ElasticDiT
+ from loopskip.upstream import ensure_loopedwam_path
+-from loopskip.wam.collect_results import main as collect_main
++from loopskip.wam.collect_results import EXPECTED_SUITES, horizon_score, main as collect_main
+ from loopskip.wam.model import (
+     ACTION_GEAR_DEPTHS,
+     ACTION_GEAR_SLOTS,
+@@ -116,7 +117,8 @@ def test_gates_custom_router_tags():
+     assert res["gate3"]["passed"] is True
+ 
+ 
+-def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
++@pytest.mark.parametrize("horizon,prefix", [(32, 10), (8, 8)])
++def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match(horizon, prefix):
+     assert ACTION_GEAR_DEPTHS == (4, 6, 9, 12, 18, 24, 30)
+     for g in FAST_COMPATIBLE_GEARS:
+         assert set(ACTION_GEAR_SLOTS[g]).issubset(set(VIDEO_FAST_SLOTS))
+@@ -125,7 +127,7 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
+     assert len(set(seq[:21])) == 21 and len(set(seq[21:42])) == 21
+ 
+     parent = _make_tiny_loopedwam()
+-    wam_skip = LoopedWAMSkip(parent, end_prefix=10, gripper_loss=True, enable_fast_video=True)
++    wam_skip = LoopedWAMSkip(parent, action_horizon=horizon, end_prefix=prefix, gripper_loss=True, enable_fast_video=True)
+     sample = {
+         "first_frame_latents": torch.randn(2, 4, 1, 4, 4),
+         "proprio": torch.randn(2, 1, 8),
+@@ -143,11 +145,13 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
+     full_cache = (full_k, full_v, attn)
+     t_cond = wam_skip.conditioning(wam_skip.parent.action_expert, ctx, mask)
+     s_cond = wam_skip.conditioning(wam_skip.student_action, ctx, mask)
+-    z = torch.randn(2, 32, 7)
++    z = torch.randn(2, horizon, 7)
+     tau = torch.tensor([0.5, 1.0])
+-    v_teacher = wam_skip.velocity(z, tau, t_cond, full_cache, teacher=True)
++    assert attn.shape[-2] == horizon
+     v_student_g6 = wam_skip.velocity(z, tau, s_cond, full_cache, teacher=False, gear=6, d=0.5)
+-    torch.testing.assert_close(v_student_g6, v_teacher, rtol=1e-5, atol=1e-5)
++    if horizon == 32:
++        v_teacher = wam_skip.velocity(z, tau, t_cond, full_cache, teacher=True)
++        torch.testing.assert_close(v_student_g6, v_teacher, rtol=1e-5, atol=1e-5)
+ 
+     # Verify fast12 video prefill works for Gears 0..3 and shared slot 0 matches all_gears_at_step
+     _, _, fast_k, fast_v, _ = wam_skip.prefill(sample, video_mode="fast12")
+@@ -155,7 +159,11 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
+     x1, all_fast = wam_skip.all_gears_at_step(
+         z, tau, s_cond, fast_cache, d=0.5, video_mode="fast12", allowed_gears=FAST_COMPATIBLE_GEARS
+     )
+-    assert x1.shape == (2, 32, 24)
++    assert x1.shape == (2, horizon, 24)
++    feat = wam_joint_features(x1, fast_v[0], sample["proprio"][:, 0], tau, tau, tau, exec_prefix=prefix)
++    assert torch.isfinite(feat).all()
++    if horizon == prefix:
++        assert not feat[:, 24:48].count_nonzero()
+     for g in FAST_COMPATIBLE_GEARS:
+         direct = wam_skip.velocity(z, tau, s_cond, fast_cache, teacher=False, gear=g, d=0.5, video_mode="fast12")
+         torch.testing.assert_close(all_fast[g], direct, rtol=1e-5, atol=1e-5)
+@@ -165,6 +173,7 @@ def test_wam_skip_7gears_fast_video_and_zero_init_teacher_match():
+     anchor_noise = torch.randn(2, 32, 7)
+     anchor_tau = torch.tensor([0.3, 0.7])
+     loss, logs = wam_skip(sample, gear=1, steps=2, noise=noise, anchor_noise=anchor_noise, anchor_tau=anchor_tau)
++    assert torch.isfinite(loss)
+     loss.backward()
+     assert wam_skip.coda_gear_condition.table.grad is not None
+     assert set(logs.keys()) == {"local", "end", "grip", "anchor"}
+@@ -215,6 +224,18 @@ def test_error_predicting_2d_router_zero_retrain_monotonicity(tmp_path: Path):
+     assert (chosen < 6).all()
+ 
+ 
++def test_horizon_score_needs_all_four_suites():
++    suites = {k: dict(tasks_completed=10, trials=500, successes=500) for k in EXPECTED_SUITES}
++    summary = {"suites": suites}
++    suites["libero_10"]["successes"] = 470
++    assert horizon_score(summary)["macro_percent"] == 98.5
++    assert horizon_score(summary)["meets_98_5"]
++    suites["libero_10"]["successes"] -= 1
++    assert not horizon_score(summary)["meets_98_5"]
++    del suites["libero_10"]
++    assert horizon_score(summary) == {"status": "incomplete"}
++
++
+ def test_collect_results_aggregation(tmp_path: Path, monkeypatch):
+     root = tmp_path / "results/libero"
+     for mode, tag, succ, depth in [("6", "static_g6_n2", 1, 30.0), ("router", "joint2d_dual_balanced_n2", 1, 9.5)]:

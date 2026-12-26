@@ -1,0 +1,337 @@
+{
+  "groups": [
+    [
+      140659999964544,
+      140659999964384,
+      140659999964224,
+      140659999964064,
+      140659999963904,
+      140659999963744,
+      140659999963584,
+      140659999963424,
+      140659999963264,
+      140659999963104,
+      140659999962944,
+      140659999962784,
+      140659999962624,
+      140659999962464,
+      140659999962304,
+      140659999962144,
+      140659999961984,
+      140659999961824,
+      140659999961664,
+      140659999961504,
+      140659999961344,
+      140659999961184,
+      140659999961024,
+      140659999960864,
+      140659999960704,
+      140659999960544,
+      140659999960384,
+      140659999960224,
+      140659999960064,
+      140659999959904,
+      140659999959744,
+      140659999959584,
+      140659999959424,
+      140659999959264,
+      140659999959104,
+      140659999958944,
+      140659999958784,
+      140659999958624,
+      140659999958464,
+      140659999958304,
+      140659999958144,
+      140659999957984,
+      140659999957824,
+      140659999957664,
+      140659999957504,
+      140659999957344,
+      140659999957184,
+      140659999957024
+    ],
+    [
+      140659999964864,
+      140659999956864,
+      140659999956704,
+      140659999956544,
+      140659999956384,
+      140659999956224
+    ]
+  ],
+  "parameter_names": [
+    "policy.mot.mixtures.action.blocks.3.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.o.B",
+    "head.0.weight",
+    "head.0.bias",
+    "head.1.weight",
+    "head.1.bias",
+    "head.3.weight",
+    "head.3.bias"
+  ],
+  "frozen_sha256": "df67858ec969d8420230e253d8a01f8023669c6b11e4c4e714e2e8ce851ac849",
+  "Lora": {
+    "blocks.3.self_attn.q": {
+      "id": 140659999565344,
+      "A": 140659999964544,
+      "B": 140659999964384,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.3.self_attn.k": {
+      "id": 140659999566592,
+      "A": 140659999964224,
+      "B": 140659999964064,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.3.self_attn.v": {
+      "id": 140659999566016,
+      "A": 140659999963904,
+      "B": 140659999963744,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.3.self_attn.o": {
+      "id": 140659999564768,
+      "A": 140659999963584,
+      "B": 140659999963424,
+      "shape": [
+        512,
+        1536
+      ]
+    },
+    "blocks.4.self_attn.q": {
+      "id": 140659999565824,
+      "A": 140659999963264,
+      "B": 140659999963104,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.4.self_attn.k": {
+      "id": 140659999563904,
+      "A": 140659999962944,
+      "B": 140659999962784,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.4.self_attn.v": {
+      "id": 140659999565392,
+      "A": 140659999962624,
+      "B": 140659999962464,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.4.self_attn.o": {
+      "id": 140659999564288,
+      "A": 140659999962304,
+      "B": 140659999962144,
+      "shape": [
+        512,
+        1536
+      ]
+    },
+    "blocks.5.self_attn.q": {
+      "id": 140659999563856,
+      "A": 140659999961984,
+      "B": 140659999961824,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.5.self_attn.k": {
+      "id": 140659999563616,
+      "A": 140659999961664,
+      "B": 140659999961504,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.5.self_attn.v": {
+      "id": 140659999564480,
+      "A": 140659999961344,
+      "B": 140659999961184,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.5.self_attn.o": {
+      "id": 140659999564000,
+      "A": 140659999961024,
+      "B": 140659999960864,
+      "shape": [
+        512,
+        1536
+      ]
+    },
+    "blocks.6.self_attn.q": {
+      "id": 140659999563568,
+      "A": 140659999960704,
+      "B": 140659999960544,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.6.self_attn.k": {
+      "id": 140659999564144,
+      "A": 140659999960384,
+      "B": 140659999960224,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.6.self_attn.v": {
+      "id": 140659999563808,
+      "A": 140659999960064,
+      "B": 140659999959904,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.6.self_attn.o": {
+      "id": 140659999563712,
+      "A": 140659999959744,
+      "B": 140659999959584,
+      "shape": [
+        512,
+        1536
+      ]
+    },
+    "blocks.7.self_attn.q": {
+      "id": 140659999563328,
+      "A": 140659999959424,
+      "B": 140659999959264,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.7.self_attn.k": {
+      "id": 140659999563520,
+      "A": 140659999959104,
+      "B": 140659999958944,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.7.self_attn.v": {
+      "id": 140659999563280,
+      "A": 140659999958784,
+      "B": 140659999958624,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.7.self_attn.o": {
+      "id": 140659999563424,
+      "A": 140659999958464,
+      "B": 140659999958304,
+      "shape": [
+        512,
+        1536
+      ]
+    },
+    "blocks.8.self_attn.q": {
+      "id": 140659999562992,
+      "A": 140659999958144,
+      "B": 140659999957984,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.8.self_attn.k": {
+      "id": 140659999563232,
+      "A": 140659999957824,
+      "B": 140659999957664,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.8.self_attn.v": {
+      "id": 140659999562944,
+      "A": 140659999957504,
+      "B": 140659999957344,
+      "shape": [
+        1536,
+        512
+      ]
+    },
+    "blocks.8.self_attn.o": {
+      "id": 140659999563136,
+      "A": 140659999957184,
+      "B": 140659999957024,
+      "shape": [
+        512,
+        1536
+      ]
+    }
+  }
+}

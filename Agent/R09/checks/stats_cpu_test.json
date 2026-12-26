@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "synthetic CPU regression only",
+  "official_episodes": 0,
+  "synthetic_cases": 6,
+  "synthetic_waves": 3000,
+  "synthetic_episodes": 12000,
+  "branches": [
+    "pending_b1",
+    "measured_b1",
+    "exact_fields",
+    "changed_schedule_new_baseline"
+  ],
+  "report": "in memory",
+  "rejected": [
+    "omitted episode",
+    "duplicate episode",
+    "mismatched state",
+    "changed command",
+    "changed W",
+    "no evidence of changed schedule",
+    "same protocol drift",
+    "different initial state",
+    "different first frame",
+    "missing repeat verification"
+  ],
+  "log_sha256": "681e25cd67fcf8a2362a2d81dfd6b166f5358c5090dc7dee842582a9db11c192",
+  "code_sha256": {
+    "stats09.py": "112dca0e21a854604f58063f37491470c0137ba5c87a5ecf51165d35a358e248",
+    "verify09.py": "f21880c4094505a435f8aea064f219a2467648a425a79aa851dab0b240b4962c",
+    "report09.py": "a48e6901cd2447e26083a8f0a09f009f7323b68df679131ef19338196e44b95c",
+    "test_stats09.py": "eaac579ff5f5fdd8b7977d7139f475f904ac6a714aeb78f61cb298d9870e817d"
+  },
+  "history_replay": {
+    "historical_r08": 2000,
+    "mixed_step_batches": 10047
+  },
+  "log": "logs/stats_history_test.log"
+}

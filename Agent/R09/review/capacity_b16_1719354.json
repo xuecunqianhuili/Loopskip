@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "start": "2026-12-21T13:25:24.827741+00:00",
+  "device": {
+    "id": 2,
+    "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "egl": 2,
+    "pci": "0000:61:00.0",
+    "idle": false,
+    "used_mib": 36296,
+    "total_mib": 81920,
+    "util_percent": 0,
+    "pids": [
+      1652862,
+      1657745
+    ],
+    "backend": "nvidia-smi/uuid",
+    "available_mib": 44859
+  },
+  "production_optimizer_steps": 0,
+  "uncalibrated_coefficient": 1.0,
+  "adapter_parameters": 1572864,
+  "batch": 16,
+  "torch": "2.11.0+cu128",
+  "amp": "BF16",
+  "weights": "FP32",
+  "base": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "shared": true,
+  "ddp": false,
+  "scope": "B16 data load, full forward, backward; no optimizer, no DDP",
+  "allocator_cap_GiB": 38.39715576171875,
+  "script_sha256": "62ee3d7cfce49011078d8545df05e547e846f2d9e9abf0879bc890e6668bbed6",
+  "groups": {
+    "C": {
+      "median_s": 0.9887534370063804,
+      "mean_s": 0.9906451523226375,
+      "peak_alloc_GiB": 7.3211212158203125,
+      "peak_reserved_GiB": 7.375,
+      "records": [
+        {
+          "step": 1,
+          "warmup": true,
+          "seconds": 2.364691904047504,
+          "main_sum": 0.0283279400318861,
+          "future_sum": 12.217534065246582,
+          "active": 16,
+          "future_valid": 15,
+          "grad_lora": 0.0016745975008234382,
+          "grad_head": 0.2587375044822693,
+          "alloc_GiB": 7.2898712158203125,
+          "reserved_GiB": 7.35546875,
+          "free_GiB": 35.89324951171875
+        },
+        {
+          "step": 2,
+          "warmup": false,
+          "seconds": 0.9883678999613039,
+          "main_sum": 0.021197466179728508,
+          "future_sum": 16.047021865844727,
+          "active": 16,
+          "future_valid": 16,
+          "grad_lora": 0.00082312838640064,
+          "grad_head": 0.28682592511177063,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.375,
+          "free_GiB": 35.87371826171875
+        },
+        {
+          "step": 3,
+          "warmup": false,
+          "seconds": 0.9948141200002283,
+          "main_sum": 0.024776361882686615,
+          "future_sum": 13.67919921875,
+          "active": 16,
+          "future_valid": 14,
+          "grad_lora": 0.000760905968490988,
+          "grad_head": 0.24412132799625397,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.375,
+          "free_GiB": 35.87371826171875
+        },
+        {
+          "step": 4,
+          "warmup": false,
+          "seconds": 0.9887534370063804,
+          "main_sum": 0.0276666097342968,
+          "future_sum": 15.226253509521484,
+          "active": 16,
+          "future_valid": 16,
+          "grad_lora": 0.0008715628064237535,
+          "grad_head": 0.27876904606819153,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.375,
+          "free_GiB": 35.87371826171875
+        }
+      ]
+    },
+    "F": {
+      "median_s": 1.1189626959967427,
+      "mean_s": 1.1442303890168357,
+      "peak_alloc_GiB": 7.3211212158203125,
+      "peak_reserved_GiB": 7.396484375,
+      "records": [
+        {
+          "step": 1,
+          "warmup": true,
+          "seconds": 1.428957570984494,
+          "main_sum": 0.0283279400318861,
+          "future_sum": 12.217534065246582,
+          "active": 16,
+          "future_valid": 15,
+          "grad_lora": 0.004432148300111294,
+          "grad_head": 0.2587375044822693,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.396484375,
+          "free_GiB": 35.85223388671875
+        },
+        {
+          "step": 2,
+          "warmup": false,
+          "seconds": 1.1970401590224355,
+          "main_sum": 0.021197466179728508,
+          "future_sum": 16.047021865844727,
+          "active": 16,
+          "future_valid": 16,
+          "grad_lora": 0.004696107003837824,
+          "grad_head": 0.28682592511177063,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.396484375,
+          "free_GiB": 35.85223388671875
+        },
+        {
+          "step": 3,
+          "warmup": false,
+          "seconds": 1.1166883120313287,
+          "main_sum": 0.024776361882686615,
+          "future_sum": 13.67919921875,
+          "active": 16,
+          "future_valid": 14,
+          "grad_lora": 0.00429158890619874,
+          "grad_head": 0.24412132799625397,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.396484375,
+          "free_GiB": 35.85223388671875
+        },
+        {
+          "step": 4,
+          "warmup": false,
+          "seconds": 1.1189626959967427,
+          "main_sum": 0.0276666097342968,
+          "future_sum": 15.226253509521484,
+          "active": 16,
+          "future_valid": 16,
+          "grad_lora": 0.004518756177276373,
+          "grad_head": 0.27876904606819153,
+          "alloc_GiB": 7.3211212158203125,
+          "reserved_GiB": 7.396484375,
+          "free_GiB": 35.85223388671875
+        }
+      ]
+    }
+  },
+  "no_updates_verified": true,
+  "end": "2026-12-21T13:25:35.477343+00:00",
+  "final_free_GiB": 35.85223388671875
+}

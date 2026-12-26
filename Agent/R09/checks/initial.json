@@ -1,0 +1,469 @@
+{
+  "base": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep30_ema.pt",
+  "base_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "format": "loopwam-s-v1",
+  "step": 65100,
+  "ema": {
+    "update": 65100,
+    "ema": true
+  },
+  "aliases_equal": 338,
+  "aliases_same_storage": 338,
+  "strict_load_order": [
+    "mot",
+    "proprio_encoder",
+    "step_condition",
+    "student_action"
+  ],
+  "schedule": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "init_sha256": "fc5d1232f259f5d0950a6bc138104ed85747ee217b131a296e1d3d55ccff4c1c",
+  "init_groups": [
+    "C",
+    "F"
+  ],
+  "modules": [
+    {
+      "name": "blocks.3.self_attn.q",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301128736,
+      "A_id": 140300306537568,
+      "B_id": 140300567395792,
+      "parameters": 65536,
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.3.self_attn.k",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301128064,
+      "A_id": 140300567395632,
+      "B_id": 140300567395472,
+      "parameters": 65536,
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.3.self_attn.v",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301128352,
+      "A_id": 140300470011680,
+      "B_id": 140300567395312,
+      "parameters": 65536,
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.3.self_attn.o",
+      "shape": [
+        512,
+        1536
+      ],
+      "module_id": 140300301129120,
+      "A_id": 140300567395072,
+      "B_id": 140300567394912,
+      "parameters": 65536,
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.q",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301128448,
+      "A_id": 140300567394752,
+      "B_id": 140300567394512,
+      "parameters": 65536,
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.k",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129456,
+      "A_id": 140300567394352,
+      "B_id": 140300567394192,
+      "parameters": 65536,
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.v",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301128592,
+      "A_id": 140300567394032,
+      "B_id": 140300567393872,
+      "parameters": 65536,
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.o",
+      "shape": [
+        512,
+        1536
+      ],
+      "module_id": 140300301129408,
+      "A_id": 140300567393712,
+      "B_id": 140300567393552,
+      "parameters": 65536,
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.q",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129552,
+      "A_id": 140300567393392,
+      "B_id": 140300567393232,
+      "parameters": 65536,
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.k",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129648,
+      "A_id": 140300567393072,
+      "B_id": 140300567392912,
+      "parameters": 65536,
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.v",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129312,
+      "A_id": 140300567392752,
+      "B_id": 140300567392592,
+      "parameters": 65536,
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.o",
+      "shape": [
+        512,
+        1536
+      ],
+      "module_id": 140300301129600,
+      "A_id": 140300567392432,
+      "B_id": 140300567392272,
+      "parameters": 65536,
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.q",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129744,
+      "A_id": 140300567392112,
+      "B_id": 140300567391952,
+      "parameters": 65536,
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.k",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129360,
+      "A_id": 140300567391792,
+      "B_id": 140300567391632,
+      "parameters": 65536,
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.v",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129696,
+      "A_id": 140300567391472,
+      "B_id": 140300567391312,
+      "parameters": 65536,
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.o",
+      "shape": [
+        512,
+        1536
+      ],
+      "module_id": 140300301129792,
+      "A_id": 140300567391152,
+      "B_id": 140300567390992,
+      "parameters": 65536,
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.q",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129840,
+      "A_id": 140300567390832,
+      "B_id": 140300567390672,
+      "parameters": 65536,
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.k",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129888,
+      "A_id": 140300567390512,
+      "B_id": 140300567390352,
+      "parameters": 65536,
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.v",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301129936,
+      "A_id": 140300567390192,
+      "B_id": 140300567390032,
+      "parameters": 65536,
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.o",
+      "shape": [
+        512,
+        1536
+      ],
+      "module_id": 140300301129984,
+      "A_id": 140300567389872,
+      "B_id": 140300567389712,
+      "parameters": 65536,
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.q",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301130032,
+      "A_id": 140300567389552,
+      "B_id": 140300567389392,
+      "parameters": 65536,
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.k",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301130080,
+      "A_id": 140300567389232,
+      "B_id": 140300567389072,
+      "parameters": 65536,
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.v",
+      "shape": [
+        1536,
+        512
+      ],
+      "module_id": 140300301130128,
+      "A_id": 140300567388912,
+      "B_id": 140300567388752,
+      "parameters": 65536,
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.o",
+      "shape": [
+        512,
+        1536
+      ],
+      "module_id": 140300301130176,
+      "A_id": 140300567388592,
+      "B_id": 140300567388432,
+      "parameters": 65536,
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    }
+  ],
+  "lora": 1572864,
+  "head": 526336,
+  "frozen": 584936647
+}

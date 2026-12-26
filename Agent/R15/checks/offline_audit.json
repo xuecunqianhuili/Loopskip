@@ -1,0 +1,33 @@
+{
+  "candidates": 223802,
+  "checks": [
+    "raw_actions",
+    "train_moments",
+    "checkpoint_receipts",
+    "epoch_selection",
+    "optimizer_steps",
+    "deployment",
+    "explicit_21_argmax",
+    "IPW_fixed",
+    "dev_lookup",
+    "task_distributions"
+  ],
+  "dev": 3372,
+  "earliest_minimum_epoch": 4,
+  "files": {
+    "checkpoints/main/best.pt": "c0e9354c7c41484edd618cbb501b481b107f11cf98a5db4328d48b007aabed14",
+    "checkpoints/main/latest.pt": "d5a2b1be4006c0f5bdfbe978ca8b58f705eaf3625d5a7008e913d7f87f9f52ac",
+    "checks/restart.json": "d4dcfa275c0566b87924a98b8720fdd6795f3a04d21c400702e8e60163e4020f",
+    "results/offline.json": "b5165e53395dc566e006788f06b65f28f7322bf9e094787a4fa1c11eda8fdf7d",
+    "run/train.json": "b237c645189976a8bae52ae083401ba24f6bb05013ac057e1d9f69b681ef11c0",
+    "src/audit_offline.py": "40f9057e88bdaba34955203375accaa1340dacbf9434387c241fa4d9a47d68d2",
+    "weights/router.json": "fad826cb65c81b5b6b78a93c03fe3698e21e33d765b79de0150397c68ae640f4",
+    "weights/router.pt": "5dfdb885da26a6ff47c627845649c4c469f3e8a5c0f7237603a625c9b6e0f9c7"
+  },
+  "mean_dev_E": 0.013944008890454305,
+  "signature": "6a6b5facf5877ef56cd349a67dff33b38d9e20919d0fe162379369b3c4fdc4bb",
+  "smoke": false,
+  "source": "fb6206d51b33752f5c96943ff91673a437f2e82cb538483e39400bee02ed7c45",
+  "status": "PASS",
+  "train": 30598
+}

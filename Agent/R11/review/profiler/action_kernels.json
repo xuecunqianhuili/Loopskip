@@ -1,0 +1,222 @@
+{
+  "S": {
+    "unattributed": {
+      "count": 1,
+      "ms": 0.007136
+    },
+    "aten::copy_": {
+      "count": 6000,
+      "ms": 20.03840699999997
+    },
+    "aten::addmm": {
+      "count": 1350,
+      "ms": 9.61913000000002
+    },
+    "aten::pow": {
+      "count": 450,
+      "ms": 0.9250629999999999
+    },
+    "aten::mean": {
+      "count": 450,
+      "ms": 2.769057999999996
+    },
+    "aten::add": {
+      "count": 1650,
+      "ms": 4.74327000000001
+    },
+    "aten::rsqrt": {
+      "count": 450,
+      "ms": 0.9601920000000002
+    },
+    "aten::mul": {
+      "count": 1799,
+      "ms": 8.620131999999986
+    },
+    "aten::cat": {
+      "count": 300,
+      "ms": 1.612517000000001
+    },
+    "aten::fill_": {
+      "count": 750,
+      "ms": 1.3520580000000006
+    },
+    "aten::where": {
+      "count": 300,
+      "ms": 1.1669429999999983
+    },
+    "aten::_efficient_attention_forward": {
+      "count": 300,
+      "ms": 6.740167
+    },
+    "aten::native_layer_norm": {
+      "count": 450,
+      "ms": 1.8218849999999966
+    },
+    "aten::gelu": {
+      "count": 150,
+      "ms": 0.3488509999999999
+    }
+  },
+  "C": {
+    "aten::copy_": {
+      "count": 2400,
+      "ms": 7.973433999999974
+    },
+    "aten::add": {
+      "count": 660,
+      "ms": 1.899837999999997
+    },
+    "aten::native_layer_norm": {
+      "count": 180,
+      "ms": 0.7270550000000003
+    },
+    "aten::mul": {
+      "count": 720,
+      "ms": 3.456846999999998
+    },
+    "aten::addmm": {
+      "count": 540,
+      "ms": 3.852578999999996
+    },
+    "aten::pow": {
+      "count": 180,
+      "ms": 0.3713220000000001
+    },
+    "aten::mean": {
+      "count": 180,
+      "ms": 1.1082320000000005
+    },
+    "aten::rsqrt": {
+      "count": 180,
+      "ms": 0.3844140000000002
+    },
+    "aten::cat": {
+      "count": 120,
+      "ms": 0.639368
+    },
+    "aten::fill_": {
+      "count": 300,
+      "ms": 0.5420230000000005
+    },
+    "aten::where": {
+      "count": 120,
+      "ms": 0.4655380000000001
+    },
+    "aten::_efficient_attention_forward": {
+      "count": 120,
+      "ms": 2.6820360000000005
+    },
+    "aten::gelu": {
+      "count": 60,
+      "ms": 0.13937000000000002
+    }
+  },
+  "A": {
+    "aten::copy_": {
+      "count": 1440,
+      "ms": 4.783038000000007
+    },
+    "aten::add": {
+      "count": 396,
+      "ms": 1.1380310000000011
+    },
+    "aten::native_layer_norm": {
+      "count": 108,
+      "ms": 0.4364689999999997
+    },
+    "aten::mul": {
+      "count": 432,
+      "ms": 2.0707320000000013
+    },
+    "aten::addmm": {
+      "count": 324,
+      "ms": 2.3079730000000023
+    },
+    "aten::pow": {
+      "count": 108,
+      "ms": 0.22142600000000015
+    },
+    "aten::mean": {
+      "count": 108,
+      "ms": 0.6644210000000004
+    },
+    "aten::rsqrt": {
+      "count": 108,
+      "ms": 0.23224200000000025
+    },
+    "aten::cat": {
+      "count": 72,
+      "ms": 0.38495899999999994
+    },
+    "aten::fill_": {
+      "count": 180,
+      "ms": 0.3237960000000003
+    },
+    "aten::where": {
+      "count": 72,
+      "ms": 0.27889899999999995
+    },
+    "aten::_efficient_attention_forward": {
+      "count": 72,
+      "ms": 1.605415
+    },
+    "aten::gelu": {
+      "count": 36,
+      "ms": 0.083875
+    }
+  },
+  "B": {
+    "aten::copy_": {
+      "count": 1200,
+      "ms": 3.8840030000000074
+    },
+    "aten::add": {
+      "count": 330,
+      "ms": 0.9368590000000002
+    },
+    "aten::native_layer_norm": {
+      "count": 90,
+      "ms": 0.360823
+    },
+    "aten::mul": {
+      "count": 360,
+      "ms": 1.724661
+    },
+    "aten::addmm": {
+      "count": 270,
+      "ms": 1.9196450000000005
+    },
+    "aten::pow": {
+      "count": 90,
+      "ms": 0.1844920000000001
+    },
+    "aten::mean": {
+      "count": 90,
+      "ms": 0.5494100000000001
+    },
+    "aten::rsqrt": {
+      "count": 90,
+      "ms": 0.19198300000000013
+    },
+    "aten::cat": {
+      "count": 60,
+      "ms": 0.307191
+    },
+    "aten::fill_": {
+      "count": 150,
+      "ms": 0.26949100000000026
+    },
+    "aten::where": {
+      "count": 60,
+      "ms": 0.23272000000000007
+    },
+    "aten::_efficient_attention_forward": {
+      "count": 60,
+      "ms": 1.3333969999999995
+    },
+    "aten::gelu": {
+      "count": 30,
+      "ms": 0.069414
+    }
+  }
+}

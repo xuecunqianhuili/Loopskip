@@ -1,0 +1,565 @@
+{
+  "training": {
+    "stage1_updates": 4340,
+    "stage1_schedule_exact_matches": 4340,
+    "stage1_schedules": {
+      "g0_n10": 206,
+      "g0_n2": 207,
+      "g0_n5": 207,
+      "g1_n10": 207,
+      "g1_n2": 207,
+      "g1_n5": 207,
+      "g2_n10": 207,
+      "g2_n2": 206,
+      "g2_n5": 206,
+      "g3_n10": 206,
+      "g3_n2": 207,
+      "g3_n5": 207,
+      "g4_n10": 206,
+      "g4_n2": 207,
+      "g4_n5": 207,
+      "g5_n10": 206,
+      "g5_n2": 207,
+      "g5_n5": 207,
+      "g6_n10": 207,
+      "g6_n2": 207,
+      "g6_n5": 206
+    },
+    "stage1_N2": [
+      207,
+      207,
+      206,
+      207,
+      207,
+      207,
+      207
+    ],
+    "stage2_identity": "15bd96a62c456c2cf3507b6d8d8978d2",
+    "stage2_steps": [
+      2,
+      5,
+      10
+    ],
+    "stage2_log_epochs": 15,
+    "stage2_samples_last_epoch": {
+      "train": 136000,
+      "valid": 16912
+    }
+  },
+  "baseline": {
+    "groups": {
+      "all": {
+        "episodes": 2000,
+        "plans": 35392,
+        "eligible": 34724,
+        "same": 5129,
+        "eligible_same": 4844,
+        "eligible_executed_actions": 339353,
+        "up": 29829,
+        "eligible_up": 29446,
+        "covered": 2000,
+        "covered_switch": 2000,
+        "covered_same": 1278,
+        "eligible_switch": 29880,
+        "switch": 30263,
+        "fast12": 512,
+        "down": 434,
+        "eligible_down": 434,
+        "second_g6": 156
+      },
+      "success": {
+        "episodes": 1881,
+        "plans": 28322,
+        "eligible": 27754,
+        "same": 4177,
+        "eligible_same": 3897,
+        "eligible_executed_actions": 269653,
+        "up": 23826,
+        "eligible_up": 23538,
+        "covered": 1881,
+        "covered_switch": 1881,
+        "covered_same": 1174,
+        "eligible_switch": 23857,
+        "switch": 24145,
+        "fast12": 500,
+        "down": 319,
+        "eligible_down": 319,
+        "second_g6": 68
+      },
+      "libero_spatial": {
+        "episodes": 500,
+        "plans": 5929,
+        "eligible": 5883,
+        "same": 857,
+        "eligible_same": 857,
+        "eligible_executed_actions": 56594,
+        "up": 5023,
+        "eligible_up": 4977,
+        "covered": 500,
+        "covered_switch": 500,
+        "covered_same": 419,
+        "eligible_switch": 5026,
+        "switch": 5072,
+        "down": 49,
+        "eligible_down": 49,
+        "second_g6": 46
+      },
+      "libero_spatial/success": {
+        "episodes": 483,
+        "plans": 5249,
+        "eligible": 5249,
+        "same": 770,
+        "eligible_same": 770,
+        "eligible_executed_actions": 50254,
+        "up": 4441,
+        "eligible_up": 4441,
+        "covered": 483,
+        "covered_switch": 483,
+        "covered_same": 404,
+        "eligible_switch": 4479,
+        "switch": 4479,
+        "down": 38,
+        "eligible_down": 38
+      },
+      "libero_10": {
+        "episodes": 500,
+        "plans": 16578,
+        "eligible": 16477,
+        "same": 2988,
+        "eligible_same": 2987,
+        "eligible_executed_actions": 163084,
+        "up": 13382,
+        "eligible_up": 13282,
+        "covered": 500,
+        "covered_switch": 500,
+        "covered_same": 481,
+        "eligible_switch": 13490,
+        "switch": 13590,
+        "down": 208,
+        "eligible_down": 208,
+        "fast12": 2,
+        "second_g6": 99
+      },
+      "libero_10/success": {
+        "episodes": 423,
+        "plans": 11188,
+        "eligible": 11128,
+        "same": 2219,
+        "eligible_same": 2218,
+        "eligible_executed_actions": 109594,
+        "up": 8838,
+        "eligible_up": 8779,
+        "covered": 423,
+        "covered_switch": 423,
+        "covered_same": 407,
+        "eligible_switch": 8910,
+        "switch": 8969,
+        "down": 131,
+        "eligible_down": 131,
+        "fast12": 1,
+        "second_g6": 59
+      },
+      "fail": {
+        "episodes": 119,
+        "plans": 7070,
+        "eligible": 6970,
+        "same": 952,
+        "eligible_same": 947,
+        "eligible_executed_actions": 69700,
+        "up": 6003,
+        "eligible_up": 5908,
+        "covered": 119,
+        "covered_switch": 119,
+        "covered_same": 104,
+        "eligible_switch": 6023,
+        "switch": 6118,
+        "second_g6": 88,
+        "down": 115,
+        "eligible_down": 115,
+        "fast12": 12
+      },
+      "libero_10/fail": {
+        "episodes": 77,
+        "plans": 5390,
+        "eligible": 5349,
+        "same": 769,
+        "eligible_same": 769,
+        "eligible_executed_actions": 53490,
+        "up": 4544,
+        "eligible_up": 4503,
+        "covered": 77,
+        "covered_switch": 77,
+        "covered_same": 74,
+        "eligible_switch": 4580,
+        "switch": 4621,
+        "down": 77,
+        "eligible_down": 77,
+        "second_g6": 40,
+        "fast12": 1
+      },
+      "libero_object": {
+        "episodes": 500,
+        "plans": 6728,
+        "eligible": 6207,
+        "up": 6283,
+        "eligible_up": 6046,
+        "eligible_executed_actions": 60189,
+        "fast12": 510,
+        "covered": 500,
+        "covered_switch": 500,
+        "covered_same": 127,
+        "eligible_switch": 6060,
+        "switch": 6297,
+        "same": 431,
+        "eligible_same": 147,
+        "down": 14,
+        "eligible_down": 14,
+        "second_g6": 11
+      },
+      "libero_object/success": {
+        "episodes": 495,
+        "plans": 6528,
+        "eligible": 6020,
+        "up": 6088,
+        "eligible_up": 5859,
+        "eligible_executed_actions": 58319,
+        "fast12": 499,
+        "covered": 495,
+        "covered_switch": 495,
+        "covered_same": 127,
+        "eligible_switch": 5873,
+        "switch": 6102,
+        "same": 426,
+        "eligible_same": 147,
+        "down": 14,
+        "eligible_down": 14,
+        "second_g6": 9
+      },
+      "libero_goal": {
+        "episodes": 500,
+        "plans": 6157,
+        "eligible": 6157,
+        "up": 5141,
+        "eligible_up": 5141,
+        "eligible_executed_actions": 59486,
+        "same": 853,
+        "eligible_same": 853,
+        "covered": 500,
+        "covered_switch": 500,
+        "covered_same": 251,
+        "eligible_switch": 5304,
+        "switch": 5304,
+        "down": 163,
+        "eligible_down": 163
+      },
+      "libero_goal/success": {
+        "episodes": 480,
+        "plans": 5357,
+        "eligible": 5357,
+        "up": 4459,
+        "eligible_up": 4459,
+        "eligible_executed_actions": 51486,
+        "same": 762,
+        "eligible_same": 762,
+        "covered": 480,
+        "covered_switch": 480,
+        "covered_same": 236,
+        "eligible_switch": 4595,
+        "switch": 4595,
+        "down": 136,
+        "eligible_down": 136
+      },
+      "libero_goal/fail": {
+        "episodes": 20,
+        "plans": 800,
+        "eligible": 800,
+        "same": 91,
+        "eligible_same": 91,
+        "eligible_executed_actions": 8000,
+        "up": 682,
+        "eligible_up": 682,
+        "covered": 20,
+        "covered_switch": 20,
+        "covered_same": 15,
+        "eligible_switch": 709,
+        "switch": 709,
+        "down": 27,
+        "eligible_down": 27
+      },
+      "libero_spatial/fail": {
+        "episodes": 17,
+        "plans": 680,
+        "eligible": 634,
+        "same": 87,
+        "eligible_same": 87,
+        "eligible_executed_actions": 6340,
+        "up": 582,
+        "eligible_up": 536,
+        "second_g6": 46,
+        "covered": 17,
+        "covered_switch": 17,
+        "covered_same": 15,
+        "eligible_switch": 547,
+        "switch": 593,
+        "down": 11,
+        "eligible_down": 11
+      },
+      "libero_object/fail": {
+        "episodes": 5,
+        "plans": 200,
+        "eligible": 187,
+        "up": 195,
+        "eligible_up": 187,
+        "eligible_executed_actions": 1870,
+        "second_g6": 2,
+        "covered": 5,
+        "covered_switch": 5,
+        "covered_same": 0,
+        "eligible_switch": 187,
+        "switch": 195,
+        "fast12": 11,
+        "same": 5
+      }
+    },
+    "pairs": {
+      "0/0": {
+        "all": 3366,
+        "eligible": 3081,
+        "fast12": 285,
+        "second_g6": 0
+      },
+      "0/1": {
+        "all": 6134,
+        "eligible": 5908,
+        "fast12": 226,
+        "second_g6": 0
+      },
+      "0/2": {
+        "all": 3736,
+        "eligible": 3735,
+        "fast12": 1,
+        "second_g6": 0
+      },
+      "0/3": {
+        "all": 984,
+        "eligible": 984,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "0/4": {
+        "all": 976,
+        "eligible": 976,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "0/5": {
+        "all": 908,
+        "eligible": 908,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/0": {
+        "all": 140,
+        "eligible": 140,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/1": {
+        "all": 735,
+        "eligible": 735,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/2": {
+        "all": 2068,
+        "eligible": 2068,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/3": {
+        "all": 1258,
+        "eligible": 1258,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/4": {
+        "all": 2344,
+        "eligible": 2344,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/5": {
+        "all": 2169,
+        "eligible": 2169,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "1/6": {
+        "all": 53,
+        "eligible": 0,
+        "fast12": 0,
+        "second_g6": 53
+      },
+      "2/0": {
+        "all": 17,
+        "eligible": 17,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "2/1": {
+        "all": 135,
+        "eligible": 135,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "2/2": {
+        "all": 712,
+        "eligible": 712,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "2/3": {
+        "all": 567,
+        "eligible": 567,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "2/4": {
+        "all": 1707,
+        "eligible": 1707,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "2/5": {
+        "all": 2515,
+        "eligible": 2515,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "2/6": {
+        "all": 50,
+        "eligible": 0,
+        "fast12": 0,
+        "second_g6": 50
+      },
+      "3/1": {
+        "all": 9,
+        "eligible": 9,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "3/2": {
+        "all": 114,
+        "eligible": 114,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "3/3": {
+        "all": 155,
+        "eligible": 155,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "3/4": {
+        "all": 1114,
+        "eligible": 1114,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "3/5": {
+        "all": 2507,
+        "eligible": 2507,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "3/6": {
+        "all": 20,
+        "eligible": 0,
+        "fast12": 0,
+        "second_g6": 20
+      },
+      "4/2": {
+        "all": 4,
+        "eligible": 4,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "4/3": {
+        "all": 13,
+        "eligible": 13,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "4/4": {
+        "all": 130,
+        "eligible": 130,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "4/5": {
+        "all": 686,
+        "eligible": 686,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "4/6": {
+        "all": 30,
+        "eligible": 0,
+        "fast12": 0,
+        "second_g6": 30
+      },
+      "5/4": {
+        "all": 2,
+        "eligible": 2,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "5/5": {
+        "all": 31,
+        "eligible": 31,
+        "fast12": 0,
+        "second_g6": 0
+      },
+      "5/6": {
+        "all": 3,
+        "eligible": 0,
+        "fast12": 0,
+        "second_g6": 3
+      }
+    },
+    "step_counts": [
+      [
+        16104,
+        8767,
+        5703,
+        3919,
+        863,
+        36,
+        0
+      ],
+      [
+        3523,
+        7013,
+        6634,
+        2977,
+        6273,
+        8816,
+        156
+      ]
+    ]
+  },
+  "source_sha256": {
+    "Agent/FullEval/manifest.json": "f18df99dff9d847ee5863e1552802f69b064c0771f5afccca96743a05d7d4ca3",
+    "Agent/FullEval/plans/j32.json": "ce1124cc497e92290fc7707db2faa8d7195dc4f12eeed9efe0ea274f3aec53ad",
+    "outputs/wam_libero/stage1_skip7/metrics.jsonl": "175adc4b305f2114c1b6e12da97c676250f545fe59fead481638ead2d36c837a",
+    "experiments/2026-12-15/05-ten-hour/outputs/router/labels_manifest.json": "631a5dad1412f7e05f9a0b1a638bae75e78d5948303659288ef332451f125353",
+    "experiments/2026-12-15/05-ten-hour/outputs/router/joint_train.jsonl": "bd5616c0670486245c6cea4f2447f41c5c4edf3e851673f2091c606adc38db95",
+    "experiments/2026-12-15/05-ten-hour/config/stage1.yaml": "201bdf1d6c13bd8ef49297522455d331e00e3d6dd459ae3ec2ee613caf120c1a",
+    "experiments/2026-12-15/05-ten-hour/config/stage2.yaml": "26eb9ec0657a8ee9f53776855995b34891d83c2ef12e573dea52e17438b37129",
+    "Agent/FullEval/work/loopskip/wam/batched.py": "df7746babbc6d242901d95cd2ee60dad8ca1aeb7e5c0be86d61a8a31bb0b3d74",
+    "Agent/FullEval/work/third_git/LoopedWAM/src/loopedwam/models/action_dit.py": "cbbcc9b9d3a8cc6ac65e1450f07c73273d3162dc3340233f146172863d3185e3",
+    "experiments/2026-12-15/05-ten-hour/source/wam/train.py": "58dd59c24e44f6cffb7dc3e20745bb0d9e94535d472aeeb46a4f049d45245129",
+    "experiments/2026-12-15/05-ten-hour/source/wam/model.py": "937ec3dc81fef55b46590088202a79e17d46707845beeb07ce810cd0d9de2b44",
+    "experiments/2026-12-15/05-ten-hour/source/wam/stage2.py": "a25bbdcf44ce229f2a29f0ee6135eb535732d45f6576e50592b0d3895b500b9f"
+  }
+}

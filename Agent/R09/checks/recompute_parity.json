@@ -1,0 +1,92 @@
+{
+  "started": "2026-12-21T13:39:00.932538+00:00",
+  "policy": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29",
+  "device": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+  "script": "9e1a57244e02c3a29e96c07f27555fc85316538840a29b6b4eb4af3e4d79d6a3",
+  "updates": 0,
+  "scope": "sandbox only, same fixed FP32 VJP test multiplier=0.375, no calibration",
+  "arms": {
+    "C": [
+      {
+        "checkpointing": false,
+        "hashes": {
+          "grad_lora": "2dcd3be456f1e42ddb6405941f3c6f009e67cfc2ce06395f89a1bfb1c0681a89",
+          "grad_head": "8a00844ded737c016279e572f18cb4fe8b1c44ef6e204d5d384dff287eac13f9",
+          "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+          "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+          "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+          "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+          "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+          "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de"
+        },
+        "peak_reserved": 7.357421875,
+        "allocated": 7.290004253387451,
+        "attention_replays": 0,
+        "calls_including_replay": [
+          16
+        ]
+      },
+      {
+        "checkpointing": true,
+        "hashes": {
+          "grad_lora": "2dcd3be456f1e42ddb6405941f3c6f009e67cfc2ce06395f89a1bfb1c0681a89",
+          "grad_head": "8a00844ded737c016279e572f18cb4fe8b1c44ef6e204d5d384dff287eac13f9",
+          "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+          "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+          "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+          "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+          "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+          "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de"
+        },
+        "peak_reserved": 5.59375,
+        "allocated": 5.560888767242432,
+        "attention_replays": 27,
+        "calls_including_replay": [
+          16
+        ]
+      }
+    ],
+    "F": [
+      {
+        "checkpointing": false,
+        "hashes": {
+          "grad_lora": "62fb4fa31f9f6a72e851a71d9a73d55029cd1b44c678690c4dd415993ada6a95",
+          "grad_head": "8a00844ded737c016279e572f18cb4fe8b1c44ef6e204d5d384dff287eac13f9",
+          "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+          "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+          "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+          "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+          "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+          "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de"
+        },
+        "peak_reserved": 7.396484375,
+        "allocated": 7.321254253387451,
+        "attention_replays": 0,
+        "calls_including_replay": [
+          16
+        ]
+      },
+      {
+        "checkpointing": true,
+        "hashes": {
+          "grad_lora": "62fb4fa31f9f6a72e851a71d9a73d55029cd1b44c678690c4dd415993ada6a95",
+          "grad_head": "8a00844ded737c016279e572f18cb4fe8b1c44ef6e204d5d384dff287eac13f9",
+          "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+          "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+          "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+          "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+          "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+          "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de"
+        },
+        "peak_reserved": 5.59375,
+        "allocated": 5.560888767242432,
+        "attention_replays": 51,
+        "calls_including_replay": [
+          16
+        ]
+      }
+    ]
+  },
+  "status": "PASS",
+  "end": "2026-12-21T13:39:07.369259+00:00"
+}

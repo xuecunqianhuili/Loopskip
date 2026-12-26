@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "synthetic CPU regression only",
+  "official_episodes": 0,
+  "synthetic_cases": 6,
+  "synthetic_waves": 3000,
+  "synthetic_episodes": 12000,
+  "branches": [
+    "pending_b1",
+    "measured_b1"
+  ],
+  "report": "in memory",
+  "rejected": [
+    "omitted episode",
+    "duplicate episode",
+    "mismatched state",
+    "changed command",
+    "changed W"
+  ],
+  "log_sha256": "5921145ab1452d15cccc4e0abbe225679e9f6e253fe89a046c7fb4bb160dd508",
+  "code_sha256": {
+    "stats09.py": "112dca0e21a854604f58063f37491470c0137ba5c87a5ecf51165d35a358e248",
+    "verify09.py": "ca6636978d58b8e3d37c701a21e2f28d260960cb3b32ddda52443803b374377f",
+    "report09.py": "1be7c3aee4a411cffca9e48a8a34ded7a1323e2bdf16fef66a3297e58bbb937e",
+    "test_stats09.py": "094fdd68a8be16cfe2443dfa8a596d7499cc60921339708603623b134267ff56"
+  }
+}

@@ -1,0 +1,835 @@
+{
+  "routes": {
+    "S": {
+      "wall_ms": {
+        "mean": 404.89111476000005,
+        "p50": 405.24711049999996,
+        "p95": 413.40160814999996
+      },
+      "vae_event_ms": {
+        "mean": 23.424522247314453,
+        "p50": 24.253439903259277,
+        "p95": 24.520550441741943
+      },
+      "prefill_event_ms": {
+        "mean": 61.925099487304685,
+        "p50": 60.172800064086914,
+        "p95": 69.32054939270019
+      },
+      "action_event_ms": {
+        "mean": 308.5260186767578,
+        "p50": 309.1962890625,
+        "p95": 314.24793548583983
+      },
+      "denorm_event_ms": {
+        "mean": 0.06960127878934146,
+        "p50": 0.011264000087976456,
+        "p95": 0.09968639649450776
+      },
+      "model_event_ms": {
+        "mean": 393.9452423095703,
+        "p50": 394.1335144042969,
+        "p95": 400.0499694824219
+      },
+      "input_host_ms": {
+        "mean": 8.60823475,
+        "p50": 8.912291,
+        "p95": 9.953929399999996
+      },
+      "model_host_ms": {
+        "mean": 395.11121435000007,
+        "p50": 395.84190149999995,
+        "p95": 401.83922415
+      },
+      "output_host_ms": {
+        "mean": 1.17166566,
+        "p50": 1.189795,
+        "p95": 2.2816914
+      },
+      "n": 100,
+      "speedup_vs_S": 1.0,
+      "action_blocks": 150,
+      "peak_allocated_GiB": 3.5124435424804688,
+      "peak_reserved_GiB": 3.55859375
+    },
+    "C": {
+      "wall_ms": {
+        "mean": 219.42479828000003,
+        "p50": 218.430047,
+        "p95": 226.4445986
+      },
+      "vae_event_ms": {
+        "mean": 23.047086124420165,
+        "p50": 24.29747200012207,
+        "p95": 24.551013946533203
+      },
+      "prefill_event_ms": {
+        "mean": 62.349762420654294,
+        "p50": 60.174848556518555,
+        "p95": 71.49414443969727
+      },
+      "action_event_ms": {
+        "mean": 123.33359107971191,
+        "p50": 123.28448104858398,
+        "p95": 127.3064468383789
+      },
+      "denorm_event_ms": {
+        "mean": 0.09733119860291481,
+        "p50": 0.011264000087976456,
+        "p95": 0.13777919635176575
+      },
+      "model_event_ms": {
+        "mean": 208.82777099609376,
+        "p50": 207.52690887451172,
+        "p95": 212.16711807250977
+      },
+      "input_host_ms": {
+        "mean": 8.29431869,
+        "p50": 8.964739,
+        "p95": 9.9713304
+      },
+      "model_host_ms": {
+        "mean": 209.98558384,
+        "p50": 208.952893,
+        "p95": 214.24888205
+      },
+      "output_host_ms": {
+        "mean": 1.14489575,
+        "p50": 1.2043,
+        "p95": 2.2377147499999994
+      },
+      "n": 100,
+      "speedup_vs_S": 1.8452386327061046,
+      "action_blocks": 60,
+      "peak_allocated_GiB": 3.5124435424804688,
+      "peak_reserved_GiB": 3.55859375
+    },
+    "A": {
+      "wall_ms": {
+        "mean": 171.41788279000005,
+        "p50": 171.7982765,
+        "p95": 176.1056246
+      },
+      "vae_event_ms": {
+        "mean": 23.743375396728517,
+        "p50": 24.252415657043457,
+        "p95": 24.471705532073976
+      },
+      "prefill_event_ms": {
+        "mean": 61.29828857421875,
+        "p50": 60.02636909484863,
+        "p95": 66.86771049499512
+      },
+      "action_event_ms": {
+        "mean": 75.18431205749512,
+        "p50": 75.8732795715332,
+        "p95": 78.61636810302734
+      },
+      "denorm_event_ms": {
+        "mean": 0.03569663941860199,
+        "p50": 0.011264000087976456,
+        "p95": 0.01228800043463707
+      },
+      "model_event_ms": {
+        "mean": 160.2616731262207,
+        "p50": 160.35225677490234,
+        "p95": 163.7861427307129
+      },
+      "input_host_ms": {
+        "mean": 8.81689796,
+        "p50": 8.9837135,
+        "p95": 9.950165099999998
+      },
+      "model_host_ms": {
+        "mean": 161.46283912,
+        "p50": 161.834952,
+        "p95": 164.76886034999998
+      },
+      "output_host_ms": {
+        "mean": 1.1381457099999999,
+        "p50": 1.050816,
+        "p95": 2.2481044
+      },
+      "n": 100,
+      "speedup_vs_S": 2.362012108480085,
+      "action_blocks": 36,
+      "peak_allocated_GiB": 3.5124435424804688,
+      "peak_reserved_GiB": 3.55859375
+    },
+    "B": {
+      "wall_ms": {
+        "mean": 159.13798007,
+        "p50": 159.254029,
+        "p95": 163.6072893
+      },
+      "vae_event_ms": {
+        "mean": 23.539589109420778,
+        "p50": 24.239103317260742,
+        "p95": 24.49776668548584
+      },
+      "prefill_event_ms": {
+        "mean": 61.41381649017334,
+        "p50": 60.09804725646973,
+        "p95": 67.11971931457519
+      },
+      "action_event_ms": {
+        "mean": 62.88279582977295,
+        "p50": 63.585792541503906,
+        "p95": 66.25669288635254
+      },
+      "denorm_event_ms": {
+        "mean": 0.09891840141266585,
+        "p50": 0.011264000087976456,
+        "p95": 0.3649023965001105
+      },
+      "model_event_ms": {
+        "mean": 147.9351191711426,
+        "p50": 148.21836853027344,
+        "p95": 151.90594711303712
+      },
+      "input_host_ms": {
+        "mean": 8.85619843,
+        "p50": 8.983398999999999,
+        "p95": 10.6333367
+      },
+      "model_host_ms": {
+        "mean": 149.16350164999997,
+        "p50": 149.7798755,
+        "p95": 152.53174449999997
+      },
+      "output_host_ms": {
+        "mean": 1.1182799899999998,
+        "p50": 0.9841994999999999,
+        "p95": 2.3217957499999997
+      },
+      "n": 100,
+      "speedup_vs_S": 2.544277076923439,
+      "action_blocks": 30,
+      "peak_allocated_GiB": 3.5124435424804688,
+      "peak_reserved_GiB": 3.55859375
+    }
+  },
+  "shared": true,
+  "strata": {
+    "shared": {
+      "S": {
+        "n": 100,
+        "wall_ms": {
+          "mean": 404.89111476000005,
+          "p50": 405.24711049999996,
+          "p95": 413.40160814999996
+        }
+      },
+      "C": {
+        "n": 100,
+        "wall_ms": {
+          "mean": 219.42479828000003,
+          "p50": 218.430047,
+          "p95": 226.4445986
+        }
+      },
+      "A": {
+        "n": 100,
+        "wall_ms": {
+          "mean": 171.41788279000005,
+          "p50": 171.7982765,
+          "p95": 176.1056246
+        }
+      },
+      "B": {
+        "n": 100,
+        "wall_ms": {
+          "mean": 159.13798007,
+          "p50": 159.254029,
+          "p95": 163.6072893
+        }
+      }
+    }
+  },
+  "paired_rounds": [
+    {
+      "round": 1,
+      "order": "SCAB",
+      "mean_wall_ms": {
+        "S": 401.95631699999996,
+        "C": 221.344741,
+        "A": 169.6561447,
+        "B": 160.1562945
+      },
+      "delta_ms": {
+        "C-S": -180.61157599999996,
+        "A-C": -51.6885963,
+        "B-A": -9.499850199999997,
+        "A-S": -232.30017229999996,
+        "B-S": -241.80002249999995
+      },
+      "A_to_B_saved_ms": 9.499850199999997,
+      "A_to_B_saved_pct": 5.599473108856989
+    },
+    {
+      "round": 2,
+      "order": "BACS",
+      "mean_wall_ms": {
+        "S": 404.73861,
+        "C": 218.38287929999998,
+        "A": 173.0074501,
+        "B": 157.97337149999998
+      },
+      "delta_ms": {
+        "C-S": -186.3557307,
+        "A-C": -45.375429199999985,
+        "B-A": -15.034078600000015,
+        "A-S": -231.7311599,
+        "B-S": -246.7652385
+      },
+      "A_to_B_saved_ms": 15.034078600000015,
+      "A_to_B_saved_pct": 8.689844623055354
+    },
+    {
+      "round": 3,
+      "order": "SCAB",
+      "mean_wall_ms": {
+        "S": 404.6440392,
+        "C": 217.51634969999998,
+        "A": 172.2010194,
+        "B": 157.7466293
+      },
+      "delta_ms": {
+        "C-S": -187.12768950000003,
+        "A-C": -45.31533029999997,
+        "B-A": -14.454390100000012,
+        "A-S": -232.4430198,
+        "B-S": -246.8974099
+      },
+      "A_to_B_saved_ms": 14.454390100000012,
+      "A_to_B_saved_pct": 8.393905071156627
+    },
+    {
+      "round": 4,
+      "order": "BACS",
+      "mean_wall_ms": {
+        "S": 413.51213789999997,
+        "C": 215.6413619,
+        "A": 169.89670529999998,
+        "B": 159.4092819
+      },
+      "delta_ms": {
+        "C-S": -197.87077599999998,
+        "A-C": -45.74465660000001,
+        "B-A": -10.487423399999983,
+        "A-S": -243.6154326,
+        "B-S": -254.10285599999997
+      },
+      "A_to_B_saved_ms": 10.487423399999983,
+      "A_to_B_saved_pct": 6.172823293707497
+    },
+    {
+      "round": 5,
+      "order": "SCAB",
+      "mean_wall_ms": {
+        "S": 407.4021878,
+        "C": 219.2769908,
+        "A": 172.3515032,
+        "B": 155.2663513
+      },
+      "delta_ms": {
+        "C-S": -188.125197,
+        "A-C": -46.9254876,
+        "B-A": -17.0851519,
+        "A-S": -235.05068459999998,
+        "B-S": -252.13583649999998
+      },
+      "A_to_B_saved_ms": 17.0851519,
+      "A_to_B_saved_pct": 9.912969473886202
+    },
+    {
+      "round": 6,
+      "order": "BACS",
+      "mean_wall_ms": {
+        "S": 399.6179233,
+        "C": 218.400341,
+        "A": 170.8495305,
+        "B": 158.84275399999999
+      },
+      "delta_ms": {
+        "C-S": -181.21758229999998,
+        "A-C": -47.55081050000001,
+        "B-A": -12.0067765,
+        "A-S": -228.7683928,
+        "B-S": -240.7751693
+      },
+      "A_to_B_saved_ms": 12.0067765,
+      "A_to_B_saved_pct": 7.0276906614033745
+    },
+    {
+      "round": 7,
+      "order": "SCAB",
+      "mean_wall_ms": {
+        "S": 405.32941619999997,
+        "C": 217.00086829999998,
+        "A": 174.55867719999998,
+        "B": 158.043485
+      },
+      "delta_ms": {
+        "C-S": -188.3285479,
+        "A-C": -42.4421911,
+        "B-A": -16.515192199999973,
+        "A-S": -230.770739,
+        "B-S": -247.28593119999996
+      },
+      "A_to_B_saved_ms": 16.515192199999973,
+      "A_to_B_saved_pct": 9.461112140004213
+    },
+    {
+      "round": 8,
+      "order": "BACS",
+      "mean_wall_ms": {
+        "S": 403.62263279999996,
+        "C": 216.32993729999998,
+        "A": 169.7523793,
+        "B": 159.82443949999998
+      },
+      "delta_ms": {
+        "C-S": -187.29269549999998,
+        "A-C": -46.57755799999998,
+        "B-A": -9.927939800000019,
+        "A-S": -233.87025349999996,
+        "B-S": -243.79819329999998
+      },
+      "A_to_B_saved_ms": 9.927939800000019,
+      "A_to_B_saved_pct": 5.848483444496866
+    },
+    {
+      "round": 9,
+      "order": "SCAB",
+      "mean_wall_ms": {
+        "S": 402.8984248,
+        "C": 229.00109729999997,
+        "A": 173.44523959999998,
+        "B": 160.9487433
+      },
+      "delta_ms": {
+        "C-S": -173.89732750000002,
+        "A-C": -55.55585769999999,
+        "B-A": -12.49649629999999,
+        "A-S": -229.4531852,
+        "B-S": -241.9496815
+      },
+      "A_to_B_saved_ms": 12.49649629999999,
+      "A_to_B_saved_pct": 7.204865540743266
+    },
+    {
+      "round": 10,
+      "order": "BACS",
+      "mean_wall_ms": {
+        "S": 405.18945859999997,
+        "C": 221.3534162,
+        "A": 168.4601786,
+        "B": 163.16845039999998
+      },
+      "delta_ms": {
+        "C-S": -183.83604239999997,
+        "A-C": -52.89323759999999,
+        "B-A": -5.291728200000023,
+        "A-S": -236.72927999999996,
+        "B-S": -242.02100819999998
+      },
+      "A_to_B_saved_ms": 5.291728200000023,
+      "A_to_B_saved_pct": 3.1412338773336823
+    }
+  ],
+  "paired": {
+    "C-S": {
+      "delta_ms": {
+        "mean": -185.46631648,
+        "p50": -186.794625,
+        "p95": -173.56985985
+      },
+      "faster_rounds": 10,
+      "x_faster_inputs": 100
+    },
+    "A-C": {
+      "delta_ms": {
+        "mean": -48.006915490000004,
+        "p50": -46.69105499999999,
+        "p95": -38.7619129
+      },
+      "faster_rounds": 10,
+      "x_faster_inputs": 100
+    },
+    "B-A": {
+      "delta_ms": {
+        "mean": -12.279902719999997,
+        "p50": -12.174938499999996,
+        "p95": -5.4800655000000145
+      },
+      "faster_rounds": 10,
+      "x_faster_inputs": 99
+    },
+    "A-S": {
+      "delta_ms": {
+        "mean": -233.47323196999997,
+        "p50": -233.2347335,
+        "p95": -223.37308184999998
+      },
+      "faster_rounds": 10,
+      "x_faster_inputs": 100
+    },
+    "B-S": {
+      "delta_ms": {
+        "mean": -245.75313468999997,
+        "p50": -245.325064,
+        "p95": -234.6131164
+      },
+      "faster_rounds": 10,
+      "x_faster_inputs": 100
+    }
+  },
+  "A_to_B_saved_ms": 12.279902720000052,
+  "A_to_B_saved_pct": 7.163723247616971,
+  "signature": "05b2261c8cef2a40e08cc13980a7685e2f8b1f88ab75db678bcb4fdbfe4d43b5",
+  "protocol": {
+    "weight": "M1",
+    "seed": 43,
+    "gpu": 0,
+    "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+    "model": "/home/jmguo/code/LooSkip/Agent/R11/weights/M1_merged.pt",
+    "model_sha256": "9023907706e8dd43b9e91437f93a614c6a214b76f57f6ac8e472c2f30841aa3a",
+    "manifest_sha256": "745d17bcf6c4d0e60aac2cb9f834058e9d12edde6008aee4b6022b4ffb119eef",
+    "protocol_sha256": "f4efcde9681608b8ad03650615426943ed669fb15959fa8e0f5a2ea8e7fbc127",
+    "paths": {
+      "S": {
+        "K": 4,
+        "N": 5,
+        "d": 0.2,
+        "core": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "action_blocks": 150
+      },
+      "C": {
+        "K": 4,
+        "N": 2,
+        "d": 0.5,
+        "core": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "action_blocks": 60
+      },
+      "A": {
+        "K": 2,
+        "N": 2,
+        "d": 0.5,
+        "core": [
+          6,
+          6
+        ],
+        "slots": [
+          0,
+          1,
+          2,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "action_blocks": 36
+      },
+      "B": {
+        "K": 2,
+        "N": 2,
+        "d": 0.5,
+        "core": [
+          6,
+          3
+        ],
+        "slots": [
+          0,
+          1,
+          2,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          24,
+          26,
+          27,
+          28,
+          29
+        ],
+        "action_blocks": 30
+      }
+    },
+    "noise_sha256": "cee784ceb7e153922a4145a0514cc6b4165dfe3901b7265d77b973509cee1b65",
+    "input_stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "observations": [
+      {
+        "phase": "repeatA",
+        "wave": 0,
+        "slot": 0,
+        "suite": "libero_10",
+        "task_id": 0,
+        "episode": 0,
+        "frame_sha256": "bcca20f8aa325ef52564637452c420256fd1f9a8bc929d758ed92d1ed6ac19f9",
+        "task": "put both the alphabet soup and the tomato sauce in the basket",
+        "state_sha256": "7ce1e8de793022b85ee00ba1612113ff342b7de1cf9e1187385375c8a4656f8b",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_0.npz",
+        "source_sha256": "7279fe2a9c8d0f6629a18d9046d4f6c5f7dd96163a6d623c3b5a7cb79ae9cd78",
+        "npz_sha256": "4853152cf07e0ccdd2b13d8f68aa9e79a8d164bcfdefc4cdc8f43cf2db81155e"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 0,
+        "slot": 1,
+        "suite": "libero_10",
+        "task_id": 8,
+        "episode": 0,
+        "frame_sha256": "34d7ee69546ac10681d49c79d9259287687b25ae558cd7a36ad3553317901900",
+        "task": "put both moka pots on the stove",
+        "state_sha256": "8dfac9e607ef176d8d4ffd2014eaf2fb3d852c36d69a8419da49094b2e7e5adc",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_0.npz",
+        "source_sha256": "7279fe2a9c8d0f6629a18d9046d4f6c5f7dd96163a6d623c3b5a7cb79ae9cd78",
+        "npz_sha256": "4853152cf07e0ccdd2b13d8f68aa9e79a8d164bcfdefc4cdc8f43cf2db81155e"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 0,
+        "slot": 2,
+        "suite": "libero_object",
+        "task_id": 6,
+        "episode": 0,
+        "frame_sha256": "b9c0f19f3969615141ec132b045f642da397a337fc04aa3d23f38dea862f183b",
+        "task": "pick up the butter and place it in the basket",
+        "state_sha256": "fa3faccb6e17dd5f6afaede83ef68a87db55ca47568a2284f3338d5cafcf3070",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_0.npz",
+        "source_sha256": "7279fe2a9c8d0f6629a18d9046d4f6c5f7dd96163a6d623c3b5a7cb79ae9cd78",
+        "npz_sha256": "4853152cf07e0ccdd2b13d8f68aa9e79a8d164bcfdefc4cdc8f43cf2db81155e"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 0,
+        "slot": 3,
+        "suite": "libero_goal",
+        "task_id": 2,
+        "episode": 0,
+        "frame_sha256": "2580d7b3328c57f05b9371c6a93517ebcf3545d7b591eb48a9951cfefbbe39df",
+        "task": "put the wine bottle on top of the cabinet",
+        "state_sha256": "ae88842b171e2a5895f9dcf783b33954555e3fb0c5c3ef7881f6ed9560141b25",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_0.npz",
+        "source_sha256": "7279fe2a9c8d0f6629a18d9046d4f6c5f7dd96163a6d623c3b5a7cb79ae9cd78",
+        "npz_sha256": "4853152cf07e0ccdd2b13d8f68aa9e79a8d164bcfdefc4cdc8f43cf2db81155e"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 62,
+        "slot": 0,
+        "suite": "libero_10",
+        "task_id": 1,
+        "episode": 0,
+        "frame_sha256": "a36611e90bb450090c9c7609ba310ad58b23ef263b654f7ddda87febe00eb52e",
+        "task": "put both the cream cheese box and the butter in the basket",
+        "state_sha256": "2b5afd06ec8795f45ff9501f5ae7130ad276d0578b67a05c9644f1f5b0ff8da1",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_62.npz",
+        "source_sha256": "b5998ca89afe6acd9e3d95195b2233609837d5a7e054d206d82dacb2d440ef06",
+        "npz_sha256": "0abde255ce8f3037ffa301e0d60060055e5f70ebf9dbf2a5ea3b88b64178b0f4"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 62,
+        "slot": 1,
+        "suite": "libero_10",
+        "task_id": 9,
+        "episode": 0,
+        "frame_sha256": "ed731dcfb075c64ada693cff6c796a09e720c4cfcc8b624732962333df697d9a",
+        "task": "put the yellow and white mug in the microwave and close it",
+        "state_sha256": "8f5ba0974059968a746426ed08e31796ef3b9a63af7ed7ae155ad4b9f1ec43cc",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_62.npz",
+        "source_sha256": "b5998ca89afe6acd9e3d95195b2233609837d5a7e054d206d82dacb2d440ef06",
+        "npz_sha256": "0abde255ce8f3037ffa301e0d60060055e5f70ebf9dbf2a5ea3b88b64178b0f4"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 62,
+        "slot": 2,
+        "suite": "libero_object",
+        "task_id": 7,
+        "episode": 0,
+        "frame_sha256": "3d5a630dcc447dc8652914199147cbd3a0eb93d38abfe35ce7d32df6f844b3b8",
+        "task": "pick up the milk and place it in the basket",
+        "state_sha256": "d98a12528c8017dedaee0097d143557ae1b8d4c3f6fcedd8c0d7abd0b1c94615",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_62.npz",
+        "source_sha256": "b5998ca89afe6acd9e3d95195b2233609837d5a7e054d206d82dacb2d440ef06",
+        "npz_sha256": "0abde255ce8f3037ffa301e0d60060055e5f70ebf9dbf2a5ea3b88b64178b0f4"
+      },
+      {
+        "phase": "repeatA",
+        "wave": 62,
+        "slot": 3,
+        "suite": "libero_goal",
+        "task_id": 3,
+        "episode": 0,
+        "frame_sha256": "f43a0c35993a686b3b385736823eff39cf86e84284bef533204fc206b1df32f8",
+        "task": "open the top drawer and put the bowl inside",
+        "state_sha256": "3bcc0bba88738556cbc82d759bb141aeb107f5a1a175db49979cf970b0bea5ac",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_62.npz",
+        "source_sha256": "b5998ca89afe6acd9e3d95195b2233609837d5a7e054d206d82dacb2d440ef06",
+        "npz_sha256": "0abde255ce8f3037ffa301e0d60060055e5f70ebf9dbf2a5ea3b88b64178b0f4"
+      },
+      {
+        "phase": "repeatB",
+        "wave": 248,
+        "slot": 0,
+        "suite": "libero_10",
+        "task_id": 4,
+        "episode": 0,
+        "frame_sha256": "8c8bec4d4e76b93ffb3c5aa504bdf35e432670fdded5b2488c683915025bbd0d",
+        "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "state_sha256": "1b8c63b5058a3d57af10aeb7472617fa3455d430b40a9b48e4dd5faf32286a06",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_248.npz",
+        "source_sha256": "b6b803fcff88c7918b4ef1047be8124da34b990e76d036a7520efc981a9e1d2a",
+        "npz_sha256": "99ffe94ffada5731128a739c46550cfe47af00240db83ccff1375aff8b091d33"
+      },
+      {
+        "phase": "repeatB",
+        "wave": 248,
+        "slot": 3,
+        "suite": "libero_spatial",
+        "task_id": 8,
+        "episode": 0,
+        "frame_sha256": "777c4e5085fdf6850a52e83cb3c84521e856bd1e5609f66319538cbed93c9153",
+        "task": "pick up the black bowl next to the plate and place it on the plate",
+        "state_sha256": "40c1530ebb6414ebebfc86d35d436f2e3efa4f4076d322d24b141d6f2185dcc0",
+        "npz": "/home/jmguo/code/LooSkip/Agent/R11/checks/b1_248.npz",
+        "source_sha256": "b6b803fcff88c7918b4ef1047be8124da34b990e76d036a7520efc981a9e1d2a",
+        "npz_sha256": "99ffe94ffada5731128a739c46550cfe47af00240db83ccff1375aff8b091d33"
+      }
+    ],
+    "warmup_per_path": 20,
+    "rounds": 10,
+    "sequence": [
+      "SCAB",
+      "BACS",
+      "SCAB",
+      "BACS",
+      "SCAB",
+      "BACS",
+      "SCAB",
+      "BACS",
+      "SCAB",
+      "BACS"
+    ],
+    "batch": 1,
+    "cuda_graph": false,
+    "precision": "FP32 weights, BF16 autocast",
+    "timing_source_sha256": "a7ee4567ea3d8eedfcef7900a74a0953c24a04fa316737995e051692a0becc32",
+    "boundaries": "Synchronized wall, resize two RGB views to sign(1-2g) CPU output including CPU Gaussian and transfers",
+    "units": "ms",
+    "events": "Same-stream device spans, no intermediate host barriers",
+    "host": "input/model/output are unbarriered host intervals, only the total wall is synchronized"
+  },
+  "round_files": {
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_01.json": "06363ccba517bab26b637b44f4ef0089e5cc4c7487704c0c3bb29913426f558d",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_02.json": "504a12e0d1d9173937b821094f1060297094a0f45df21fe1b6a163f1bfccbefc",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_03.json": "2133d1bc7dd4db57542cb16942425f34ee49d31fa3fe6068e9e07dbd7af9baed",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_04.json": "1b6a53eaf78c1421037b78eff0c27c37ebdb61cf022bef908a273a756173d8b0",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_05.json": "f964a225a449b5ffbf991059bd7d6bc0f3cf9713176a8609f74295ff1e872378",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_06.json": "7ac55e2ccaf05b740fecb3c67839fefd51648e76ac45e025b26f35a810f2173b",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_07.json": "d9671e18bd1aa51a7388561da7e341a859041a8119cc313b02416a146ef78ebf",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_08.json": "63772221143a23bd560aa4329403aeb1e6de6805fe9b9ce07a6544aa12a9d73f",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_09.json": "cb4e0b0e9b04a624bb12f30ebb0a068d426e19f5ccaea38837b57ca9d3d82ea9",
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/round_10.json": "ea793c9cc566e4d7f0fb290384930f3d5e2e61a921978f370404432c94b3d2ab"
+  },
+  "csv_sha256": "3e0267163d14847d55ace4864571789a34af4156f89d07bb0bd2fcc80d33576a",
+  "warmup_files": {
+    "/home/jmguo/code/LooSkip/Agent/R11/recordings/b1/M1_43/warmup_1061851.json": "7a2b664b2d87e2dbe0014bc996b97ef5980f2d7bd115a43375b0bcec42de5645"
+  },
+  "weight": "M1",
+  "seed": 43,
+  "gpu": 0,
+  "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+  "status": "PASS"
+}

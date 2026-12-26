@@ -1,0 +1,383 @@
+{
+  "episodes": 2000,
+  "excluded": 64,
+  "groups": {
+    "BS5-90": {
+      "case": "BS5-90",
+      "episodes": 2000,
+      "episodes_sha256": "9927d8543607fa5bceebf4f724293ab27b596d5a7b6720a42103ac1ccf656a0f",
+      "fingerprints_sha256": "b2d4c6b5b9112a0bd1cf4bb024584e62f7ead3be420f04ee9d6603c7e0e995ee",
+      "formal_journal": {
+        "accepted": 500,
+        "assignments": 500,
+        "attempts": 1,
+        "committed_journal_entries": 500,
+        "infrastructure_events": [],
+        "journal_files_sha256": "4c043a52a4d4b450cbcea0690e5d955c4a6cd5e860bafd97164100adff9cc3b2",
+        "missing_assignment_snapshots": [],
+        "missing_commit_acks": [],
+        "session_files_sha256": "223a2f2d20aff24c18a63cf4358b8badc77caa5598f41dcbd236195f04cdbaf8",
+        "starts": 500,
+        "uncommitted_retries": {}
+      },
+      "observed": {
+        "calls_by_block": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "calls_by_slot": [
+          5,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "depths": [
+          12,
+          12,
+          15,
+          21,
+          30
+        ],
+        "halves": [
+          {
+            "round": 2,
+            "slots": [
+              9,
+              10,
+              11
+            ],
+            "step": 3
+          },
+          {
+            "round": 2,
+            "slots": [
+              12,
+              13,
+              14
+            ],
+            "step": 4
+          }
+        ],
+        "skipped": [
+          [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          []
+        ],
+        "total_calls": 90
+      },
+      "per_device_gate": {
+        "0": {
+          "cross_sha256": "7148b35dfaec4bd8c913ae7cc702a6c5694c97d490f3485e119e9883901a42b7",
+          "path_check_file": "path_gpu0_BS5-90.json",
+          "path_check_sha256": "38cfb9e19cfe5c3bc2d0a965444ebfe8e87b00e6d8d7bee075184ca34e125583"
+        },
+        "1": {
+          "cross_sha256": "6b6d69ae9deb87efa00cfd7dabb3b20ff19803c4dfde61132049d5314a8eef8d",
+          "path_check_file": "path_gpu1_BS5-90.json",
+          "path_check_sha256": "4ea4a17d7cce4478d08d3a24ce3a87cc39ad2a47c8763fcdfa9d377122bae2dc"
+        },
+        "2": {
+          "cross_sha256": "5af96d26b90eca0b98939abbd28c703f2d12477c8a3d15252e5d8813363b80d5",
+          "path_check_file": "path_gpu2_BS5-90.json",
+          "path_check_sha256": "6cee7a379446395ff21ec3ce8089ace36ff2c20422de9c8277dec8e4316997f6"
+        },
+        "3": {
+          "cross_sha256": "c61f1803b439e82a4285de98f98752ae272933663b8e6c1e6ad5ea0397ee5e18",
+          "path_check_file": "path_gpu3_BS5-90.json",
+          "path_check_sha256": "dccb34e26c0b0877c07b47030e08b4ab690f25c22556bdd37140e9b2af59a59a"
+        },
+        "5": {
+          "cross_sha256": "6fa9295605db92c30d552013216f8d2db91d51427b03164ef55dfdf78cb52a6f",
+          "path_check_file": "path_gpu5_BS5-90.json",
+          "path_check_sha256": "0fd8d06f0df1895253588f607e08f88bc3e2c6475d262c698f67508f5cf83daf"
+        },
+        "6": {
+          "cross_sha256": "53b755e99f793644f504951b737c24f2c634ebbc38a3a51ed89d7607f9d4722c",
+          "path_check_file": "path_gpu6_BS5-90.json",
+          "path_check_sha256": "7e7c761911138984efaf92b59e02baa091ff49c35decacce12002cd4ad627b66"
+        }
+      },
+      "physical_waves": {
+        "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": 125,
+        "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": 58,
+        "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": 125,
+        "GPU-b52291c1-4c9f-6409-5d80-880108141b1e": 5,
+        "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": 72,
+        "GPU-e846c8a6-3b0e-d274-498f-784b1717edce": 115
+      },
+      "run_sha256": "59e3a876978b158961e749c4f6b560d9f95372a9d203ac944d050c709b251fbe",
+      "selftest": {
+        "differences": 0,
+        "excluded": 64,
+        "gate_sha256": "f13d95b74f7816ced679867f9e26c3d4943fb6fe029351577b49b8339096a9a6",
+        "independent_pids": [
+          [
+            2312115,
+            2312116,
+            2312117,
+            2312902,
+            2312903,
+            2312904,
+            2312905,
+            2312964,
+            2312965,
+            2312966,
+            2312967,
+            2312979,
+            2312980,
+            2312981,
+            2312982
+          ],
+          [
+            2316419,
+            2316420,
+            2316421,
+            2316998,
+            2316999,
+            2317000,
+            2317001,
+            2317015,
+            2317016,
+            2317017,
+            2317018,
+            2317053,
+            2317054,
+            2317055,
+            2317056
+          ]
+        ],
+        "journals": {
+          "repeatA": {
+            "accepted": 8,
+            "assignments": 8,
+            "attempts": 1,
+            "committed_journal_entries": 8,
+            "infrastructure_events": [],
+            "journal_files_sha256": "8d67ae9cfc12ab7b066e37add1be510abb02811f94777f6a9920561a8a42db82",
+            "missing_assignment_snapshots": [],
+            "missing_commit_acks": [],
+            "session_files_sha256": "555d879fe74b3f99e2900fa9c82b8160055c1f3f61b6b0279486c3d3b1474325",
+            "starts": 8,
+            "uncommitted_retries": {}
+          },
+          "repeatB": {
+            "accepted": 8,
+            "assignments": 8,
+            "attempts": 1,
+            "committed_journal_entries": 8,
+            "infrastructure_events": [],
+            "journal_files_sha256": "65ffb9006009287345495a6ece199e583fe0396114fe72747b896dcac3ca54b7",
+            "missing_assignment_snapshots": [],
+            "missing_commit_acks": [],
+            "session_files_sha256": "01c29403c9b38a57aeb732f5e15df4b75229313832b46d404306cfb60cf8376b",
+            "starts": 8,
+            "uncommitted_retries": {}
+          }
+        },
+        "status": "PASS",
+        "waves": [
+          0,
+          62,
+          124,
+          186,
+          248,
+          310,
+          372,
+          434
+        ]
+      },
+      "signature": "57d81363a321aa412c14cbd80707358ae341cc2df8e96f465ea4682c70ea5285",
+      "spec_sha256": "3ebeeb022e5125795c5271d6a294a86ca9534fe0ca2635da180a412ca5ea5ac1",
+      "status": "PASS",
+      "success": 1938,
+      "suite_counts": {
+        "libero_10": 500,
+        "libero_goal": 500,
+        "libero_object": 500,
+        "libero_spatial": 500
+      },
+      "suite_success": {
+        "libero_10": 468,
+        "libero_goal": 488,
+        "libero_object": 495,
+        "libero_spatial": 487
+      },
+      "task_success": {
+        "libero_10": [
+          48,
+          49,
+          48,
+          50,
+          43,
+          50,
+          40,
+          48,
+          45,
+          47
+        ],
+        "libero_goal": [
+          49,
+          47,
+          48,
+          46,
+          50,
+          50,
+          48,
+          50,
+          50,
+          50
+        ],
+        "libero_object": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          49,
+          47,
+          50,
+          49,
+          50
+        ],
+        "libero_spatial": [
+          50,
+          50,
+          50,
+          50,
+          47,
+          47,
+          48,
+          50,
+          48,
+          47
+        ]
+      },
+      "tasks": 40,
+      "timeouts": 62,
+      "timing": {
+        "batches": 16451,
+        "controls": 316541,
+        "episode_mean_s": 25.5484687691315,
+        "episode_p95_s": 52.669779867550005,
+        "padding_fraction": 0.3850829736794116,
+        "padding_slots": 25340,
+        "peak_reserved_GiB": 4.9921875,
+        "planning_mean_s": 17.386598942565502,
+        "request_mean_ms": 859.3613554055704,
+        "requests": 40464
+      },
+      "trials": 50,
+      "unique_keys": 2000,
+      "wave_files_sha256": "54e4e5d8df5340cd5ba2a755f3693e864c3003e2b64d44b7dfe45f9bd8f5e082",
+      "waves": 500
+    }
+  },
+  "manifest": {
+    "audit": "d135ada585e0a16232ee97eb17d841ab818251aca3437ea1b21a318b5d52e987",
+    "frozen": "2c7b29afb89f18a3351468bb5936f88606bbc8678aaa1ed6730eabcd39cb0707",
+    "noise": "4003f7dd8a18b6232d37d926d88271271de8468ef5b0a15fd1fca19101fdf394",
+    "protocol": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+    "r14b_auditor": "5d6cd83c8a90f581cbc5606ac973f20b3adc83d4e047ffb3feab6c5576f92712",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "weight": "4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696"
+  },
+  "status": "PARTIAL",
+  "utc": "2026-12-24T13:42:04.564563+00:00",
+  "waves": 500
+}

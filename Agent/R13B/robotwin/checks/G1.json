@@ -1,0 +1,507 @@
+{
+ "E": 24,
+ "H": 32,
+ "adapters": 24,
+ "base": "b19d43393bdbb3e0f119d9ac1e260d40d67d4d04ccd2b2e85f1041e4c0e14b9b",
+ "base_sha256": "07d24ff77410e516ac90d24d76d651e2102b09b0458d9d5d86ea18dff39e823e",
+ "batch": 4,
+ "bench": "robotwin",
+ "bindings": {
+  "blocks.3.self_attn.k": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    3,
+    9,
+    15,
+    21
+   ]
+  },
+  "blocks.3.self_attn.o": {
+   "A": [
+    32,
+    1536
+   ],
+   "B": [
+    512,
+    32
+   ],
+   "virtual_slots": [
+    3,
+    9,
+    15,
+    21
+   ]
+  },
+  "blocks.3.self_attn.q": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    3,
+    9,
+    15,
+    21
+   ]
+  },
+  "blocks.3.self_attn.v": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    3,
+    9,
+    15,
+    21
+   ]
+  },
+  "blocks.4.self_attn.k": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    4,
+    10,
+    16,
+    22
+   ]
+  },
+  "blocks.4.self_attn.o": {
+   "A": [
+    32,
+    1536
+   ],
+   "B": [
+    512,
+    32
+   ],
+   "virtual_slots": [
+    4,
+    10,
+    16,
+    22
+   ]
+  },
+  "blocks.4.self_attn.q": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    4,
+    10,
+    16,
+    22
+   ]
+  },
+  "blocks.4.self_attn.v": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    4,
+    10,
+    16,
+    22
+   ]
+  },
+  "blocks.5.self_attn.k": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    5,
+    11,
+    17,
+    23
+   ]
+  },
+  "blocks.5.self_attn.o": {
+   "A": [
+    32,
+    1536
+   ],
+   "B": [
+    512,
+    32
+   ],
+   "virtual_slots": [
+    5,
+    11,
+    17,
+    23
+   ]
+  },
+  "blocks.5.self_attn.q": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    5,
+    11,
+    17,
+    23
+   ]
+  },
+  "blocks.5.self_attn.v": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    5,
+    11,
+    17,
+    23
+   ]
+  },
+  "blocks.6.self_attn.k": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    6,
+    12,
+    18,
+    24
+   ]
+  },
+  "blocks.6.self_attn.o": {
+   "A": [
+    32,
+    1536
+   ],
+   "B": [
+    512,
+    32
+   ],
+   "virtual_slots": [
+    6,
+    12,
+    18,
+    24
+   ]
+  },
+  "blocks.6.self_attn.q": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    6,
+    12,
+    18,
+    24
+   ]
+  },
+  "blocks.6.self_attn.v": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    6,
+    12,
+    18,
+    24
+   ]
+  },
+  "blocks.7.self_attn.k": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    7,
+    13,
+    19,
+    25
+   ]
+  },
+  "blocks.7.self_attn.o": {
+   "A": [
+    32,
+    1536
+   ],
+   "B": [
+    512,
+    32
+   ],
+   "virtual_slots": [
+    7,
+    13,
+    19,
+    25
+   ]
+  },
+  "blocks.7.self_attn.q": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    7,
+    13,
+    19,
+    25
+   ]
+  },
+  "blocks.7.self_attn.v": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    7,
+    13,
+    19,
+    25
+   ]
+  },
+  "blocks.8.self_attn.k": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    8,
+    14,
+    20,
+    26
+   ]
+  },
+  "blocks.8.self_attn.o": {
+   "A": [
+    32,
+    1536
+   ],
+   "B": [
+    512,
+    32
+   ],
+   "virtual_slots": [
+    8,
+    14,
+    20,
+    26
+   ]
+  },
+  "blocks.8.self_attn.q": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    8,
+    14,
+    20,
+    26
+   ]
+  },
+  "blocks.8.self_attn.v": {
+   "A": [
+    32,
+    512
+   ],
+   "B": [
+    1536,
+    32
+   ],
+   "virtual_slots": [
+    8,
+    14,
+    20,
+    26
+   ]
+  }
+ },
+ "contract": "8d3d426026f98dc1c67451aeee25265389f489b2dd54d20f37586584f8c91da8",
+ "deployment": {
+  "2": {
+   "bytes_equal": true,
+   "per_matrix": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "trace": {
+    "action_0": "901325316439d058b7ef2f2b9b2723581f11abbcae3e78566ba3cf9cee0171df",
+    "action_1": "d8bde77df7a297c63ff34f8fbce094f707271d4052f1c2ff5c6325bd4df53561",
+    "noise": "df3c88b538efd683780dd8d723563497c85bb638921bb795bd930b33a7b7707e",
+    "physical": "94d5420d6885e2acccf86f2906a2e7bbb08292c22d3ce083058684b809251686",
+    "qpos": "d4f76d556955317e6a6d37b7622a309b1bae17ea4784829cf1f2b081be2b8948",
+    "velocity_0": "d7ba3dfe4505d767afebcf32ede517d55b016ed478124a2ae50396d4829e764b",
+    "velocity_1": "761e1324246175d619e4e4efa96a3300855fae605c2051b020424eec492e5b5a"
+   }
+  },
+  "5": {
+   "bytes_equal": true,
+   "per_matrix": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "trace": {
+    "action_0": "d7dec4337a1ee69e7b8d77cc7c0947e7ea46b4f9dac1fdf8b44504b07857758d",
+    "action_1": "32b18f3f827751578ba5b425f237e947f4622524e20e7c294ff875daaaeb4311",
+    "action_2": "c26a409e03bd152678e13f4737fa28d3e9a7c55161f79cf92f3920bb4bbd4b79",
+    "action_3": "4695eccf6f79a93420d6fb841e6698042db2c9d1a1aecf0afd514524bffb73e3",
+    "action_4": "d35add570574e8a8a69f97efdc235894f5f91a229ced3d825d2855258c58ddea",
+    "noise": "df3c88b538efd683780dd8d723563497c85bb638921bb795bd930b33a7b7707e",
+    "physical": "b7a18abcd52500f4555033c98686b60f0d5beedbe8df5b3e0d8a8afb49a3473c",
+    "qpos": "fb34676508cc631b4a4c4086dc6644d9c08e775727ce3fa10baee7a36bbe6cfe",
+    "velocity_0": "fa293fdbc1500a2c6ca207a9426993eb26ede1d1211ddbcfd04e83e6e32826af",
+    "velocity_1": "df4a77aa02dfe8b9bbfdebaadf36e4a02f43e758bfd1509c017213b06a13b861",
+    "velocity_2": "8a3eada0a174dd706d0a50207697463113d7af304e8c8c1bf9fed7994038f61f",
+    "velocity_3": "be09f0bbdb4290ba77a3ebabca0cab742381cd324261c64d7b4076fd79637e89",
+    "velocity_4": "b79add33727c3e070447553543541c9c4575b0deac7cfbb6b4d68dbbab9c601f"
+   }
+  }
+ },
+ "dtype": "BF16 autocast",
+ "factors": 48,
+ "gpu": {
+  "alloc_mib": 3045,
+  "pid": 2558158,
+  "reserved_mib": 3226,
+  "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+ },
+ "head_calls": 0,
+ "input": "6d3f5f8a4891648bd4c9895c174f7dbfe44db50afa100472600f0df0602474bf",
+ "sc": 1,
+ "seed": 42,
+ "stats_sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095",
+ "status": "PASS",
+ "training": {
+  "d": "9ab4c490468325a8cec307f9a0e2c3d6c4898c822317f63c5ceea842830ba9a4",
+  "endpoint": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+  "fm": "b62987f852712de20bc2ef8d1e84868dd21ca5f5e9c58b1c16a83ae1875e1f18",
+  "grid": "aded83e2cd7fd1b1885640572cf32b64cff64dba92acdf0246ec8de95589d925",
+  "main": "d09f0c401f93e9d5feb7e778fb3934958c5abcb18a8b0c5dbe572f1bb4379e6a",
+  "pred_action": "46d6fe0a22836a411d5f93b13c967d9c42678dfdea7af9a3126e4412c4458866",
+  "sc_local": "f1d321ab5ac45e7872a6337ad2b9bea2ca1e4f37de488e88d25754a5fe7247f8",
+  "target": "3c63edac27108bc002e49f38a07ccc50089e344c79f91ac8e1c60d5529460019",
+  "tau": "131ca4e221b3117810a8024f9d9c6f419b639f39b43ddffa190b49898f64b664",
+  "time_weight": "8ffb75000710018cb0a66c5508ca2db49af29bbb02a6100ccc70f5fffea7e49a",
+  "velocity": "5e27a7ab1e4d613665b620c7cb80d0697a77ad897641bcff97f4bc00af354088"
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "start": 1798028106,
+  "beijing": "2026-12-24T05:25:00+08:00",
+  "stage": "complete",
+  "group": "closed_loop",
+  "waves": 4500,
+  "goal": 4500,
+  "gpus": 0,
+  "devices": [],
+  "throughput_waves_h": 561.7156219834175,
+  "throughput_episodes_h": 2246.86248793367,
+  "net_s": 28840.216233968735,
+  "wait_s": 0.2492506504058838,
+  "eta": "2026-12-24T05:17:22+08:00",
+  "elapsed_s": 32516.71542739868,
+  "resume": "complete; bash reproduce_commands.sh verify",
+  "pid": 2220713,
+  "committed": {
+    "L30": 500,
+    "X30": 500,
+    "R138": 500,
+    "X138": 500,
+    "R30": 500,
+    "F36": 500,
+    "B30": 500,
+    "E30": 500,
+    "K11": 500
+  },
+  "offline_batches": 240,
+  "locked": [
+    "locked_N2",
+    "locked_N5"
+  ],
+  "completed": [
+    "F36",
+    "X30",
+    "R30",
+    "X138",
+    "R138",
+    "E30",
+    "L30",
+    "B30",
+    "K11"
+  ],
+  "finished_beijing": "2026-12-24T05:17:22+08:00",
+  "verified_beijing": "2026-12-24T05:25:00+08:00",
+  "formal_elapsed_sum_s": 28840.46680021286,
+  "total_new_episodes": 18000,
+  "offline_outputs": 161280,
+  "actual_gpu_uuids": [
+    "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+    "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+    "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+    "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+    "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+    "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+  ],
+  "accepted_sha256": "6a1f3ebbb4a30129d915c2dc790c57393d220953242d810cb16d3f2962c35c4c",
+  "audit_elapsed_s": 32994.19152259827
+}

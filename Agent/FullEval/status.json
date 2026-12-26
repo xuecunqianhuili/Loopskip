@@ -1,0 +1,218 @@
+{
+  "beijing": "2026-12-16T15:29:10+08:00",
+  "unix": 1797406150,
+  "load": [
+    4.94970703125,
+    5.63427734375,
+    5.44189453125
+  ],
+  "smoke": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "runs": {
+    "j32": {
+      "phase": "complete_verified",
+      "start": "2026-12-16T11:25:16+08:00",
+      "valid": 2000,
+      "wins": 1881,
+      "failures": 119,
+      "missing": 0,
+      "submitted_tasks": 40,
+      "suites": {
+        "libero_spatial": [
+          483,
+          17,
+          0
+        ],
+        "libero_10": [
+          423,
+          77,
+          0
+        ],
+        "libero_object": [
+          495,
+          5,
+          0
+        ],
+        "libero_goal": [
+          480,
+          20,
+          0
+        ]
+      },
+      "active": {},
+      "physical_steps": 345999,
+      "errors": [],
+      "threshold_out": true,
+      "seconds": 2490.57,
+      "rate": 2890.9,
+      "eta": null,
+      "last": "2026-12-16T12:06:46+08:00",
+      "peak_MiB": 4317.99,
+      "verdict": "FAIL",
+      "verification": {
+        "summary": "verification/j32/20261216T072922_240965Z/summary.json",
+        "summary_sha256": "30f4df220bf2078b11236363d0e538e74a29332611bb5e1ae635355955a5ea2a",
+        "episodes_sha256": "099f731d9e54170fdffa3ea85045c5610dbf2453bf466de440641c9a81c5d5ed",
+        "db": 40,
+        "verified": 2000,
+        "state_match": 2000
+      }
+    },
+    "j8": {
+      "phase": "complete_verified",
+      "start": "2026-12-16T11:57:23+08:00",
+      "valid": 2000,
+      "wins": 1784,
+      "failures": 216,
+      "missing": 0,
+      "submitted_tasks": 40,
+      "suites": {
+        "libero_spatial": [
+          460,
+          40,
+          0
+        ],
+        "libero_10": [
+          373,
+          127,
+          0
+        ],
+        "libero_object": [
+          492,
+          8,
+          0
+        ],
+        "libero_goal": [
+          459,
+          41,
+          0
+        ]
+      },
+      "active": {},
+      "physical_steps": 386639,
+      "errors": [],
+      "threshold_out": true,
+      "seconds": 2115.26,
+      "rate": 3403.83,
+      "eta": null,
+      "last": "2026-12-16T12:32:38+08:00",
+      "peak_MiB": 4317.99,
+      "verdict": "FAIL",
+      "verification": {
+        "summary": "verification/j8/20261216T072922_234907Z/summary.json",
+        "summary_sha256": "650938bf831bd8361f9bb0957b2533949b7f0baea2a7d28e54b200b73bf54a17",
+        "episodes_sha256": "0c0a153f3a094161bdfa1508e049e8367617bb1322e58cfcf62bd8f2acf21bf7",
+        "db": 40,
+        "verified": 2000,
+        "state_match": 2000
+      }
+    },
+    "act8": {
+      "phase": "stopped_after_failure_budget",
+      "start": "2026-12-16T12:33:29+08:00",
+      "valid": 1000,
+      "wins": 893,
+      "failures": 107,
+      "missing": 1000,
+      "submitted_tasks": 20,
+      "suites": {
+        "libero_spatial": [
+          236,
+          14,
+          0
+        ],
+        "libero_10": [
+          194,
+          56,
+          0
+        ],
+        "libero_object": [
+          244,
+          6,
+          0
+        ],
+        "libero_goal": [
+          219,
+          31,
+          0
+        ]
+      },
+      "active": {},
+      "physical_steps": 189029,
+      "errors": [],
+      "threshold_out": true,
+      "seconds": 1369.93,
+      "rate": 2627.88,
+      "eta": null,
+      "last": "2026-12-16T12:56:18+08:00",
+      "peak_MiB": 4317.99,
+      "verdict": "\u672a\u5b8c\u6210\uff0c\u5df2\u65e0\u671b",
+      "verification": {
+        "summary": "verification/act8/20261216T072922_241125Z/summary.json",
+        "summary_sha256": "ecec6c1bb599074b16b1687a958c368c8ab48744fa405ea781b1a9f69058d2d5",
+        "episodes_sha256": "1ad2401ced7168fff28dc542552fc929f41fc75ed361df774cd61582eacc5620",
+        "db": 20,
+        "verified": 1000,
+        "state_match": 1000
+      }
+    },
+    "fast8": {
+      "phase": "stopped_after_failure_budget",
+      "start": "2026-12-16T12:56:51+08:00",
+      "valid": 1000,
+      "wins": 870,
+      "failures": 130,
+      "missing": 1000,
+      "submitted_tasks": 20,
+      "suites": {
+        "libero_spatial": [
+          225,
+          25,
+          0
+        ],
+        "libero_10": [
+          197,
+          53,
+          0
+        ],
+        "libero_object": [
+          244,
+          6,
+          0
+        ],
+        "libero_goal": [
+          204,
+          46,
+          0
+        ]
+      },
+      "active": {},
+      "physical_steps": 195079,
+      "errors": [],
+      "threshold_out": true,
+      "seconds": 1341.01,
+      "rate": 2684.55,
+      "eta": null,
+      "last": "2026-12-16T13:19:12+08:00",
+      "peak_MiB": 4317.99,
+      "verdict": "\u672a\u5b8c\u6210\uff0c\u5df2\u65e0\u671b",
+      "verification": {
+        "summary": "verification/fast8/20261216T072922_241101Z/summary.json",
+        "summary_sha256": "d2b12dd0c9eb35c2ac1d780d153f489411d41e5fd560eaa40d99f6437fe6904c",
+        "episodes_sha256": "e1a342b9b1847aba331ffcff8303585ec610a2d422727ea610ee1782250683b8",
+        "db": 20,
+        "verified": 1000,
+        "state_match": 1000
+      }
+    }
+  },
+  "completed": true,
+  "terminal": "No active FullEval worker",
+  "last_inference_end": "2026-12-16T13:19:12+08:00"
+}

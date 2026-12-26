@@ -1,0 +1,1005 @@
+{
+  "native": {
+    "root": "/home/jmguo/code/LooSkip/checkpoints/Wan2.1-T2V-1.3B",
+    "expected": {
+      "model_type": "t2v",
+      "dim": 1536,
+      "ffn_dim": 8960,
+      "freq_dim": 256,
+      "in_dim": 16,
+      "out_dim": 16,
+      "num_heads": 12,
+      "num_layers": 30,
+      "eps": 1e-06
+    },
+    "donor_subset": [
+      0,
+      1,
+      2,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      27,
+      28,
+      29
+    ],
+    "files": {
+      "Wan2.1_VAE.pth": "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      "google": "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/google",
+      "models_t5_umt5-xxl-enc-bf16.pth": "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/models_t5_umt5-xxl-enc-bf16.pth"
+    },
+    "config_present": false,
+    "tensor_files": 0,
+    "dit_sha256": null,
+    "status": "BLOCKED",
+    "reason": "FileNotFoundError [Errno 2] No such file or directory: '/home/jmguo/code/LooSkip/checkpoints/Wan2.1-T2V-1.3B/config.json'"
+  },
+  "checked_candidates": {
+    "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM/policy.pt": {
+      "video": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          1536
+        ],
+        "ffn": [
+          6144,
+          1536
+        ]
+      },
+      "action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          512
+        ],
+        "ffn": [
+          2048,
+          512
+        ]
+      }
+    },
+    "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt": {
+      "video": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          1536
+        ],
+        "ffn": [
+          6144,
+          1536
+        ]
+      },
+      "action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          512
+        ],
+        "ffn": [
+          2048,
+          512
+        ]
+      },
+      "student_action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          512
+        ],
+        "ffn": [
+          2048,
+          512
+        ]
+      }
+    },
+    "/home/jmguo/code/LooSkip/Agent/R04/training/checkpoints/epoch_10.pt": {
+      "video": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          1536
+        ],
+        "ffn": [
+          6144,
+          1536
+        ]
+      },
+      "action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          512
+        ],
+        "ffn": [
+          2048,
+          512
+        ]
+      },
+      "student_action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "num_blocks": 12,
+        "q": [
+          1536,
+          512
+        ],
+        "ffn": [
+          2048,
+          512
+        ]
+      }
+    },
+    "/home/shared/EasyWAM/OpenMOSS-Team/EasyWAM-MoT-Joint-Wan22/libero_mot_joint_wan22.pt": {
+      "video": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "num_blocks": 30,
+        "q": [
+          3072,
+          3072
+        ],
+        "ffn": [
+          14336,
+          3072
+        ]
+      },
+      "action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "num_blocks": 30,
+        "q": [
+          3072,
+          1024
+        ],
+        "ffn": [
+          4096,
+          1024
+        ]
+      }
+    },
+    "/home/shared/FastWAM/yuanty/fastwam/libero_uncond_2cam224.pt": {
+      "video": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "num_blocks": 30,
+        "q": [
+          3072,
+          3072
+        ],
+        "ffn": [
+          14336,
+          3072
+        ]
+      },
+      "action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "num_blocks": 30,
+        "q": [
+          3072,
+          1024
+        ],
+        "ffn": [
+          4096,
+          1024
+        ]
+      }
+    },
+    "/home/shared/FastWAM/m1ku2/fastwam_libero_joint/checkpoints/weights/step_040000.pt": {
+      "video": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "num_blocks": 30,
+        "q": [
+          3072,
+          3072
+        ],
+        "ffn": [
+          14336,
+          3072
+        ]
+      },
+      "action": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "num_blocks": 30,
+        "q": [
+          3072,
+          1024
+        ],
+        "ffn": [
+          4096,
+          1024
+        ]
+      }
+    }
+  },
+  "data": {
+    "source": "/home/jmguo/code/LooSkip/data/libero/lerobot_v30",
+    "suites": {
+      "libero_spatial": {
+        "codebase_version": "v3.0",
+        "splits": {
+          "train": "0:434"
+        },
+        "fps": 20,
+        "total_frames": 53229,
+        "total_episodes": 434,
+        "fields": {
+          "action": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper"
+          ],
+          "observation.state": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper",
+            "gripper"
+          ]
+        }
+      },
+      "libero_object": {
+        "codebase_version": "v3.0",
+        "splits": {
+          "train": "0:457"
+        },
+        "fps": 20,
+        "total_frames": 67309,
+        "total_episodes": 457,
+        "fields": {
+          "action": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper"
+          ],
+          "observation.state": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper",
+            "gripper"
+          ]
+        }
+      },
+      "libero_goal": {
+        "codebase_version": "v3.0",
+        "splits": {
+          "train": "0:433"
+        },
+        "fps": 20,
+        "total_frames": 52895,
+        "total_episodes": 433,
+        "fields": {
+          "action": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper"
+          ],
+          "observation.state": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper",
+            "gripper"
+          ]
+        }
+      },
+      "libero_10": {
+        "codebase_version": "v3.0",
+        "splits": {
+          "train": "0:388"
+        },
+        "fps": 20,
+        "total_frames": 104280,
+        "total_episodes": 388,
+        "fields": {
+          "action": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper"
+          ],
+          "observation.state": [
+            "x",
+            "y",
+            "z",
+            "roll",
+            "pitch",
+            "yaw",
+            "gripper",
+            "gripper"
+          ]
+        }
+      }
+    },
+    "frames": 277713,
+    "episodes": 1712,
+    "prompts": 40,
+    "prepared_sha256": "ee5a97904a6986b2fa6e408987e805e0274a657489bde7743d81e31f1edc3e19",
+    "raw_matches_r04": true,
+    "observation_cache": {
+      "size": 277713,
+      "latent_shape": [
+        16,
+        1,
+        28,
+        56
+      ],
+      "storage": "bfloat16 bits as uint16"
+    },
+    "gripper_command_counts": {
+      "0.0": 131565,
+      "1.0": 146148
+    },
+    "gripper_state_unique": [
+      253240,
+      252277
+    ],
+    "action_min": [
+      -0.9375,
+      -0.9375,
+      -0.9375,
+      -0.24214285612106323,
+      -0.375,
+      -0.3642857074737549,
+      0.0
+    ],
+    "action_max": [
+      0.9375,
+      0.9375,
+      0.9375,
+      0.3557142913341522,
+      0.375,
+      0.375,
+      1.0
+    ]
+  },
+  "harness": {
+    "path": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "tracked_source_matches": true
+  },
+  "historical": {
+    "LoopedWAM-E K4 N2": {
+      "root": "results/libero/baselines/loopedwam_e_ka4_n2",
+      "counts": {
+        "libero_spatial": 490,
+        "libero_object": 495,
+        "libero_goal": 489,
+        "libero_10": 448
+      },
+      "total": 1922,
+      "per_task": {
+        "libero_spatial": [
+          50,
+          50,
+          48,
+          49,
+          48,
+          48,
+          50,
+          47,
+          50,
+          50
+        ],
+        "libero_object": [
+          50,
+          50,
+          48,
+          50,
+          50,
+          50,
+          49,
+          50,
+          48,
+          50
+        ],
+        "libero_goal": [
+          50,
+          48,
+          48,
+          47,
+          49,
+          49,
+          49,
+          50,
+          50,
+          49
+        ],
+        "libero_10": [
+          46,
+          49,
+          49,
+          47,
+          38,
+          50,
+          36,
+          49,
+          37,
+          47
+        ]
+      },
+      "task_json_count": 40,
+      "sqlite_count_checked": 0,
+      "matched_hashes": 0,
+      "tuples_sha256": null
+    },
+    "R04 E1": {
+      "root": "Agent/R04/results/E1",
+      "counts": {
+        "libero_spatial": 486,
+        "libero_object": 495,
+        "libero_goal": 490,
+        "libero_10": 452
+      },
+      "total": 1923,
+      "per_task": {
+        "libero_spatial": [
+          50,
+          49,
+          49,
+          50,
+          47,
+          44,
+          50,
+          48,
+          49,
+          50
+        ],
+        "libero_object": [
+          50,
+          50,
+          50,
+          49,
+          49,
+          49,
+          49,
+          50,
+          49,
+          50
+        ],
+        "libero_goal": [
+          50,
+          49,
+          44,
+          49,
+          50,
+          50,
+          48,
+          50,
+          50,
+          50
+        ],
+        "libero_10": [
+          47,
+          50,
+          46,
+          48,
+          40,
+          50,
+          38,
+          49,
+          36,
+          48
+        ]
+      },
+      "task_json_count": 40,
+      "sqlite_count_checked": 40,
+      "matched_hashes": 2000,
+      "tuples_sha256": "0b52c8a3ed2b6bf975e0066f2ce3e88434b845a5c8a2bc4f4e5f1669472da7f9"
+    },
+    "R04 E3": {
+      "root": "Agent/R04/results/E3",
+      "counts": {
+        "libero_spatial": 488,
+        "libero_object": 494,
+        "libero_goal": 486,
+        "libero_10": 445
+      },
+      "total": 1913,
+      "per_task": {
+        "libero_spatial": [
+          50,
+          50,
+          49,
+          48,
+          48,
+          50,
+          48,
+          46,
+          49,
+          50
+        ],
+        "libero_object": [
+          50,
+          50,
+          49,
+          50,
+          48,
+          48,
+          49,
+          50,
+          50,
+          50
+        ],
+        "libero_goal": [
+          47,
+          49,
+          47,
+          46,
+          48,
+          50,
+          49,
+          50,
+          50,
+          50
+        ],
+        "libero_10": [
+          45,
+          49,
+          45,
+          47,
+          41,
+          49,
+          39,
+          47,
+          41,
+          42
+        ]
+      },
+      "task_json_count": 40,
+      "sqlite_count_checked": 40,
+      "matched_hashes": 2000,
+      "tuples_sha256": "6501361e488d387fe97341624e1ccbd59aaf0f9f48aff800f695381b23f1aa51"
+    },
+    "R05 B": {
+      "root": "Agent/R05/results/B",
+      "counts": {
+        "libero_spatial": 489,
+        "libero_object": 494,
+        "libero_goal": 485,
+        "libero_10": 449
+      },
+      "total": 1917,
+      "per_task": {
+        "libero_spatial": [
+          50,
+          50,
+          49,
+          49,
+          47,
+          48,
+          50,
+          46,
+          50,
+          50
+        ],
+        "libero_object": [
+          49,
+          50,
+          49,
+          49,
+          48,
+          50,
+          50,
+          50,
+          50,
+          49
+        ],
+        "libero_goal": [
+          49,
+          48,
+          48,
+          46,
+          49,
+          49,
+          48,
+          50,
+          50,
+          48
+        ],
+        "libero_10": [
+          47,
+          47,
+          47,
+          48,
+          39,
+          50,
+          39,
+          49,
+          37,
+          46
+        ]
+      },
+      "task_json_count": 40,
+      "sqlite_count_checked": 40,
+      "matched_hashes": 2000,
+      "tuples_sha256": "c4c497959d057a115e5bbe22552d990b52a465e37cc0942308ca0849d9c6dc2d"
+    },
+    "R05 C": {
+      "root": "Agent/R05/results/C",
+      "counts": {
+        "libero_spatial": 483,
+        "libero_object": 499,
+        "libero_goal": 491,
+        "libero_10": 454
+      },
+      "total": 1927,
+      "per_task": {
+        "libero_spatial": [
+          50,
+          50,
+          47,
+          49,
+          47,
+          49,
+          47,
+          45,
+          49,
+          50
+        ],
+        "libero_object": [
+          50,
+          50,
+          50,
+          50,
+          49,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "libero_goal": [
+          49,
+          49,
+          46,
+          49,
+          50,
+          50,
+          49,
+          50,
+          50,
+          49
+        ],
+        "libero_10": [
+          48,
+          48,
+          47,
+          49,
+          42,
+          50,
+          34,
+          49,
+          41,
+          46
+        ]
+      },
+      "task_json_count": 40,
+      "sqlite_count_checked": 40,
+      "matched_hashes": 2000,
+      "tuples_sha256": "356833124d130060fcf9a826f36ab75e2445dcc4a0dcd6ea9ca53f788ad48a2c"
+    }
+  }
+}

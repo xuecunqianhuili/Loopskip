@@ -1,0 +1,401 @@
+"""R16 paired B1 benchmark. Raw files are committed by complete round, never by case."""
+import argparse,copy,csv,fcntl,hashlib,io,os,time,traceback,types
+from collections import Counter
+from itertools import combinations
+import numpy as np
+from evalproto import D,region,make,PATHS,LOGICAL,canonical,raw_sha,atomic,digest,read,now,occupancy,MAP,require,BASE14
+
+CASES=('F150','F60','P42','BS2-42','R15','R15_opt','R16')
+DYNAMIC=CASES[-3:]
+CALLS=dict(F150=150,F60=60)
+R15=D.parent/'R15'
+clock=time.perf_counter_ns
+
+
+def order(j):
+    offset=(j//2)%len(CASES)
+    cases=CASES[offset:]+CASES[:offset]
+    return list(reversed(cases)) if j%2 else list(cases)
+
+
+def protocol(stage):
+    assert stage=='formal'
+    return dict(deployment=make(stage),source=digest(__file__),
+        original={f:digest(R15/f) for f in ('src/dynamic15.py','src/router.py','weights/router.pt')},
+        timing=[digest(BASE14/'src'/k) for k in ('benchio.py','benchprofile.py')],
+        inputs=digest(BASE14/'checks/bench/observations.json'),warmup=20,rounds=120,
+        cases=list(CASES),order='rotate every pair, alternating forward/reverse',
+        wall='synchronized input views, text, noise through CPU actions and final synchronization',
+        interval='paired bootstrap entire seven-policy rounds, mean difference and ratio of means',
+        seed=16042,bootstrap=2000,replay='Host and stream overlap. Skipped rounds count as 0.')
+
+
+def distribution(values):
+    x=np.asarray(values,dtype=np.float64)
+    assert x.ndim==1 and len(x)>0 and np.isfinite(x).all()
+    return dict(n=len(x),mean_ms=float(x.mean()),p50_ms=float(np.percentile(x,50)),p95_ms=float(np.percentile(x,95)))
+
+
+def check_samples(samples,phase,j):
+    assert [v['case'] for v in samples]==order(j)
+    prev=0
+    for v in samples:
+        assert prev<=v['start_ns']<v['end_ns'] and v['ms']==(v['end_ns']-v['start_ns'])*1e-6
+        prev=v['end_ns']
+        k=v['case']
+        assert v['calls']==CALLS.get(k,42)==sum(map(len,v['slots']))
+        if k in DYNAMIC:
+            assert 0<=v['path_id']<=20 and tuple(v['U'])==PATHS[v['path_id']] and LOGICAL[v['path_id']]==v['slots']
+        elif k in ('BS2-42','P42'):
+            assert v['path_id']==int(k=='BS2-42') and LOGICAL[v['path_id']]==v['slots']
+        else:assert v['path_id']==k and all(row==list(range(30)) for row in v['slots'])
+        assert ('cpu_ns' in v)==('cuda_ms' in v)==(phase=='replay')
+    bycase={s['case']:s for s in samples}
+    for key in ['U','path_id','slots','hashes']+(['velocities','states'] if phase=='replay' else []):
+        assert bycase['R15'][key]==bycase['R15_opt'][key],('legacy drift',phase,j,key)
+    for k in DYNAMIC:
+        index=bycase[k]['path_id']
+        if index in (0,1):
+            base=bycase[('P42','BS2-42')[index]]
+            assert all(bycase[k]['hashes'][key]==base['hashes'][key] for key in ('command','normalized','physical'))
+
+
+def read_round(path,signature,phase,j,uuid):
+    d=read(path)
+    r=d['record']
+    assert canonical(r)==d['sha256']
+    assert r['signature']==signature and r['phase']==phase and r['j']==j and r['uuid']==uuid
+    assert r['load']['visible']==uuid
+    check_samples(r['samples'],phase,j)
+    return r
+
+
+def line_for(sample):
+    line={}
+    for name,x,y in sample['cpu_ns']:
+        assert 0<x<=y and ('host',name) not in line
+        line['host',name]=(y-x)*1e-6
+    previous=0.
+    for name,t in sample['cuda_ms']:
+        assert previous<=t and ('stream',name) not in line,(sample['case'],name,previous,t)
+        line['stream',name]=t-previous
+        previous=t
+    assert all(('stream',name) in line for name in ('vae','1.update','2.update','return_cpu'))
+    k=sample['case']
+    if k in DYNAMIC:
+        names=['pool','dispatch']
+        names+=['normalize','selector','gate'] if k=='R16' else ['normalize_mlp_select']
+        if k!='R15':names+=['path_copy']
+        assert all(('stream',name) in line for name in names)
+        assert ('host','path_host_wait') in line
+        line['aggregate','route_ms']=sum(line['stream',name] for name in names)
+    for jstep in range(1,1+len(sample['slots'])):
+        line['aggregate',f'action_step_{jstep}']=sum(t for (source,name),t in line.items()
+                                                    if source=='stream' and name.startswith(str(jstep)+'.'))
+        for rnd in (1,2,3,4):
+            line.setdefault(('stream',f'{jstep}.core{rnd}'),0.)
+    return line
+
+
+def csv_bytes(table):
+    f=io.StringIO(newline='')
+    wr=csv.DictWriter(f,list(table[0]),lineterminator='\n')
+    wr.writeheader()
+    wr.writerows(table)
+    return f.getvalue().encode()
+
+
+def intervals(samples,proto):
+    n=proto['rounds']
+    pick=np.random.default_rng(proto['seed']).integers(n,size=(proto['bootstrap'],n))
+    boot={k:np.asarray(v)[pick].mean(1) for k,v in samples.items()}
+    def ci(values):return np.quantile(values,[.025,.975]).tolist()
+    cases={k:dict(**distribution(v),mean_ci95_ms=ci(boot[k])) for k,v in samples.items()}
+    pairs=[]
+    details={}
+    for base,target in combinations(CASES,2):
+        diff=np.asarray(samples[base])-np.asarray(samples[target])
+        ratio=cases[base]['mean_ms']/cases[target]['mean_ms']
+        saving=100*diff.mean()/cases[base]['mean_ms']
+        d=ci(boot[base]-boot[target])
+        r=ci(boot[base]/boot[target])
+        info=dict(**distribution(diff),mean_ci95_ms=d,ratio=ratio,ratio_ci95=r,percent=float(saving))
+        details[base,target]=dict(**info,paired_ms=diff.tolist())
+        pairs.append(dict(baseline=base,target=target,n=n,baseline_ms=cases[base]['mean_ms'],
+            target_ms=cases[target]['mean_ms'],baseline_minus_target_ms=info['mean_ms'],lower_ms=d[0],
+            upper_ms=d[1],median_saving_ms=info['p50_ms'],baseline_over_target=ratio,
+            ratio_lower=r[0],ratio_upper=r[1],saving_percent=float(saving)))
+    savings={k:details[k,'R16'] for k in CASES[:-1]}
+    return cases,savings,details['R15','R15_opt'],csv_bytes(pairs)
+
+
+def summarize(stage,g):
+    import benchio
+    manifest,_=benchio.dataset()
+    proto=protocol(stage)
+    signature=canonical(proto)
+    uuid=MAP[g]['visible']
+    results=region(stage)/'results'
+    folder=results/'latency_raw'/str(g)
+    samples={k:[] for k in CASES}
+    modules={k:[] for k in CASES}
+    usage={k:Counter() for k in DYNAMIC}
+    index={}
+    for j in range(proto['rounds']):
+        byphase={}
+        for phase in ('plain','replay'):
+            path=folder/f'{phase}_{j:03d}.json'
+            r=read_round(path,signature,phase,j,uuid)
+            assert r['input']==manifest['b1'][j]['input_sha256']
+            session=folder/(r['session']+'_'+phase+'_warm.json')
+            if session.name not in index:
+                warm=read(session)
+                assert warm['signature']==signature and warm['uuid']==uuid and warm['phase']==phase
+                assert len(warm['rounds'])==proto['warmup']
+                for i,w in enumerate(warm['rounds']):check_samples(w,phase,i)
+                index[session.name]=digest(session)
+            assert index[session.name]==r['warm_sha256']
+            index[path.name]=digest(path)
+            byphase[phase]=r
+        plain,replay=byphase['plain'],byphase['replay']
+        for a,b in zip(plain['samples'],replay['samples'],strict=True):
+            k=a['case']
+            assert k==b['case'] and a['hashes']==b['hashes'] and a['path_id']==b['path_id']
+            samples[k].append(a['ms'])
+            if k in DYNAMIC:usage[k][str(a['path_id'])]+=1
+            modules[k].append(line_for(b))
+    table=[]
+    for k,values in modules.items():
+        for origin,key in sorted(set().union(*(v.keys() for v in values))):
+            v=[q.get((origin,key),0.) for q in values]
+            table.append(dict(case=k,source=origin,module=key,executed=sum(x>0 for x in v),**distribution(v)))
+    content=csv_bytes(table)
+    cases,savings,optimization,paired=intervals(samples,proto)
+    result=dict(status='PASS',gpu=g,uuid=uuid,signature=signature,protocol=proto,
+                cases=cases,savings=savings,optimization=optimization,path_counts=usage,
+                module_sha256=hashlib.sha256(content).hexdigest(),paired_sha256=hashlib.sha256(paired).hexdigest(),files=index)
+    return result,content,paired
+
+
+def audit_raw(results,got):
+    """Second implementation, read-only. Rebuild a round-by-policy matrix from clock endpoints."""
+    root=results/'latency_raw'/str(got['gpu'])
+    labels=['F150','F60','P42','BS2-42','R15','R15_opt','R16']
+    durations={k:[] for k in labels}
+    previous=None
+    for i in range(120):
+        r=read(root/f'plain_{i:03d}.json')['record']
+        assert r['uuid']==got['uuid'] and 'A800' in r['device']
+        seq=[x['case'] for x in r['samples']]
+        assert set(seq)==set(labels) and len(seq)==7
+        if i%2:assert seq==previous[::-1]
+        previous=seq
+        for x in r['samples']:
+            durations[x['case']].append((x['end_ns']-x['start_ns'])/1000000.)
+    dur={k:np.asarray(v) for k,v in durations.items()}
+    def close(a,b):np.testing.assert_allclose(a,b,rtol=1e-11,atol=1e-10)
+    rng=np.random.default_rng(16042)
+    ix=rng.choice(120,(2000,120),replace=True)
+    for key,times in dur.items():
+        info=got['cases'][key]
+        assert info['n']==120
+        close([info['mean_ms'],info['p50_ms'],info['p95_ms']],
+              [sum(times)/len(times),np.median(times),np.quantile(times,.95)])
+        close(info['mean_ci95_ms'],np.percentile(times[ix].mean(1),[2.5,97.5]))
+    with (results/'b1_paired.csv').open() as f:rows=list(csv.DictReader(f))
+    assert len(rows)==len({(r['baseline'],r['target']) for r in rows})==21
+    for row in rows:
+        x,y=dur[row['baseline']],dur[row['target']]
+        diff=x-y
+        close(float(row['baseline_minus_target_ms']),diff.mean())
+        close([float(row['lower_ms']),float(row['upper_ms'])],np.percentile(diff[ix].mean(1),[2.5,97.5]))
+        close(float(row['baseline_over_target']),x.sum()/y.sum())
+        ratios=x[ix].sum(1)/y[ix].sum(1)
+        close([float(row['ratio_lower']),float(row['ratio_upper'])],np.percentile(ratios,[2.5,97.5]))
+    with (results/'module_latency.csv').open() as f:mods=list(csv.DictReader(f))
+    assert {'pool','normalize','selector','gate','path_copy','path_host_wait','path_dispatch','scheduler',
+            'action_step_1','action_step_2','inverse_minmax','gripper','vae','vision_prefill','lookup'} <= {
+            r['module'] for r in mods if r['case']=='R16' and int(r['n'])==120}
+
+
+def verify(stage='formal'):
+    results=region(stage)/'results'
+    got=read(results/'latency.json')
+    expected,content,paired=summarize(stage,got['gpu'])
+    assert got==expected and content==(results/'module_latency.csv').read_bytes()
+    assert paired==(results/'b1_paired.csv').read_bytes()
+    audit_raw(results,got)
+    return got
+
+
+def measure(stage,g):
+    root=region(stage)
+    results=root/'results'
+    if (results/'latency.json').exists():
+        verify(stage)
+        return
+    import benchio
+    manifest,examples=benchio.dataset()
+    proto=protocol(stage)
+    signature=canonical(proto)
+    uuid=MAP[g]['visible']
+    if occupancy(g).get('available_mib',0)<10600:raise SystemExit(75)
+    require(g)
+    import torch
+    from dynamic16 import Dynamic,with_r15,certify,WEIGHT,SHA
+    from dynamic15 import as_static
+    from step0c import hext
+    from paths14b import DEFAULT_PROMPT
+    from adapter.eval_libero import format_views,to_libero_actions
+    from benchprofile import Timeline,instrument
+    assert digest(WEIGHT)==SHA and len(examples['b1'])==120
+    assert read(R15/'plans/deployment.json')['spec']['router_sha256']==proto['original']['weights/router.pt']
+    p=Dynamic(root/'weights/router.pt')
+    certify(p,stage,g)
+    p.trace_calls=False
+    plain={k:as_static(p,k) for k in CASES if k not in DYNAMIC}
+    plain.update(R15=with_r15(p,False),R15_opt=with_r15(p,True),R16=p)
+    assert not any(m._forward_hooks or m._forward_pre_hooks for m in p.net.modules())
+    assert all(q.net is p.net and q.text is p.text and not q.trace_calls for q in plain.values())
+    for data in examples['b1']:
+        p.text(DEFAULT_PROMPT.format(task=data[0][3]))
+    session=str(time.time_ns())+'_'+str(os.getpid())
+    folder=results/'latency_raw'/str(g)
+    folder.mkdir(parents=True,exist_ok=True)
+    print(now(),'benchmark start',g,uuid,torch.cuda.get_device_name(),signature,flush=True)
+    assert 'A800' in torch.cuda.get_device_name()
+
+    @torch.inference_mode()
+    def serve(policy,case,data):
+        torch.cuda.synchronize()
+        start=clock()
+        images=torch.stack([format_views((a,w)) for a,w,s,t in data])
+        states=torch.as_tensor(np.stack([s for a,w,s,t in data]))
+        prompts=[DEFAULT_PROMPT.format(task=t) for a,w,s,t in data]
+        args=policy.inputs(images,states,prompts)
+        raw=policy.plan(args).cpu().numpy()
+        commands=[to_libero_actions(r) for r in raw]
+        torch.cuda.synchronize()
+        stop=clock()
+        return evidence(policy,case,args,raw,commands,start,stop)
+
+    @torch.inference_mode()
+    def replay(policy,case,data):
+        timer.reset()
+        torch.cuda.synchronize()
+        start=clock()
+        images=torch.stack([format_views((a,w)) for a,w,s,t in data])
+        states=torch.as_tensor(np.stack([s for a,w,s,t in data]))
+        images_end=clock()
+        prompts=[DEFAULT_PROMPT.format(task=t) for a,w,s,t in data]
+        text_end=clock()
+        args=policy.inputs(images,states,prompts)
+        details=[]
+        raw=policy.plan(args,details=details).cpu().numpy()
+        timer.mark('return_cpu')
+        grip=clock()
+        commands=[to_libero_actions(r) for r in raw]
+        final=clock()
+        torch.cuda.synchronize()
+        stop=clock()
+        timer.host('input',start,images_end)
+        timer.host('prompt',images_end,text_end)
+        timer.host('gripper',grip,final)
+        timer.host('final_sync',final,stop)
+        v=evidence(policy,case,args,raw,commands,start,stop)
+        v.update(timer.done(),velocities=[hext(s[-2]) for s in details],states=[hext(s[-1]) for s in details])
+        return v
+
+    def evidence(policy,k,args,raw,commands,start,stop):
+        assert not policy.calls and raw.shape==(1,8,7) and np.isfinite(raw).all()
+        assert raw_sha(args[-1][0].cpu().numpy())==manifest['noise_sha256']
+        hashes=dict(physical=raw_sha(raw),command=raw_sha(commands),normalized=raw_sha(policy.last_normalized.cpu().numpy()))
+        if k in DYNAMIC:
+            path_id=policy.ids[0]
+            slots=policy.batch_slots
+            hashes['features']=hext(policy.features)
+        else:
+            path_id={'P42':0,'BS2-42':1}.get(k,k)
+            slots=list(map(list,policy.path_key))
+        u=list(PATHS[path_id]) if isinstance(path_id,int) else None
+        return dict(case=k,start_ns=start,end_ns=stop,ms=(stop-start)*1e-6,hashes=hashes,U=u,
+                    path_id=path_id,slots=slots,calls=sum(map(len,slots)))
+
+    class TimedIDs:
+        def __init__(self,ids):self.ids=ids
+        def tolist(self):
+            t0=clock()
+            result=self.ids.tolist()
+            timer.host('path_host_wait',t0,clock())
+            return result
+
+    for phase in ('plain','replay'):
+        def target(j):return folder/f'{phase}_{j:03d}.json'
+        missing=[]
+        for j in range(proto['rounds']):
+            if target(j).is_file():read_round(target(j),signature,phase,j,uuid)
+            else:missing.append(j)
+        if not missing:continue
+        if phase=='plain':
+            policies,run=plain,serve
+        else:
+            timer=Timeline()
+            bind=instrument(timer)
+            policies={k:bind(copy.copy(v)) for k,v in plain.items() if k not in DYNAMIC}
+            for k in DYNAMIC:
+                live=copy.copy(plain[k])
+                live.inputs=types.MethodType(policies['P42'].inputs.__func__,live)
+                live.timer=timer
+                if k=='R15':live.router=lambda x:TimedIDs(plain['R15'].router(x))
+                policies[k]=live
+            run=replay
+        def one(j):
+            samples=[run(policies[k],k,examples['b1'][j]) for k in order(j)]
+            check_samples(samples,phase,j)
+            if phase=='replay':
+                for sample in samples:line_for(sample)
+            return samples
+        warm=folder/(session+'_'+phase+'_warm.json')
+        values=[]
+        for j in range(proto['warmup']):
+            if j%5==0:print(now(),phase,'warm',j,flush=True)
+            values.append(one(j))
+        atomic(warm,dict(signature=signature,uuid=uuid,phase=phase,rounds=values))
+        warm_sha=digest(warm)
+        for j in missing:
+            if j%5==0 or j==missing[0]:
+                load=occupancy(g)
+                print(now(),phase,j,load,flush=True)
+                if load.get('available_mib',0)<3000:raise SystemExit(75)
+            samples=one(j)
+            if phase=='replay':
+                control=read_round(folder/f'plain_{j:03d}.json',signature,'plain',j,uuid)
+                for v,w in zip(samples,control['samples'],strict=True):
+                    assert v['hashes']==w['hashes'] and v['U']==w['U'],('replay drift',j,v['case'])
+            r=dict(signature=signature,phase=phase,j=j,session=session,uuid=uuid,warm_sha256=warm_sha,
+                input=manifest['b1'][j]['input_sha256'],samples=samples,load=load,utc=now(),device=torch.cuda.get_device_name(),
+                peak_MiB=torch.cuda.max_memory_allocated()/2**20,free_MiB=torch.cuda.mem_get_info()[0]/2**20)
+            atomic(target(j),dict(record=r,sha256=canonical(r)))
+    result,csv_data,paired=summarize(stage,g)
+    atomic(results/'module_latency.csv',csv_data,raw=True)
+    atomic(results/'b1_paired.csv',paired,raw=True)
+    atomic(results/'latency.json',result)
+    verify(stage)
+    print(now(),'B1 verified',result['cases'],flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--verify',action='store_true')
+    args=parser.parse_args()
+    if args.verify:
+        print(verify()['cases'])
+    else:
+        with (D/'run/latency.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try:measure('formal',int(os.environ['R08_GPU']))
+            except RuntimeError as e:
+                if 'out of memory' in str(e).lower():
+                    traceback.print_exc()
+                    raise SystemExit(75)
+                raise

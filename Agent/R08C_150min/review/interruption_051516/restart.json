@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-21T05:16:14.028018+00:00",
+  "previous": {
+    "utc": "2026-12-21T05:15:16.420765+00:00",
+    "stage": "running",
+    "mem": 14947
+  },
+  "restart": {
+    "pid": 893099,
+    "start_ticks": "33130881",
+    "boot": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "run_id": "R08C-1797824582"
+  },
+  "budget": {
+    "task": "R08-C",
+    "run_id": "R08C-1797824582",
+    "host": "gpu",
+    "uid": 1023,
+    "boot_id": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "source": "任务消息不含精确接单时刻，按首条服务器命令起算。",
+    "start": 1797824582.9151428,
+    "mono": 325747.263099907,
+    "received_utc": "2026-12-21T03:43:02.915143+00:00",
+    "deadline": 1797833582.9151428,
+    "deadline_utc": "2026-12-21T06:13:02.915143+00:00",
+    "no_new_utc": "2026-12-21T06:03:02.915143+00:00",
+    "stop_utc": "2026-12-21T06:08:02.915143+00:00",
+    "mono_deadline": 334747.263099907
+  },
+  "prior_waves": 119,
+  "prior_seen": 482,
+  "policy": "R08 early launch condition is 15 GiB. Yield on actual R08 memory wait or sustained low reading for 12 s. Main lease retains immediate under-6-GiB cutoff in flight. All previously started C workers released, unchanged G3 and full wave replay only."
+}

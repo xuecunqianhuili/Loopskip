@@ -1,0 +1,239 @@
+{
+  "bjt": "2026-12-24T15:42:38+08:00",
+  "original": "814d4e34785537cba7e3838fb52499c98fcac6997abe1d214d74a1cb18e99c44",
+  "progress": {
+    "F150": {
+      "steps": [
+        "D30",
+        "D30",
+        "D30",
+        "D30",
+        "D30"
+      ],
+      "spec": "ba309552cebe5d9c04e234bd6c7bc2d60ee40755c90bfc30146bb9f1874eca4c",
+      "formal": 0,
+      "approved": true,
+      "cold": null,
+      "history": "PASS"
+    },
+    "F36": {
+      "steps": [
+        "D18",
+        "D18"
+      ],
+      "spec": "1b25f2192bd2de392937906a85231bc4a1dfa6d32c6ca8832fe22b497543f75d",
+      "formal": 0,
+      "approved": true,
+      "cold": null,
+      "history": "PASS"
+    },
+    "F60": {
+      "steps": [
+        "D30",
+        "D30"
+      ],
+      "spec": "b59e9600949f7ddbf35dab6a367e5dd9ac3afd0b142307b6d2818fa2665cfbb3",
+      "formal": 500,
+      "approved": true,
+      "cold": "PASS",
+      "history": null
+    },
+    "L30": {
+      "steps": [
+        "D12",
+        "D18"
+      ],
+      "spec": "232248aafa309210ab1d3867eba8f439ba6e4245d54517a87f01c92eefacc998",
+      "formal": 0,
+      "approved": true,
+      "cold": null,
+      "history": "PASS"
+    },
+    "P36": {
+      "steps": [
+        "D12",
+        "D24"
+      ],
+      "spec": "22c9642d320c2b28e8ad96f38bf80465019715145d7c661f7ae211518373346f",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "P42": {
+      "steps": [
+        "D12",
+        "D30"
+      ],
+      "spec": "a3d1a4a7821ff078ddbf3ddc48f16a1380f032f88d7227d7489fa672093d5630",
+      "formal": 123,
+      "approved": false,
+      "cold": "PASS",
+      "history": null
+    },
+    "P48": {
+      "steps": [
+        "D18",
+        "D30"
+      ],
+      "spec": "0bd06adddc9b98be1c94762e26d597c8ca38e5eb1685e272a55028c9e4b3641b",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "P75": {
+      "steps": [
+        "D12",
+        "D12",
+        "D12",
+        "D15",
+        "D24"
+      ],
+      "spec": "2417f891568560c80466877e48501abacde3271e7b4c32706ff4f472417ea6b7",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "P90": {
+      "steps": [
+        "D12",
+        "D12",
+        "D18",
+        "D18",
+        "D30"
+      ],
+      "spec": "334fb8b785bc2cc3d4be5203e0fc8f4db664060da66734d8456303c2b5dd6e05",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "P90-B": {
+      "steps": [
+        "D12",
+        "D12",
+        "D12",
+        "D24",
+        "D30"
+      ],
+      "spec": "bd05f0bb959749084edaf778a25ca0c21fed00e79852e180eaca1b0f6e43db8e",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "S36": {
+      "steps": [
+        "D12",
+        "S24"
+      ],
+      "spec": "d493ba311773a05916ed3e59707585c413d8ccb564f4e39172099d735f3f21e8",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "U60": {
+      "steps": [
+        "D12",
+        "D12",
+        "D12",
+        "D12",
+        "D12"
+      ],
+      "spec": "1887071363438ff3a6c46101a7cef6958a8ec7dacc266d5fd14afd6ca9e910c7",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    },
+    "U90": {
+      "steps": [
+        "D18",
+        "D18",
+        "D18",
+        "D18",
+        "D18"
+      ],
+      "spec": "f8c6595964418f2316026d6fb8993b4aaef801203b21d9ae04d44c04db7a4f27",
+      "formal": 0,
+      "approved": false,
+      "cold": null,
+      "history": null
+    }
+  },
+  "keep": [
+    "F150",
+    "F36",
+    "L30",
+    "F60",
+    "P90-B",
+    "U90",
+    "P42"
+  ],
+  "priority": [
+    "P90-B",
+    "U90",
+    "P42"
+  ],
+  "defer": [
+    "P36",
+    "S36",
+    "P90",
+    "P75",
+    "U60",
+    "P48"
+  ],
+  "master": {
+    "pid": 1687240,
+    "started": "2026-12-24T14:29:16+08:00",
+    "source": "014dccab6748a5b39ac888188986939c303f6df04a93cb85f38e1ab59809228a"
+  },
+  "keeper": {
+    "pid": 1699159,
+    "started": "2026-12-24T14:32:43+08:00"
+  },
+  "owners": {
+    "3": "bench",
+    "5": "P42",
+    "0": "P42",
+    "2": "P42",
+    "6": "P42",
+    "4": "P42",
+    "1": "P42",
+    "7": "P42"
+  },
+  "P42": {
+    "beijing": "2026-12-24T15:42:33+08:00",
+    "stage": "formal",
+    "group": "P42",
+    "waves": 123,
+    "goal": 500,
+    "devices": [
+      5,
+      0,
+      2,
+      6,
+      4,
+      1,
+      7
+    ],
+    "net_s": 753.1721184253693,
+    "wait_s": 0.03024744987487793,
+    "pid": 1829290,
+    "running": {
+      "5": 207,
+      "0": 13,
+      "2": 335,
+      "6": 78,
+      "4": 142,
+      "1": 264,
+      "7": 386
+    },
+    "attempt": "1798097400315947208",
+    "errors": 0
+  },
+  "bench": 120
+}

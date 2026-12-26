@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "checks": [
+    [
+      "P1",
+      1
+    ],
+    [
+      "P1",
+      1000
+    ],
+    [
+      "P1",
+      6510
+    ],
+    [
+      "P1",
+      13020
+    ],
+    [
+      "P2",
+      1
+    ],
+    [
+      "P2",
+      1000
+    ],
+    [
+      "P2",
+      6510
+    ],
+    [
+      "P2",
+      13020
+    ]
+  ],
+  "device": "cpu",
+  "next_update_equal": true,
+  "sha_rejection": true,
+  "curve_rollback": true,
+  "scope": "Synthetic tensor round-trip, production checkpoint functions. No model training."
+}

@@ -1,0 +1,64 @@
+{
+  "utc": "2026-12-17T13:55:52.951161+00:00",
+  "only_training_model": "M1",
+  "selected": "a1",
+  "layout": [
+    8,
+    8
+  ],
+  "recompute": true,
+  "pack": true,
+  "slowdown": 0.06352668291335095,
+  "retired_dense_dry_run": {
+    "step_s": 4.56263081726316,
+    "eta_h": 27.502524648502934,
+    "max_alloc_gib": 28.810035705566406,
+    "max_reserved_gib": 28.998046875,
+    "min_free_gib": 9.10675048828125,
+    "max_wait": 0.0002522232534018722
+  },
+  "models": {
+    "M1": {
+      "step_s": 4.8524796184421195,
+      "eta_h": 29.249668811164998,
+      "max_alloc_gib": 29.31539011001587,
+      "max_reserved_gib": 29.490234375,
+      "min_free_gib": 8.61456298828125,
+      "max_wait": 0.000215998284663434
+    }
+  },
+  "dry_metrics": {
+    "sdpa": {
+      "rank": 0,
+      "step": 2,
+      "micro": 0,
+      "operators": {
+        "aten::scaled_dot_product_attention": 140,
+        "aten::_scaled_dot_product_flash_attention": 70,
+        "aten::_scaled_dot_product_efficient_attention": 70
+      },
+      "tf32": true,
+      "fused": true,
+      "outside_autocast_default": "torch.float16",
+      "note": "Initial probe queried the dtype outside the autocast context. See later runtime trace for actual BF16 projections."
+    },
+    "cuda_event_mean_ms": {
+      "input": 4.648115173975627,
+      "visual_and_conditioning": 422.0427541097005,
+      "action_and_loss": 350.5903086344401,
+      "backward_no_sync": 943.2694864908855,
+      "backward_with_ddp": 2719.481160481771,
+      "clip_and_stats": 41.48527997334798,
+      "adam_ema_gather_and_zero": 374.1839579264323
+    }
+  },
+  "comparison_only": "M0 dry was completed before single-model switch, no formal training or E0 evaluations.",
+  "estimated_eval_hours": [
+    3.3333333333333335,
+    5.0
+  ],
+  "assumption": "5 mandatory + optional E1d_N6, budget 40-50 min/run on eight shared GPUs. R05 C 1841.63 s/7 GPUs.",
+  "train_hours": 29.249668811164998,
+  "train_steps": 21700,
+  "train_source_sha256": "ab5625f1265c387bdd71acf25b45b2273dba7b1cc75c57d2f53bfd34e7c3f960"
+}

@@ -1,0 +1,500 @@
+{
+  "case": "V5",
+  "suites": {
+    "libero_spatial": {
+      "trials": 500,
+      "successes": 488,
+      "per_task": [
+        50,
+        50,
+        47,
+        48,
+        47,
+        47,
+        50,
+        50,
+        50,
+        49
+      ]
+    },
+    "libero_object": {
+      "trials": 500,
+      "successes": 499,
+      "per_task": [
+        50,
+        50,
+        50,
+        50,
+        49,
+        50,
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    "libero_goal": {
+      "trials": 500,
+      "successes": 491,
+      "per_task": [
+        50,
+        50,
+        46,
+        49,
+        48,
+        50,
+        49,
+        50,
+        49,
+        50
+      ]
+    },
+    "libero_10": {
+      "trials": 500,
+      "successes": 461,
+      "per_task": [
+        49,
+        47,
+        48,
+        47,
+        39,
+        50,
+        43,
+        48,
+        42,
+        48
+      ]
+    }
+  },
+  "trials": 2000,
+  "successes": 1939,
+  "rate": 0.9695,
+  "remaining": 11,
+  "delta_to_target": -11,
+  "historical": false,
+  "errors": 0,
+  "plan_id": "e8ed7d1eff2ddbd46bc18a430a3ce97560cbba858010480e9845c66f88a18e64",
+  "method": {
+    "model": "ep6",
+    "K": 1,
+    "N": 5,
+    "choice": {
+      "scores": {
+        "P1_N5": 1927,
+        "V1": 1922,
+        "V2": 1926,
+        "V3": 1931,
+        "V4": 1926
+      },
+      "front": "P1_N5",
+      "retry": true,
+      "release": false,
+      "center": true
+    },
+    "variants_sha256": {
+      "V1.py": "7bd5dcd291a7f54558b4c7aa6bd88434a3e946037cc317d629877e5b13278654",
+      "V2.py": "bd31f291bead569b2f8a39477779cb75bb705ee672962cf3cc741e5b5936665f",
+      "V3.py": "a21c0438599c97bbafb512e8ca2bb8e8333c19a0dcc3163f2545740e1551a033",
+      "V4.py": "611f0a9c7fbae9a60001c04e91c93559905a1bedcc20ce568f12ceb9aab85d6c"
+    },
+    "description": "根据前四版全量总分固定一个组合。原始 P1，前十个连续动作的六维初噪声逐轴去均值并保方差，V3 恢复。",
+    "multi_batch_graphs": [
+      2,
+      3,
+      4
+    ],
+    "graph_sha256": "b4b2a9bc6a7261a4ada2113f19de53c5bea28d174c29568b3314bbc29a3db233"
+  },
+  "weight": "/home/jmguo/code/LooSkip/Agent/R06/weights/P1_ep6_merged.pt",
+  "sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+  "K": 1,
+  "N": 5,
+  "E": 10,
+  "started": 1797748614.1471455,
+  "ended": 1797751111.4076924,
+  "wall_s": 2497.2605469226837,
+  "root": "/home/jmguo/code/LooSkip/experiments/2026-12-20/01-R07-inference/results/V5",
+  "sqlite_checked": 40,
+  "mixed_batch": {
+    "requests": 32643,
+    "calls": 22719,
+    "mean_batch": 1.4368150006602403,
+    "histogram": {
+      "1": 16034,
+      "2": 3446,
+      "3": 3239
+    },
+    "requests_s": 13.071523530143946,
+    "episodes_min": 48.05265519766178
+  },
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "config": {
+    "method": {
+      "model": "ep6",
+      "K": 1,
+      "N": 5,
+      "choice": {
+        "scores": {
+          "P1_N5": 1927,
+          "V1": 1922,
+          "V2": 1926,
+          "V3": 1931,
+          "V4": 1926
+        },
+        "front": "P1_N5",
+        "retry": true,
+        "release": false,
+        "center": true
+      },
+      "variants_sha256": {
+        "V1.py": "7bd5dcd291a7f54558b4c7aa6bd88434a3e946037cc317d629877e5b13278654",
+        "V2.py": "bd31f291bead569b2f8a39477779cb75bb705ee672962cf3cc741e5b5936665f",
+        "V3.py": "a21c0438599c97bbafb512e8ca2bb8e8333c19a0dcc3163f2545740e1551a033",
+        "V4.py": "611f0a9c7fbae9a60001c04e91c93559905a1bedcc20ce568f12ceb9aab85d6c"
+      },
+      "description": "根据前四版全量总分固定一个组合。原始 P1，前十个连续动作的六维初噪声逐轴去均值并保方差，V3 恢复。",
+      "multi_batch_graphs": [
+        2,
+        3,
+        4
+      ],
+      "graph_sha256": "b4b2a9bc6a7261a4ada2113f19de53c5bea28d174c29568b3314bbc29a3db233"
+    },
+    "init_noise_note": "noise_sha256 covers the unmodified draw. See method for inference transform",
+    "case": "V5",
+    "name": "ep6",
+    "K": 1,
+    "N": 5,
+    "H": 32,
+    "E": 10,
+    "visual": 30,
+    "action": 150,
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "harness": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "seed": 42,
+    "settling": 30,
+    "horizon_limits": {
+      "libero_spatial": 400,
+      "libero_object": 400,
+      "libero_goal": 400,
+      "libero_10": 700
+    },
+    "episodes": 50,
+    "init_states": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "overlap": false,
+    "gpu_graph": false,
+    "wait_ms": 15,
+    "batch": 4,
+    "envs": 4,
+    "weight": "/home/jmguo/code/LooSkip/Agent/R06/weights/P1_ep6_merged.pt",
+    "weight_type": "EMA",
+    "amp": "bf16",
+    "weights": "fp32",
+    "sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "normalization": "official min/max",
+    "noise": "CPU torch.Generator manual_seed(42) at every replan, one [1,32,7] fp32 draw replicated across sessions",
+    "noise_sha256": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5",
+    "code": {
+      "src/common.py": "0787573bf3aedd01709815524e8533daaa95b50b3d0492c4fc6740dad91b8aca",
+      "src/model06.py": "d3e9c0a30a638b0d6444bb7385ccdc3137431639d46aefc8f16eb44b824d83af",
+      "src/inference.py": "7c98c1c4fabedb0d815f1158a0ee67e0cbb592493a332724f9257468c6ab4af2",
+      "src/devices.py": "7f671e8f257efee45ed27c1a287a0a166fe30b5636fdda3c40333471801a610b",
+      "src/evaluate.py": "e9969858259b0d379ff9dff9ae42bd65fb4206fea272b1830bda52c3df81fd7c",
+      "src/fullbench.py": "b5e7606d7ad9c3baf160f9928d72095c37a0b5fb7c6fa20b2d8ffd55335ee3d6",
+      "src/adapter/harness.py": "21efb8e3e8ac69cda44567267666250f9b122e0e5d8f80fc421672177d2f992a",
+      "src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "src/adapter/rendering.py": "35c0f2db1b6c6883051d4b20b4e2a9a819db6f9986b65c5c8cd1dd6d78e2d7f8",
+      "src/variants/V5.py": "dbd162692b59bf217938920bbf20ef8d439cd2b8d966b810840683a52f3775c6",
+      "src/sharded07.py": "3536b5e6ab632725ce90c99a7c7ae9df26dea5cde83505b6a87b4ccc7c239c09",
+      "src/graph07.py": "b4b2a9bc6a7261a4ada2113f19de53c5bea28d174c29568b3314bbc29a3db233",
+      "src/variants/V1.py": "7bd5dcd291a7f54558b4c7aa6bd88434a3e946037cc317d629877e5b13278654",
+      "src/variants/V2.py": "bd31f291bead569b2f8a39477779cb75bb705ee672962cf3cc741e5b5936665f",
+      "src/variants/V3.py": "a21c0438599c97bbafb512e8ca2bb8e8333c19a0dcc3163f2545740e1551a033",
+      "src/variants/V4.py": "611f0a9c7fbae9a60001c04e91c93559905a1bedcc20ce568f12ceb9aab85d6c",
+      "src/choose07.py": "f46475871aabf1086929da622a4463bedb66a0ec181cec8457d7e9b04a7211cf",
+      "checks/choice.json": "ff6227e050c335346808a0b331814faf10230f1cf36909eb35797e4f7bd053c4"
+    },
+    "assignment": [
+      {
+        "suite": "libero_10",
+        "task": 8,
+        "gpu": 6
+      },
+      {
+        "suite": "libero_object",
+        "task": 3,
+        "gpu": 6
+      },
+      {
+        "suite": "libero_goal",
+        "task": 6,
+        "gpu": 6
+      },
+      {
+        "suite": "libero_goal",
+        "task": 1,
+        "gpu": 6
+      },
+      {
+        "suite": "libero_goal",
+        "task": 7,
+        "gpu": 6
+      },
+      {
+        "suite": "libero_10",
+        "task": 6,
+        "gpu": 7
+      },
+      {
+        "suite": "libero_goal",
+        "task": 9,
+        "gpu": 7
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 7,
+        "gpu": 7
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 6,
+        "gpu": 7
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 0,
+        "gpu": 7
+      },
+      {
+        "suite": "libero_10",
+        "task": 4,
+        "gpu": 0
+      },
+      {
+        "suite": "libero_object",
+        "task": 4,
+        "gpu": 0
+      },
+      {
+        "suite": "libero_goal",
+        "task": 0,
+        "gpu": 0
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 9,
+        "gpu": 0
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 3,
+        "gpu": 0
+      },
+      {
+        "suite": "libero_10",
+        "task": 9,
+        "gpu": 1
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 4,
+        "gpu": 1
+      },
+      {
+        "suite": "libero_object",
+        "task": 6,
+        "gpu": 1
+      },
+      {
+        "suite": "libero_object",
+        "task": 2,
+        "gpu": 1
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 2,
+        "gpu": 1
+      },
+      {
+        "suite": "libero_10",
+        "task": 0,
+        "gpu": 2
+      },
+      {
+        "suite": "libero_object",
+        "task": 8,
+        "gpu": 2
+      },
+      {
+        "suite": "libero_object",
+        "task": 5,
+        "gpu": 2
+      },
+      {
+        "suite": "libero_object",
+        "task": 7,
+        "gpu": 2
+      },
+      {
+        "suite": "libero_goal",
+        "task": 2,
+        "gpu": 2
+      },
+      {
+        "suite": "libero_10",
+        "task": 2,
+        "gpu": 3
+      },
+      {
+        "suite": "libero_10",
+        "task": 5,
+        "gpu": 3
+      },
+      {
+        "suite": "libero_object",
+        "task": 0,
+        "gpu": 3
+      },
+      {
+        "suite": "libero_object",
+        "task": 9,
+        "gpu": 3
+      },
+      {
+        "suite": "libero_goal",
+        "task": 4,
+        "gpu": 3
+      },
+      {
+        "suite": "libero_10",
+        "task": 7,
+        "gpu": 4
+      },
+      {
+        "suite": "libero_goal",
+        "task": 3,
+        "gpu": 4
+      },
+      {
+        "suite": "libero_goal",
+        "task": 5,
+        "gpu": 4
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 1,
+        "gpu": 4
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 8,
+        "gpu": 4
+      },
+      {
+        "suite": "libero_10",
+        "task": 1,
+        "gpu": 5
+      },
+      {
+        "suite": "libero_10",
+        "task": 3,
+        "gpu": 5
+      },
+      {
+        "suite": "libero_object",
+        "task": 1,
+        "gpu": 5
+      },
+      {
+        "suite": "libero_spatial",
+        "task": 5,
+        "gpu": 5
+      },
+      {
+        "suite": "libero_goal",
+        "task": 8,
+        "gpu": 5
+      }
+    ],
+    "scheduling": "greedy by historical step count, no task-specific inference decisions",
+    "historical_steps_by_gpu": [
+      39275,
+      39477,
+      39620,
+      39579,
+      39633,
+      40102,
+      43222,
+      41152
+    ],
+    "multi_graph_admission_mib": 22528,
+    "single_sample_graph": false,
+    "multi_sample_graph": [
+      2,
+      3,
+      4
+    ]
+  }
+}

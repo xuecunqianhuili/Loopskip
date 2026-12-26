@@ -1,0 +1,26 @@
+{
+  "ts": "2026-12-20T15:08:42.872910+00:00",
+  "authorization": "用户要求取消整队资源保护，重新全部挂上。仅调整本任务共享调度。",
+  "before": {
+    "pid": 4068132,
+    "boot_id": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "start_ticks": "25898006",
+    "run_id": "R08B-f0e714af-1c30-4865-90e5-bb86addce258",
+    "launch": "2026-12-20T09:10:15.793532+00:00"
+  },
+  "committed": 9728,
+  "scheduling_sha256": {
+    "resume_shared.sh": "b5e4a32cd1cc10103eb9e6f8552ea4daad7a128e0fb4a4e6dab8f1cd7a344efe",
+    "runtime/shared_controller.py": "d3186e38ddbaac2430610ee9a8baa31047fd5ef39cad1e59d1f38ad698f9c6f6",
+    "runtime/shared_runner.py": "348c434c8f3a88d152775d719da05520b6481dda2a820a360f9361675ac7cb48",
+    "runtime/wait_device.py": "bda23a90d221f04c9cc15251b588f7f94c5f0cd7689256634b8d73c5c09e9286"
+  },
+  "original": {
+    "share": "8a09f523b0378677d2c13c83147ebbc18c6f7f988aa415d5922692690e79b64d",
+    "code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+    "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+    "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde"
+  },
+  "behavior": "Fixed GPUs 1–7, no eviction on new PID, R08 phase or host pressure. Independent pre-CUDA wait for existing worker startup requirement, 15 GiB NVML incl. context. G3 both passes and all-worker barrier unchanged. B1 exclusive. No management of external processes.",
+  "resume": "bash resume_shared.sh resume"
+}

@@ -1,0 +1,251 @@
+{
+  "auditor": "a2709f6ab69c12e5ff93c8d2c88023c6e8063be96a5fc9cb04f208a7cbcef164",
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 42,
+    "unit": "episode pairs within each task"
+  },
+  "episodes": 2000,
+  "files": {
+    "checks/history.json": "adc08722cb1970134272d388fd70e5735128b6fbeb019dbe7e97ec5df421f7bd",
+    "checks/waves_audit.json": "f87affcce450d6772720b2d8ae0fc195bbf501ff5d102612cfbfb8b9b61a95cb",
+    "plans/waves.json": "d24349c51fe5147d3f980bee0077eeb7b59a5ce0be5d92b850a8c141be3e46a3",
+    "results/episodes.csv": "cd7711d08023c80e056fdbc795a7f91fac24b7bd52fadf6a43ae0e270525b130",
+    "results/paired.csv": "10953b75b59a18c6e67d800574217313c5f6e24e02c883453509f3ed31a2fa3b",
+    "results/pairs_by_episode.csv": "397642200d49257c726a7fc135c37c28484540f4374135b3753802bba15dc2f1",
+    "results/per_task_time.csv": "833a305b9f99f7693b93e0ebbe579c1fdeea247b126d11501aede5a69e53bc47",
+    "results/requests.csv": "18c3718f8cec361f54c428f76cef93a4ca1c1c7e592390c0881d4181d259557c",
+    "results/routes.csv": "b6a34a5a9798a64faf5575f9ad753104b44b26ed7db4b6da1bce0445e36d8d48"
+  },
+  "history": {
+    "BS2-42": {
+      "first_observations": {
+        "input_sha256": 2000,
+        "proprio_sha256": 2000
+      },
+      "long": 474,
+      "missing_observation_hashes": {
+        "input_sha256": 0,
+        "proprio_sha256": 0
+      },
+      "success": 1941,
+      "verified": 2000
+    },
+    "F150": {
+      "first_observations": {},
+      "long": 472,
+      "missing_observation_hashes": {
+        "input_sha256": 2000,
+        "proprio_sha256": 2000
+      },
+      "success": 1941,
+      "verified": 2000
+    },
+    "F60": {
+      "first_observations": {
+        "input_sha256": 2000,
+        "proprio_sha256": 2000
+      },
+      "long": 475,
+      "missing_observation_hashes": {
+        "input_sha256": 0,
+        "proprio_sha256": 0
+      },
+      "success": 1937,
+      "verified": 2000
+    },
+    "P42": {
+      "first_observations": {
+        "input_sha256": 2000,
+        "proprio_sha256": 2000
+      },
+      "long": 476,
+      "missing_observation_hashes": {
+        "input_sha256": 0,
+        "proprio_sha256": 0
+      },
+      "success": 1938,
+      "verified": 2000
+    },
+    "R15": {
+      "first_observations": {
+        "input_sha256": 2000,
+        "proprio_sha256": 2000
+      },
+      "long": 474,
+      "missing_observation_hashes": {
+        "input_sha256": 0,
+        "proprio_sha256": 0
+      },
+      "success": 1939,
+      "verified": 2000
+    }
+  },
+  "long": 476,
+  "masks": {
+    "123": 94,
+    "124": 67,
+    "125": 60,
+    "126": 0,
+    "134": 191,
+    "135": 55,
+    "136": 67,
+    "145": 1,
+    "146": 0,
+    "156": 6,
+    "234": 85,
+    "235": 265,
+    "236": 35,
+    "245": 45,
+    "246": 0,
+    "256": 5,
+    "345": 9,
+    "346": 1,
+    "356": 24,
+    "456": 0,
+    "P42": 39216
+  },
+  "pairs": {
+    "BS2-42/Long": {
+      "L": 12,
+      "W": 14,
+      "common_success": 462,
+      "episode_s": 21.05182301881602,
+      "high95_pp": 2.4,
+      "low95_pp": -1.6,
+      "n": 500,
+      "net": 2,
+      "p_exact": 0.8450189828872681,
+      "pp": 0.4,
+      "ref_episode_s": 34.58441090620996
+    },
+    "BS2-42/all": {
+      "L": 38,
+      "W": 38,
+      "common_success": 1903,
+      "episode_s": 14.80610706900368,
+      "high95_pp": 0.85,
+      "low95_pp": -0.85,
+      "n": 2000,
+      "net": 0,
+      "p_exact": 1.0,
+      "pp": 0.0,
+      "ref_episode_s": 24.82499598494693
+    },
+    "F150/Long": {
+      "L": 11,
+      "W": 15,
+      "common_success": 461,
+      "episode_s": 21.02343233256833,
+      "high95_pp": 2.8,
+      "low95_pp": -1.2,
+      "n": 500,
+      "net": 4,
+      "p_exact": 0.557197093963623,
+      "pp": 0.8,
+      "ref_episode_s": 27.422927420776578
+    },
+    "F150/all": {
+      "L": 33,
+      "W": 33,
+      "common_success": 1908,
+      "episode_s": 14.806081380875787,
+      "high95_pp": 0.8,
+      "low95_pp": -0.8,
+      "n": 2000,
+      "net": 0,
+      "p_exact": 1.0,
+      "pp": 0.0,
+      "ref_episode_s": 18.379150095378407
+    },
+    "F60/Long": {
+      "L": 8,
+      "W": 9,
+      "common_success": 467,
+      "episode_s": 21.112403236171307,
+      "high95_pp": 1.8,
+      "low95_pp": -1.4,
+      "n": 500,
+      "net": 1,
+      "p_exact": 1.0,
+      "pp": 0.2,
+      "ref_episode_s": 35.6096328598137
+    },
+    "F60/all": {
+      "L": 28,
+      "W": 32,
+      "common_success": 1909,
+      "episode_s": 14.763107688656365,
+      "high95_pp": 0.95,
+      "low95_pp": -0.55,
+      "n": 2000,
+      "net": 4,
+      "p_exact": 0.6988834276200058,
+      "pp": 0.2,
+      "ref_episode_s": 24.029652303576743
+    },
+    "P42/Long": {
+      "L": 4,
+      "W": 4,
+      "common_success": 472,
+      "episode_s": 21.16504951623941,
+      "high95_pp": 1.0049999999995634,
+      "low95_pp": -1.2,
+      "n": 500,
+      "net": 0,
+      "p_exact": 1.0,
+      "pp": 0.0,
+      "ref_episode_s": 37.860014053862294
+    },
+    "P42/all": {
+      "L": 4,
+      "W": 7,
+      "common_success": 1934,
+      "episode_s": 14.861005661359876,
+      "high95_pp": 0.45,
+      "low95_pp": -0.15,
+      "n": 2000,
+      "net": 3,
+      "p_exact": 0.548828125,
+      "pp": 0.15,
+      "ref_episode_s": 26.31602079120631
+    },
+    "R15/Long": {
+      "L": 5,
+      "W": 7,
+      "common_success": 469,
+      "episode_s": 21.13719157773774,
+      "high95_pp": 1.8,
+      "low95_pp": -1.0,
+      "n": 500,
+      "net": 2,
+      "p_exact": 0.7744140625,
+      "pp": 0.4,
+      "ref_episode_s": 19.93936487675693
+    },
+    "R15/all": {
+      "L": 13,
+      "W": 15,
+      "common_success": 1926,
+      "episode_s": 14.835657954878505,
+      "high95_pp": 0.65,
+      "low95_pp": -0.4,
+      "n": 2000,
+      "net": 2,
+      "p_exact": 0.8505540192127228,
+      "pp": 0.1,
+      "ref_episode_s": 13.188436075874352
+    }
+  },
+  "requests": 40226,
+  "status": "PASS",
+  "success": 1941,
+  "suite_success": {
+    "libero_10": 476,
+    "libero_goal": 487,
+    "libero_object": 492,
+    "libero_spatial": 486
+  },
+  "switches": 1243,
+  "tasks": 40
+}

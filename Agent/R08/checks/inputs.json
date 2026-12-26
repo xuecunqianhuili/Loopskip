@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "libero_spatial": {
+      "splits": {
+        "train": "0:434"
+      },
+      "episodes": 434,
+      "frames": 53229,
+      "sha256": "d8621561177654f58191b27bc28fb513963884cd4398404a291f03169a78513f"
+    },
+    "libero_object": {
+      "splits": {
+        "train": "0:457"
+      },
+      "episodes": 457,
+      "frames": 67309,
+      "sha256": "a8ad85b7ed2281acc0dcbfdbb46fb9ea1e1f002404e063542b088f9235976ab2"
+    },
+    "libero_goal": {
+      "splits": {
+        "train": "0:433"
+      },
+      "episodes": 433,
+      "frames": 52895,
+      "sha256": "587ae25da9d11802f410458c5029a2ed6614ab2f2c11c300a6ffa962c05cb831"
+    },
+    "libero_10": {
+      "splits": {
+        "train": "0:388"
+      },
+      "episodes": 388,
+      "frames": 104280,
+      "sha256": "465dcfee2a1fee7ae517089bdf35a974d4855b3c7e49a9b438448872d9f78805"
+    }
+  },
+  "fields": {
+    "action": [
+      "x",
+      "y",
+      "z",
+      "roll",
+      "pitch",
+      "yaw",
+      "gripper"
+    ],
+    "observation.state": [
+      "x",
+      "y",
+      "z",
+      "roll",
+      "pitch",
+      "yaw",
+      "gripper",
+      "gripper"
+    ]
+  },
+  "size": 277713,
+  "episodes": 1712,
+  "tasks": 40,
+  "windows_sha256": "ee5a97904a6986b2fa6e408987e805e0274a657489bde7743d81e31f1edc3e19",
+  "action_grip": [
+    0,
+    1
+  ]
+}

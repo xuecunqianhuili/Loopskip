@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "script_sha256": "4e173f7386a3725d369df1d1b1b77094fbf53a6a946d67ed95809c2ba4e4bd3e",
+  "diagnosis_sha256": "a114a1e04694d8dc3210be14a42681d4d5670e0dd91f6398a760db9d1cc30039",
+  "raw_sha256": {
+    "D0": "0b36d5bd22954c951e79a513a60e35d54bdba8e439f47df7f66c46917ae1b8d6",
+    "D1": "33c51993bd77442246873fc9cce93a922c4ed1a45c0cfbfc5977788f6c895b7e",
+    "D2": "369290d165bfb6f7b14e6c370a173162d02ba595bb1efc24754951cda6eefded",
+    "D3": "d280e88b519d5c633adb9a25a4ea50f629cddec9015b114533683ca9f7c5a04c",
+    "A0": "9b5a06c1b61fb3fadc55b0f95508105b5a050431c5f60d5365d02f9da10241f6",
+    "A1": "be7c10e99f5672d47bf4de21d54a025ceea2d6f521de35cd5d0d56e3207669ed"
+  },
+  "checked_current": 8000,
+  "checked_historical": 4000,
+  "transition_scopes": 54,
+  "table_rows": {
+    "original28": 28,
+    "transition_episodes": 2000,
+    "transition": 864,
+    "retention": 54,
+    "paired": 216,
+    "slow43_by_state42": 28,
+    "replay_diff": 1188,
+    "pairing_errors": 0,
+    "replay_evidence": 0
+  },
+  "original28": {
+    "n": 28,
+    "by_task": {
+      "long/4": 9,
+      "long/6": 8,
+      "long/8": 2,
+      "spatial/4": 4,
+      "long/7": 1,
+      "goal/2": 1,
+      "spatial/5": 1,
+      "goal/6": 1,
+      "long/0": 1
+    },
+    "state42": {
+      "slow_only": 0,
+      "fast_only": 0,
+      "both_success": 0,
+      "both_failure": 28
+    },
+    "state43": {
+      "slow_only": 4,
+      "fast_only": 5,
+      "both_success": 5,
+      "both_failure": 14
+    },
+    "D0": 0,
+    "D1": 0,
+    "D2": 9,
+    "D3": 10
+  },
+  "all": {
+    "n": 2000,
+    "C": 14,
+    "R": 5,
+    "D": 78,
+    "C_over_D": 0.1794871794871795,
+    "R_over_D": 0.0641025641025641,
+    "C_plus_R": 19,
+    "C_plus_R_over_D": 0.24358974358974358,
+    "C_over_C_plus_R": 0.7368421052631579,
+    "new_disagreements_43": 61,
+    "disagreements_43": 80,
+    "slow_only_D": 39,
+    "slow_only_retain": 7,
+    "slow_only_reverse": 2,
+    "slow_only_to_both_success": 24,
+    "slow_only_to_both_failure": 6,
+    "fast_only_D": 39,
+    "fast_only_retain": 7,
+    "fast_only_reverse": 3,
+    "fast_only_to_both_success": 26,
+    "fast_only_to_both_failure": 3,
+    "matrix": {
+      "slow_only": {
+        "slow_only": 7,
+        "fast_only": 2,
+        "both_success": 24,
+        "both_failure": 6
+      },
+      "fast_only": {
+        "slow_only": 3,
+        "fast_only": 7,
+        "both_success": 26,
+        "both_failure": 3
+      },
+      "both_success": {
+        "slow_only": 27,
+        "fast_only": 25,
+        "both_success": 1840,
+        "both_failure": 2
+      },
+      "both_failure": {
+        "slow_only": 4,
+        "fast_only": 5,
+        "both_success": 5,
+        "both_failure": 14
+      }
+    }
+  },
+  "long": {
+    "n": 500,
+    "C": 9,
+    "R": 3,
+    "D": 44,
+    "C_over_D": 0.20454545454545456,
+    "R_over_D": 0.06818181818181818,
+    "C_plus_R": 12,
+    "C_plus_R_over_D": 0.2727272727272727,
+    "C_over_C_plus_R": 0.75,
+    "new_disagreements_43": 35,
+    "disagreements_43": 47,
+    "slow_only_D": 26,
+    "slow_only_retain": 6,
+    "slow_only_reverse": 2,
+    "slow_only_to_both_success": 14,
+    "slow_only_to_both_failure": 4,
+    "fast_only_D": 18,
+    "fast_only_retain": 3,
+    "fast_only_reverse": 1,
+    "fast_only_to_both_success": 11,
+    "fast_only_to_both_failure": 3,
+    "matrix": {
+      "slow_only": {
+        "slow_only": 6,
+        "fast_only": 2,
+        "both_success": 14,
+        "both_failure": 4
+      },
+      "fast_only": {
+        "slow_only": 1,
+        "fast_only": 3,
+        "both_success": 11,
+        "both_failure": 3
+      },
+      "both_success": {
+        "slow_only": 13,
+        "fast_only": 14,
+        "both_success": 406,
+        "both_failure": 2
+      },
+      "both_failure": {
+        "slow_only": 3,
+        "fast_only": 5,
+        "both_success": 2,
+        "both_failure": 11
+      }
+    }
+  },
+  "directional_splits_verified": true,
+  "method": "Independent signed outcome differences, full 4x4 transitions, both directional splits, exact denominators, original 28 keys, JSON and CSV cell checks."
+}

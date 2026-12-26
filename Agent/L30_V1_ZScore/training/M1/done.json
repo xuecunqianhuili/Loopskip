@@ -1,0 +1,148 @@
+{
+  "name": "M1",
+  "step": 21700,
+  "config": {
+    "cards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sharing": true,
+    "optimizer": "DDP + sharded FP32 fused AdamW and EMA",
+    "allocator_reserve_gib": 5,
+    "shards": [
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "micro_cap": 10,
+    "accum": 2,
+    "workers": 2,
+    "pack": true,
+    "recompute": true,
+    "init_sha256": "b29382988d3fcf32a5f2973ceaefde3c5f70d0ea442dfaa451f7f792ef7da6ed",
+    "stats": "d00704a5c3280d4361ba0fa4abb3d73d97c8198d797557a65b71a9aaf063b920",
+    "attempt": "a1"
+  },
+  "device_metrics": [
+    {
+      "physical": 0,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 48.81915283203125,
+      "wall_s": 91766.53208086101,
+      "steady_s": 91732.927442724,
+      "data_wait_fraction": 0.000682254028859101
+    },
+    {
+      "physical": 1,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 48.83062744140625,
+      "wall_s": 91766.530921208,
+      "steady_s": 91732.919980294,
+      "data_wait_fraction": 0.0005660301675348133
+    },
+    {
+      "physical": 2,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 33.82550048828125,
+      "wall_s": 91766.530641973,
+      "steady_s": 91732.920497449,
+      "data_wait_fraction": 0.0005215990375918556
+    },
+    {
+      "physical": 3,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 33.8251953125,
+      "wall_s": 91766.530235556,
+      "steady_s": 91732.92033405,
+      "data_wait_fraction": 0.0006023796478084973
+    },
+    {
+      "physical": 4,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 43.1180419921875,
+      "wall_s": 91766.528372241,
+      "steady_s": 91732.91948164301,
+      "data_wait_fraction": 0.0005077939473032304
+    },
+    {
+      "physical": 5,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 48.83050537109375,
+      "wall_s": 91766.526409523,
+      "steady_s": 91732.91934172901,
+      "data_wait_fraction": 0.0005873578720051688
+    },
+    {
+      "physical": 6,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 45.3387451171875,
+      "wall_s": 91766.525304151,
+      "steady_s": 91732.92208509501,
+      "data_wait_fraction": 0.0005886519153758007
+    },
+    {
+      "physical": 7,
+      "peak_reserved_gib": 29.490234375,
+      "peak_alloc_gib": 29.31539011001587,
+      "margin_gib": 48.83050537109375,
+      "wall_s": 91766.523743375,
+      "steady_s": 91732.920303117,
+      "data_wait_fraction": 0.0005795140166142529
+    }
+  ],
+  "steady_steps_s": 0.23650177318875903,
+  "peak_reserved_gib": 29.490234375,
+  "min_free_gib": 33.8251953125,
+  "eta_full_seconds": 91754.06893326162,
+  "max_data_wait": 0.000682254028859101,
+  "total_wall_s": 91766.53208086101,
+  "gpu_hours": 203.9256268463578,
+  "unused": [],
+  "finite": true,
+  "ema_path": "/home/jmguo/code/LooSkip/Agent/L30_V1_ZScore/training/M1/ema.pt",
+  "ema_sha256": "409c79e7ebbb050dbc09337205299013c84f43d06bb166174c9f2721b4b16f02",
+  "raw_path": "/home/jmguo/code/LooSkip/Agent/L30_V1_ZScore/training/M1/latest.pt",
+  "raw_sha256": "7457adfe8e74ea091ad4f42900abbc11c6b0a25b2cd36ceb0a2beb0c62444d4d"
+}

@@ -1,0 +1,113 @@
+{
+  "version": "2.1.0",
+  "source": "loop",
+  "timestamp": "2026-12-15T10:36:15Z",
+  "status": "BOUNDED",
+  "results_tsv": "autoresearch/loop-261215-1018/loop-results.tsv",
+  "findings": [
+    {
+      "split": "dev",
+      "C": 55,
+      "agreement": 0.375,
+      "mse": 0.01408943270528915,
+      "A": 0.014080277915954554,
+      "C_fixed": 0.013626282349662478,
+      "shuffle": 0.014951344005495481,
+      "shuffle_mean": 0.013768155964128753,
+      "shuffle_interval": [
+        0.011288107220881588,
+        0.016064541036556912
+      ],
+      "p": 0.5755424457554245,
+      "grip": 0.0265625,
+      "A_grip": 0.0265625,
+      "delta_A": {
+        "delta": 9.154789334594842e-06,
+        "lo": -0.0032086690110251282,
+        "hi": 0.0032644548036217247,
+        "groups": 40,
+        "wins": 15,
+        "losses": 40,
+        "ties": 25
+      },
+      "delta_C": {
+        "delta": 0.00046315035562667146,
+        "lo": -0.003909566187551573,
+        "hi": 0.003993666014729041,
+        "groups": 40,
+        "wins": 15,
+        "losses": 10,
+        "ties": 55
+      },
+      "delta_shuffle": {
+        "delta": 0.00032127674116039765,
+        "lo": -0.0028454927572241933,
+        "hi": 0.002964850743840101,
+        "groups": 40,
+        "wins": 30,
+        "losses": 50,
+        "ties": 0
+      },
+      "realized_vs_A": -0.0015482051869214633,
+      "passed": false
+    },
+    {
+      "split": "test",
+      "C": 59,
+      "agreement": 0.375,
+      "mse": 0.016026408997153747,
+      "A": 0.010710568546028447,
+      "C_fixed": 0.01650482911648702,
+      "shuffle": 0.01128586762233865,
+      "shuffle_mean": 0.014983835716741644,
+      "shuffle_interval": [
+        0.011170305140395386,
+        0.017266755829856137
+      ],
+      "p": 0.6303369663033697,
+      "grip": 0.025,
+      "A_grip": 0.01875,
+      "delta_A": {
+        "delta": 0.0053158404511253025,
+        "lo": -0.0004120188074849709,
+        "hi": 0.014533873063004635,
+        "groups": 40,
+        "wins": 14,
+        "losses": 45,
+        "ties": 21
+      },
+      "delta_C": {
+        "delta": -0.0004784201193332741,
+        "lo": -0.0022180336143489414,
+        "hi": 0.001266595116500524,
+        "groups": 40,
+        "wins": 16,
+        "losses": 5,
+        "ties": 59
+      },
+      "delta_shuffle": {
+        "delta": 0.0010425732804121015,
+        "lo": -0.0011110098919958793,
+        "hi": 0.0037631741164497468,
+        "groups": 40,
+        "wins": 30,
+        "losses": 50,
+        "ties": 0
+      },
+      "realized_vs_A": -2.089190642998308,
+      "passed": false
+    },
+    "B2 27.182/h. Control B1warm 25.977/h. CPU only."
+  ],
+  "config": {
+    "goal": "1970/2000 frozen dynamic policy, formal result not available",
+    "scope": "isolated A/C 36 calls per plan",
+    "metric": "grouped dev MSE",
+    "direction": "lower_is_better",
+    "verify": "bash reproduce.sh audit",
+    "fork_rounds": 0,
+    "kept": 0,
+    "discarded": 1,
+    "corrections": 0
+  }
+}

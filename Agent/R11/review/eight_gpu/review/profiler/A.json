@@ -1,0 +1,489 @@
+{
+  "cpu_inclusive_count_ms": {
+    "aten::to": [
+      3441,
+      80.71045699999996
+    ],
+    "aten::_to_copy": [
+      2994,
+      77.0094820000002
+    ],
+    "aten::copy_": [
+      3118,
+      51.652048999999984
+    ],
+    "aten::item": [
+      4,
+      0.012504
+    ],
+    "aten::_local_scalar_dense": [
+      4,
+      0.004008
+    ],
+    "cudaDeviceSynchronize": [
+      3,
+      0.034676
+    ],
+    "cudaStreamIsCapturing": [
+      216,
+      0.24229300000000006
+    ],
+    "cudaMemcpyAsync": [
+      33,
+      1.562258
+    ],
+    "cudaStreamSynchronize": [
+      6,
+      4.361069
+    ],
+    "cudaEventRecordWithFlags": [
+      77,
+      0.3051090000000002
+    ],
+    "cudaLaunchKernel": [
+      7398,
+      50.85338899999992
+    ],
+    "cudaGetErrorString": [
+      80,
+      0.009713000000000001
+    ],
+    "cudaPeekAtLastError": [
+      54,
+      0.010074
+    ],
+    "cudaFuncGetAttributes": [
+      24,
+      0.114167
+    ],
+    "cudaLaunchKernelExC": [
+      24,
+      0.167325
+    ],
+    "cudaFuncSetAttribute": [
+      136,
+      0.244168
+    ],
+    "cudaOccupancyMaxActiveBlocksPerMultiprocessor": [
+      342,
+      0.5882149999999997
+    ],
+    "cudaMemsetAsync": [
+      50,
+      0.48539200000000005
+    ],
+    "cudaDeviceGetAttribute": [
+      40,
+      0.040299
+    ],
+    "cuLaunchKernel": [
+      40,
+      0.29320700000000005
+    ],
+    "cudaEventQuery": [
+      10,
+      0.016274
+    ],
+    "cudaEventElapsedTime": [
+      5,
+      0.006986
+    ]
+  },
+  "gpu_kernel_count_ms": {
+    "vae": [
+      441,
+      21.219271999999997
+    ],
+    "prefill": [
+      238,
+      1.1882150000000005
+    ],
+    "visual_once": [
+      3210,
+      26.373980000000053
+    ],
+    "act": [
+      15,
+      0.037920999999999996
+    ],
+    "velocity": [
+      102,
+      0.3181659999999999
+    ],
+    "action_block": [
+      3456,
+      14.531275999999957
+    ]
+  },
+  "device_copy_count_ms_bytes": {
+    "inputs/Memcpy HtoD (Pageable -> Device)": [
+      5,
+      0.206414,
+      3301760
+    ],
+    "vae/Memcpy DtoD (Device -> Device)": [
+      27,
+      0.311415,
+      289114112
+    ],
+    "request/Memcpy DtoH (Device -> Pageable)": [
+      1,
+      0.0019199999999999998,
+      224
+    ]
+  },
+  "synchronization_count_ms": {
+    "request/cudaDeviceSynchronize": [
+      2,
+      0.028082
+    ],
+    "inputs/cudaStreamSynchronize": [
+      5,
+      4.355931
+    ],
+    "request/cudaStreamSynchronize": [
+      1,
+      0.005138
+    ],
+    "outside/cudaDeviceSynchronize": [
+      1,
+      0.006594
+    ]
+  },
+  "host_inclusive_ms": {
+    "request": 297.79401953125,
+    "inputs": 5.5111005859375,
+    "cached_text_lookup": 0.0369462890625,
+    "prefill": 147.428126953125,
+    "vae": 18.3495947265625,
+    "visual_once": 120.002849609375,
+    "action_text_kv": 5.5835146484375,
+    "act": 138.95244140625,
+    "velocity": 138.0500029296875,
+    "action_block": 132.736234375
+  },
+  "blocks": [
+    {
+      "call": 1,
+      "physical": 0,
+      "slot": 0,
+      "span_event_ms": 2.937311887741089,
+      "host_span_ms": 3.814943359375,
+      "kernels_ms": 0.404794
+    },
+    {
+      "call": 2,
+      "physical": 1,
+      "slot": 1,
+      "span_event_ms": 2.93887996673584,
+      "host_span_ms": 3.7614658203125,
+      "kernels_ms": 0.401624
+    },
+    {
+      "call": 3,
+      "physical": 2,
+      "slot": 2,
+      "span_event_ms": 2.9418559074401855,
+      "host_span_ms": 3.7171884765625,
+      "kernels_ms": 0.40572100000000016
+    },
+    {
+      "call": 4,
+      "physical": 3,
+      "slot": 15,
+      "span_event_ms": 2.9367361068725586,
+      "host_span_ms": 3.6937373046875,
+      "kernels_ms": 0.4004409999999999
+    },
+    {
+      "call": 5,
+      "physical": 4,
+      "slot": 16,
+      "span_event_ms": 2.93670392036438,
+      "host_span_ms": 3.6743251953125,
+      "kernels_ms": 0.402236
+    },
+    {
+      "call": 6,
+      "physical": 5,
+      "slot": 17,
+      "span_event_ms": 2.9384000301361084,
+      "host_span_ms": 3.6939541015625,
+      "kernels_ms": 0.40217300000000017
+    },
+    {
+      "call": 7,
+      "physical": 6,
+      "slot": 18,
+      "span_event_ms": 2.931648015975952,
+      "host_span_ms": 3.662375,
+      "kernels_ms": 0.400509
+    },
+    {
+      "call": 8,
+      "physical": 7,
+      "slot": 19,
+      "span_event_ms": 5.364223957061768,
+      "host_span_ms": 3.6614765625,
+      "kernels_ms": 0.40354799999999996
+    },
+    {
+      "call": 9,
+      "physical": 8,
+      "slot": 20,
+      "span_event_ms": 2.9407360553741455,
+      "host_span_ms": 3.690623046875,
+      "kernels_ms": 0.4041240000000002
+    },
+    {
+      "call": 10,
+      "physical": 3,
+      "slot": 21,
+      "span_event_ms": 2.9381439685821533,
+      "host_span_ms": 3.6538076171875,
+      "kernels_ms": 0.4042829999999998
+    },
+    {
+      "call": 11,
+      "physical": 4,
+      "slot": 22,
+      "span_event_ms": 5.3624958992004395,
+      "host_span_ms": 3.6836826171875,
+      "kernels_ms": 0.402008
+    },
+    {
+      "call": 12,
+      "physical": 5,
+      "slot": 23,
+      "span_event_ms": 2.9345600605010986,
+      "host_span_ms": 3.6637001953125,
+      "kernels_ms": 0.4016910000000001
+    },
+    {
+      "call": 13,
+      "physical": 6,
+      "slot": 24,
+      "span_event_ms": 2.939840078353882,
+      "host_span_ms": 3.6369208984375,
+      "kernels_ms": 0.40540499999999996
+    },
+    {
+      "call": 14,
+      "physical": 7,
+      "slot": 25,
+      "span_event_ms": 5.367551803588867,
+      "host_span_ms": 3.684072265625,
+      "kernels_ms": 0.40181800000000006
+    },
+    {
+      "call": 15,
+      "physical": 8,
+      "slot": 26,
+      "span_event_ms": 2.9389119148254395,
+      "host_span_ms": 3.66459765625,
+      "kernels_ms": 0.403004
+    },
+    {
+      "call": 16,
+      "physical": 9,
+      "slot": 27,
+      "span_event_ms": 2.940608024597168,
+      "host_span_ms": 3.662828125,
+      "kernels_ms": 0.40581800000000007
+    },
+    {
+      "call": 17,
+      "physical": 10,
+      "slot": 28,
+      "span_event_ms": 5.369311809539795,
+      "host_span_ms": 3.6877158203125,
+      "kernels_ms": 0.40505100000000005
+    },
+    {
+      "call": 18,
+      "physical": 11,
+      "slot": 29,
+      "span_event_ms": 2.935807943344116,
+      "host_span_ms": 3.6706005859375,
+      "kernels_ms": 0.400696
+    },
+    {
+      "call": 19,
+      "physical": 0,
+      "slot": 0,
+      "span_event_ms": 2.9359359741210938,
+      "host_span_ms": 3.760134765625,
+      "kernels_ms": 0.4022990000000001
+    },
+    {
+      "call": 20,
+      "physical": 1,
+      "slot": 1,
+      "span_event_ms": 2.9376959800720215,
+      "host_span_ms": 3.7022841796875,
+      "kernels_ms": 0.40444500000000005
+    },
+    {
+      "call": 21,
+      "physical": 2,
+      "slot": 2,
+      "span_event_ms": 5.366112232208252,
+      "host_span_ms": 3.67987890625,
+      "kernels_ms": 0.40418899999999985
+    },
+    {
+      "call": 22,
+      "physical": 3,
+      "slot": 15,
+      "span_event_ms": 2.936768054962158,
+      "host_span_ms": 3.647240234375,
+      "kernels_ms": 0.40204500000000015
+    },
+    {
+      "call": 23,
+      "physical": 4,
+      "slot": 16,
+      "span_event_ms": 2.9389119148254395,
+      "host_span_ms": 3.6804462890625,
+      "kernels_ms": 0.40553400000000006
+    },
+    {
+      "call": 24,
+      "physical": 5,
+      "slot": 17,
+      "span_event_ms": 5.361983776092529,
+      "host_span_ms": 3.6607734375,
+      "kernels_ms": 0.4031940000000001
+    },
+    {
+      "call": 25,
+      "physical": 6,
+      "slot": 18,
+      "span_event_ms": 2.9359679222106934,
+      "host_span_ms": 3.65359765625,
+      "kernels_ms": 0.4023960000000002
+    },
+    {
+      "call": 26,
+      "physical": 7,
+      "slot": 19,
+      "span_event_ms": 2.9408960342407227,
+      "host_span_ms": 3.660638671875,
+      "kernels_ms": 0.4071600000000002
+    },
+    {
+      "call": 27,
+      "physical": 8,
+      "slot": 20,
+      "span_event_ms": 5.365920066833496,
+      "host_span_ms": 3.6295380859375,
+      "kernels_ms": 0.40306899999999996
+    },
+    {
+      "call": 28,
+      "physical": 3,
+      "slot": 21,
+      "span_event_ms": 2.936000108718872,
+      "host_span_ms": 3.617662109375,
+      "kernels_ms": 0.402364
+    },
+    {
+      "call": 29,
+      "physical": 4,
+      "slot": 22,
+      "span_event_ms": 2.159359931945801,
+      "host_span_ms": 3.64865234375,
+      "kernels_ms": 0.4027800000000003
+    },
+    {
+      "call": 30,
+      "physical": 5,
+      "slot": 23,
+      "span_event_ms": 3.583712100982666,
+      "host_span_ms": 3.68596484375,
+      "kernels_ms": 0.4008230000000001
+    },
+    {
+      "call": 31,
+      "physical": 6,
+      "slot": 24,
+      "span_event_ms": 3.5799999237060547,
+      "host_span_ms": 3.641232421875,
+      "kernels_ms": 0.40748399999999996
+    },
+    {
+      "call": 32,
+      "physical": 7,
+      "slot": 25,
+      "span_event_ms": 3.572319984436035,
+      "host_span_ms": 3.63262890625,
+      "kernels_ms": 0.4075519999999999
+    },
+    {
+      "call": 33,
+      "physical": 8,
+      "slot": 26,
+      "span_event_ms": 3.7582080364227295,
+      "host_span_ms": 3.67837109375,
+      "kernels_ms": 0.406487
+    },
+    {
+      "call": 34,
+      "physical": 9,
+      "slot": 27,
+      "span_event_ms": 3.8778560161590576,
+      "host_span_ms": 3.743595703125,
+      "kernels_ms": 0.40405499999999983
+    },
+    {
+      "call": 35,
+      "physical": 10,
+      "slot": 28,
+      "span_event_ms": 5.86953592300415,
+      "host_span_ms": 3.84402734375,
+      "kernels_ms": 0.4058209999999999
+    },
+    {
+      "call": 36,
+      "physical": 11,
+      "slot": 29,
+      "span_event_ms": 2.956160068511963,
+      "host_span_ms": 3.791552734375,
+      "kernels_ms": 0.4046349999999999
+    }
+  ],
+  "cupti_kernel_records": 7462,
+  "route": "A",
+  "signature": "6eda0fc5d9ff85f82c2d6b1a3bace2d87a2719b2dc4afe472ec76159e7b09ccd",
+  "trace": "/home/jmguo/code/LooSkip/Agent/R11/review/profiler/A.trace.9b8d91a163ec6d46.json.gz",
+  "trace_sha256": "0e36b0c4bb78d2ad1800f726a9deb0e178a369ef7ed8968708a84858a1f79fd3",
+  "profiler_source_sha256": "d339e1c0fe72f4fb6e9364a5e48d98230a1e2531d571c78e33becf6674363a7c",
+  "calls": {
+    "inputs": 1,
+    "cached_text_lookup": 1,
+    "prefill": 1,
+    "vae": 1,
+    "visual_once": 1,
+    "action_text_kv": 1,
+    "act": 1,
+    "velocity": 2,
+    "action_block": 36
+  },
+  "sample_index": 0,
+  "output": {
+    "wall_ms": 295.576566,
+    "vae_event_ms": 24.538848876953125,
+    "prefill_event_ms": 121.24601745605469,
+    "action_event_ms": 139.1835174560547,
+    "denorm_event_ms": 0.011168000288307667,
+    "model_event_ms": 284.97955322265625,
+    "input_host_ms": 8.061126,
+    "model_host_ms": 286.592538,
+    "output_host_ms": 0.922902,
+    "cmd_sha256": "5d4d69929c04f133756d4a48136f61f9a6c9eeba4a4781808ced87252af5e6d6",
+    "t0_ns": 5205331357827,
+    "t3_ns": 5205626934393,
+    "action_blocks": 36,
+    "calls_sha256": "330e3eabce51be6d138ef73c062f331af8accc925b067799501303b0f0284eee"
+  }
+}

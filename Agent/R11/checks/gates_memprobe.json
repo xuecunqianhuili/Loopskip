@@ -1,0 +1,169 @@
+{
+  "start": {
+    "allocated": 0.0,
+    "reserved": 0.0,
+    "peak": 0.0,
+    "peak_reserved": 0.0,
+    "nvidia_mib": [
+      414
+    ]
+  },
+  "loaded": {
+    "allocated": 3120.03173828125,
+    "reserved": 3128.0,
+    "peak": 3120.03173828125,
+    "peak_reserved": 3128.0,
+    "nvidia_mib": [
+      3542
+    ]
+  },
+  "modules": {
+    "": 3117.0164833068848,
+    "parent": 2713.885108947754,
+    "parent.video_expert": 1828.084228515625,
+    "parent.video_expert.patch_embedding": 0.380859375,
+    "parent.video_expert.text_embedding": 33.01171875,
+    "parent.video_expert.text_embedding.0": 24.005859375,
+    "parent.video_expert.text_embedding.1": 0.0,
+    "parent.video_expert.text_embedding.2": 9.005859375,
+    "parent.video_expert.time_embedding": 10.51171875,
+    "parent.video_expert.time_embedding.0": 1.505859375,
+    "parent.video_expert.time_embedding.1": 0.0,
+    "parent.video_expert.time_embedding.2": 9.005859375,
+    "parent.video_expert.time_projection": 54.03515625,
+    "parent.video_expert.time_projection.0": 0.0,
+    "parent.video_expert.time_projection.1": 54.03515625,
+    "parent.video_expert.blocks": 1729.7578125,
+    "parent.video_expert.blocks.0": 144.146484375,
+    "parent.video_expert.blocks.1": 144.146484375,
+    "parent.video_expert.blocks.2": 144.146484375,
+    "parent.video_expert.blocks.3": 144.146484375,
+    "parent.video_expert.blocks.4": 144.146484375,
+    "parent.video_expert.blocks.5": 144.146484375,
+    "parent.video_expert.blocks.6": 144.146484375,
+    "parent.video_expert.blocks.7": 144.146484375,
+    "parent.video_expert.blocks.8": 144.146484375,
+    "parent.video_expert.blocks.9": 144.146484375,
+    "parent.video_expert.blocks.10": 144.146484375,
+    "parent.video_expert.blocks.11": 144.146484375,
+    "parent.video_expert.head": 0.386962890625,
+    "parent.video_expert.head.norm": 0.0,
+    "parent.video_expert.head.head": 0.375244140625,
+    "parent.action_expert": 401.60354232788086,
+    "parent.action_expert.action_encoder": 0.015625,
+    "parent.action_expert.text_embedding": 9.00390625,
+    "parent.action_expert.text_embedding.0": 8.001953125,
+    "parent.action_expert.text_embedding.1": 0.0,
+    "parent.action_expert.text_embedding.2": 1.001953125,
+    "parent.action_expert.time_embedding": 1.50390625,
+    "parent.action_expert.time_embedding.0": 0.501953125,
+    "parent.action_expert.time_embedding.1": 0.0,
+    "parent.action_expert.time_embedding.2": 1.001953125,
+    "parent.action_expert.time_projection": 6.01171875,
+    "parent.action_expert.time_projection.0": 0.0,
+    "parent.action_expert.time_projection.1": 6.01171875,
+    "parent.action_expert.blocks": 385.0546875,
+    "parent.action_expert.blocks.0": 32.087890625,
+    "parent.action_expert.blocks.1": 32.087890625,
+    "parent.action_expert.blocks.2": 32.087890625,
+    "parent.action_expert.blocks.3": 32.087890625,
+    "parent.action_expert.blocks.4": 32.087890625,
+    "parent.action_expert.blocks.5": 32.087890625,
+    "parent.action_expert.blocks.6": 32.087890625,
+    "parent.action_expert.blocks.7": 32.087890625,
+    "parent.action_expert.blocks.8": 32.087890625,
+    "parent.action_expert.blocks.9": 32.087890625,
+    "parent.action_expert.blocks.10": 32.087890625,
+    "parent.action_expert.blocks.11": 32.087890625,
+    "parent.action_expert.head": 0.013698577880859375,
+    "parent.mot": 2229.687770843506,
+    "parent.mot.mixtures": 2229.687770843506,
+    "parent.vae": 484.05671310424805,
+    "parent.vae.model": 484.05659103393555,
+    "parent.vae.model.encoder": 204.4520263671875,
+    "parent.vae.model.conv1": 0.0040283203125,
+    "parent.vae.model.conv2": 0.00103759765625,
+    "parent.vae.model.decoder": 279.5994987487793,
+    "parent.proprio_encoder": 0.140625,
+    "step_condition": 1.52783203125,
+    "step_condition.net": 1.52783203125,
+    "step_condition.net.0": 0.01611328125,
+    "step_condition.net.1": 0.0,
+    "step_condition.net.2": 1.51171875,
+    "student": 2229.687770843506,
+    "student.mixtures": 2229.687770843506,
+    "student.mixtures.action": 401.60354232788086,
+    "student.mixtures.action.action_encoder": 0.015625,
+    "student.mixtures.action.text_embedding": 9.00390625,
+    "student.mixtures.action.time_embedding": 1.50390625,
+    "student.mixtures.action.time_projection": 6.01171875,
+    "student.mixtures.action.blocks": 385.0546875,
+    "student.mixtures.action.head": 0.013698577880859375
+  },
+  "vae": {
+    "": 484.05671310424805,
+    "model": 484.05659103393555,
+    "model.encoder": 204.4520263671875,
+    "model.encoder.conv1": 0.030029296875,
+    "model.encoder.downsamples": 140.1357421875,
+    "model.encoder.middle": 63.01904296875,
+    "model.encoder.head": 1.2672119140625,
+    "model.conv1": 0.0040283203125,
+    "model.conv2": 0.00103759765625,
+    "model.decoder": 279.5994987487793,
+    "model.decoder.conv1": 0.63427734375,
+    "model.decoder.middle": 63.01904296875,
+    "model.decoder.upsamples": 215.9161376953125,
+    "model.decoder.head": 0.030040740966796875
+  },
+  "aliases": [
+    true,
+    true
+  ],
+  "module_equal": true,
+  "forward": {
+    "allocated": 3141.75244140625,
+    "reserved": 5092.0,
+    "peak": 4987.51904296875,
+    "peak_reserved": 5092.0,
+    "nvidia_mib": [
+      5602
+    ]
+  },
+  "dedup_loaded": {
+    "allocated": 2739.1484375,
+    "reserved": 2766.0,
+    "peak": 2739.1484375,
+    "peak_reserved": 2766.0,
+    "nvidia_mib": [
+      3276
+    ]
+  },
+  "dedup_forward": {
+    "allocated": 2739.1484375,
+    "reserved": 4706.0,
+    "peak": 4594.0400390625,
+    "peak_reserved": 4706.0,
+    "nvidia_mib": [
+      5216
+    ]
+  },
+  "cpu_decoder_loaded": {
+    "allocated": 2459.54296875,
+    "reserved": 2520.0,
+    "peak": 2459.54296875,
+    "peak_reserved": 2520.0,
+    "nvidia_mib": [
+      3030
+    ]
+  },
+  "cpu_decoder_forward": {
+    "allocated": 2459.54296875,
+    "reserved": 4520.0,
+    "peak": 4314.4345703125,
+    "peak_reserved": 4520.0,
+    "nvidia_mib": [
+      5030
+    ]
+  }
+}

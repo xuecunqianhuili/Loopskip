@@ -1,0 +1,373 @@
+--- /home/jmguo/code/LooSkip/Agent/R17/src/dynamic17.py
++++ /home/jmguo/code/LooSkip/Agent/R18C/src/dynamic18.py
+@@ -1,58 +1,68 @@
+-"""R17 uses R16's original F5, feature, path and two-step solver operations.
+-
+-The collection-only override always specifies static IDs in the original slots.
+-The regular deployed path never sets force. Only the online Gate decides.
+-"""
+-from pathlib import Path
++"""R18C-N5-90. R17 heads, one five-step solve. Dynamic slots are 9..14 only."""
+ from time import perf_counter_ns
+ import numpy as np
++from evalproto import N5
++from dynamic16 import Base,PRELUDE,prefill,pool,elastic,as_np,raw_sha,BITS
++from pathlib import Path
+ import torch
+-import dynamic16,model16
+-from dynamic16 import prefill,dispatch,PRELUDE,WEIGHT,SHA,PHYS,PATHS,LOGICAL,Base,elastic,D,raw_sha,pool,as_np
+-from common import digest,read
+ 
+-R16=D.parent/'R16'
+-R16_PACKAGE=R16/'weights/router.pt'
++import dynamic16, dynamic17
++from dynamic17 import PATHS, LOGICAL, PHYS, WEIGHT, SHA, D
++from common import digest
++
++R17 = D.parent / 'R17'
++R17_PACKAGE = R17 / 'weights/router.pt'
++ROUTER_SHA = '2730346011507da938bdc8f0371e5ee36c2c1e2346267a61284f465332eeed77'
++MASK_123 = PATHS.index((1, 2, 3))
++assert PATHS[0] == () and MASK_123 == 1
+ 
+ 
+-class Dynamic(dynamic16.Dynamic):
+-    def __init__(self,package):
+-        package=Path(package).resolve()
+-        assert package in (R16_PACKAGE,D/'weights/router.pt')
+-        self.collection=package==R16_PACKAGE
+-        assert digest(package)==read(package.parents[1]/'plans/deployment.json')['router_sha256']
+-        super().__init__(package)
+-        self.case=self.route='R16' if self.collection else 'R17'
+-        self.collect=True
+-        self._telemetry=None
+ 
+-    def heads(self,timer):
+-        r=self.router
+-        with torch.autocast('cuda',enabled=False):
+-            z=r.normalize(self.features)
+-            if timer:timer.mark('normalize')
+-            self.scores=model16.scores(r.selector(z),r.X,r.P)
+-            u,first,gap=model16.propose(self.scores)
+-            if timer:timer.mark('selector')
+-            inp=model16.gate_input(z,u,first,gap,r.X,r.mu,r.sd)
+-            h=r.gate[1](r.gate[0](inp))
+-            gate=r.gate[2](h)[:,0]
+-            ids=r.decide(u,gate)
+-            if timer:timer.mark('gate')
+-        self.proposal,self.score,self.gap,self.h,self.gate,self.decision=u,first,gap,h,gate,ids
+-        return ids
++def bind(path):
++    return (path,tuple(tuple((s,PHYS[s]) for s in row[(0 if j else 3):]) for j,row in enumerate(path)))
++PLANS=[bind(x) for x in N5]
++# Precompute all legal pairs of unions for a fixed four-slot batch.
++UNIONS={}
++for a in range(64):
++    for b in range(64):
++        if (a|b)!=63:continue
++        path=list(N5[0])
++        path[2]=[0,1,2]+[9+k for k in range(6) if a>>k&1]+list(range(21,30))
++        path[3]=[0,1,2]+[9+k for k in range(6) if b>>k&1]+list(range(15,30))
++        UNIONS[a,b]=bind(path)
++def dispatch(ids,active,row_masks):
++    if len(ids)==1:
++        assert active==[0] and 0<=ids[0]<=20
++        return (*PLANS[ids[0]],{})
++    assert len(ids)==4 and active and sorted(set(active))==active
++    a=b=live=0
++    choices=[]
++    for i in active:
++        assert 0<=i<4 and 0<=ids[i]<=20
++        bits=BITS[ids[i]]
++        a|=bits;b|=63^bits;live|=1<<i
++        choices.append((1<<i,bits))
++    if live==15 and a&b==0:return (*PLANS[ids[active[0]]],{})
++    masks={}
++    for k in range(6):
++        selected=sum(row for row,bits in choices if bits>>k&1)
++        for j,rows in enumerate((selected,live^selected),2):
++            if rows not in (0,15):masks[j,9+k]=row_masks[rows]
++    return (*UNIONS[a,b],masks)
+ 
+-    def routing(self,i):
+-        # This is telemetry after the solve. Tensors were produced before denoising.
+-        if self._telemetry is None:
+-            assert self.features is not None
+-            stats=torch.stack((self.proposal.float(),self.score,self.gap,self.gate),dim=1)
+-            values=as_np(torch.cat((stats,self.h),dim=1))
+-            assert values.dtype==np.float32 and np.isfinite(values).all()
+-            self._telemetry=values.tolist()
+-        uid,score,gap,gate,*h=self._telemetry[i]
+-        assert 1<=uid<=20 and len(h)==64
+-        return dict(proposal=int(uid),score=score,gap=gap,gate=gate,h=h)
++class Dynamic(dynamic17.Dynamic):
++    def __init__(self, package):
++        package = Path(package).resolve()
++        assert package == D / 'weights/router.pt'
++        assert digest(package) == ROUTER_SHA == digest(R17_PACKAGE)
++        # R17's constructor only admits R16/R17 paths. Use its identical F5+Router
++        # initializer, requiring the exact R17 byte stream also before FREEZE.
++        dynamic16.Dynamic.__init__(self, package)
++        self.case = self.route = 'R18C-N5-90'
++        self.n = 5
++        self.collection = False
++        self.collect = True
++        self._telemetry = None
+ 
+     @torch.inference_mode()
+     def plan(self,args,events=None,details=None):
+@@ -85,16 +95,16 @@
+             mask=cm[:,None,:].expand(-1,8,-1)
+             text_kv=elastic.cache_text_kv(expert,emb)
+             if timer:timer.mark('action_context')
+-            times,deltas=self.net.parent.infer_action_scheduler.build_inference_schedule(2,z.device,z.dtype,shift_override=1.)
++            times,deltas=self.net.parent.infer_action_scheduler.build_inference_schedule(5,z.device,z.dtype,shift_override=1.)
+             if timer:timer.mark('scheduler')
+-            for j in (0,1):
++            for j in range(5):
+                 if timer:timer.newstep(j)
+                 z0=z
+                 tau=(times[j]/1000).expand(n)
+                 native=times[j].expand(n)
+                 t=expert.time_embedding(elastic.sinusoidal_embedding_1d(expert.freq_dim,native))
+                 tmod=expert.time_projection(t).unflatten(1,(6,expert.hidden_dim))
+-                tmod=tmod+self.net.step_condition(tau.new_full(tau.shape,.5))
++                tmod=tmod+self.net.step_condition(tau.new_full(tau.shape,.2))
+                 if timer:timer.stepmark('time_step_condition')
+                 x=expert.action_encoder(z)
+                 if timer:timer.stepmark('input_projection')
+@@ -150,9 +160,9 @@
+             self.receipts={}
+             for _,meta in outputs:
+                 i=meta['slot']
+-                path=LOGICAL[self.ids[i]]
+-                trace=dict(U=list(PATHS[self.ids[i]]),steps_slots=path,last_depth=len(path[1]),
+-                           logical_calls=42,batch_slots=self.batch_slots,physical_calls=len(self.calls))
++                path=N5[self.ids[i]]
++                trace=dict(U=list(PATHS[self.ids[i]]),steps_slots=path,last_depth=len(path[-1]),
++                           logical_calls=90,batch_slots=self.batch_slots,physical_calls=len(self.calls))
+                 if self.features is not None:
+                     rec=self.routing(i)
+                     del rec['h']
+@@ -161,22 +171,22 @@
+                         assert self.ids[i]==(rec['proposal'] if rec['accepted'] else 0)
+                     trace.update(rec)
+                 self.receipts[i]=trace
+-                meta.update(action_blocks=42,route=self.case,normalized_sha256=raw_sha(normalized[i]),**trace)
++                meta.update(action_blocks=90,route=self.case,normalized_sha256=raw_sha(normalized[i]),**trace)
+             return outputs
+         finally:
+             self.active=None
+ 
+ 
+-def with_r16(p):
+-    """Reference implementation using the frozen R16 head and this same F5."""
+-    q=dynamic16.Dynamic.__new__(dynamic16.Dynamic)
+-    q.__dict__=p.__dict__.copy()
+-    q.case=q.route='R16'
+-    q.router=model16.load_router(R16_PACKAGE,p.device)
+-    q.active=q.force=q.timer=None
++def with_r17(p):
++    """Original, unmodified heads, solver and dispatch on the same immutable F5."""
++    q = dynamic17.Dynamic.__new__(dynamic17.Dynamic)
++    q.__dict__ = p.__dict__.copy()
++    q.case = q.route = 'R17'
++    q.n = 2
++    q.active = q.force = q.timer = None
+     return q
+ 
+ 
+ def certify(*args):
+-    from check17 import certify as run
++    from check18 import certify as run
+     return run(*args)
+--- /home/jmguo/code/LooSkip/Agent/R17/src/eval17.py
++++ /home/jmguo/code/LooSkip/Agent/R18C/src/eval18.py
+@@ -271,7 +271,7 @@
+     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     root=region(stage)
+     control=Connection(int(fd))
+-    journal=Journal(LOGS/'R17'/stage/attempt,g)
++    journal=Journal(LOGS/'R18C'/stage/attempt,g)
+     physical=P['topology'][g]
+     before=occupancy(g)
+     journal.event('admission',placement=physical,before=before)
+@@ -279,7 +279,7 @@
+     import torch
+     require(g)
+     rendering()
+-    from dynamic17 import Dynamic,certify,WEIGHT
++    from dynamic18 import Dynamic,certify,WEIGHT
+     from vla_eval.protocol.numpy_codec import set_image_format
+     set_image_format('raw')
+     meta=make(stage)
+--- /home/jmguo/code/LooSkip/Agent/R17/src/evalproto.py
++++ /home/jmguo/code/LooSkip/Agent/R18C/src/evalproto.py
+@@ -1,4 +1,4 @@
+-"""R17 immutable evidence and the unmodified R14C logical schedule. CPU-only."""
++"""R18C immutable evidence and the unmodified R14C logical schedule. CPU-only."""
+ from protocol09 import *
+ from devices import occupancy,env_for,require,rendering,now
+ from itertools import combinations
+@@ -6,7 +6,7 @@
+ import math
+ 
+ D=Path(__file__).resolve().parents[1]
+-assert D.name=='R17' and Path.cwd()==D
++assert D.name=='R18C' and Path.cwd()==D
+ BASE14=D.parent/'R14C'
+ LOGS=D/'logs'
+ W=read(BASE14/'plans/waves.json')
+@@ -32,6 +32,19 @@
+     assert Counter((k-3)%6+1 for k in a+b if 3<=k<27)==Counter({j:5 for j in range(1,7)})
+ assert LOGICAL[:2]==[read(BASE14/'plans/paths.json')[k]['steps_slots'] for k in ('P42','BS2-42')]
+ 
++def slots_n5(u):
++    assert tuple(u) in PATHS
++    pre=[0,1,2];end=list(range(21,30))
++    return [pre+end,pre+end,pre+[8+b for b in u]+end,
++            pre+[8+b for b in range(1,7) if b not in u]+list(range(15,30)),list(range(30))]
++N5=[slots_n5(u) for u in PATHS]
++for plan in N5:
++    assert list(map(len,plan)) in ([12,12,12,24,30],[12,12,15,21,30])
++    assert all(a==sorted(set(a)) for a in plan)
++    assert Counter(sum(plan,[]))==Counter(sum(N5[0],[]))
++    assert Counter((x-3)%6+1 for x in sum(plan,[]) if 3<=x<27)==Counter({j:10 for j in range(1,7)})
++for i,(root,name) in enumerate([('R14B','P90-B'),('R14C','BS5-90')]):
++    assert N5[i]==read(D.parent/root/'results'/name/'spec.json')['steps_slots']==read(BASE14/'plans/paths.json')[name]['steps_slots']
+ def region(stage):
+     assert stage in ('smoke','formal','repeatA','repeatB')
+     return D/'run/smoke' if stage=='smoke' else D
+@@ -44,7 +57,7 @@
+     root=region(stage)
+     old=read(BASE14/'checks/protocol.json')
+     assert old['status']=='PASS' and old['stats_sha256']==OFFICIAL_STATS_SHA
+-    files={k:digest(D/'src'/k) for k in ('check17.py','dynamic17.py','eval17.py','evalproto.py')}
++    files={k:digest(D/'src'/k) for k in ('check18.py','dynamic18.py','eval18.py','evalproto.py')}
+     for k in ('paths14b.py','step0c.py'):
+         files['R14C/'+k]=digest(BASE14/'src'/k)
+     for k in ('inference','protocol09','fullbench','adapter/harness','adapter/eval_libero','adapter/rendering'):
+@@ -53,9 +66,9 @@
+     files['labels_features']=digest(D.parent/'R15/src/labels_features.py')
+     files['model16']=digest(D.parent/'R16/src/model16.py')
+     files['deploy']=digest(D/'plans/deployment.json')
+-    spec=dict(old['spec'],case='R17',K=4,N=2,H=8,E=8,d=.5,batch=4,action_blocks=42,
++    spec=dict(old['spec'],case='R18C-N5-90',K=4,N=5,H=8,E=8,d=.2,batch=4,action_blocks=90,
+               code_sha256=canonical(files),smoke=stage=='smoke',router_sha256=digest(root/'weights/router.pt'),
+-              stats_sha256=OFFICIAL_STATS_SHA,slots_sha256=canonical(LOGICAL))
++              stats_sha256=OFFICIAL_STATS_SHA,slots_sha256=canonical(N5))
+     assert spec['protocol_sha256']==canonical(P) and spec['env_seed']==spec['noise_seed']==42
+     return dict(spec,signature_sha256=canonical(spec))
+ 
+@@ -76,14 +89,18 @@
+             assert prev<=a<=b<c<=e<=r['end_ns'] and (c-b)*1.e-6==ms and (e-a)*1.e-6==r['request_ms'][j]
+             prev=e
+             trace=r['call_trace'][j]
++            assert 1<=trace['proposal']<=20 and all(math.isfinite(trace[x]) for x in ('score','gap','gate'))
++            accepted=trace['gate']>0
++            assert accepted==trace['accepted'] and trace['gap']>=0
++            assert trace['U']==list(PATHS[trace['proposal'] if accepted else 0])
+             active=r['active_slots'][j]
+             masks=[set(rows[z]['call_trace'][j]['U']) for z in active]
+-            batch=[sorted(set().union(*(set(rows[z]['call_trace'][j]['steps_slots'][k]) for z in active))) for k in range(2)]
+-            real=42+len(set.union(*masks))-len(set.intersection(*masks))
+-            assert trace['steps_slots']==slots(trace['U'])
+-            assert trace['last_depth']==len(trace['steps_slots'][1])>=27
+-            assert trace['batch_slots']==batch and trace['physical_calls']==real==sum(map(len,batch))<=48
+-            assert trace['logical_calls']==42
++            batch=[sorted(set().union(*(set(rows[z]['call_trace'][j]['steps_slots'][k]) for z in active))) for k in range(5)]
++            real=90+len(set.union(*masks))-len(set.intersection(*masks))
++            assert trace['steps_slots']==slots_n5(trace['U'])
++            assert trace['last_depth']==len(trace['steps_slots'][4])==30
++            assert trace['batch_slots']==batch and trace['physical_calls']==real==sum(map(len,batch)) in range(90,97)
++            assert trace['logical_calls']==90
+             assert all(b==rows[z]['service_start_ns'][j] and c==rows[z]['service_end_ns'][j] for z in active)
+ 
+ def checked(stage,w):
+--- /home/jmguo/code/LooSkip/Agent/R17/src/fleet17.py
++++ /home/jmguo/code/LooSkip/Agent/R18C/src/fleet18.py
+@@ -1,4 +1,4 @@
+-"""R14C whole-wave scheduling, with a single R17 policy and per-device deployment tests."""
++"""R14C whole-wave scheduling, with a single R18C policy and per-device deployment tests."""
+ import os,time,traceback,sys,json,signal,contextlib
+ from collections import deque,Counter
+ from multiprocessing import Pipe
+@@ -52,7 +52,7 @@
+         if len(candidates)>need_workers and Path('checks/anchor.json').exists():
+             # Continue a timing session on its original UUID whenever possible.
+             g=max(candidates,key=lambda i:len(list(Path(f'results/latency_raw/{i}').glob('plain_*.json'))))
+-            self.lat=self.c.spawn('latency',['src/latency17.py'],g);self.tries+=1
++            self.lat=self.c.spawn('latency',['src/latency18.py'],g);self.tries+=1
+     def finish(self):
+         while not self.done:
+             dev=self.c.scan()
+@@ -87,7 +87,7 @@
+     if formal:s.update(waves=len(done))
+     if not todo:return
+     attempt=str(time.time_ns())
+-    root=Path('logs/R17')/stage/attempt
++    root=Path('logs/R18C')/stage/attempt
+     root.mkdir(parents=True)
+     start=last=time.time()
+     last_scan=0;last_report=0;initial=len(done)
+@@ -104,8 +104,8 @@
+         if formal:
+             status['waves']=len(done)
+             if len(done)>initial:
+-                rate=(len(done)-initial)/(t-start)
+-                status.update(eta=s.now(t+(500-len(done))/rate),eta_basis='本次正式评测实测波吞吐，不含复核',waves_per_h=rate*3600)
++                rate=(len(done)-initial)/max(1.,session['net_s'])
++                status.update(active_compute_s=session["net_s"],eta=s.now(t+(500-len(done))/rate),eta_basis='本次正式评测实测波吞吐，排队与独立复核另计',waves_per_h=rate*3600)
+         s.update(**status)
+         print(s.now(),stage,len(done),'/',len(ids),'active',active)
+     def record(w,g):
+@@ -119,7 +119,7 @@
+     def dispatch(g):
+         p,pipe=workers[g]
+         w=None
+-        if todo and dev.get(g,{}).get('free',0)>2300 and dev[g]['temp']<84:
++        if todo and dev.get(g,{}).get('free',0)>3400 and dev[g]['temp']<84 and g not in s.S.get('reserved',[]):
+             w=local.pop(g,todo,active) if formal else todo.popleft()
+         if w is None:active[g]='draining';pipe.send(-1)
+         else:
+@@ -155,7 +155,7 @@
+             last=t
+             if t-last_scan>=15 or not last_scan:
+                 dev=c.scan();last_scan=t
+-                extras.poll(dev,1 if not workers and todo else 0)
++                if formal:extras.poll(dev,1 if not workers and todo else 0)
+                 candidates=c.ready(dev,11100)
+                 loading=sum(v=='loading' for v in active.values())
+                 slots=min(3,len(todo)-loading)
+@@ -163,7 +163,7 @@
+                 if not workers and not candidates and len(c.quarantine)==8:raise RuntimeError('GPU pool quarantined')
+                 for g in candidates[:max(0,slots)]:
+                     x,y=Pipe()
+-                    p=c.spawn(f'{stage}_gpu{g}',['src/eval17.py',stage,attempt,os.getpid(),y.fileno()],g,(y.fileno(),))
++                    p=c.spawn(f'{stage}_gpu{g}',['src/eval18.py',stage,attempt,os.getpid(),y.fileno()],g,(y.fileno(),))
+                     y.close()
+                     workers[g]=(p,x);active[g]='loading'
+                     session['workers'][p.pid]=dict(gpu=g,start=p.t0,before=dev[g])
+@@ -212,16 +212,18 @@
+ def main(c):
+     s=c.sup
+     extras=Extras(c)
+-    s.phase('CHECK','两次独立冷启动，八个代表波与逐卡重放')
++    s.phase('REPEAT','两次独立冷启动，八个代表波与逐卡重放')
+     group(c,'repeatA',REPEATS,extras)
++    c.run('restart',['src/restart18.py'])
+     group(c,'repeatB',REPEATS,extras)
+     gate()
+     s.update(eta=None,eta_basis='等待首个正式波')
+-    s.phase('EVAL_2000','R17 部署包，500 个固定 B4 逻辑波')
++    s.phase('EVAL_2000','R18C 部署包，500 个固定 B4 逻辑波')
+     group(c,'formal',range(500),extras)
+     s.update(waves=500,eta=None,eta_basis='等待独立复核')
+-    s.phase('VERIFY','从逐波原始记录复核全部 2000 局与计时')
++    s.phase('B1','六条路径同卡交错端到端计时及插桩回放')
+     extras.finish()
++    s.phase('VERIFY','独立复算 2000 局、首次分歧、净差与计时')
+     s.release('verify')
+-    from finalize17 import verify
++    from finalize18 import verify
+     verify(c)

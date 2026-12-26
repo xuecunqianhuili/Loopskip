@@ -1,0 +1,75 @@
+{
+  "device": "CPU",
+  "dtype": "float32",
+  "stats_sha256": "d00704a5c3280d4361ba0fa4abb3d73d97c8198d797557a65b71a9aaf063b920",
+  "file_sha256": "1f385bc207c21b20c4e9390a9cbe47efc5454839a7a67ace276de2dd10583718",
+  "action": {
+    "max_abs_error": 1.1920928955078125e-07,
+    "max_abs_z": 9.058024406433105,
+    "abs_gt_1": 424957,
+    "abs_gt_5": 1059,
+    "near_zero": []
+  },
+  "state": {
+    "max_abs_error": 2.384185791015625e-07,
+    "max_abs_z": 5.684329986572266,
+    "abs_gt_1": 584440,
+    "abs_gt_5": 178,
+    "near_zero": []
+  },
+  "max_physical_abs": 0.9375,
+  "gripper": "0/0.5/1 -> +1/0/-1",
+  "synthetic_near_zero_and_mask": {
+    "fields": [
+      "a",
+      "b"
+    ],
+    "count": 2,
+    "mean": [
+      1.0,
+      5e-11
+    ],
+    "std": [
+      0.0,
+      5e-11
+    ],
+    "min": [
+      1.0,
+      0.0
+    ],
+    "max": [
+      1.0,
+      1e-10
+    ],
+    "near_zero": [
+      true,
+      true
+    ],
+    "floored_indices": [
+      0,
+      1
+    ],
+    "transform": [
+      "zscore",
+      "zscore"
+    ],
+    "center": [
+      1.0,
+      5e-11
+    ],
+    "scale": [
+      1e-06,
+      1e-06
+    ]
+  },
+  "loss_from_injected_padding": 0.0,
+  "fm_inversion_error": 2.384185791015625e-07,
+  "checkpoint_rejected": [
+    "stats_sha256",
+    "stats_file_sha256",
+    "stats",
+    "missing"
+  ],
+  "valid_rows": 277713,
+  "status": "PASS"
+}

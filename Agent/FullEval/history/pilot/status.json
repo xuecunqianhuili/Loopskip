@@ -1,0 +1,614 @@
+{
+  "original_eval_plans": [
+    {
+      "plan": "outputs/wam_runs/plans/eval.yI402Ou9.jsonl",
+      "tag": "h8_e8_joint2d_dual_balanced_n2",
+      "args": [
+        "--checkpoint",
+        "outputs/wam_libero/h8_e8_stage1_skip7/final.pt",
+        "--dataset-stats",
+        "data/prepared/libero/dataset_stats.json",
+        "--text-cache",
+        "data/prepared/libero/text",
+        "--gpus",
+        "4,5",
+        "--trials",
+        "50",
+        "--seed",
+        "42",
+        "--tag",
+        "h8_e8_joint2d_dual_balanced_n2",
+        "--out",
+        "results/libero/dynamic_routing/h8_e8_joint2d_dual_balanced_n2",
+        "--mode",
+        "router",
+        "--router",
+        "outputs/wam_libero/h8_e8_stage2_routers/joint.pt",
+        "--video-mode",
+        "auto",
+        "--steps",
+        "2",
+        "--epsilon",
+        "0.08",
+        "0.16"
+      ]
+    },
+    {
+      "plan": "outputs/wam_runs/plans/eval.yI402Ou9.jsonl",
+      "tag": "h8_e8_static_g6_n2",
+      "args": [
+        "--checkpoint",
+        "outputs/wam_libero/h8_e8_stage1_skip7/final.pt",
+        "--dataset-stats",
+        "data/prepared/libero/dataset_stats.json",
+        "--text-cache",
+        "data/prepared/libero/text",
+        "--gpus",
+        "4,5",
+        "--trials",
+        "50",
+        "--seed",
+        "42",
+        "--tag",
+        "h8_e8_static_g6_n2",
+        "--out",
+        "results/libero/static_gears/h8_e8_static_g6_n2",
+        "--mode",
+        "6",
+        "--steps",
+        "2",
+        "--video-mode",
+        "full30"
+      ]
+    },
+    {
+      "plan": "outputs/wam_runs/plans/eval.yI402Ou9.jsonl",
+      "tag": "h8_e8_static_g1_n2",
+      "args": [
+        "--checkpoint",
+        "outputs/wam_libero/h8_e8_stage1_skip7/final.pt",
+        "--dataset-stats",
+        "data/prepared/libero/dataset_stats.json",
+        "--text-cache",
+        "data/prepared/libero/text",
+        "--gpus",
+        "4,5",
+        "--trials",
+        "50",
+        "--seed",
+        "42",
+        "--tag",
+        "h8_e8_static_g1_n2",
+        "--out",
+        "results/libero/static_gears/h8_e8_static_g1_n2",
+        "--mode",
+        "1",
+        "--steps",
+        "2",
+        "--video-mode",
+        "full30"
+      ]
+    },
+    {
+      "plan": "outputs/wam_runs/plans/eval.yI402Ou9.jsonl",
+      "tag": "h8_e8_joint2d_dual_fast_n2",
+      "args": [
+        "--checkpoint",
+        "outputs/wam_libero/h8_e8_stage1_skip7/final.pt",
+        "--dataset-stats",
+        "data/prepared/libero/dataset_stats.json",
+        "--text-cache",
+        "data/prepared/libero/text",
+        "--gpus",
+        "4,5",
+        "--trials",
+        "50",
+        "--seed",
+        "42",
+        "--tag",
+        "h8_e8_joint2d_dual_fast_n2",
+        "--out",
+        "results/libero/dynamic_routing/h8_e8_joint2d_dual_fast_n2",
+        "--mode",
+        "router",
+        "--router",
+        "outputs/wam_libero/h8_e8_stage2_routers/joint.pt",
+        "--video-mode",
+        "auto",
+        "--steps",
+        "2",
+        "--epsilon",
+        "0.14",
+        "0.28"
+      ]
+    }
+  ],
+  "highest_saved_32_10": 4340,
+  "original_h32_final": false,
+  "original_h32_joint": false,
+  "latest_same_inode_resume4340": true,
+  "preexisting_05": {
+    "stage": "complete",
+    "as_of": "2026-12-15T13:47:03+00:00",
+    "started": "2026-12-15T08:18:47+00:00",
+    "deadline": "2026-12-15T18:18:47+00:00",
+    "elapsed_hours": 5.471,
+    "remaining_budget_hours": 4.529,
+    "training": {
+      "update": 4340,
+      "target": 4340,
+      "last_update": "2026-12-15T12:54:46+00:00",
+      "epoch": 2,
+      "losses": {
+        "local": 0.10792423766336323,
+        "end": 0.019737467353726612,
+        "grip": 0.050061296533655236,
+        "anchor": 0.012190056435855818
+      },
+      "grad_norm": 0.38734278082847595,
+      "teacher_replays": 57893,
+      "seconds_per_update": 2.711,
+      "timing_steps": 210,
+      "training_hours_left": 0.0
+    },
+    "router_shards": 53,
+    "completed_tasks": 40,
+    "completed_episodes": 200
+  },
+  "controller_lock_held": false,
+  "old_route_hashes_ok": {
+    "runs/frozen/route18.npz": true,
+    "runs/frozen/route24.npz": true
+  },
+  "r03_files": [],
+  "source_sha256": {
+    "experiments/2026-12-15/01-layer-skip/runs/frozen.json": "abd61904992f01e3b87b68335f0ae014d1424563f95e61bfde5cb1a8cc1a6b69",
+    "experiments/2026-12-15/01-layer-skip/runs/frozen/route18.npz": "733596c9457ad7072e5beac45f25b6cd8be8658f951bdc4281d96d0ee55ebfc8",
+    "experiments/2026-12-15/01-layer-skip/runs/frozen/route24.npz": "583c6abfdcff5647c247550465c71fcb0335302eeae27e302ea9fd64ec3b55be",
+    "experiments/2026-12-15/03-layer-skip/runs/serial.json": "077dac2e614226387dd4a7821ec02a9fa198be7550a99ea60334baa44f1d248e",
+    "experiments/2026-12-15/02-gear-comparison/reports/all_attempts.csv": "cf4e4e7c8655dd975df90304d28295fb7e8f14ce5c6f77b34f789291c8d44fa5",
+    "experiments/2026-12-15/02-gear-comparison/reports/episodes.csv": "a346ba17cec875fd97b07c92f06bfaf6a48ea680ef8cc4430e256e72bff2009f",
+    "experiments/2026-12-15/05-ten-hour/source/iteration.py": "60c18625af3b63a12fe931c41cfc6cd0f2546eaed47e439516f2ce7d7cdc9a03",
+    "Agent/R01/freeze.json": "24ef8ca050a62f1f547e3ba674f5080928ba7e0baa5cac02a63f7ad3f0823445",
+    "Agent/R02/work/r02_infer.py": "3d737e0c7fdead864162a69b0a382b529ff3fb367d502b3df55e107964188ba6",
+    "Agent/R02/raw/bench/main00/plan.json": "391b4267f7558a080338c34ac612cb39cc36653b2f09e67487329904f23bc001",
+    "scripts/wam_libero/04_eval_all_libero.sh": "a7cff26bbf60ff9c83ec75eae362081d6800166b874bedcffb7d95aa8deb144d",
+    "scripts/wam_libero/06_horizon_study.sh": "d331350c8372ed3799c8fd9f124f92e0900ef8ffd1fd581fea3cd0ba55e691f1",
+    "loopskip/wam/experiment_audit.py": "42a74a300ab08feee4e3eb1e451b9d1abf0ae3df17c2a3a49f576e54b01ff896",
+    "results/libero/paired_stats_and_plots/master_table.csv": "e5093b9b3f785e8789abb9f149896fabcd6e517232ccdd79c7720ecfdd4f563f",
+    "outputs/wam_runs/plans/eval.yI402Ou9.jsonl": "6d9af6c17159382e8a4962e23d5d130d9e8ac3e0ad914dc1a2b78619b165b101"
+  },
+  "initial": {
+    "time": "2026-12-16T11:26:05+08:00",
+    "processes": [],
+    "markers": [
+      {
+        "path": "outputs/wam_runs/train.stage",
+        "value": "paused after interim checkpoint",
+        "locks": []
+      },
+      {
+        "path": "outputs/wam_runs/rollout.stage",
+        "value": "paused for 2-epoch iteration",
+        "locks": []
+      },
+      {
+        "path": "outputs/wam_runs/full.stage",
+        "value": "paused for 2-epoch iteration",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/04-throughput/stop",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/controller.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/full.queue.paused",
+        "value": "Tue Dec 15 10:12:26 2026 user selected 2-epoch Joint 40 x 5",
+        "locks": []
+      },
+      {
+        "path": "outputs/wam_runs/gear_review/matched.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/controller.exit",
+        "value": "0",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/wam_full.paused.exit",
+        "value": "143",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/wam_rollout.paused.exit",
+        "value": "1",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/wam_train.paused.exit",
+        "value": "1",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/03-layer-skip/runs/harness/wave1/resume.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "Agent/R02/raw/controller.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "Agent/R02/raw/lane2.lock",
+        "value": "",
+        "locks": []
+      }
+    ]
+  },
+  "final": {
+    "time": "2026-12-16T11:26:44+08:00",
+    "processes": [],
+    "markers": [
+      {
+        "path": "outputs/wam_runs/train.stage",
+        "value": "paused after interim checkpoint",
+        "locks": []
+      },
+      {
+        "path": "outputs/wam_runs/rollout.stage",
+        "value": "paused for 2-epoch iteration",
+        "locks": []
+      },
+      {
+        "path": "outputs/wam_runs/full.stage",
+        "value": "paused for 2-epoch iteration",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/04-throughput/stop",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/controller.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/full.queue.paused",
+        "value": "Tue Dec 15 10:12:26 2026 user selected 2-epoch Joint 40 x 5",
+        "locks": []
+      },
+      {
+        "path": "outputs/wam_runs/gear_review/matched.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/controller.exit",
+        "value": "0",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/wam_full.paused.exit",
+        "value": "143",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/wam_rollout.paused.exit",
+        "value": "1",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/05-ten-hour/runs/wam_train.paused.exit",
+        "value": "1",
+        "locks": []
+      },
+      {
+        "path": "experiments/2026-12-15/03-layer-skip/runs/harness/wave1/resume.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "Agent/R02/raw/controller.lock",
+        "value": "",
+        "locks": []
+      },
+      {
+        "path": "Agent/R02/raw/lane2.lock",
+        "value": "",
+        "locks": []
+      }
+    ]
+  },
+  "digests": "read previous pass",
+  "04_duplicate_backup_rows": 17,
+  "six_update_sanity": {
+    "successes": 0,
+    "trials": 4,
+    "macro_success_rate": 0.0,
+    "micro_success_rate": 0.0,
+    "wilson_ci95": [
+      0.0,
+      0.4899
+    ],
+    "mean_action_depth": 6.0,
+    "mean_video_depth": 12.0,
+    "action_blocks_per_chunk": 12.0,
+    "gear_histogram": [
+      9,
+      12,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    "mean_jerk_2nd_mse": 0.0018930669003742197,
+    "observed_rollout_chunk_ms": 201.583
+  },
+  "other_original_harness_dirs": [],
+  "unlisted_05_db": 40,
+  "r03_recordings": [],
+  "03_partials": [
+    "experiments/2026-12-15/03-layer-skip/runs/rollout/libero_spatial_44_adapt.partial"
+  ],
+  "03_status_queue": {
+    "sparse": 9,
+    "adapt": 9,
+    "full4": 9,
+    "full2": 9
+  },
+  "02_backup_copies": 40,
+  "master": [
+    {
+      "category": "baselines",
+      "experiment_tag": "loopedwam_e_ka1_n2",
+      "protocol_complete": "True",
+      "suite_count": "4",
+      "mode": "official",
+      "action_horizon": "32",
+      "executed_actions": "10",
+      "steps": "2",
+      "video_mode": "",
+      "epsilon": "null",
+      "trials_total": "2000",
+      "macro_success": "0.9495",
+      "spatial_success": "0.972",
+      "object_success": "0.986",
+      "goal_success": "0.96",
+      "long10_success": "0.88",
+      "wilson_ci95_low": "0.939",
+      "wilson_ci95_high": "0.9583",
+      "mean_action_depth": "12",
+      "mean_video_depth": "30",
+      "action_blocks_per_chunk": "24",
+      "mean_jerk_2nd_mse": "",
+      "rollout_chunk_ms": "",
+      "isolated_3090_ms": "",
+      "isolated_3090_hz": "",
+      "isolated_video_ms": "",
+      "isolated_action_ms": "",
+      "peak_vram_mb": ""
+    },
+    {
+      "category": "baselines",
+      "experiment_tag": "loopedwam_e_ka4_n2",
+      "protocol_complete": "True",
+      "suite_count": "4",
+      "mode": "official",
+      "action_horizon": "32",
+      "executed_actions": "10",
+      "steps": "2",
+      "video_mode": "",
+      "epsilon": "null",
+      "trials_total": "2000",
+      "macro_success": "0.961",
+      "spatial_success": "0.98",
+      "object_success": "0.99",
+      "goal_success": "0.978",
+      "long10_success": "0.896",
+      "wilson_ci95_low": "0.9516",
+      "wilson_ci95_high": "0.9686",
+      "mean_action_depth": "30",
+      "mean_video_depth": "30",
+      "action_blocks_per_chunk": "60",
+      "mean_jerk_2nd_mse": "",
+      "rollout_chunk_ms": "",
+      "isolated_3090_ms": "",
+      "isolated_3090_hz": "",
+      "isolated_video_ms": "",
+      "isolated_action_ms": "",
+      "peak_vram_mb": ""
+    },
+    {
+      "category": "baselines",
+      "experiment_tag": "teacher_loopedwam_n10",
+      "protocol_complete": "True",
+      "suite_count": "4",
+      "mode": "official",
+      "action_horizon": "32",
+      "executed_actions": "10",
+      "steps": "10",
+      "video_mode": "",
+      "epsilon": "null",
+      "trials_total": "2000",
+      "macro_success": "0.9554999999999999",
+      "spatial_success": "0.96",
+      "object_success": "0.992",
+      "goal_success": "0.97",
+      "long10_success": "0.9",
+      "wilson_ci95_low": "0.9456",
+      "wilson_ci95_high": "0.9637",
+      "mean_action_depth": "30",
+      "mean_video_depth": "30",
+      "action_blocks_per_chunk": "300",
+      "mean_jerk_2nd_mse": "",
+      "rollout_chunk_ms": "",
+      "isolated_3090_ms": "",
+      "isolated_3090_hz": "",
+      "isolated_video_ms": "",
+      "isolated_action_ms": "",
+      "peak_vram_mb": ""
+    }
+  ],
+  "archived_config": {
+    "loopedwam_e_ka4_n2": {
+      "checkpoint": [
+        "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+        2761409574,
+        1797235171980102214
+      ],
+      "official": true,
+      "action_loops": 4,
+      "router": null,
+      "dataset_stats": [
+        "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+        973,
+        1797233474153645922
+      ],
+      "vae": [
+        "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+        507609880,
+        1793092331737008394
+      ],
+      "wan": "checkpoints/Wan2.1-T2V-1.3B",
+      "text_cache": "data/prepared/libero/text",
+      "mode": "router",
+      "steps": 2,
+      "video_mode": "auto",
+      "decision_mode": "error_threshold",
+      "epsilon": [
+        0.08,
+        0.16
+      ],
+      "video_threshold": 0.12,
+      "cost_lambda": 0.0,
+      "contact_weight": 25.0,
+      "gripper_weight": 5.0,
+      "oracle_family": "joint",
+      "rolling_noise": false,
+      "backend": "eager",
+      "seed": 42,
+      "trials": 50,
+      "max_steps": null,
+      "tag": ""
+    },
+    "loopedwam_e_ka1_n2": {
+      "checkpoint": [
+        "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+        2761409574,
+        1797235171980102214
+      ],
+      "official": true,
+      "action_loops": 1,
+      "router": null,
+      "dataset_stats": [
+        "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+        973,
+        1797233474153645922
+      ],
+      "vae": [
+        "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+        507609880,
+        1793092331737008394
+      ],
+      "wan": "checkpoints/Wan2.1-T2V-1.3B",
+      "text_cache": "data/prepared/libero/text",
+      "mode": "router",
+      "steps": 2,
+      "video_mode": "auto",
+      "decision_mode": "error_threshold",
+      "epsilon": [
+        0.08,
+        0.16
+      ],
+      "video_threshold": 0.12,
+      "cost_lambda": 0.0,
+      "contact_weight": 25.0,
+      "gripper_weight": 5.0,
+      "oracle_family": "joint",
+      "rolling_noise": false,
+      "backend": "eager",
+      "seed": 42,
+      "trials": 50,
+      "max_steps": null,
+      "tag": ""
+    },
+    "epoch2_joint_balanced_n2": {
+      "checkpoint": [
+        "/home/jmguo/code/LooSkip/experiments/2026-12-15/05-ten-hour/checkpoints/ema_4340.pt",
+        2763419421,
+        1797339357279527611
+      ],
+      "official": false,
+      "action_loops": 4,
+      "router": [
+        "/home/jmguo/code/LooSkip/experiments/2026-12-15/05-ten-hour/outputs/router/joint.pt",
+        3045585,
+        1797341693506424773
+      ],
+      "dataset_stats": [
+        "/home/jmguo/code/LooSkip/data/prepared/libero/dataset_stats.json",
+        972,
+        1797233579624789908
+      ],
+      "vae": [
+        "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+        507609880,
+        1793092331737008394
+      ],
+      "wan": "checkpoints/Wan2.1-T2V-1.3B",
+      "text_cache": "data/prepared/libero/text",
+      "mode": "router",
+      "steps": 2,
+      "video_mode": "auto",
+      "decision_mode": "error_threshold",
+      "epsilon": [
+        0.08,
+        0.16
+      ],
+      "video_threshold": 0.12,
+      "cost_lambda": 0.0,
+      "contact_weight": 25.0,
+      "gripper_weight": 5.0,
+      "oracle_family": "joint",
+      "rolling_noise": false,
+      "backend": "eager",
+      "seed": 42,
+      "trials": 5,
+      "max_steps": null,
+      "tag": "epoch2_joint_balanced_n2"
+    }
+  },
+  "original_unlisted_outputs": [],
+  "05_vs_E4": {
+    "both_success": 190,
+    "joint_only_failure": 5,
+    "joint_rescue": 3,
+    "both_fail": 2
+  },
+  "native_status": {
+    "errors": 0,
+    "orphan_steps": 0,
+    "empty_db": 9
+  },
+  "R01_calibration": {
+    "total": 6,
+    "distinct": 2
+  },
+  "R02-cal_calibration": {
+    "total": 4,
+    "distinct": 2
+  },
+  "R02_external_mismatch_starts": 17
+}

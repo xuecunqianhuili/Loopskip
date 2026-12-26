@@ -1,0 +1,312 @@
+{
+ "backend_sha": "31be4ec1d8187e1aaad34688cb745a015300a699a4f03739070c987394a24ef3",
+ "contract": {
+  "B": 1,
+  "E": 12,
+  "H": 32,
+  "Ka": 4,
+  "Kv": 4,
+  "N": 2,
+  "acceleration": {
+   "batch": 1,
+   "dynamic_batch": false,
+   "graph": "LoopedWAM-E prefill + N2 rollout",
+   "harness": {
+    "adapter_sha256": "2ff7f73dbcdde205d21402c8441f9b0d297589ac57cb1f57c3943915cbaa5e6a",
+    "assignment": "cell_ordinal_modulo",
+    "chunk_size": null,
+    "commit": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "continuous_inference": false,
+    "dispatch": "PredictModelServer.predict",
+    "laas": false,
+    "license_sha256": "67bb161b5c65ba8be43632d7bd1bae71021a69fe61532a5f3ceb50050dc4fe54",
+    "max_batch_size": 1,
+    "packages": {
+     "exceptiongroup": "1.3.1",
+     "idna": "3.20",
+     "numpy": "1.26.4",
+     "typing_extensions": "4.16.0"
+    },
+    "python": "3.10.22",
+    "shard_ast_sha256": "42378602a82550bc1f1f300350ee908c61c806ed9fa5139fa737d7b54cb0a771",
+    "signature": "0c6d2cbabe31780eae1318ea3035eb9d751628193505c3f0ee101db18a82b290",
+    "source": "/home/shared/RoboSIM/vla-evaluation-harness",
+    "sources_sha256": {
+     "src/vla_eval/__init__.py": "7e80aab62f58239628a2a0abd6f6a75cb9b6cbca6666d7188e4ea222855776ff",
+     "src/vla_eval/_version.py": "330ac5ff8c460579710ac9d068448120da24f7e4171868b738b277fd07bf1397",
+     "src/vla_eval/model_servers/__init__.py": "0094a846b28df1dfe3559bac4f30f747e7d17287f6828b31577b7c7c61bcbb06",
+     "src/vla_eval/model_servers/base.py": "c32f89af26b3cc1abbee9af677a7583933784f0b442a6894c3da59c6a1436f9c",
+     "src/vla_eval/model_servers/chunking.py": "154f2e92a5cda3e8994705cb5565d51c3ef42a1cac1b5aee90c2d92f1746a710",
+     "src/vla_eval/model_servers/predict.py": "f40273a9ddccc368d0c2105bc82ebdd4ceea8f3ac354bca27e005867d26bbf7b",
+     "src/vla_eval/orchestrator.py": "f62db2a83576935364d7a5114d711c7dd76cd5e2d1fe21407b71bb16fb8cb7e3",
+     "src/vla_eval/specs.py": "57a7704eb197e53b095a100841bc57b6a8f2fa76f2539f5e8e0b48bee12c75d4",
+     "src/vla_eval/types.py": "5f5759a7b1c078b89392a65311304bbad4c28522450af699c95c95cc8777670a"
+    },
+    "wheels_sha256": {
+     "anyio-4.10.0-py3-none-any.whl": "60e474ac86736bbfd6f210f7a61218939c318f43f9972497381f1c5e930ed3d1",
+     "sniffio-1.3.1-py3-none-any.whl": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2"
+    }
+   },
+   "ultrafast": {
+    "api": "Rank.capture/launch/release",
+    "driver": "RUA/Lento-1.0/runtime/RUAInfer/ruainfer/models/ultrafast/graphs.py",
+    "mode": "single-GPU host launch",
+    "rev": "582229304b28c576f6187780c3dbcff95a3f6b34",
+    "sha256": "ccfc243570762d65acb62b7042dfcb9e9232c87c91c36289dbe96b27e3413030",
+    "width": null
+   }
+  },
+  "cells_by_worker": [
+   [
+    0,
+    16
+   ],
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    5,
+    21
+   ],
+   [
+    6,
+    22
+   ],
+   [
+    7,
+    23
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ]
+  ],
+  "deployment": {
+   "Agent/R13A/src/fetch.py": "c8ad083debe341396e715dc37615632f7de1a726bd73959f4ab8e4f18e89dec3",
+   "Agent/R13A/src/inspect13.py": "3708ade3624420a8a3de39452449a6f733db0c23ea0845ffc4ae26143b992757",
+   "Agent/R13A/src/nvjobs.py": "2197f7ba76cc3bc6da373d398a75915a0d484e83166a91c2743f29e2d7b5b8e4",
+   "Agent/R13A/src/report13.py": "de2fd9c8eb00a393c7312e8fdc4b33f3da12feb03a33d075f04711678fd1840a",
+   "Agent/R13A/src/resources.py": "ab9db1ff94f0c7c2cf50f92fbe3cf7565117d44a5bfd277f34d2802221a49cf4",
+   "Agent/R13B/shared/env.sh": "54b3d379aa437e0757aa67f455b4bbf7dba63e9b141ae29e504836a2d2ff3259",
+   "Agent/R13B/shared/eval/backend_lock.py": "38089de3b4ab4005db96c82dd0bb14b4862602ce504f98ca01506c3943c06926",
+   "Agent/R13B/shared/eval/check_runtime.py": "7badfa6e10896c24b40deb868a8c157472f83ded795763f878ecc25dc6233e1f",
+   "Agent/R13B/shared/eval/fastpath.py": "20dd58a690a7e73a873771f396e26c8e0eb1b546696050c376fe5ef933ec92c8",
+   "Agent/R13B/shared/eval/metrics.py": "4d6e651fe73c41a43ee7b8b02f28b0284105e6e499334965f6aca10826cb6f88",
+   "Agent/R13B/shared/eval/protocol.py": "a11d6f3cb73dfdf1c2a7c3754cad7f83fe2fafcd5f5011ae4b2a9930d4398af2",
+   "Agent/R13B/shared/eval/run.py": "176466df6114804b44aed384feadfcf051971213f134cbfb20e31410df221afc",
+   "Agent/R13B/shared/eval/service.py": "700fd21bf0dbfadc4d12e97cee0a0612a8d898e8d477c06049f23bfa0cd023ed",
+   "Agent/R13B/shared/eval/sim_entry.py": "77c7fb11eff5677ce02dff7d957647f684787594da5ac18e50b7a4ec2c571ec2",
+   "Agent/R13B/shared/eval/sim_env.sh": "8e1c534d6032bcca0db5ab8c260c9a0c97cbbd497bb574a01d21f3dd2fa06709",
+   "Agent/R13B/shared/src/common13.py": "cd0aff38fd6b33c12460a28a313f88084d85e2c83ffa967975f00dee62442337"
+  },
+  "native": {
+   "batch": 1,
+   "bench": "gr1",
+   "cells": [
+    [
+     "gr1_unified/PnPBottleToCabinetClose_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PnPCanToDrawerClose_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PnPCupToDrawerClose_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PnPMilkToMicrowaveClose_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PnPPotatoToMicrowaveClose_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PnPWineToCabinetClose_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromCuttingboardToBasketSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromCuttingboardToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromCuttingboardToPanSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromCuttingboardToPotSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromCuttingboardToTieredbasketSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlacematToBasketSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlacematToBowlSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlacematToPlateSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlacematToTieredshelfSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlateToBowlSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlateToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlateToPanSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromPlateToPlateSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromTrayToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromTrayToPlateSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromTrayToPotSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromTrayToTieredbasketSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ],
+    [
+     "gr1_unified/PosttrainPnPNovelFromTrayToTieredshelfSplitA_GR1ArmsAndWaistFourierHands_Env",
+     "tabletop"
+    ]
+   ],
+   "limits": {
+    "gr1_unified/PnPBottleToCabinetClose_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PnPCanToDrawerClose_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PnPCupToDrawerClose_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PnPMilkToMicrowaveClose_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PnPPotatoToMicrowaveClose_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PnPWineToCabinetClose_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToBasketSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToPanSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToPotSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromCuttingboardToTieredbasketSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlacematToBasketSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlacematToBowlSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlacematToPlateSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlacematToTieredshelfSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlateToBowlSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlateToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlateToPanSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromPlateToPlateSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromTrayToCardboardboxSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromTrayToPlateSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromTrayToPotSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromTrayToTieredbasketSplitA_GR1ArmsAndWaistFourierHands_Env": 720,
+    "gr1_unified/PosttrainPnPNovelFromTrayToTieredshelfSplitA_GR1ArmsAndWaistFourierHands_Env": 720
+   },
+   "official": "51aac2536c4857275a66f0229ad02a1351a5c341",
+   "revision": "79fd79721b80dead1a38fca88183164d81d02d54",
+   "src": {
+    "checks/gr1_runtime.json": "a99c3ac3fba3df216cac3f420095bd78c313d3919c44735db3127b6bf72b09ef",
+    "src/base.sh": "069e28f206f410e42a69f576cc3da0f31a99c64fd5304c364e52429b89258604",
+    "src/bridge.py": "965c34dd196ccc9491709e34b7a6764767cd658cd0e0e86698aa665333c1283d",
+    "src/gr1_env.sh": "7af23165fa10f57449881c2a6c4e9187e67a51a0f0acdf3a53bf214c306fcd26",
+    "src/gr1_sim.py": "e93769b1e0a1571798880b20e08b8b6cf9ff698bdfc1fee666844e5e464264ce",
+    "src/ledger.py": "54712533153def00f121653378a09207f4a0eccfacc6d8a4560791a0674f3fdb",
+    "src/policy13.py": "04599355298a598702e43937404867ad4952e9271d6a13bbef520be8733958da",
+    "src/policy_audit.py": "18ffa29b1650d4687eae51d7463d8b0aa6658f00b71d84463048262b9becf63e",
+    "src/worker.py": "7e215e843a581f5c845d99f84a49d7a294b4d67f5ef4b9e50c67d8fe94c5f01f"
+   },
+   "t5": "0",
+   "versions": {
+    "Pillow": "12.0.0",
+    "einops": "0.8.1",
+    "numpy": "1.26.4",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.49.0"
+   },
+   "wan": "c2329423a985428dca220c3e3c8e27b82b8abbcc17d4fe488b54149254e02b89",
+   "weights": {
+    "robocasa_gr1/LoopedWAM-E/dataset_stats.json": "4c5e6d8b68c947665b0729cb7de3eaf7472f815e83428bc86ede5eeb7474c544",
+    "robocasa_gr1/LoopedWAM-E/policy.pt": "1269f152bf669beabc6967073be0403a22666653e73611d26fdf5bfdcc0f3932"
+   }
+  },
+  "route": "C",
+  "seed": 42,
+  "workers": 16
+ },
+ "domain": "robocasa_gr1",
+ "formal_started": false,
+ "global_step": 6886,
+ "layout_digest": "cefa21b1f33fb72c5e9687c0cf1aa4189076b706487d49c3ca6aca3b0219b0f5",
+ "logical_workers": 16,
+ "protocol_sha": "4839d9567c4070a24bb7f0af101e272429e8864333b22245c4ec2a99cc3416cc",
+ "scheduled_episodes": 1200,
+ "services_per_device": 2,
+ "source_cpu_check": "/home/jmguo/code/LooSkip/Agent/R13B/shared/accel/checks/offline-robocasa_gr1-1798188900745420889.json",
+ "state": "INSTALLED_PENDING_GPU_GATE",
+ "super_sha": "d6e51e788585f64a0e616e199aa43d5366fc5f51d44d1dd8951b99ba30b8aaff",
+ "supervisor": 1180592,
+ "time": "2026-12-25T16:59:58+08:00",
+ "trigger": [
+  "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+  "/home/jmguo/code/LooSkip/Agent/R13B/shared/src/super13.py",
+  "resume"
+ ],
+ "unchanged_training_files": 20
+}

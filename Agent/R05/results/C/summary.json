@@ -1,0 +1,143 @@
+{
+  "experiment_tag": "C",
+  "git_commit": "531c0a1b8e76bbdafe7fad8811eb4ce29033af2b",
+  "torch_version": "2.11.0+cu128",
+  "action_horizon": 32,
+  "executed_actions": 10,
+  "checkpoint": "/home/jmguo/code/LooSkip/Agent/R04/training/checkpoints/epoch_10.pt",
+  "router": "/home/jmguo/code/LooSkip/Agent/R04/router/joint.pt",
+  "mode": "router",
+  "steps": 5,
+  "video_mode": "auto",
+  "decision_mode": "error_threshold",
+  "epsilon": [
+    0.08,
+    0.16
+  ],
+  "video_threshold": 0.12,
+  "cost_lambda": 0.0,
+  "fixed_noise": true,
+  "seed": 42,
+  "overall": {
+    "successes": 1927,
+    "trials": 2000,
+    "macro_success_rate": 0.9635,
+    "micro_success_rate": 0.9635,
+    "wilson_ci95": [
+      0.9544,
+      0.9709
+    ],
+    "mean_action_depth": 10.337,
+    "mean_video_depth": 29.062,
+    "action_blocks_per_chunk": 51.68,
+    "gear_histogram": [
+      30914,
+      32644,
+      29293,
+      34782,
+      34687,
+      3355,
+      10
+    ],
+    "mean_jerk_2nd_mse": 0.0005345174427110619,
+    "observed_rollout_chunk_ms": 305.844
+  },
+  "suites": {
+    "libero_spatial": {
+      "tasks_completed": 10,
+      "successes": 483,
+      "trials": 500,
+      "success_rate": 0.966,
+      "wilson_ci95": [
+        0.9462,
+        0.9787
+      ],
+      "per_task_success": [
+        1.0,
+        1.0,
+        0.94,
+        0.98,
+        0.94,
+        0.98,
+        0.94,
+        0.9,
+        0.98,
+        1.0
+      ],
+      "mean_action_depth": 11.379,
+      "mean_video_depth": 30.0
+    },
+    "libero_object": {
+      "tasks_completed": 10,
+      "successes": 499,
+      "trials": 500,
+      "success_rate": 0.998,
+      "wilson_ci95": [
+        0.9888,
+        0.9996
+      ],
+      "per_task_success": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.98,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_action_depth": 9.304,
+      "mean_video_depth": 26.55
+    },
+    "libero_goal": {
+      "tasks_completed": 10,
+      "successes": 491,
+      "trials": 500,
+      "success_rate": 0.982,
+      "wilson_ci95": [
+        0.9661,
+        0.9905
+      ],
+      "per_task_success": [
+        0.98,
+        0.98,
+        0.92,
+        0.98,
+        1.0,
+        1.0,
+        0.98,
+        1.0,
+        1.0,
+        0.98
+      ],
+      "mean_action_depth": 10.405,
+      "mean_video_depth": 30.0
+    },
+    "libero_10": {
+      "tasks_completed": 10,
+      "successes": 454,
+      "trials": 500,
+      "success_rate": 0.908,
+      "wilson_ci95": [
+        0.8795,
+        0.9303
+      ],
+      "per_task_success": [
+        0.96,
+        0.96,
+        0.94,
+        0.98,
+        0.84,
+        1.0,
+        0.68,
+        0.98,
+        0.82,
+        0.92
+      ],
+      "mean_action_depth": 10.259,
+      "mean_video_depth": 29.697
+    }
+  }
+}

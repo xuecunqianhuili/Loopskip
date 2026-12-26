@@ -1,0 +1,84 @@
+{
+ "counted": 0,
+ "identical": [
+  "d613d39bb03cce06c8c6fc1d7091b06f8f17b0a201524e70472d1061a687ee01",
+  "f51d373c838cd35de721ebe127ef76a56dd0dc3cec565b70d611621621040be3",
+  "8b533afc86f6a585940ba6338943574cad28a6b0005371dda7cd2d4a550fd007",
+  "17ad17eaeca583d218fb0949188fc737028abfd1dd2d888d72f757646c316ee7",
+  "5f545494bd7a8fb307dee1ac95bb32d5cec5b221da8355efdc9198e06c899fa4",
+  "3a7e1aaf114fdf01ae454e274ee846582390a8e6008a060afcd70edb18f0f869",
+  "9d4ceec42c96320c00087991c2d15e3b9626cf5fd3297a01a1248e174d0a9aad",
+  "d52a6e89b60fcfba10efcbeef7a2e4ed2a095a3f4f7291076e2e74809b34fa64",
+  "ed7fef3bb8f523049a4b5db9f436b1c446b14ac41f82e534825ebdd1c73f9cf8",
+  "d285988ccc87559e41df6fb81eec6afecaba31172b4c0628e3ed9140c9170153",
+  "06136574be01d41cddde44dd6aecaf67ab3bb050fdcc52278c0f6e41577ec706",
+  "470b475071dc771a42b81996de204deb30c264730b3728b98bed93204d9489ac"
+ ],
+ "identity": {
+  "contract": {
+   "GBS": 128,
+   "base": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E",
+   "bench": "robocasa_gr1",
+   "data_sha": "03ada1638fcea9865393e5590a91a67795ce290abac6f90f8c356a19cc04db13",
+   "eval_N": 2,
+   "official": "51aac2536c4857275a66f0229ad02a1351a5c341",
+   "schedule": {
+    "anchors.npy": "3a38456ae143f8c28cede1fc423e592a889fff6d228f71e9e9f676c4077a2cf0",
+    "rms.npy": "27328b68a0331c54842501613327cef4a70d5eb8daa32ccd8c5473d0c7a43774",
+    "windows.npy": "fd64f0704eb9464f267041bf4ffa22a845e1101ecb87ce71dbdc8a4eb17ded22"
+   },
+   "seed": 42,
+   "source": {
+    "R13A/review/wan.sha256": "c2329423a985428dca220c3e3c8e27b82b8abbcc17d4fe488b54149254e02b89",
+    "R13B/robocasa_gr1/checks/expected.sha256": "6ccbb2abee871bb0de0a6ad80d95e15a1624bc278a1eb8e6acaeeffe137b073c",
+    "R13B/robocasa_gr1/checks/g0_data.json": "1715ec563d43f4a7b924a17d30e981a0af1dfd6c08dd94220315bb3933bdd83e",
+    "R13B/robocasa_gr1/checks/scale.json": "be4a769f3e498eeee5c216de78d27a90826fd15acaa86be088ce685324b636f6",
+    "R13B/robocasa_gr1/plans/schedule.json": "55b9a4532d5a7d4209212618241663efea84eb72b95686eb669ba474b2897493",
+    "R13B/robocasa_gr1/plans/text.json": "eedb0556c65b8a3d98cd163b1e062d91091996f2526cb3f103d3aded0bd481fc",
+    "R13B/robocasa_gr1/src/domain_cache.py": "e668d583365f60b4b86b89005482380aee348225e865d88e83d9cc430fb247d5",
+    "R13B/robocasa_gr1/src/domain_data.py": "d40bb281f8c5064676897e9793f07392a981ef1e4dda6df4ad4b7777106f770a",
+    "R13B/shared/src/common13.py": "cd0aff38fd6b33c12460a28a313f88084d85e2c83ffa967975f00dee62442337",
+    "R13B/shared/src/crash13.py": "e4f7f3dd5aeebe1699d58ce060dbfa772e8f2ef5b7db47e979490115d784126d",
+    "R13B/shared/src/engine13.py": "6f92fcb3dcc1396128f0bb4d53c50743085cc3558db8ee805d69e4c2c286cc81",
+    "R13B/shared/src/frames13.py": "7f5080919756c7eb8c3b43e29aa5fb231c14b14039bed8019a632cb355fcd4b4",
+    "R13B/shared/src/gates13.py": "095777b46c2a755bd2767799934fa348aaea5662901f1bde8e94c4b56eb7bb89",
+    "R13B/shared/src/model13b.py": "bded9d3497e2764614b503abc349ffb4c31a92dcedbe0c76c27ba61571729eaa",
+    "R13B/shared/src/pack13.py": "50ac371a9cfd546caa3bbef84fcd8e10a12f1b231bdce54196d1925ab35ec207",
+    "R13B/shared/src/plan13.py": "69a2984426036dd14c6a54096ed8a3e557f9d22e2ffc3acd062c35be9b9bf29e",
+    "R13B/shared/src/recover13.py": "8e9f785d4083aa7bd8d4de6b9ac3c7de635fa0964239d4a989e4c9bc250dec25",
+    "R13B/shared/src/storage13.py": "5ab14d37eb393ef1501878de340cdae6d000ba4165ba56abda2b8fbd927f2b04",
+    "R13B/shared/src/text13.py": "7177e001d06954964b93d5629733fe3447e01b03217b6e454d01aab76f67f92d",
+    "R13B/shared/src/train13.py": "0fdbb7f91c484d3eb033113fd414c3cd284713c0e470c53567d47601b7f8d608"
+   },
+   "target": 10850,
+   "torch": "2.11.0+cu128",
+   "weights_rev": "79fd79721b80dead1a38fca88183164d81d02d54"
+  },
+  "init": "a724d23bdf196128b12779be2a7bdde2a8744cbb0aec4fc8062749825c80f506",
+  "micro": 8,
+  "recompute": false,
+  "world": 2
+ },
+ "interruption": {
+  "latest": "291a163ad756652e16f35fcefabe6f25d19cfb3796f10d0c188f646193ac8687",
+  "process_signal": -9,
+  "still_readable": true
+ },
+ "pids": [
+  [
+   2553595,
+   2553596
+  ],
+  [
+   2560187,
+   2560188
+  ],
+  [
+   2563994,
+   2563996
+  ]
+ ],
+ "sandbox": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/sandbox/094e8798a948f99db785efb3b84f33096e33a690b4cfbf74617312f31769f0ce",
+ "status": "PASS",
+ "steps": 12
+}

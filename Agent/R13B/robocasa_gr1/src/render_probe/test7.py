@@ -1,0 +1,57 @@
+for param in [g.GL_FRAMEBUFFER_SRGB,g.GL_BLEND]:
+    g.glEnable(param)
+    sample('state'+str(param),28)
+    g.glDisable(param)
+g.glColorMask(True,True,True,False)
+sample('noalpha',28)
+g.glColorMask(True,True,True,True)
+sample('original',25)
+from OpenGL.GL.shaders import compileProgram,compileShader
+src="""
+#version 430
+layout(local_size_x=16,local_size_y=16) in;
+layout(rgba8,binding=0) uniform readonly image2DMS previous;
+layout(rgba8,binding=1) uniform writeonly image2DMS current;
+layout(location=0) uniform int mask;
+void main() {
+    ivec2 pos=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(pos,imageSize(current))))return;
+    for(int i=0;i<4;i++) if((mask & (1<<i))!=0)
+        imageStore(current,pos,i,imageLoad(previous,pos,i));
+}
+"""
+prog=compileProgram(compileShader(src,g.GL_COMPUTE_SHADER))
+def make():
+    t=g.glGenTextures(1)
+    g.glBindTexture(g.GL_TEXTURE_2D_MULTISAMPLE,t)
+    g.glTexStorage2DMultisample(g.GL_TEXTURE_2D_MULTISAMPLE,4,g.GL_RGBA8,1280,800,True)
+    g.glBindTexture(g.GL_TEXTURE_2D_MULTISAMPLE,0)
+    return t
+a,b=make(),make()
+def attach(t):
+    g.glBindFramebuffer(g.GL_FRAMEBUFFER,con.offFBO)
+    g.glFramebufferTexture2D(g.GL_FRAMEBUFFER,g.GL_COLOR_ATTACHMENT0,g.GL_TEXTURE_2D_MULTISAMPLE,t,0)
+def merge(aa,bb,mask):
+    g.glMemoryBarrier(g.GL_ALL_BARRIER_BITS)
+    g.glBindImageTexture(0,aa,0,False,0,g.GL_READ_ONLY,g.GL_RGBA8)
+    g.glBindImageTexture(1,bb,0,False,0,g.GL_WRITE_ONLY,g.GL_RGBA8)
+    g.glUseProgram(prog)
+    g.glUniform1i(0,mask)
+    g.glDispatchCompute(80,50,1)
+    g.glUseProgram(0)
+    g.glMemoryBarrier(g.GL_ALL_BARRIER_BITS)
+def render():
+    g.glEnable(g.GL_SAMPLE_MASK)
+    for idx,mask in enumerate(masks):
+        attach(a if idx else b)
+        g.glSampleMaski(0,mask)
+        mj.mjr_render(viewport,scn,con)
+        if idx:merge(a,b,mask)
+    g.glDisable(g.GL_SAMPLE_MASK)
+    g.glSampleMaski(0,0xffffffff)
+    attach(b)
+    return ctx.read_pixels(1280,800)[::-1]
+
+for masks in ((3,12),(5,10),(7,8),(12,3),(1,2,4,8)):
+    sample(str(masks),29)
+

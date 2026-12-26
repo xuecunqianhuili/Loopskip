@@ -1,0 +1,77 @@
+{
+  "directory": "checks/synthetic-1797779413516751512",
+  "episodes": 2000,
+  "waves": 500,
+  "configs": 17,
+  "wiring": "9765da9c4dfb735663ac5f371d1c9a26983c5ac34f663adff9d2d29a2b56c523",
+  "recovery": {
+    "control": "ca611b58ddd474e962111944617347c4bdd67a126593d184e3c76656f6a09e47",
+    "half": "ca611b58ddd474e962111944617347c4bdd67a126593d184e3c76656f6a09e47",
+    "written": "ca611b58ddd474e962111944617347c4bdd67a126593d184e3c76656f6a09e47",
+    "before": "ca611b58ddd474e962111944617347c4bdd67a126593d184e3c76656f6a09e47",
+    "after": "ca611b58ddd474e962111944617347c4bdd67a126593d184e3c76656f6a09e47"
+  },
+  "statistics": {
+    "full": 2000,
+    "long": 500,
+    "family": 8,
+    "p0": 1.0,
+    "p3": 0.25
+  },
+  "slots": {
+    "steps": [
+      1,
+      10,
+      11,
+      400
+    ],
+    "requests": [
+      1,
+      1,
+      2,
+      40
+    ],
+    "mismatch_detected": true
+  },
+  "kind": "CPU_SYNTHETIC_ONLY",
+  "G0": "PENDING_REAL_HOOKS_AND_RESTART",
+  "hashes": {
+    "src/proof.py": "380d95b9dbbcec78600358290abdf6f98faa0e3b4f73a3b1c465fb28204e9dca",
+    "src/waves.py": "e4d83d382c530c1e6257752658ae3e8326f10d9d3c115b5f105d547e0dc5186e",
+    "src/simulation.py": "afb5be2eb66fdd8907f83b56358a17c79fa3664c40fc3203e52bf6cfae87d233",
+    "src/paired.py": "eca193af359b9c3b20f1ce2e70dd95c7bd51a08f0130c7d6e4c8e0ff05a2bcdd",
+    "src/traversal.py": "d850f0031ce6e5e648afb8a078e1dd00b74d651df1aaa8443a8ec26e3811a29a",
+    "src/report.py": "6a0e386929aeda0ea239bd1f4c30ebf1e685674ce77fa16c06eb7300a1da21f4",
+    "src/p1_reference.py": "3134b1a6069de6644c6c122611b15598aeed3578fc2ed2d3df736ad3fcc79600",
+    "src/runner.py": "4fc797d8537b65e2a9a72ee3614726b6c574d7aba327cc5c216d9f1d5d8e51d0",
+    "src/workload.py": "d732669c5a1a0dc8826be8a8a613e0f35b26e7872493d33b2a38e1af89303e9a",
+    "src/assembly.py": "c247864d67a439a9231a463ff40c892dbd7042d47d6e2f78ec1d925e6fc6784d",
+    "src/journal.py": "41a98f9719b5553bdf978124adc357b10affb1acc252cf4603b3a1221179d486",
+    "src/guard.py": "c30e6464b3e61132f179537e23d9c46afee06ac6b8fbc74d8cbac7c0471ebbce",
+    "src/worker.py": "37b52b1fad398bb22d2fc632a6d72f692262989cb490536cf7475113ff149ec4",
+    "src/prep.py": "fd3cc15d5ad0430594e4bb0bea9348ac26620f24b20e8c2630cb4a64930ec8c5",
+    "src/paths.py": "09dac13cf6afa67a9ec1dc0b963a4561df85bc5e5de9f47f8170c9d78e4d04ab",
+    "src/stages.py": "1984148e7795eae19f40c4dfc143d6020f5e2acef81e5f274c955a21b659c0de",
+    "src/controller.py": "99a841230725ecc56e18cc921830fe6c43e49db7d6db38a9c28fc7e76987c17e",
+    "src/assets.py": "813449981e400cb3d28ca910c3386a6f1cb60d710b6922116dad14a68fa6c623",
+    "src/verify.py": "86294e00945590bd8378b6b43a1fcec1dfa59595a1b46ac8b2315f01c27cb3ae",
+    "src/policy.py": "bc6dd6aa1ef253cfa562d78f10b7f51465f4091ab6a2f977f116ad3cc020faf5",
+    "plans/assets.expected.json": "ce3bbcb9abe398fcc2db9831d5b3e7106c1e0e36e3a20373c97b64ac492c64ea",
+    "plans/expected_paths.json": "9765da9c4dfb735663ac5f371d1c9a26983c5ac34f663adff9d2d29a2b56c523",
+    "plans/matrix.sha256": "2333ea178f31cfe3eaeaf4f54f3da52f7ebf0bd6ef949a369a048446ff4a2c09",
+    "plans/protocol.spec.json": "f709a30236c8367447f5ca0226045577601292895bd4ddef0a80ecac5a31de7e",
+    "plans/assets.json": "bd1fec0d256ffcd5f5a552ac9c96c9c93a2c7b426faf73be45885e5a09a304aa",
+    "plans/code.json": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+    "plans/assets.common.json": "66e0568cd66c396180131767be5ceb72582d1d2b07ed0e8c76afbdedfb4ac609",
+    "plans/throughput.json": "ed7a2cceb8f722536b058388182bfba716bd590c3dae1a685ba5d8972d67b892",
+    "plans/TASK.md": "d44b02c3896927d5c0a6e60204b6921207fa99889b54cb7891358c4bf44a8bab",
+    "plans/topology.json": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+    "plans/matrix.json": "c2a0f7ad43345753a7e030e7020c3cb9de3d7893de07de85a5ab298b4692abb7",
+    "plans/share.json": "8a09f523b0378677d2c13c83147ebbc18c6f7f988aa415d5922692690e79b64d",
+    "plans/protocol.json": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+    "plans/identity.json": "9c7322a3626fa0cdeb063e21833062ab0918cde751c6ae419cb05b55794027eb",
+    "plans/episodes.jsonl": "bbd7bd784b2305a504c6a31e9e96e204ab0725a0b2a1015f4fd1ee238b044f46",
+    "plans/episode_keys.jsonl": "b6f22502f4bd2d95649fc5a439ace9f264e5884aa0e6d2964c8c89549b1ec6af",
+    "plans/contrasts.json": "c000f9d1dbbaba4d511b10dc49a6647a28a9cefccc9805287cb8d0b3a4e8caf6"
+  }
+}

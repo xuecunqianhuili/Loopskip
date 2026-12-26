@@ -1,0 +1,441 @@
+{
+  "cpu_inclusive_count_ms": {
+    "aten::to": [
+      3171,
+      79.00912399999987
+    ],
+    "aten::_to_copy": [
+      2760,
+      75.40709399999987
+    ],
+    "aten::copy_": [
+      2878,
+      52.144477999999985
+    ],
+    "aten::item": [
+      4,
+      0.015976000000000004
+    ],
+    "aten::_local_scalar_dense": [
+      4,
+      0.0037660000000000003
+    ],
+    "cudaDeviceSynchronize": [
+      3,
+      0.12812500000000002
+    ],
+    "cudaStreamIsCapturing": [
+      192,
+      0.25486400000000003
+    ],
+    "cudaMemcpyAsync": [
+      33,
+      2.8065740000000012
+    ],
+    "cudaStreamSynchronize": [
+      6,
+      4.8789869999999995
+    ],
+    "cudaEventRecordWithFlags": [
+      65,
+      0.330303
+    ],
+    "cudaLaunchKernel": [
+      6828,
+      49.429248999999984
+    ],
+    "cudaGetErrorString": [
+      80,
+      0.009977000000000001
+    ],
+    "cudaPeekAtLastError": [
+      54,
+      0.010943999999999999
+    ],
+    "cudaFuncGetAttributes": [
+      24,
+      0.124932
+    ],
+    "cudaLaunchKernelExC": [
+      24,
+      0.189316
+    ],
+    "cudaFuncSetAttribute": [
+      124,
+      0.26803099999999996
+    ],
+    "cudaOccupancyMaxActiveBlocksPerMultiprocessor": [
+      330,
+      0.6340049999999998
+    ],
+    "cudaMemsetAsync": [
+      50,
+      0.6867140000000002
+    ],
+    "cudaDeviceGetAttribute": [
+      34,
+      0.05149900000000001
+    ],
+    "cuLaunchKernel": [
+      34,
+      0.2922369999999999
+    ],
+    "cudaEventQuery": [
+      10,
+      0.017521000000000002
+    ],
+    "cudaEventElapsedTime": [
+      5,
+      0.007097
+    ]
+  },
+  "gpu_kernel_count_ms": {
+    "vae": [
+      441,
+      21.176479000000032
+    ],
+    "prefill": [
+      238,
+      1.1833430000000005
+    ],
+    "visual_once": [
+      3210,
+      23.80511600000011
+    ],
+    "act": [
+      15,
+      0.037890999999999994
+    ],
+    "velocity": [
+      102,
+      0.312595
+    ],
+    "action_block": [
+      2880,
+      11.96408899999995
+    ]
+  },
+  "device_copy_count_ms_bytes": {
+    "inputs/Memcpy HtoD (Pageable -> Device)": [
+      5,
+      0.20638199999999998,
+      3301760
+    ],
+    "vae/Memcpy DtoD (Device -> Device)": [
+      27,
+      0.311734,
+      289114112
+    ],
+    "request/Memcpy DtoH (Device -> Pageable)": [
+      1,
+      0.0019199999999999998,
+      224
+    ]
+  },
+  "synchronization_count_ms": {
+    "request/cudaDeviceSynchronize": [
+      2,
+      0.121272
+    ],
+    "inputs/cudaStreamSynchronize": [
+      5,
+      4.873493999999999
+    ],
+    "request/cudaStreamSynchronize": [
+      1,
+      0.0054930000000000005
+    ],
+    "outside/cudaDeviceSynchronize": [
+      1,
+      0.006853
+    ]
+  },
+  "host_inclusive_ms": {
+    "request": 297.2080322265625,
+    "inputs": 7.9414736328125,
+    "cached_text_lookup": 0.079279296875,
+    "prefill": 157.36983984375,
+    "vae": 19.7215830078125,
+    "visual_once": 127.880275390625,
+    "action_text_kv": 5.760185546875,
+    "act": 126.974056640625,
+    "velocity": 125.92601171875,
+    "action_block": 119.8990908203125
+  },
+  "blocks": [
+    {
+      "call": 1,
+      "physical": 0,
+      "slot": 0,
+      "span_event_ms": 5.351200103759766,
+      "host_span_ms": 4.28689453125,
+      "kernels_ms": 0.39708199999999994
+    },
+    {
+      "call": 2,
+      "physical": 1,
+      "slot": 1,
+      "span_event_ms": 2.9310081005096436,
+      "host_span_ms": 4.07708203125,
+      "kernels_ms": 0.39967499999999984
+    },
+    {
+      "call": 3,
+      "physical": 2,
+      "slot": 2,
+      "span_event_ms": 2.9303359985351562,
+      "host_span_ms": 4.035435546875,
+      "kernels_ms": 0.397659
+    },
+    {
+      "call": 4,
+      "physical": 3,
+      "slot": 15,
+      "span_event_ms": 2.934432029724121,
+      "host_span_ms": 3.9405654296875,
+      "kernels_ms": 0.399352
+    },
+    {
+      "call": 5,
+      "physical": 4,
+      "slot": 16,
+      "span_event_ms": 5.353663921356201,
+      "host_span_ms": 3.955705078125,
+      "kernels_ms": 0.39756099999999994
+    },
+    {
+      "call": 6,
+      "physical": 5,
+      "slot": 17,
+      "span_event_ms": 2.9332480430603027,
+      "host_span_ms": 3.889322265625,
+      "kernels_ms": 0.4018220000000002
+    },
+    {
+      "call": 7,
+      "physical": 6,
+      "slot": 18,
+      "span_event_ms": 5.356959819793701,
+      "host_span_ms": 3.9007744140625,
+      "kernels_ms": 0.39794599999999997
+    },
+    {
+      "call": 8,
+      "physical": 7,
+      "slot": 19,
+      "span_event_ms": 2.929408073425293,
+      "host_span_ms": 3.89662890625,
+      "kernels_ms": 0.39784899999999995
+    },
+    {
+      "call": 9,
+      "physical": 8,
+      "slot": 20,
+      "span_event_ms": 2.930527925491333,
+      "host_span_ms": 3.84495703125,
+      "kernels_ms": 0.3995519999999999
+    },
+    {
+      "call": 10,
+      "physical": 4,
+      "slot": 22,
+      "span_event_ms": 2.9286398887634277,
+      "host_span_ms": 3.8700771484375,
+      "kernels_ms": 0.39641
+    },
+    {
+      "call": 11,
+      "physical": 6,
+      "slot": 24,
+      "span_event_ms": 2.9311680793762207,
+      "host_span_ms": 3.9617548828125,
+      "kernels_ms": 0.40021799999999996
+    },
+    {
+      "call": 12,
+      "physical": 8,
+      "slot": 26,
+      "span_event_ms": 5.359839916229248,
+      "host_span_ms": 4.1929560546875,
+      "kernels_ms": 0.3985559999999999
+    },
+    {
+      "call": 13,
+      "physical": 9,
+      "slot": 27,
+      "span_event_ms": 2.9303359985351562,
+      "host_span_ms": 3.93198828125,
+      "kernels_ms": 0.39874500000000024
+    },
+    {
+      "call": 14,
+      "physical": 10,
+      "slot": 28,
+      "span_event_ms": 5.358367919921875,
+      "host_span_ms": 4.10796875,
+      "kernels_ms": 0.39829800000000004
+    },
+    {
+      "call": 15,
+      "physical": 11,
+      "slot": 29,
+      "span_event_ms": 2.9305601119995117,
+      "host_span_ms": 4.0220029296875,
+      "kernels_ms": 0.3995149999999999
+    },
+    {
+      "call": 16,
+      "physical": 0,
+      "slot": 0,
+      "span_event_ms": 5.355967998504639,
+      "host_span_ms": 4.1546240234375,
+      "kernels_ms": 0.3968920000000001
+    },
+    {
+      "call": 17,
+      "physical": 1,
+      "slot": 1,
+      "span_event_ms": 2.9324800968170166,
+      "host_span_ms": 4.058650390625,
+      "kernels_ms": 0.39941799999999994
+    },
+    {
+      "call": 18,
+      "physical": 2,
+      "slot": 2,
+      "span_event_ms": 5.367424011230469,
+      "host_span_ms": 3.9111162109375,
+      "kernels_ms": 0.4037069999999999
+    },
+    {
+      "call": 19,
+      "physical": 3,
+      "slot": 15,
+      "span_event_ms": 2.929215908050537,
+      "host_span_ms": 4.0377490234375,
+      "kernels_ms": 0.3974299999999998
+    },
+    {
+      "call": 20,
+      "physical": 4,
+      "slot": 16,
+      "span_event_ms": 5.359392166137695,
+      "host_span_ms": 4.043640625,
+      "kernels_ms": 0.3996420000000001
+    },
+    {
+      "call": 21,
+      "physical": 5,
+      "slot": 17,
+      "span_event_ms": 2.9297919273376465,
+      "host_span_ms": 4.124802734375,
+      "kernels_ms": 0.3984920000000002
+    },
+    {
+      "call": 22,
+      "physical": 6,
+      "slot": 18,
+      "span_event_ms": 5.358687877655029,
+      "host_span_ms": 4.0309609375,
+      "kernels_ms": 0.398967
+    },
+    {
+      "call": 23,
+      "physical": 7,
+      "slot": 19,
+      "span_event_ms": 2.9286398887634277,
+      "host_span_ms": 4.0093779296875,
+      "kernels_ms": 0.39842300000000014
+    },
+    {
+      "call": 24,
+      "physical": 8,
+      "slot": 20,
+      "span_event_ms": 2.930432081222534,
+      "host_span_ms": 3.965353515625,
+      "kernels_ms": 0.4001250000000001
+    },
+    {
+      "call": 25,
+      "physical": 4,
+      "slot": 22,
+      "span_event_ms": 2.930880069732666,
+      "host_span_ms": 3.9737490234375,
+      "kernels_ms": 0.3973710000000001
+    },
+    {
+      "call": 26,
+      "physical": 6,
+      "slot": 24,
+      "span_event_ms": 2.932255983352661,
+      "host_span_ms": 3.94726171875,
+      "kernels_ms": 0.40041300000000013
+    },
+    {
+      "call": 27,
+      "physical": 8,
+      "slot": 26,
+      "span_event_ms": 5.359295845031738,
+      "host_span_ms": 3.894234375,
+      "kernels_ms": 0.398138
+    },
+    {
+      "call": 28,
+      "physical": 9,
+      "slot": 27,
+      "span_event_ms": 2.9339840412139893,
+      "host_span_ms": 3.877248046875,
+      "kernels_ms": 0.398681
+    },
+    {
+      "call": 29,
+      "physical": 10,
+      "slot": 28,
+      "span_event_ms": 5.347904205322266,
+      "host_span_ms": 4.0019599609375,
+      "kernels_ms": 0.3983340000000001
+    },
+    {
+      "call": 30,
+      "physical": 11,
+      "slot": 29,
+      "span_event_ms": 2.9327359199523926,
+      "host_span_ms": 3.9542490234375,
+      "kernels_ms": 0.3978159999999999
+    }
+  ],
+  "cupti_kernel_records": 6886,
+  "route": "B",
+  "signature": "6eda0fc5d9ff85f82c2d6b1a3bace2d87a2719b2dc4afe472ec76159e7b09ccd",
+  "trace": "/home/jmguo/code/LooSkip/Agent/R11/review/profiler/B.trace.dfb965edbebc2a10.json.gz",
+  "trace_sha256": "7943ab5df870815518092b4197456fcbcd3fab2bdbba8e600a17fd138a8d1539",
+  "profiler_source_sha256": "d339e1c0fe72f4fb6e9364a5e48d98230a1e2531d571c78e33becf6674363a7c",
+  "calls": {
+    "inputs": 1,
+    "cached_text_lookup": 1,
+    "prefill": 1,
+    "vae": 1,
+    "visual_once": 1,
+    "action_text_kv": 1,
+    "act": 1,
+    "velocity": 2,
+    "action_block": 30
+  },
+  "sample_index": 0,
+  "output": {
+    "wall_ms": 296.175641,
+    "vae_event_ms": 24.498815536499023,
+    "prefill_event_ms": 130.7386932373047,
+    "action_event_ms": 127.31890869140625,
+    "denorm_event_ms": 0.01119999960064888,
+    "model_event_ms": 282.567626953125,
+    "input_host_ms": 11.063882999999999,
+    "model_host_ms": 284.580138,
+    "output_host_ms": 0.53162,
+    "cmd_sha256": "741881addb8c7ff49e5bf34b1cbd1a66d104833c6ab15aec479a64020f439c82",
+    "t0_ns": 5207191587396,
+    "t3_ns": 5207487763037,
+    "action_blocks": 30,
+    "calls_sha256": "9de374d9a62e92c7ee257cd95fc3586428718f8122d4997bdf2151e74abe74e1"
+  }
+}

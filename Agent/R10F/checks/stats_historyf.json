@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "scope": "historical only, reuse requires independent real G4",
+  "seeds": [
+    42,
+    43
+  ],
+  "noise_stability": {
+    "F3": {
+      "cells": [
+        1910,
+        30,
+        30,
+        30
+      ],
+      "flips": 60,
+      "flip_pct": 3.0
+    },
+    "C3": {
+      "cells": [
+        1913,
+        33,
+        22,
+        32
+      ],
+      "flips": 55,
+      "flip_pct": 2.75
+    }
+  },
+  "comparison": {
+    "42": {
+      "W": 25,
+      "L": 31,
+      "both_success": 1915,
+      "both_failure": 29,
+      "net": -6,
+      "p": 0.5044037600228256
+    },
+    "43": {
+      "W": 32,
+      "L": 27,
+      "both_success": 1908,
+      "both_failure": 33,
+      "net": 5,
+      "p": 0.6029232012571503
+    }
+  },
+  "scores": {
+    "F3_42": {
+      "success": 1940,
+      "suites": {
+        "libero_10": 467,
+        "libero_object": 494,
+        "libero_goal": 490,
+        "libero_spatial": 489
+      },
+      "requests": 40123,
+      "n": 2000
+    },
+    "F3_43": {
+      "success": 1940,
+      "suites": {
+        "libero_10": 469,
+        "libero_object": 496,
+        "libero_goal": 488,
+        "libero_spatial": 487
+      },
+      "requests": 40009,
+      "n": 2000
+    },
+    "C3_42": {
+      "success": 1946,
+      "suites": {
+        "libero_10": 472,
+        "libero_object": 495,
+        "libero_goal": 490,
+        "libero_spatial": 489
+      },
+      "requests": 39858,
+      "n": 2000
+    },
+    "C3_43": {
+      "success": 1935,
+      "suites": {
+        "libero_10": 466,
+        "libero_object": 495,
+        "libero_goal": 486,
+        "libero_spatial": 488
+      },
+      "requests": 40236,
+      "n": 2000
+    }
+  },
+  "weights": {
+    "F3": "bc31ac59251dd0bc68474094662a3c37afb6046ed538c2ba645f38ed34db6e90",
+    "C3": "97b565b38afac3a67136cd635339ec099e2e3945b3ed4ecd577d933e28d0875d"
+  },
+  "episodes_sha256": {
+    "F3_42": "d9667b6bfea7a22b4b02588d59a1293095a114fa32103cc26728fae648e33c40",
+    "F3_43": "2ebf2e1d1097950355e263bbd7de3c84de7cb9d1eaa8d37a80e5fb1894b99cf5",
+    "C3_42": "78fba1fb90f160af97aa25693eb86d2e11e426c5df3febc229e81fcff69cf7fd",
+    "C3_43": "23b66981b6bae2cd022f446de30930534a76101c6bdb910ed0abf3f334e8bf0c"
+  },
+  "episodes": 8000,
+  "unique_keys": 2000,
+  "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+  "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+  "code_sha256": "4a5caf37118c16ce01f707fbca0445990eaf6773b0a416290b15fce40ab1e405",
+  "elapsed_s": 16.827636560999963,
+  "beijing": "2026-12-22T16:48:26.069679+08:00"
+}

@@ -1,0 +1,72 @@
+{
+  "R17_pure_P42": 559,
+  "action_difference_episodes": 1268,
+  "agreement_net": 1,
+  "batches": 16125,
+  "command_difference_episodes": 1268,
+  "discord_net": 5,
+  "episodes": 2000,
+  "files": {
+    "checks/history18.json": "bcf1907a73ca1d01a113678daa1faad43104d596a47aac7c425fa680773c7f73",
+    "checks/waves_audit.json": "9c239be0f550782189efb1084b4a742945c162798a60e251d7ad5083e7cd7a7c",
+    "plans/deployment.json": "2f6bdcee0c26c39c26195f2ae925f1c939e8fd9a57ae46b324693e150ef6ad02",
+    "plans/eval.json": "1931b583b494a1955eb1b5f97fe2ad5235857b662666c340c8ee6019744e494b",
+    "results/batches.csv": "2a31432f7dcc12b79edf1a41af57c79311422a01150fa3cedc5d1a1797220a89",
+    "results/by_suite.csv": "ca11107a9afa07c890eabe8fce14a9db7fcc72969612ef88a78eec18d5fc0b85",
+    "results/episodes.csv": "4776d3458470f35f243a5d66a75a124363c4bebdf987aed4c2e2e24251dc16eb",
+    "results/eval_proposals.csv": "46c6420afb79891cbdfc29e0c3ba8340e0f119ae3296f460dbdbe4b61dedc3aa",
+    "results/first_differences.csv": "65497199e262fb1920a9364626f4750050e3e3cf9700698862d6276e20a1d82e",
+    "results/groups.csv": "10301e190b31cb0f330c331227eb3c475824f6728e9942e4f6c67de35e3d5302",
+    "results/paired.csv": "16eebcf3894a9beaa1e0daa03f8107d9b82726032b64ae398ae250404e6e9f3f",
+    "results/pairs_by_episode.csv": "2aa8f7c01fd100fe5fc71bfd987bb7417730537e0d7b1da5535bc424fc49ac72",
+    "results/per_task_time.csv": "5adeea91776d3c3eb98d2d779e121c0d872f4afce272c38799e0c5aa19123f7b",
+    "results/requests.csv": "0c0227192592a59ffaaa9f510e1f6bbf5998093c71280e64cec9a42bf565a198",
+    "results/suite_scores.csv": "475694991f0e3ed3e792e64993ef320cdb2ab15610ccbefe2688c740750e8297",
+    "results/summary.json": "2297ea9fd6a03e84fa24e22e5b3d6d766b0127121da3bf5aea887837d91236a5",
+    "review/history18.json": "215fd68dd37e019e4efc8f9875f72c7abc1459a84ae961f9d3b211d76f0ba06b"
+  },
+  "groups": {
+    "00": 22,
+    "01": 40,
+    "10": 37,
+    "11": 1901
+  },
+  "input_difference_episodes": 1263,
+  "intervention": {
+    "L": 16,
+    "W": 22,
+    "common_failure": 13,
+    "common_success": 1217,
+    "n": 1268,
+    "net": 6
+  },
+  "logical_calls": 1703100,
+  "missing": {
+    "F150": [
+      "input_sha256",
+      "proprio_sha256"
+    ]
+  },
+  "mixed_batches": 5065,
+  "net_R17_minus_R18B": 6,
+  "no_intervention_episodes": 732,
+  "no_intervention_switching": 173,
+  "padding": 23950,
+  "paired_rows": 10,
+  "physical_calls": 692445,
+  "prefix_anomalies": 0,
+  "prefix_heads_checked": 23430,
+  "replicates": 20000,
+  "requests": 40550,
+  "seed": 42,
+  "status": "PASS",
+  "success": 1938,
+  "suite_success": {
+    "libero_10": 478,
+    "libero_goal": 488,
+    "libero_object": 487,
+    "libero_spatial": 485
+  },
+  "tasks": 40,
+  "violations": 0
+}

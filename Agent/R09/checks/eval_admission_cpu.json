@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "cpu_only": true,
+  "real_trials": 0,
+  "admission": {
+    "B0_42_repeatA": "ADMIT",
+    "C_42_repeatB": "ADMIT",
+    "F_43_formal": "ADMIT",
+    "insufficient": "WAIT",
+    "b1_missing": "WAIT",
+    "b1_shared": "WAIT",
+    "b1_idle": "ADMIT"
+  },
+  "harness_version": "0.8.1.dev3+ga7d3f9d7f",
+  "head": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+  "classes": {
+    "SyncEpisodeRunner": "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/runners/sync_runner.py",
+    "LIBEROBenchmark": "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/benchmarks/libero/benchmark.py",
+    "PredictModelServer": "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/model_servers/predict.py"
+  },
+  "cuda_initialized": false,
+  "code": {
+    "common": "cd4a1033994a649e4b1759132890df38275474e086ac19d50636717e80774d6f",
+    "devices": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "eval09": "de498c02972e740c1885bb434524ff64edae94ff0647f1ad717541306ecf857d",
+    "worker09": "ee32b95bde4cede194791fff141a68d41350b064d2bc1f05f129cd8b4476b52c",
+    "history09": "b7593d861781d8880bfcc38d4cfd2cc0f153b10c4a8486ee2bffbedf4374e8a2",
+    "protocol09": "32041166bd7bbc874f3a3273d5efa2aaeb3200234196ec441d22dd675bb7bdad",
+    "task_inputs09": "56e9526c5080bebe8cf846164bd133e466316167341627385dfb847c2a052f17",
+    "fullbench": "428a8de67d825d7cf4791a25cbf6bf643a2b9ac8c9d6d59bf6d0588ddad397ab",
+    "inference": "83f1c73ed6c16b3712679c144adbda9f7f784c3d7ddab8bd6b02a22e83931d12",
+    "adapter/eval_libero": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+    "adapter/harness": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+    "adapter/rendering": "a127f8eef4cdd24e81237c6e5fba65d9f420439609c832a6a068053f8a0fe0bf"
+  },
+  "note": "CPU checks verified admission, class identity, harness source and sync loop. Actual EGL and renderer remain gated on allocated GPU workers."
+}

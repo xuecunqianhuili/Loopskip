@@ -1,0 +1,134 @@
+{
+  "analysis_signature": "115120d1461c6ac7e6be06544790ec9d2a4dc0bfdfb3de1931c3cc5435c3f04a",
+  "independent_recount": {
+    "dev": {
+      "16_loss": 1,
+      "16_win": 0,
+      "17_loss": 5,
+      "17_win": 2,
+      "anchors": 1920,
+      "cells": {
+        "000": 44,
+        "001": 3,
+        "010": 2,
+        "011": 8,
+        "100": 10,
+        "101": 5,
+        "110": 6,
+        "111": 1842
+      },
+      "fixed_loss": 16,
+      "fixed_win": 11,
+      "reuse": 322,
+      "roots": 640,
+      "u_loss": 15,
+      "u_win": 10
+    },
+    "official": {
+      "R_WL": {
+        "B": [
+          42,
+          39
+        ],
+        "P": [
+          23,
+          17
+        ],
+        "S": [
+          23,
+          20
+        ]
+      },
+      "cells": {
+        "0000": 15,
+        "0001": 5,
+        "0010": 1,
+        "0011": 1,
+        "0100": 21,
+        "0101": 14,
+        "0110": 2,
+        "0111": 3,
+        "1000": 0,
+        "1001": 1,
+        "1010": 1,
+        "1011": 35,
+        "1100": 0,
+        "1101": 3,
+        "1110": 16,
+        "1111": 1882
+      },
+      "episodes": 2000,
+      "pair_records": 6000,
+      "scopes": 47,
+      "success_long": {
+        "B": [
+          1941,
+          474
+        ],
+        "P": [
+          1938,
+          476
+        ],
+        "R": [
+          1944,
+          476
+        ],
+        "S": [
+          1941,
+          476
+        ]
+      }
+    },
+    "requests": {
+      "adjacent": 38451,
+      "block_changes": 2246,
+      "block_returns": 146,
+      "closes": 1986,
+      "control_steps": 316419,
+      "event_series": 2000,
+      "gate_changes": 3516,
+      "jumps": 824,
+      "mask_changes": 5762,
+      "opens": 1530,
+      "prefix_D": 16,
+      "prefix_tasks": 10,
+      "requests": 40451,
+      "splits": 8489,
+      "timelines": 22,
+      "triples": 36451
+    }
+  },
+  "read_only_command": "bash reproduce_commands.sh --verify",
+  "sha256": {
+    "RETURN.md": "5f109aa643d60adc6628e9809d094adf8963283ba442a394222886ec7cc7d44f",
+    "checks/dev_sources.json": "bfa13fff3692fbc7950995c35e57ff1d43c762f92bd422b2252d28a993c3db53",
+    "checks/fields.json": "77de0618f02ca665af124e98814f4730cf33f7f7be14342c169171c5d43ea7eb",
+    "checks/sources.json": "1ceb3de85efb92a7b08ff9f93d4cfe9badaf4cb595b05e935a29d20f43d104a8",
+    "plans/analysis.json": "15f58e1998143e3da2a5a0b43436976d55d7d95c0791f61c37e886ed4f0ab007",
+    "results/dev_discordant.csv": "99391fa54498874e2d3377e903ae20eb0fec3bdb9439c187c519f20a4344c331",
+    "results/dev_events.csv": "bed0db7ea16746a2586b0a05dea0a744b449960fdb4094fb971e8f2561f88212",
+    "results/dev_summary.json": "2a57510b58f622a722bfb66bbafc12ffcb2e0fbc3fcb8d6ce98b86fb14a28bb9",
+    "results/dev_triples.csv": "65d3013f6076fd08a0c0f8b417bc7f37f5bf43cb32316f569bd22a945117c8b5",
+    "results/episodes.csv": "b3727a670bfc4adf99830a8700013f73edbcb9a283fd86beb3bf23f5bd9bd2a5",
+    "results/events_requests.csv": "eccc64e170de32490959b7de7de39b940894ad3bb4e0acc5eefc8ee820140f28",
+    "results/events_stats.csv": "20bb6552c71c9198c78f6915c20767792bb35b010f69a2641e67297a1ac5ba95",
+    "results/events_summary.json": "bf6928bff8efe9ab3ff4a4ded0ef9070bb7cb9aa1a5975a5b1fada3534d70286",
+    "results/first_differences.csv": "c1c5787649a9ec6f722be86b27318d1f62ea4592e16d5777188e50f9e07f2d88",
+    "results/groups.csv": "f551d2cbeb46c51eaaa56566d61bd69b2f38b552bfa600f55c6753727b42bdf6",
+    "results/net.csv": "7dd17d917a85d80e2054e9f609cdcc8229c62d5fbfc85218b423a31780ec5898",
+    "results/net_change.csv": "639264546f26d94bda97233aee8ecc303164090d469972e8f85cde6a10b8ad7f",
+    "results/prefix_episodes.csv": "2a71f88d6f6c18528e8c25d52d79cbd99ff9bfaea2ad2c9d3bf6eefba9eab3bf",
+    "results/prefix_full.csv": "a9816d9b6f84fed23f9ca52e8a3c02b5aa42139e14adc486615df3ad95d2f78f",
+    "results/prefix_matched.csv": "1bdedc13ef9cef872cd0760643eec6167681bf97dc8903cf94cf0c825b14a4ea",
+    "results/prefix_metrics.csv": "5c7307177e1b405a5b3f7b24f8c77d94dac08aede8ee7cb0c73016073e6afc0f",
+    "results/prefix_summary.json": "c03d2c536ed972b23eb5dfa34e6042146fd73a0cdd3da0c510e2ff25d48a680c",
+    "results/prefix_tasks.csv": "7afa5c243e239cf7d1d83fc599f96f1c92bdd51fc820350c8f77347d52939ac4",
+    "results/quartets.csv": "ae68be30750fb33dc9fc7a557843a9a20f3e798325ad0786976775881d7adbe7",
+    "results/section2.json": "784d6de4ed3ab4e20929af83a2f745b170ddbbac7ece1295b69b3d8cc3251d35",
+    "results/timelines.csv": "cbf2928e3457778ebd4e695aa112cb3ad8358d3c7cfe1a04999f9fc0491ca831",
+    "results/timelines.html": "049546ab2383daac87cf87b1981ff2b6c8d60dfa88dcea3d61c8f3eb6a0aabb6",
+    "results/unanimous_flips.csv": "176c62e6c3538a7baf373f230946773617ace3d4302c70afe449f781ff5c8192",
+    "results/wl.csv": "710b3475eac6867e5836fd986fd7865e8822bf77a43dd08c0c26435fd72bd0d3"
+  },
+  "status": "PASS"
+}

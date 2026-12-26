@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "dtype": "FP32",
+  "inputs": "first training demonstration, no simulator",
+  "weights": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/policy.pt",
+  "sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+  "stats": "/home/jmguo/code/LooSkip/checkpoints/LoopedWAM/libero/LoopedWAM-E/dataset_stats.json",
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "normalization": "native min/max",
+  "upstream_check": {
+    "B0_N2": {
+      "max_abs": 0.0,
+      "shape": [
+        1,
+        32,
+        7
+      ],
+      "K_a": 4,
+      "N": 2,
+      "action_blocks": 60,
+      "gripper_identical": true
+    },
+    "B0_N5": {
+      "max_abs": 0.0,
+      "shape": [
+        1,
+        32,
+        7
+      ],
+      "K_a": 4,
+      "N": 5,
+      "action_blocks": 150,
+      "gripper_identical": true
+    }
+  },
+  "n6_switch_and_tie_tests": true,
+  "official_episodes": 0
+}

@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-19T14:31:44.305013+00:00",
+  "fp32": true,
+  "tf32": false,
+  "k": 1,
+  "counts": {
+    "total": 1534479559,
+    "trainable": 117964800,
+    "sides": {
+      "video": 76677120,
+      "action": 41287680
+    },
+    "lora_modules": 600
+  },
+  "source": {
+    "ema_path": "/home/jmguo/code/LooSkip/Agent/R06/weights/P1_ep6_ema.pt",
+    "ema_sha256": "7e0b7f7826c2d1a0c6ec00083b39bd4887e4aafcaf9fa6ffbe9f95c99aa96cfc",
+    "step": 13020,
+    "base_sha256": "523c5c7e1cfada350231ce90c464a239d64e3b5141355dd0fdec809e03844131",
+    "source_model": "P0"
+  },
+  "input": "two fixed cached clean LIBERO observations, windows 0 and 1",
+  "divergence": {
+    "video": {
+      "norms": {
+        "4-9": 7.519823959400319,
+        "10-15": 8.05291651617623,
+        "16-21": 8.68075453330977,
+        "22-27": 9.10512814074973
+      },
+      "cosine": {
+        "4-9/10-15": 0.0022205981580720262,
+        "4-9/16-21": 0.00045480003381206626,
+        "4-9/22-27": 4.132242505911573e-05,
+        "10-15/16-21": 0.007517789716808203,
+        "10-15/22-27": 0.002123115864708741,
+        "16-21/22-27": 0.010712268320515429
+      }
+    },
+    "action": {
+      "norms": {
+        "4-9": 8.024678788931514,
+        "10-15": 6.875608660024273,
+        "16-21": 7.225808923969198,
+        "22-27": 7.868893874885401
+      },
+      "cosine": {
+        "4-9/10-15": 0.02622537777760202,
+        "4-9/16-21": 0.00805735416419731,
+        "4-9/22-27": 0.0033810376161902667,
+        "10-15/16-21": 0.04594040248388284,
+        "10-15/22-27": 0.017279710668539998,
+        "16-21/22-27": 0.0712339359527201
+      }
+    }
+  },
+  "factorized_vs_merged": {
+    "velocity": 3.382563591003418e-06,
+    "ode_n5": 2.2798776626586914e-06,
+    "physical": 2.1383166313171387e-06
+  },
+  "temporary_vs_merged": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "serialization": {
+    "velocity": 0.0,
+    "ode_n5": 0.0,
+    "physical": 0.0
+  },
+  "status": "PASS",
+  "export": {
+    "name": "ep6",
+    "path": "/home/jmguo/code/LooSkip/Agent/R06/weights/P1_ep6_merged.pt",
+    "sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+    "size_bytes": 5666728542,
+    "counts": {
+      "total": 1416514759,
+      "trainable": 0,
+      "sides": {
+        "video": 0,
+        "action": 0
+      },
+      "lora_modules": 0
+    },
+    "ema_path": "/home/jmguo/code/LooSkip/Agent/R06/weights/P1_ep6_ema.pt",
+    "ema_sha256": "7e0b7f7826c2d1a0c6ec00083b39bd4887e4aafcaf9fa6ffbe9f95c99aa96cfc",
+    "step": 13020,
+    "base_sha256": "523c5c7e1cfada350231ce90c464a239d64e3b5141355dd0fdec809e03844131",
+    "source_model": "P0",
+    "kind": "merged_ema",
+    "merge_pass": true
+  }
+}

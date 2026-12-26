@@ -1,0 +1,1147 @@
+LoopedWAM: Looped World Action Models
+for Elastic Inference
+Anh Dao✉ Xinxin Liu Hang Yu Jeffrey A Chan Santiago Yuzhang Shang
+University of Central Florida
+ABSTRACT
+World action models (WAMs) couple generative video modeling with robotic action prediction but typically
+require large video and action transformers, limiting deployment efficiency. We present LoopedWAM, a compact
+WAMthatrecurrentlyappliesasharedsix-blockcoreineachexpert,executing30transformerlayerswhilestoring
+only 12 blocks per expert. To account for their asymmetric inference costs, the video and action experts can
+operate at different depths: visual features are computed once per query, whereas action computation repeats
+at every sampling step. We further propose elastic self-distillation, which trains a single elastic checkpoint,
+LoopedWAM-E, across action-depth and sampling-step budgets. With only 0.58B policy parameters and no robot
+pretraining,LoopedWAMachieves96.1%successonLIBERO,91.9%onRoboTwin2.0,and52.2%onRoboCasa-
+GR1, while using 7.4× less peak GPU memory than Fast-WAM under matched inference measurements. On
+LIBERO,LoopedWAM-Eachieves96.0%successin27.6msor95.2%in24.7msonanH100,providingmultiple
+accuracy–latency operating points from a single checkpoint; with two sampling steps and four action loops, it
+stays within 0.5 points of LoopedWAM on all three benchmarks. Ablations demonstrate that weight-shared
+depth preserves competitive performance, while aggressive action-depth reduction requires explicit budget-aware
+training. On a real AgileX PiPER arm, LoopedWAM succeeds in 71.3% of 80 trials across four tasks.
+/globe Project page https://anhdao69.github.io/LoopedWAM
+/github Code https://github.com/anhdao69/LoopedWAM
+/cubes Models https://huggingface.co/anhdao69/LoopedWAM
+✉ Correspondence anh.dao@ucf.edu
+(a) Elastic: stores 12 layers, runs 12–30
+12
+30Layers
+shared
+core ×K
+K = 4
+K = 2
+K = 1
+loop
+Dense WAM
+stores 30
+runs 30
+LoopedWAM
+stores 12
+runs 12–30
+stored executed
+one checkpoint
+runs 30, 18, or 12
+depth set at test time
+(b) Small: on par with 10× larger WAMs
+75
+80
+85
+90
+95
+100
+0.5 1 2 5 10
+RoboTwin 2.0 success (%)
+Parameters (B, log scale)
+Motus
+LingBot-VA
+AHA-WAM
+Fast-WAM
+Faster-WAM
+LaWAM
+Efficient-WAM
+Light-WAM
+LiLa-WAM
+LoopedWAM
+(c) Fast: 3.9× faster than Fast-WAM
+95.0
+95.5
+96.0
+96.5
+97.0
+0 20 40 60 80 100 120
+LIBERO success (%)
+Latency per query (ms, one H100)
+3.9× faster
+(1, 2)
+(2, 2)
+(4, 2)
+(1, 5)
+(2, 5)
+(1, 10)
+(4, 5)
+(2, 10)
+(4, 10)
+Fast-WAM (∼6B)
+LoopedWAM
+LoopedWAM-E
+Pareto front
+Figure 1. LoopedWAM is small, fast, and elastic. (a) Each expert stores 12 blocks and loops its shared 6-block core K
+times. One checkpoint thus reaches the 30-layer depth of its dense donor with 2.4× fewer parameters, and the depth is
+chosen at test time. (b) RoboTwin 2.0 success against parameters, as reported by each paper. At 0.58B, LoopedWAM
+(91.9%) is the best model below 2B and on par with the ∼6B Fast-WAM (91.8%). (c) LIBERO success against latency
+on one H100 for each setting of action loops Ka and sampling steps N of LoopedWAM-E. One checkpoint spans
+24.7–86.2ms at 95.2–96.2% success, and at (2, 2) it is 3.9× faster than Fast-WAM.
+1
+arXiv:2611.25595v3  [cs.CV]  24 Nov 2026
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+1 Introduction
+A practical robot policy must satisfy two competing demands: producing accurate actions from visual
+observations and language instructions, while operating within the GPU memory and latency constraints of
+closed-loop control. Recent world action models (WAMs) have made remarkable progress on the former by
+leveraging pretrained video diffusion models to learn robotic actions, often through jointly training video
+and action experts [5, 29, 33, 60, 63]. Drawing on physical priors from web-scale video pretraining, WAMs
+have achieved competitive performance with vision-language-action models (VLAs) on benchmarks such as
+LIBERO [39], RoboTwin 2.0 [12], and RoboCasa [45], often without robot pretraining.
+However, these gains come at a cost that conflicts with the latter demand. Most current WAMs carry
+2B to 14B parameters and repeatedly execute a deep action expert across multiple denoising steps, whereas
+closed-loop control calls for a small memory footprint, low latency, and the flexibility to trade accuracy for
+speed without retraining. Two natural approaches address different aspects of this challenge, but neither is
+sufficient on its own. Sharing weights across depth reduces the number of stored parameters without reducing
+the sequential computation required at a fixed execution depth. Conversely, reducing the number of sampling
+steps lowers latency but may degrade action quality when the policy is not trained for fewer steps. A practical
+compact WAM must therefore answer two questions: how much capacity must it store, and how much
+computation must it execute to produce useful actions?
+Answering these questions starts from where a WAM spends its computation. Fast-WAM [63] showed
+that a WAM need not generate future video at test time: the benefit of video modeling comes from joint
+training,allowingthevideoexperttoencodethecurrentobservationoncewhiletheactionexpertgeneratesan
+action chunk over N sampling steps. A query therefore requires one video-expert pass and N action-expert
+passes. At batch size one, for comparable block architectures, latency is primarily determined by the number
+of sequentially executed transformer blocks rather than parameter count alone (Section 4.3, Figure 3c). These
+observations suggest two complementary opportunities: reducing parameter storage through weight
+sharing and reducing execution cost by allocating computation differently between the two experts.
+① For the first question, we turn to looped, or weight-shared, transformers [2, 15, 20, 22], which reach
+the depth of a deep network with the parameters of a shallow one by repeatedly applying a shared group of
+blocks. We bring this idea to world action models with LoopedWAM (Figure 1a). Each expert stores 12
+blocks organized into a 3-block prelude, a 6-block shared core, and a 3-block coda. Repeating the shared core
+four times recovers the 30-layer depth of its Wan2.1 donor [53]. The resulting policy has 0.58B parameters,
+2.4× fewer than an equally deep dense model built from the same donor. Importantly, this makes execution
+depth a potential test-time choice without changing the stored parameters.
+② For the second question, the asymmetric inference costs of the two experts suggest that their execution
+depths can be controlled independently. Given this asymmetry, LoopedWAM allows the two experts to use
+different loop counts, with late alignment enabling even a single action loop to access the deepest visual
+features. However, adjustable execution depth does not guarantee reliable inference at reduced depth: without
+elastic training, reducing the action expert to a single loop drops LIBERO success to 12.3% under our
+ablation training schedule (Figure 3a). To address this, we introduce elastic self-distillation, which trains
+a single checkpoint, LoopedWAM-E, to operate across action-loop counts Ka ∈ {1, 2, 4} and sampling
+steps N ∈ {2, 5, 10}, while keeping the video expert at full depth. By matching a frozen full-depth teacher
+starting from the student’s own intermediate states, the student learns to correct errors introduced by reduced
+computation.
+With only 0.58B parameters and no robot pretraining, LoopedWAM is competitive with WAMs about
+ten times larger (Figure 1b). It reaches 91.9% on RoboTwin 2.0, on par with Fast-WAM [63] and the best
+2
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+below 2B parameters, 96.1% on LIBERO, 0.5 points below Fast-WAM under the same protocol, and 52.2%
+on RoboCasa-GR1, ahead of StarVLA [13] and DiT4DiT [44], with 7.4× less peak GPU memory than
+Fast-WAM. A single LoopedWAM-E checkpoint offers nine operating points over a 3.5× latency range
+(Figure 1c): with two sampling steps and four action loops, it stays within 0.5 points of LoopedWAM on
+all three benchmarks, and with two action loops, it reaches 96.0% on LIBERO in 27.6ms per query on one
+H100, 3.9× faster than Fast-WAM at its default ten steps. On a real robot arm, LoopedWAM matches the
+success of Fast-WAM with 3.4× less memory (Section 4.6).
+Our contributions are threefold:
+• LoopedWAM, a parameter-efficient two-expert WAM that decouples stored parameters from executed
+depth through weight-shared recurrence, with independently controlled video and action depths and late
+alignment.
+• Elastic self-distillation, which trains a single checkpoint across action-depth and sampling-step budgets
+by distilling a frozen full-depth teacher from the student’s own intermediate states.
+• A systematic evaluation with dense baselines matched in parameter count or execution depth, controlled
+ablations, and real-robot experiments, demonstrating the importance of preserving video depth and
+explicitly training for reduced-depth execution.
+2 Related Work
+2.1 World action models
+Early video-based policies predicted future frames and inferred actions from them [16, 25, 55] or diffused
+video and actions jointly [34, 66]. Recent WAMs adapt large pretrained video diffusion transformers [53]:
+Genie Envisioner [37] and Cosmos Policy [29] fine-tune a video model to produce actions, DreamZero [60]
+scales a 14B WAM, Motus [5] and LingBot-VA [33] couple video and action experts in a Mixture-of-
+Transformers (MoT) [36], DiT4DiT [44] conditions an action transformer on intermediate video features,
+and MemoryWAM [58] adds persistent memory. Fast-WAM [63] showed that the benefit of a WAM comes
+from video co-training rather than from imagining the future at test time, and several works now cut its cost:
+Light-WAM [35] freezes a 1.3B video backbone, LiLa-WAM [56] and LaWAM [11] predict compact latent
+dynamics instead of pixels, Efficient-WAM [32] and Faster-WAM [64] make future conditioning cheaper,
+AHA-WAM[9]runsvideoandactionmodelsatdifferentrates,GigaWorld-Policy-0.5[51]andSelfWAM[46]
+decode only actions at inference, and Flash-WAM [1] distills LingBot-VA to one denoising step per modality.
+These works shrink or remove components of the model. LoopedWAM keeps the full interface, a generative
+action expert as deep as the video expert, and instead shares depth across loops, which reduces stored
+parameters and makes the executed depth a test-time choice.
+2.2 Looped and weight-shared transformers
+Universal Transformers [15] and ALBERT [30] share weights across depth; looped transformers emulate
+iterative algorithms [22, 48, 57] and scale test-time compute [20]; relaxed recursive transformers [2] turn a
+pretrained model into a looped one, and Mixture-of-Recursions [3] routes tokens to different depths. Looped
+World Models [41] refine latent states with one shared block, and RD-VLA [52] iterates a weight-tied action
+head until convergence. Closest to us, ELT [23] distills intermediate loops from the full loop count for visual
+generation, and LoopFormer [27] conditions loops on their step size for elastic-depth language modeling. All
+of these loop a single network, and the elastic ones vary only its depth. LoopedWAM loops both experts of a
+3
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+looped core (shared weights) attention to video K/V training only
+ frozen
+ trained
+(a) LoopedWAM: looped video and action experts
+Video expert · once per query
+Action expert · every sampler step
+looped Kv times
+looped Ka times
+Prelude Coda
+Prelude Coda
+k = 1 k = 2 k = 3 k = 4
+r = 1 r = 2
+late alignment
+σ(r) = max(1, Kv − Ka + r)
+current frame
+VAE
+x0
+“Lift the pot
+with both arms”
+Text
+enc.
+zj s vθ Euler
+step
+N sampler steps
+a
+future frames
+(b) LoopedWAM-E: elastic self-distillation
+Video expert · frozen, shared
+Teacher: LoopedWAM
+Ka = K, NT steps
+Student: LoopedWAM-E
+any (Ka, N) ∈ 𝒮
+noise action chunk
+ℒlocal
+ℒlocal
+ℒend
+teacher (NT steps)
+teacher from student state
+student (N steps)
+ℒ = ℒlocal + λendℒend + λgripℒgrip + λanchorℒanchor
+Figure 2. Method overview. (a) Each expert stores a prelude, a shared core, and a coda, and loops the core Kv times in
+the video expert and Ka times in the action expert (shown for Kv=4, Ka=2). The video expert encodes the current
+frame once per query and caches its keys and values. At every sampling step, the action expert reads them in a joint
+attention; late alignment lets action loop r attend to video loop σ(r), so even a single action loop sees the deepest visual
+features. Both experts also cross-attend to frozen text embeddings of the instruction, and future frames are predicted
+only during training. (b) One student learns every setting (Ka, N) in S. The target of each macro step is the frozen
+teacher’s fine Euler map started from the student’s own state (Llocal), and the final chunk is matched to the teacher’s
+chunk from the same noise (Lend).
+video–action policy with separate loop counts, since the video expert runs once per query and the action
+expert once per sampler step. Late alignment lets any number of action loops read the last video loop, the
+shared cores start from a non-looped video model, and action depth is elastic jointly with the sampler steps.
+2.3 Fast sampling and elastic computation
+Flow-matching policies [7, 38, 40] need few integration steps, and step distillation reduces them further [1,
+19, 21, 47, 50]. Slimmable and once-for-all networks [8, 10, 62] train one set of weights for many widths or
+depths, and early-exit and adaptive-computation models stop early [4, 17, 18, 24]. Elastic self-distillation
+conditions the student on its step size, as shortcut models do [19], but distills from the student’s own states
+and over recurrence depth and sampling steps at once, while the video expert, computed once per query, is
+left unchanged.
+3 Method
+LoopedWAM separates stored parameter capacity from executed computation depth (Figure 2). Both the
+video and action experts reuse a compact weight-shared transformer core across depth while decoupling
+their recurrence counts to match their asymmetric inference rates. Elastic self-distillation then trains a single
+checkpoint, LoopedWAM-E, across joint action-depth and sampling-step budgets.
+3.1 Preliminaries: a world action model without test-time imagination
+A policy query receives camera images, the proprioceptive state s, and a language instruction ℓ, and returns
+a chunk of H future actions a ∈ RH×Da, the first Hx of which are executed before the next query. As in
+Fast-WAM[63],afrozenvideoVAEencodestheimagesintolatenttokensofthecurrentframe x0 and,during
+training only, of future frames x1:T . A Mixture-of-Transformers [36] with two experts processes the tokens:
+a video expert for video tokens and a narrower action expert for action tokens. The experts have separate
+4
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+projections, feed-forward layers, and modulation, but their tokens meet in one joint self-attention in every
+layer, and both cross-attend to frozen text embeddings of ℓ.
+Attention mask. Tokens of the clean current frame attend only to each other, noisy future-frame tokens attend
+to the current frame and to themselves, and action tokens attend to the current frame and to themselves. The
+current frame therefore never depends on actions or future frames and always carries flow time 0, so at test
+time we drop the future frames, run the video expert once per query, and cache its keys and values for the
+action expert.
+Flow matching. Both experts are trained with flow matching [38, 40]. For clean data x (actions or future
+latents), noise ϵ ∼ N (0, I), and time τ ∈ [0, 1], the model predicts the velocity of zτ = (1 − τ)x + τϵ:
+Lflow = E
+[
+w(τ)∥vθ(zτ, τ | x0, s, ℓ) − (ϵ − x)∥2] , (1)
+summed over the action and future-video branches, where w(τ) is a weighting of the flow time. At test time
+the action chunk is integrated from τ0=1 to τN=0 with N Euler steps, zj+1 = zj + (τj+1 − τj) vθ(zj, τj),
+without classifier-free guidance. A query thus runs the video expert once but the action expert N times, and
+its latency follows the number of executed layers while its memory follows the number of stored blocks. We
+therefore loop a shared core to keep depth with fewer stored blocks (Section 3.2), let the two experts loop a
+different number of times (Section 3.3), and train one checkpoint to run with fewer action loops and sampling
+steps (Section 3.5).
+3.2 Looped experts
+Each expert stores LP +LC+LE transformer blocks, split into a prelude P of LP blocks, a shared core C of
+LC blocks, and a coda E of LE blocks. With K core loops, an expert maps its input tokens u to
+h(0) = P (u), h(k) = C ( h(k−1)) , k = 1, . . . , K, y = E ( h(K)) , (2)
+so it executes L(K) = LP + KLC + LE layers while storing LP + LC + LE blocks: depth grows with K
+at no cost in parameters. We choose the partition and the default K so that the executed depth equals that of
+the donor network the expert is initialized from (Section 3.4). We keep the loop minimal: there is no input
+injection, no loop-index embedding, and no outer residual around the core. At every executed layer the two
+experts share attention exactly as in a dense MoT.
+3.3 Decoupled video and action recurrence
+Thetwoexpertsrunatverydifferentrates: thevideoexpertonceperquery,theactionexpertoncepersampling
+step. LoopedWAM therefore lets the number of video loops Kv and action loops Ka differ (Figure 2a). The
+video expert runs Kv loops and caches keys and values at each of its L(Kv) executed layers. The action
+expert runs Ka loops; its prelude and coda attend to the video prelude and coda, and for the core we use late
+alignment: block b of action loop r ∈ {1, . . . , Ka} attends to block b of video loop
+σ(r) = max
+(
+1, Kv − Ka + r
+)
+, (3)
+so the last action loop always reads the deepest visual features, and σ is the identity when Ka=Kv. A query
+therefore costs
+T (Kv, Ka, N) ≈ T0 + L(Kv) tv + N L(Ka) ta, (4)
+where T0 is thefixedcost ofencoding andI/O, and tv and ta are theper-block timesof thetwoexperts. Video
+depth is paid once per query, action depth N times. By default LoopedWAM trains and deploys Kv=Ka=K.
+5
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+3.4 Initialization from a video diffusion transformer
+Bothexpertsareinitializedfromapretrainedvideodiffusiontransformer,thedonor. Thepreludeandthecoda
+copy the donor’s first LP and last LE blocks, and the core copies one contiguous group of LC early-middle
+blocks (Section 4.5 compares other choices). Where an expert’s feed-forward layers are narrower than the
+donor’s, we keep evenly spaced hidden units of the up- and down-projections. The narrower action expert is
+derived from the same blocks with the resizing rule of Fast-WAM [63].
+3.5 Elastic self-distillation
+Reducing our fixed-depth model to one action loop causes success to collapse (Section 4.4), and fewer
+sampling steps add integration error. We therefore train one student, LoopedWAM-E, to run at every setting
+in a set S of action-loop counts Ka ≤ K and sampling steps N, with the video expert fixed at Kv=K
+(Figure 2b).
+Teacher and student. The teacher is the trained LoopedWAM with its NT -step Euler sampler, and it is frozen.
+The student starts as a copy of the teacher; its whole action expert is trainable, while the video expert, VAE,
+text encoder, and proprioceptive projection are frozen and shared with the teacher, so one video pass serves
+both. A small zero-initialized step-condition MLP adds an embedding of the step size d=1/N to the timestep
+modulation of the action expert, so the full-depth path initially preserves the teacher’s function.
+Targets from the student’s own states. For a sampled (Ka, N), student and teacher start from the same noise.
+At macro step j the student moves from τj to τj+1 = τj − 1/N, and its target is the teacher’s Euler map over
+the same interval started from the student’s current state zj:
+Llocal = 1 N N−1∑ j=0 ‖‖‖ ˆvj − sg [ΦT (zj; τj→τj+1) − zj τj+1 − τj ]‖‖‖ 2 , (5)
+where ˆvj is the student’s velocity at zj, sg stops the gradient, and ΦT applies the teacher’s steps of size 1/NT
+that lie in the interval (every macro step ends on the teacher’s grid because N divides NT ). Following the
+teacher from the student’s own states, rather than along the teacher’s trajectory, exposes the student to its own
+errors and trains it to correct them (Table 8).
+Endpoint, gripper, and anchor terms. An endpoint loss Lend (mean squared error) matches the Hx executed
+actions of the student’s final chunk to the teacher’s chunk from the same noise, Lgrip applies a softplus margin
+to the gripper command of those actions, and Lanchor applies Eq. (1) on real actions to the student at Ka=K
+and d=0, which keeps the full-depth path close to the data. The objective is
+L = Llocal + λend Lend + λgrip Lgrip + λanchor Lanchor. (6)
+Gradients flow through all loops of a step, but the state is detached at the start of steps j ≤ N − m, so only
+the last m steps are back-propagated end to end. Settings are drawn from a balanced sequence that visits each
+setting of S once per |S| updates. Algorithm 1 summarizes one update: it draws the next setting from the
+balanced sequence, integrates the student from noise shared with the teacher, and evaluates the teacher at its
+fine steps for the local targets and the endpoint. At deployment, one set of weights serves every setting; an
+operating point is chosen by setting Ka and N.
+6
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Algorithm 1 One update of elastic self-distillation.
+Require: frozen teacher θT (Ka=K, NT steps); student θS; batch B; next (Ka, N) ∈ S from the balanced sequence
+1: Encode the current frame once with the frozen video expert (Kv=K); cache keys and values
+2: Draw shared noise z0; ˆaT ← teacher’s NT-step chunk from z0 ▷ no grad
+3: for j = 0, . . . , N − 1 do
+4: if j ≤ N − m then detach zj
+5: end if
+6: ˆvj ← vθS(zj, τj; d=1/N, Ka) ▷ late alignment, Eq. (3)
+7: vT j ← ( ΦT (zj; τj→τj+1) − zj ) /(τj+1 − τj) ▷ no grad
+8: Llocal += ∥ˆvj − vT j ∥2/N; zj+1 ← zj + (τj+1 − τj) ˆvj
+9: end for
+10: Lend,Lgrip ← first Hx actions of zN vs. ˆaT
+11: Lanchor ← Eq. (1) on real actions with Ka=K, d=0
+12: Update θS with L = Llocal + λendLend + λgripLgrip + λanchorLanchor ▷ Eq. (6)
+4 Experiments
+4.1 Setup
+Benchmarks. LIBERO [39] has four suites of ten tasks (Spatial, Object, Goal, Long). We train one model
+on all suites and evaluate every task on its 50 initial states with three evaluation seeds, i.e., 6,000 episodes
+per model. RoboTwin 2.0 [12] has 50 bimanual tasks; we train one model on 50 clean and 500 randomized
+demonstrations per task and report success over 100 episodes per task in the clean and the randomized setting.
+RoboCasa-GR1 [6, 45] has 24 tabletop tasks for a GR1 humanoid with 29-D actions, evaluated with 50
+rollouts per task.
+Model. Every model starts from Wan2.1-T2V-1.3B [53] (30 blocks of width 1536), whose VAE and text
+encoder stay frozen. Each expert stores LP =3, LC=6, and LE=3 blocks, copied from donor blocks 1–3,
+10–15, and 28–30, so with K=4 it executes 30 layers, the donor’s depth. The video expert keeps width 1536
+with 6144 instead of 8960 feed-forward units, the action expert has width 512, and their joint attention has 12
+heads of dimension 128. They hold 479.2M and 105.3M parameters, 584.5M in total (frozen VAE and text
+encoderexcluded). LoopedWAMtrainsanddeploys Kv=Ka=4 with N=10 Eulersteps,i.e.,300action-block
+calls per query, and predicts H=32 actions per query. LoopedWAM-E covers S = {1, 2, 4} × {2, 5, 10}
+for (Ka, N) with a teacher of NT =10 steps; the gripper term Lgrip is used only on LIBERO, whose gripper
+command is binary. Two dense controls use the same donor: Dense-12 executes the same 12 blocks once
+(equal parameters), and Dense-30 uses all 30 donor blocks (equal depth, 2.4× the parameters).
+Training. No model uses robot pretraining, and all are trained on NVIDIA H100 GPUs. LoopedWAM is
+trained on the demonstrations of each benchmark, and LoopedWAM-E is then distilled from the trained
+LoopedWAM of that benchmark. Ablations use a shorter LIBERO schedule, half the length of the main one,
+under which LoopedWAM reaches 94.9%, and RoboTwin-10, ten RoboTwin tasks trained as on RoboTwin 2.0
+(2,000 episodes per model). Detailed training recipes, hyperparameters, and evaluation protocols will be
+released together with the code.
+Baselines and latency. We re-evaluate Fast-WAM [63], Faster-WAM [64], and Light-WAM [35] on LIBERO
+with their released checkpoints; our runs land 0.3–1.4 points below their reported averages (Table A1), so we
+compare against our runs. Latency is measured on one H100 at batch size 1, from raw observation to actions,
+as the mean over 500 queries.
+7
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table 1. LIBERO success rate (%). Results of prior methods are taken from their papers. ∗Re-evaluated by us with the
+released checkpoints under our protocol (40 tasks × 50 initial states × 3 seeds, 6,000 episodes), which we also use for
+our models. Params: policy parameters without the frozen VAE and text encoder. Robot PT: pretraining on robot data;
+“–”: not stated. LoopedWAM-E is one checkpoint run with Ka action loops and N sampling steps.
+Method Params Robot PT Spatial Object Goal Long Avg.
+OpenVLA-OFT [28] 7B ✓ 97.6 98.4 97.9 94.5 97.1
+π0 [7] 3.3B ✓ 96.8 98.8 95.8 85.2 94.2
+π0.5 [26] 3B ✓ 98.8 98.2 98.0 92.4 96.9
+GR00T-N1.6 [6] 3.3B ✓ 97.7 98.5 97.5 94.4 97.0
+SmolVLA [49] 0.45B ✗ 90.0 96.0 92.0 71.0 87.3
+RD-VLA [52] 0.5B – 92.0 99.0 96.0 84.8 93.0
+Motus [5] 8B ✓ 96.8 99.8 96.6 97.6 97.7
+LingBot-VA [33] 5.3B ✓ 98.5 99.6 97.2 98.5 98.5
+Cosmos Policy [29] 2B ✗ 98.1 100.0 98.2 97.6 98.5
+LaWAM [11] 2.3B ✓ 99.4 99.6 98.4 97.0 98.6
+LiLa-WAM [56] 0.5B ✗ 98.0 98.8 97.2 94.2 97.1
+Light-WAM∗ [35] 1.9B ✗ 96.7 98.9 96.6 90.9 95.8
+Fast-WAM∗ [63] ∼6B ✗ 97.5 99.3 96.3 93.5 96.6
+Faster-WAM∗ [64] ∼6.3B ✗ 99.0 99.6 98.2 98.1 98.7
+LoopedWAM 0.58B ✗ 96.9 99.5 97.9 90.1 96.1
+LoopedWAM-E (Ka=4, N=2) 0.58B ✗ 97.2 99.3 97.5 88.5 95.6
+LoopedWAM-E (Ka=2, N=2) 0.58B ✗ 97.8 99.1 97.8 89.2 96.0
+Table 2. RoboTwin 2.0 (50 tasks, one model) success rate (%) over
+100 episodes per task in each setting. Results of prior methods are
+taken from their papers.
+Method Params Robot PT Clean Rand. Avg.
+π0 [7] 3.3B ✓ 65.9 58.4 62.2
+π0.5 [26] 3B ✓ 82.7 76.8 79.8
+X-VLA [65] 0.9B ✓ 72.8 72.8 72.8
+Motus [5] 8B ✓ 88.7 87.0 87.8
+LingBot-VA [33] 5.3B ✓ 92.9 91.6 92.2
+AHA-WAM [9] 7.2B ✗ 93.4 92.2 92.8
+Fast-WAM [63] ∼6B ✗ 91.9 91.8 91.8
+Faster-WAM [64] ∼6.3B ✗ 92.8 92.3 92.6
+LaWAM [11] 2.3B ✓ 92.6 89.8 91.2
+Efficient-WAM [32] 1B ✗ 86.7 85.7 86.2
+Light-WAM [35] 1.9B ✗ 76.4 76.3 76.4
+LiLa-WAM [56] 0.5B ✗ 90.5 89.0 89.8
+LoopedWAM 0.58B ✗ 92.1 91.7 91.9
+LoopedWAM-E (Ka=4, N=2) 0.58B ✗ 91.3 91.6 91.5
+LoopedWAM-E (Ka=2, N=2) 0.58B ✗ 90.6 90.6 90.6
+Table 3. RoboCasa-GR1 (24 tasks) average
+success rate (%) over 50 rollouts per task (†20;
+§51; ‡notstated). “–”:notstated; bytaskgroup:
+Table E1.
+Method Params Avg.
+GR00T-N1.6‡ [6] 3.3B 47.6
+StarVLA-GR00T [13] 4B 47.8
+DiT4DiT [44] – 50.8
+Being-H0.7 [42] 3B 49.2
+LDA-1B§ [43] 1.6B 55.4
+THAW-VLA† [14] 0.8B 50.5
+VP-VLA [54] 2 × 4B 53.8
+TwinBrainVLA [61] 2 × 4B 54.6
+ABot-M0 [59] 4B 58.3
+ACE-Ego-0 [31] 4B 72.8
+LoopedWAM 0.58B 52.2
+LoopedWAM-E (Ka=4, N=2) 0.58B 52.4
+LoopedWAM-E (Ka=2, N=2) 0.58B 51.6
+4.2 Main results
+LIBERO (Table 1). LoopedWAM reaches 96.1%, 0.5 points below Fast-WAM∗ and 2.6 below Faster-WAM∗,
+which have 10–11× more parameters, and 0.3 points above Light-WAM∗, all under one protocol. Both gaps
+are concentrated in LIBERO-Long (90.1% vs. 93.5% and 98.1%), whereas on Object and Goal LoopedWAM
+is ahead of Fast-WAM∗. LoopedWAM-E keeps this accuracy with only two sampling steps: 95.6% at Ka=4,
+96.0% at Ka=2.
+8
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table 4. Inference cost in one shared harness (one H100, batch 1, mean over 500 queries). Mem.: peak GPU memory
+(VAE included, text encoder not); for -E rows it includes memory retained from previously timed settings (see text).
+Speed-up: relativetoFast-WAM∗ withitsnative10steps. Rowswithout“-E”runtheundistilledmodelwith N sampling
+steps; “-E” denotes elastic self-distillation (Section 3.5), applied to Dense-30 over N ∈ {2, 5, 10} only. LIBERO:
+protocol of Table 1. RoboTwin 2.0: average of clean and randomized (Table 2; prior methods as reported). Light-WAM
+predicts the action chunk in one forward pass. ∗Re-evaluated by us.
+Method Params Ka N Mem. Latency Speed- LIBERO RoboTwin
+(GB) (ms) up (%) (%)
+Prior world action models
+Fast-WAM∗ ∼6B – 10 15.25 107.5 1.0× 96.6 91.8
+Fast-WAM∗ ∼6B – 2 15.32 37.1 2.9× 96.0 90.1
+Faster-WAM∗ ∼6.3B – 10 12.76 72.6 1.5× 98.7 92.6
+Light-WAM∗ 1.9B – – 4.38 21.8 4.9× 95.8 76.4
+Dense controls (same Wan2.1 donor)
+Dense-30 1.42B – 10 3.79 90.5 1.2× 96.3 –
+Dense-30-E 1.42B – 2 4.33 33.9 3.2× 95.9 –
+Dense-12 0.58B – 10 2.09 40.8 2.6× 94.0 –
+LoopedWAM 0.58B 4 10 2.05 91.8 1.2× 96.1 91.9
+LoopedWAM 0.58B 4 2 2.09 35.0 3.1× 95.3 91.2
+LoopedWAM-E 0.58B 4 2 2.78 33.2 3.2× 95.6 91.5
+LoopedWAM-E 0.58B 2 2 2.68 27.6 3.9× 96.0 90.6
+LoopedWAM-E 0.58B 1 2 2.58 24.7 4.4× 95.2 89.3
+RoboTwin 2.0 (Table 2). LoopedWAM reaches 91.9%, with nearly equal success in the clean (92.1%) and
+randomized (91.7%) settings. This matches Fast-WAM (91.8%) with a tenth of its parameters and exceeds
+every model below 2B parameters as well as LaWAM (91.2%), which is 4× larger and pretrained on robot
+data; only LingBot-VA, Faster-WAM, and AHA-WAM, all above 5B parameters, are ahead, by 0.3, 0.7, and
+0.9 points.
+RoboCasa-GR1 (Table 3). LoopedWAM reaches 52.2%, ahead of GR00T-N1.6 (47.6%), StarVLA-GR00T
+(47.8%), Being-H0.7 (49.2%), and DiT4DiT (50.8%); the latter three use the same 50-rollout protocol.
+LDA-1B (55.4%), VLAs on 4B backbones (VP-VLA 53.8%, TwinBrainVLA 54.6%, ABot-M0 58.3%), and
+ACE-Ego-0 (72.8%, pretrained on 6K hours of robot and human data) score higher, and RoboCasa-GR1
+remains our hardest benchmark.
+4.3 Efficiency
+Table 4 compares inference cost in the shared harness. LoopedWAM needs 7.4× less GPU memory than
+Fast-WAM∗ (2.05 vs. 15.25GB) and 1.8× less than Dense-30 (3.79GB). At full depth it is only 1.2× faster:
+both models execute 30 layers per expert in sequence, and at batch size one latency follows the number
+of executed blocks rather than the number of parameters (Figure 3c); Dense-30, with 2.4× the parameters
+of LoopedWAM, is as fast as LoopedWAM. The speed comes from executing fewer blocks, which elastic
+self-distillation allows: two sampling steps instead of ten save 53.0ms at four action loops (Table 5), and two
+loops instead of four another 5.6ms. LoopedWAM-E answers a query in 27.6ms at (Ka, N) = (2, 2), 3.9×
+faster than Fast-WAM∗ at its native ten steps, at 96.0% LIBERO success, and in 24.7ms (4.4×) at (1, 2).
+Fewer steps give part of this gain: at two steps, Fast-WAM∗ also reaches 96.0% (37.1ms) and undistilled
+LoopedWAM 95.3% (35.0ms). At matched steps, LoopedWAM-E at (2, 2) equals Fast-WAM∗ in success but
+is 1.3× faster with 5.7× less memory, and is 1.2× faster than step-distilled Dense-30-E (95.9%), as only
+loops are removable.
+9
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+(a) Depth must be trained to be removable
+1 2 3 4 5 6
+0
+25
+50
+75
+100
+trained
+Ka=4
++81.4
+truncating the
+trained model
+LoopedWAM-E
+Action loops Ka at test time (N=10)
+LIBERO success (%)
+(b) One checkpoint vs. fixed-depth models
+20 40 60 80 100
+90
+92
+94
+96
+Dense-12
+1/4
+2/2
+4/1 4/2 4/4
+Dense-30
+(2.4× params)
+specialist
+(1, 2)
+LoopedWAM-E
+Latency per query (ms)
+LIBERO success (%)
+(c) Latency vs. executed blocks
+0 100 200 300
+0
+25
+50
+75
+100
+per-query floor: 19.8 ms
+19.8 + 0.223 c ms
+R2 = 0.999, nine settings
+Action-block calls per query, c=N(6+6Ka)
+Latency (ms)
+Figure 3. Elastic inference (LIBERO, shorter ablation schedule; latency: one H100, batch 1). (a) Running fewer action
+loops than trained collapses the success of the fixed Kv/Ka=4/4 model (orange), and more loops lower it as well,
+whereas the elastic student keeps it at every loop count. Filled markers: loop counts used in training; hollow: not used
+(at Ka=4 both models score 94.9%). (b) The nine settings of one elastic checkpoint (blue, Pareto frontier as a line)
+against models trained separately at fixed loop counts Kv/Ka (the 4/4 model in orange; all fixed models use N=10),
+the 12- and 30-layer dense controls, and a specialist distilled only for (Ka, N) = (1, 2). (c) Latency grows linearly with
+the number of executed action blocks; the intercept is the per-query cost of encoding, the video expert, and I/O.
+Table 5. All nine operating points of LoopedWAM-E on LIBERO (success %, 6,000 episodes each). Calls: action-
+block executions per query, N(6+6Ka). Latency and peak memory: one H100, batch 1. Shaded: the two settings
+reported in the main tables. Keeping all nine settings loaded at once needs 3.18GB. Gain: change from the student
+distilledfromtheshorter-schedulemodelatthesamesetting(TableB1),pairedoverthesame6,000episodes; significant
+at the 5% level in seven of the nine settings (permutation test, unadjusted).
+Ka N Calls Latency (ms) Mem. (GB) Spatial Object Goal Long Avg. Gain
+1 2 24 24.7 2.58 96.87 99.07 96.60 88.20 95.18 +0.85
+2 2 36 27.6 2.68 97.80 99.13 97.80 89.20 95.98 +1.45
+4 2 60 33.2 2.78 97.20 99.27 97.53 88.53 95.63 +0.67
+1 5 60 33.3 2.62 97.40 98.80 95.80 88.93 95.23 +0.70
+2 5 90 39.1 2.72 97.67 98.93 96.87 88.73 95.55 +0.70
+1 10 120 47.9 2.65 97.27 99.27 96.07 88.73 95.33 +1.65
+4 5 150 54.5 2.82 97.67 99.33 97.07 90.33 96.10 +0.65
+2 10 180 59.9 2.75 97.53 99.00 96.60 89.53 95.67 +1.83
+4 10 300 86.2 2.85 97.60 98.87 97.73 90.67 96.22 +1.35
+LoopedWAM (teacher) 91.8 2.05 96.87 99.53 97.87 90.13 96.10 –
+Measurement. Latency is measured from raw observation to denormalized actions, including preprocessing,
+VAE encoding, the video expert, and action sampling. All methods, including the re-evaluated baselines,
+are timed in the same inference harness, and all latencies and memory peaks come from one measurement
+job. Repeated measurements of the same computation differ by up to 15% (LoopedWAM: 91.8ms; the 4/4
+ablation model: 99.3ms; LoopedWAM-E at (4, 10): 86.2ms), so we do not interpret smaller differences.
+LoopedWAM-E is timed one operating point after another, so its peak memory (2.58–2.85GB) is not directly
+comparable to that of LoopedWAM (2.05GB): later operating points inherit up to 0.3GB from earlier ones,
+and the two models differ only by the 0.4M-parameter step condition.
+4.4 Elastic inference
+One checkpoint, nine operating points. Table 5 lists every setting of LoopedWAM-E. Its nine settings span
+24.7–86.2ms per query (3.5×), while LIBERO success stays between 95.2% and 96.2% (Figure 1c); at full
+depth it matches its teacher (96.2% vs. 96.1%). At equal compute, depth beats steps: with 60 action-block
+calls each, (Ka, N) = (4, 2) is 0.4, 2.1, and 5.0 points better than (1, 5) on the three benchmarks (Tables 5
+10
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table 6. LoopedWAM-EonRoboTwin2.0andRoboCasa-GR1: allninesettingsofeachbenchmark’sstudent(success
+%; RoboTwin 2.0: 100 episodes per task in each setting; RoboCasa-GR1: 50 rollouts per task). Calls: action-block
+executions per query. Shaded: the settings of the main tables.
+RoboTwin 2.0 RoboCasa-GR1
+Ka N Calls Clean Rand. Avg. Avg.
+1 2 24 89.5 89.0 89.3 43.2
+2 2 36 90.6 90.6 90.6 51.6
+4 2 60 91.3 91.6 91.5 52.4
+1 5 60 89.3 89.6 89.4 47.4
+2 5 90 90.6 90.9 90.7 50.8
+1 10 120 89.2 89.7 89.5 46.8
+4 5 150 91.1 91.5 91.3 53.5
+2 10 180 90.4 90.9 90.7 50.8
+4 10 300 91.1 91.3 91.2 51.7
+LoopedWAM (teacher, (4, 10)) 92.1 91.7 91.9 52.2
+and 6). Latency is linear in the number of action-block calls (Figure 3c): an additional sampling step costs
+2.90, 4.04, and 6.63ms at Ka = 1, 2, and 4.
+One recipe, three benchmarks (Tables 1, 3 and 6). At two steps and four action loops, a fifth of the teacher’s
+action-block calls, the student stays within 0.5 points of its teacher on all three benchmarks. Fewer loops
+cost more on the harder benchmarks: at two steps, one loop loses 2.6 points on RoboTwin 2.0 and 9.0 on
+RoboCasa-GR1 but only 0.9 on LIBERO. On RoboCasa-GR1, the four-loop settings reach 51.7–53.5% and
+the two-loop settings 50.8–51.6%, all inside the ±2.8-point 95% interval of one 1,200-episode evaluation
+around the teacher’s 52.2%, whereas one action loop loses 4.8–9.0 points; the same ordering by loop count
+holds on RoboTwin 2.0 at every number of sampling steps, where four loops stay within 0.7 points of the
+teacher and one loop loses 2.4–2.6. Which settings are worth running thus depends on the task, and one
+checkpoint covers them all.
+Depth must be trained to be removable (Figure 3a). Without elastic training, running the model with fewer
+action loops than it was trained with collapses: one loop gives 12.3% and two give 55.6%. At the same
+settings the elastic student keeps 93.7% and 93.8%. It also holds at loop counts it was never trained with:
+94.2%, 95.0%, and 94.8% at three, five, and six loops, where the fixed model gets 89.5%, 94.6%, and 89.2%
+(Table B2).
+One checkpoint replaces many models (Figure 3b). On the ablation schedule, the elastic checkpoint is both
+faster and more accurate than every model trained separately with fixed loop counts and than Dense-12; only
+Dense-30, with 2.4× the parameters, is not dominated. A specialist distilled only for (1, 2) with the same
+recipeisstatisticallyindistinguishablefromtheelasticcheckpointatthatsetting(−0.6 points,95%CI −1.3 to
++0.1), so training for nine settings has no measurable cost at the fastest one. As the student is trained further
+on top of its teacher, while the fixed models are not, this compares deployable models, not training budgets.
+A better teacher gives a better student (Table 5). Distilling from the main LoopedWAM (96.1%) instead of the
+shorter-schedule model (94.9%) improves all nine settings, by 0.7–1.8 points (mean 1.1, paired over the same
+episodes), so elastic self-distillation inherits gains of the teacher. The gains are largest on LIBERO-Long
+(2.16 points on average over the nine settings).
+11
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table 7. Ablations on the shorter schedule (success, %; LIBERO: 6,000 episodes per model; RoboTwin-10 (RT-10):
+2,000 episodes per model). Kv/Ka: video and action loops; ∆: change from the default (shaded). Per suite: Section C.
+(a) Depth and loop allocation
+Model Kv Ka Params LIBERO RT-10
+Dense-12 – – 0.58B 90.0 77.3
+LoopedWAM 1 4 0.58B 91.7 79.6
+LoopedWAM 2 2 0.58B 92.5 78.9
+LoopedWAM 4 1 0.58B 94.0 81.0
+LoopedWAM 4 2 0.58B 94.5 82.4
+LoopedWAM 4 4 0.58B 94.9 81.4
+Dense-30 – – 1.42B 95.6 83.6
+(b) Initialization of the core
+Wan2.1 blocks LIBERO ∆
+Blocks 10–15 (default) 94.9 –
+Blocks 16–21 93.1 −1.8
+Every 4th block 91.5 −3.4
+Random core 82.2 −12.7
+No video pretraining 85.7 −9.2
+(c) Partition P/C/E
+P/C/E K LIBERO ∆
+3/6/3 4 94.9 –
+0/6/6 4 94.4 −0.5
+6/6/0 4 90.3 −4.6
+1/9/2 3 91.8 −3.1
+4/3/5 7 90.8 −4.1
+4.5 Ablations
+Looping recovers most of the benefit of depth (Table 7a). Executing the 12 stored blocks once (Dense-12) gives
+90.0% on LIBERO; looping them to 30 layers gives 94.9%, and storing 30 distinct blocks (Dense-30) gives
+95.6%. Looping thus recovers 87% of the gap between the two dense controls on LIBERO and gains 4 points
+over Dense-12 on RoboTwin-10, without adding parameters.
+Video depth is worth more than action depth. At equal parameters, placing the loops in the video expert (4/1)
+beats placing them in the action expert (1/4) by 2.3 points on LIBERO, at 1.8× lower latency, because video
+loops are paid once per query (Eq. (4)). Elastic self-distillation exploits this asymmetry: it keeps four video
+loops and adjusts only action loops and steps. On RoboTwin-10 the 1.4-point gap is within evaluation noise,
+but all three models with four video loops lead 1/4 and 2/2 (Section D).
+Late alignment. With one action loop, letting it attend to a learned mixture of all video loops (KV-mix)
+instead of the deepest one changes LIBERO success by +0.45 points, within evaluation noise, at 5% more
+latency (Table C1); we keep the parameter-free late alignment, which also applies unchanged to every Ka of
+the elastic student.
+Initialization (Table 7b). A pretrained core matters most: a randomly initialized core with pretrained prelude
+and coda loses 12.7 points, more than training without any video pretraining (−9.2). The core is best copied
+from one contiguous group of early-middle donor blocks; later blocks (−1.8) or every fourth block (−3.4) are
+worse, and every alternative loses most on LIBERO-Long (Table C2).
+Partition (Table 7c). With 12 stored blocks and 30 executed layers, the balanced 3/6/3 partition looped four
+times is best. A coda is essential (removing it costs 4.6 points), a prelude much less (0.5). A wider core
+looped fewer times (1/9/2, K=3) or a narrower one looped more (4/3/5, K=7) loses 3.1 and 4.1 points.
+Because these partitions also draw on different donor blocks, we read them as joint effects of partition and
+donor choice.
+Distillation objective. Table 8 changes one part of the objective per run. Teacher trajectory keeps all four
+terms but evaluates every student step at the teacher’s state at that time (teacher forcing), so the student never
+visits its own states during training; its endpoint for Lend and Lgrip is the sum of these steps from the shared
+noise. LIBERO students are distilled from the main LoopedWAM and evaluated at all nine settings, and each
+difference is paired over the same episodes. RoboTwin-10 students are distilled from the 4/4 RoboTwin-10
+model and evaluated at three settings. Every change lowers the average success, by 0.15–0.33 points on
+LIBERO and by 0.40–1.20 points on RoboTwin-10, with the teacher-trajectory variant showing the largest
+drop on RoboTwin-10.
+12
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table 8. Distillation objective (success %). Each row distills LoopedWAM-E again with one change to Eq. (6) and
+otherwise the same teacher, initialization, data order, noise, and sequence of settings. Teacher trajectory: every student
+step,andthelocaltargetthatsupervisesit,startsfromtheteacher’sstateat τj insteadofthestudent’s. LIBERO:students
+of the main LoopedWAM, 6,000 episodes per setting; Avg. over all nine settings; ∆: change of that average, paired over
+the same 54,000 episodes. RoboTwin-10: students of the 4/4 model, 2,000 episodes per setting; Avg. over the three
+settings shown; ∆: unpaired difference; RoboTwin’s grippers are continuous, so its objective has no Lgrip.
+LIBERO RoboTwin-10
+Objective (2, 2) (4, 2) (1, 10) Avg. ∆ (2, 2) (4, 2) (1, 10) Avg. ∆
+LoopedWAM-E (Eq. (6)) 95.98 95.63 95.33 95.65 – 80.30 81.25 75.30 78.95 –
+Teacher trajectory 95.26 95.98 95.08 95.44 −0.21 78.95 80.55 73.75 77.75 −1.20
+w/o Lanchor 95.58 95.50 94.88 95.32 −0.33 78.70 80.75 75.40 78.28 −0.67
+w/o Lend 95.93 95.65 94.78 95.45 −0.20 78.50 81.10 76.05 78.55 −0.40
+w/o Lgrip 95.88 95.38 95.25 95.50 −0.15 n/a (continuous grippers)
+Teacher, (4, 10) 96.10 – – 81.40 – –
+(a) Setup
+Front camera
+RealSense D435i
+Wrist camera
+RealSense D435i
+Follower arm
+AgileX PiPER
+Leader arm
+AgileX PiPER
+teleoperation
+(b) Place Can on Plate
+ (c) Press Color Button
+ (d) Stack Bowls
+ (e) Put Spoon in Bowl
+StartEnd
+Figure 4. Real-world setup and tasks. (a) The follower AgileX PiPER arm with a front and a wrist camera;
+demonstrations are collected by teleoperation with a second PiPER as the leader arm. (b–e) Start (top) and end (bottom)
+states of the four tasks. Instructions: “pick up the can and place it on the plate”, “press the {blue, orange, pink, red}
+button”, “stack the bowls”, “put the spoon in the bowl”.
+Table 9. Real-robot results (successful trials out of 20 per task and method, randomized object poses). All models are
+trained on the same 100 demonstrations per task. ∗Fine-tuned and evaluated by us. Latency is measured on the robot
+computer (RTX PRO 6000).
+LoopedWAM-E (Ka, N)
+Task Fast-WAM∗ LoopedWAM (4, 2) (2, 2)
+Place Can on Plate 14/20 14/20 14/20 13/20
+Press Color Button 18/20 18/20 17/20 17/20
+Stack Bowls 14/20 14/20 14/20 14/20
+Put Spoon in Bowl 11/20 11/20 10/20 10/20
+Total 57/80 57/80 55/80 54/80
+Success (%) 71.3 71.3 68.8 67.5
+Latency (ms) 150 160 58 46
+Mem (GB) 12.7 3.7 3.3 3.3
+4.6 Real-world experiments
+Setup. We use an AgileX PiPER 6-DoF arm with a parallel gripper, observed by a front and a wrist camera
+(Intel RealSense D435i; Figure 4a), and control it in joint space with 7-D actions: absolute targets for the
+six joints and the gripper opening. We collect 400 teleoperated demonstrations (100 per task, 25 per button
+color) with object poses randomized inside a 30×40 cm workspace. LoopedWAM is trained on all four tasks
+13
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Can
+Buttons
+start “pink” “blue” “orange” “red”
+Bowls
+Spoon
+Figure 5. Successfulreal-robotrolloutsofLoopedWAM(frontcamera; frameslefttorightintime). Fromtop: placing
+the can on the plate; one button board under all four instructions, shown as the shared start frame and the final frame for
+each instruction; stacking the bowls; putting the spoon in the bowl.
+Missed grasp
+Knocked over
+Pushed away
+Released off target
+Figure 6. Typical failures of LoopedWAM (front camera; frames left to right in time). Missed grasp: the fingers close
+beside the can, and the arm moves on to the plate without it. Knocked over: the can tips over as the fingers close and
+rolls away. Pushed away: the carried bowl is lowered onto the rim of the other bowl and pushes it out of view. Released
+off target: the gripper opens above the bowl, but the spoon stays hooked on one finger.
+14
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+jointly from the same Wan2.1 donor and then distilled into LoopedWAM-E; Fast-WAM∗ is fine-tuned from
+its released weights on the same data. Each method is evaluated on 80 trials (20 per task); before every trial
+the arm returns to the same home pose and the objects are placed by hand at new positions. A trial succeeds
+if the instructed end state is reached within 60s.
+Results (Table 9). LoopedWAM matches Fast-WAM∗ at 71.3% success while reducing memory from 12.7 to
+3.7GB. LoopedWAM-E achieves 68.8% and 67.5% success at (4, 2) and (2, 2), respectively, while reducing
+latency from 160 to 58 and 46ms.
+Failure analysis. Figure 5 shows a successful rollout of LoopedWAM for each task. Of its 23 failures, 19
+occur in the final contact phase (Figure 6): the gripper closes beside or above the object (10), knocks it over
+or pushes it away (4), or drops it or releases it off target (5). After a missed grasp, the policy usually re-tries
+from almost the same pose until the trial ends, but sometimes moves on to the plate or bowl with an empty
+gripper, i.e., it does not notice that the grasp failed. The remaining 4 failures are not contact errors: the arm
+reaches the instructed button but slides onto the one behind it (2), or hovers above the object without grasping
+(2). Failures are most frequent when the object stands close to the robot base.
+5 Conclusion
+LoopedWAM shows that a world action model does not need 30 distinct layers per expert. Storing 12 blocks
+per expert and looping a shared core gives a 0.58B-parameter policy that is competitive with world action
+models ten times larger on LIBERO and RoboTwin 2.0. Because inference cost is set by the number of blocks
+executed per query, the decisive step is to make that number adjustable: decoupled, late-aligned video and
+action loops and elastic self-distillation let one checkpoint run anywhere between 24.7 and 86.2ms with at
+most one point change in LIBERO success. Our controlled study points to where the remaining gains lie:
+video depth matters more than action depth, action depth must be trained to be removable, and a stronger
+teacher yields a stronger elastic student.
+References
+[1] Arman Akbari, Ci Zhang, Arash Akbari, Lin Zhao, Yixiao Chen, Weiwei Chen, Xuan Zhang, Geng Yuan, and
+Yanzhi Wang. Flash-WAM: Modality-aware distillation for world action models. arXiv preprint arXiv:2606.05254,
+2026.
+[2] Sangmin Bae, Adam Fisch, Hrayr Harutyunyan, Ziwei Ji, Seungyeon Kim, and Tal Schuster. Relaxed recursive
+transformers: Effective parameter sharing with layer-wise LoRA. In International Conference on Learning
+Representations, volume 2025, pages 34282–34327, 2025.
+[3] Sangmin Bae, Yujin Kim, Reza Bayat, Sungnyun Kim, Jiyoun Ha, Tal Schuster, Adam Fisch, Hrayr Harutyunyan,
+Ziwei Ji, Aaron C. Courville, and Se-Young Yun. Mixture-of-Recursions: Learning dynamic recursive depths for
+adaptive token-level computation. ArXiv, abs/2507.10524, 2025.
+[4] Andrea Banino, Jan Balaguer, and Charles Blundell. PonderNet: Learning to ponder. ArXiv, abs/2107.05407,
+2021.
+[5] Hongzhe Bi, Hengkai Tan, Shenghao Xie, Zeyuan Wang, Shuhe Huang, Haitian Liu, Ruowen Zhao, Yao Feng,
+ChendongXiang,YinzeRong,etal. Motus: Aunifiedlatentactionworldmodel. InProceedingsoftheIEEE/CVF
+Conference on Computer Vision and Pattern Recognition, pages 35101–35113, 2026.
+15
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+[6] Johan Bjorck, Fernando Castañeda, Nikita Cherniadev, Xingye Da, Runyu Ding, Linxi Fan, Yu Fang, Dieter Fox,
+FengyuanHu,SpencerHuang,etal. GR00TN1: Anopenfoundationmodelforgeneralisthumanoidrobots. arXiv
+preprint arXiv:2503.14734, 2025.
+[7] Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy
+Groom, Karol Hausman, Brian Ichter, et al. π0: A vision-language-action flow model for general robot control.
+arXiv preprint arXiv:2410.24164, 2024.
+[8] Han Cai, Chuang Gan, Tianzhe Wang, Zhekai Zhang, and Song Han. Once for all: Train one network and
+specialize it for efficient deployment. ArXiv, abs/1908.09791, 2019.
+[9] Jisong Cai, Long Ling, Shiwei Chu, Zhongshan Liu, Jiayue Kang, Zhixuan Liang, Wenjie Xu, Yinan Mao,
+Weinan Zhang, Xiaokang Yang, et al. AHA-WAM: Asynchronous horizon-adaptive world-action modeling with
+observation-guided context routing. arXiv preprint arXiv:2606.09811, 2026.
+[10] Ruisi Cai, Saurav Muralidharan, Greg Heinrich, Hongxu Yin, Zhangyang Wang, Jan Kautz, and Pavlo Molchanov.
+Flextron: Many-in-oneflexiblelargelanguagemodel. InForty-firstInternationalConferenceonMachineLearning,
+2024.
+[11] Jialei Chen, Kai Wang, Kang Chen, Shuaihang Chen, Feng Gao, Wenhao Tang, Zhiyuan Li, Weilin Liu, Zhuyu
+Yao, Boxun Li, et al. LaWAM: Latent world action models for efficient dynamics-aware robot policies. arXiv
+preprint arXiv:2606.15768, 2026.
+[12] Tianxing Chen, Zanxin Chen, Baijun Chen, Zijian Cai, Yibin Liu, Zixuan Li, Qiwei Liang, Xianliang Lin, Yiheng
+Ge, Zhenyu Gu, et al. RoboTwin 2.0: A scalable data generator and benchmark with strong domain randomization
+for robust bimanual robotic manipulation. arXiv preprint arXiv:2506.18088, 2025.
+[13] StarVLA Community. StarVLA: A Lego-like codebase for vision-language-action model developing. arXiv
+preprint arXiv:2604.05014, 2026.
+[14] Trung Dao, Sankalp Yamsani, Jaden Park, Joohyung Kim, and Yong Jae Lee. THAW-VLA: Think like a world
+model, act like a VLA: Distilling world-model representations into compact robot policies. arXiv preprint
+arXiv:2609.24682, 2026.
+[15] Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, and Łukasz Kaiser. Universal transformers.
+arXiv preprint arXiv:1807.03819, 2018.
+[16] YilunDu,SherryYang,BoDai,HanjunDai,OfirNachum,JoshTenenbaum,DaleSchuurmans,andPieterAbbeel.
+Learning universal policies via text-guided video generation. Advances in neural information processing systems,
+36:9156–9172, 2023.
+[17] Maha Elbayad, Jiatao Gu, Edouard Grave, and Michael Auli. Depth-adaptive transformer. ArXiv, abs/1910.10073,
+2019.
+[18] Mostafa Elhoushi, Akshat Shrivastava, Diana Liskovich, Basil Hosmer, Bram Wasti, Liangzhen Lai, Anas
+Mahmoud, Bilge Acun, Saurabh Agarwal, Ahmed Roman, Ahmed A. Aly, Beidi Chen, and Carole-Jean Wu.
+LayerSkip: Enabling early exit inference and self-speculative decoding. In Annual Meeting of the Association for
+Computational Linguistics, 2024.
+[19] Kevin Frans, Danijar Hafner, Sergey Levine, and Pieter Abbeel. One step diffusion via shortcut models. ArXiv,
+abs/2410.12557, 2024.
+[20] Jonas Geiping, Sean McLeish, Neel Jain, John Kirchenbauer, Siddharth Singh, Brian Bartoldson, Bhavya
+Kailkhura, Abhinav Bhatele, and Tom Goldstein. Scaling up test-time compute with latent reasoning: A recurrent
+depth approach. Advances in Neural Information Processing Systems, 38:41340–41391, 2026.
+16
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+[21] Zhengyang Geng, Mingyang Deng, Xingjian Bai, J. Zico Kolter, and Kaiming He. Mean flows for one-step
+generative modeling. ArXiv, abs/2505.13447, 2025.
+[22] Angeliki Giannou, Shashank Rajput, Jy-yong Sohn, Kangwook Lee, Jason D Lee, and Dimitris Papailiopoulos.
+Looped transformers as programmable computers. In International Conference on Machine Learning, pages
+11398–11442. PMLR, 2023.
+[23] SahilGoyal,SwayamAgrawal,GauthamGovindAnil,PrateekJain,SujoyPaul,andAdityaKusupati. ELT:Elastic
+looped transformers for visual generation. In European Conference on Computer Vision, pages 308–326. Springer,
+2026.
+[24] Alex Graves. Adaptive computation time for recurrent neural networks. ArXiv, abs/1603.08983, 2016.
+[25] Yucheng Hu, Yanjiang Guo, Pengchao Wang, Xiaoyu Chen, Yen-Jen Wang, Jianke Zhang, Koushil Sreenath,
+Chaochao Lu, and Jianyu Chen. Video prediction policy: A generalist robot policy with predictive visual
+representations. arXiv preprint arXiv:2412.14803, 2024.
+[26] Physical Intelligence, Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan
+Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, et al. π0.5: A vision-language-action model with open-world
+generalization. arXiv preprint arXiv:2504.16054, 2025.
+[27] Ahmadreza Jeddi, Marco Ciccone, and Babak Taati. LoopFormer: Elastic-depth looped transformers for latent
+reasoning via shortcut modulation. arXiv preprint arXiv:2602.11451, 2026.
+[28] Moo Jin Kim, Chelsea Finn, and Percy Liang. Fine-tuning vision-language-action models: Optimizing speed and
+success. arXiv preprint arXiv:2502.19645, 2025.
+[29] Moo Jin Kim, Yihuai Gao, Tsung-Yi Lin, Yen-Chen Lin, Yunhao Ge, Grace Lam, Percy Liang, Shuran Song,
+Ming-Yu Liu, Chelsea Finn, et al. Cosmos Policy: Fine-tuning video models for visuomotor control and planning.
+arXiv preprint arXiv:2601.16163, 2026.
+[30] Zhenzhong Lan, Mingda Chen, Sebastian Goodman, Kevin Gimpel, Piyush Sharma, and Radu Soricut. ALBERT:
+A lite BERT for self-supervised learning of language representations. arXiv preprint arXiv:1909.11942, 2019.
+[31] HaoLi,GanlongZhao,YufeiLiu,HaotianHou,GuoquanYe,TongyanFang,ChunxiaoLiu,SiyuanHuang,Jianbo
+Liu, Xiaogang Wang, et al. ACE-Ego-0: Unifying egocentric human and robotic data for VLA pretraining. arXiv
+preprint arXiv:2606.17200, 2026.
+[32] Jiajun Li, Tiecheng Guo, Yifan Ye, Rongyu Zhang, Xiaowei Chi, Qianpu Sun, Ying Li, Yunfan Lou, Jinqiao Wang,
+Zhihe Lu, et al. Efficient-WAM: A 1B-parameter world-action model with low-cost future imagination. arXiv
+preprint arXiv:2606.10040, 2026.
+[33] Lin Li, Qihang Zhang, Yiming Luo, Shuai Yang, Ruilin Wang, Fei Han, Mingrui Yu, Zelin Gao, Nan Xue, Xing
+Zhu, et al. Causal world modeling for robot control. arXiv preprint arXiv:2601.21998, 2026.
+[34] Shuang Li, Yihuai Gao, Dorsa Sadigh, and Shuran Song. Unified video action model. ArXiv, abs/2503.00200,
+2025.
+[35] ZiangLi,DongzhouCheng,YibinWang,ShiyueWang,XiaoyangXu,LingxuanWeng,JuanWang,andJiaqiWang.
+Light-WAM: Efficient world action models with state-fusion action decoding. arXiv preprint arXiv:2606.08242,
+2026.
+[36] Weixin Liang, Lili Yu, Liang Luo, Srinivasan Iyer, Ning Dong, Chunting Zhou, Gargi Ghosh, Mike Lewis,
+Wen-tauYih,LukeZettlemoyer,etal. Mixture-of-Transformers: Asparseandscalablearchitectureformulti-modal
+foundation models. arXiv preprint arXiv:2411.04996, 2024.
+17
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+[37] Yue Liao, Pengfei Zhou, Siyuan Huang, Donglin Yang, Shengcong Chen, Yuxin Jiang, Yue Hu, Si Liu, Jianlan
+Luo, Liliang Chen, et al. Genie Envisioner: A unified world foundation platform for robotic manipulation. In
+International Conference on Learning Representations, volume 2026, pages 88446–88463, 2026.
+[38] Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. Flow matching for generative
+modeling. arXiv preprint arXiv:2210.02747, 2022.
+[39] Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu, Yuke Zhu, and Peter Stone. LIBERO: Benchmarking
+knowledge transfer for lifelong robot learning. Advances in Neural Information Processing Systems, 36:44776–
+44791, 2023.
+[40] Xingchao Liu, Chengyue Gong, and Qiang Liu. Flow straight and fast: Learning to generate and transfer data with
+rectified flow. arXiv preprint arXiv:2209.03003, 2022.
+[41] Hongyuan Adam Lu, Z. L. Victor Wei, Qun Zhang, Jinrui Zeng, Bowen Cao, Lingwei Meng, Mocheng Li,
+Zezhong Wang, Haonan Yin, Naifu Xue, et al. Looped world models. ArXiv, abs/2606.18208, 2026.
+[42] Hao Luo, Wanpeng Zhang, Yicheng Feng, Sipeng Zheng, Haiweng Xu, Chaoyi Xu, Ziheng Xi, Yuhui Fu, and
+ZongqingLu. Being-H0.7: Alatentworld-actionmodelfromegocentricvideos. arXivpreprintarXiv:2605.00078,
+2026.
+[43] JiangranLyu,KaiLiu,XuhengZhang,HaoranLiao,YusenFeng,WenxuanZhu,TingruiShen,JiayiChen,Jiazhao
+Zhang, Yifei Dong, et al. LDA-1B: Scaling latent dynamics action model via universal embodied data ingestion.
+arXiv preprint arXiv:2602.12215, 2026.
+[44] Teli Ma, Jia Zheng, Zifan Wang, Chunli Jiang, Andy Cui, Junwei Liang, and Shuo Yang. DiT4DiT: Jointly
+modeling video dynamics and actions for generalizable robot control. arXiv preprint arXiv:2603.10448, 2026.
+[45] Soroush Nasiriany, Abhiram Maddukuri, Lance Zhang, Adeet Parikh, Aaron Lo, Abhishek Joshi, Ajay Mandlekar,
+and Yuke Zhu. RoboCasa: Large-scale simulation of everyday tasks for generalist robots. arXiv preprint
+arXiv:2406.02523, 2024.
+[46] Bikang Pan, Fan Liu, Haotao Lu, Jingya Wang, and Ye Shi. SelfWAM: A self-grounded unified world action
+model for fast robot control. arXiv preprint arXiv:2608.00725, 2026.
+[47] Tim Salimans and Jonathan Ho. Progressive distillation for fast sampling of diffusion models. arXiv preprint
+arXiv:2202.00512, 2022.
+[48] Nikunj Saunshi, Nishanth Dikkala, Zhiyuan Li, Sanjiv Kumar, and Sashank J. Reddi. Reasoning with latent
+thoughts: On the power of looped transformers. ArXiv, abs/2502.17416, 2025.
+[49] Mustafa Shukor, Dana Aubakirova, Francesco Capuano, Pepijn Kooijmans, Steven Palma, Adil Zouitine, Michel
+Aractingi, Caroline Pascal, Martino Russi, Andres Marafioti, et al. SmolVLA: A vision-language-action model for
+affordable and efficient robotics. arXiv preprint arXiv:2506.01844, 2025.
+[50] Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever. Consistency models. ArXiv, abs/2303.01469, 2023.
+[51] GigaWorld Team, Angen Ye, Angyuan Ma, Boyuan Wang, Chaojun Ni, Fangzheng Ye, Guan Huang, Guo
+Li, Guosheng Zhao, Haodong Yan, et al. GigaWorld-Policy-0.5: A faster and stronger WAM empowered by
+AutoResearch. arXiv preprint arXiv:2607.13960, 2026.
+[52] Yalcin Tur, Jalal Naghiyev, Haoquan Fang, Wei-Chuan Tsai, Jiafei Duan, Dieter Fox, and Ranjay Krishna.
+Recurrent-depth VLA: Implicit test-time compute scaling of vision-language-action models via latent iterative
+reasoning. arXiv preprint arXiv:2602.07845, 2026.
+[53] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming
+Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models. arXiv preprint
+arXiv:2503.20314, 2025.
+18
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+[54] Zixuan Wang, Yuxin Chen, Yuqi Liu, Jinhui Ye, Pengguang Chen, Changsheng Lu, Shu Liu, Bei Yu, and Jiaya Jia.
+VP-VLA: Visual prompting as an interface for vision-language-action models. arXiv preprint arXiv:2603.22003,
+2026.
+[55] Hongtao Wu, Ya Jing, Chilam Cheang, Guangzeng Chen, Jiafeng Xu, Xinghang Li, Minghuan Liu, Hang Li, and
+Tao Kong. Unleashing large-scale video generative pre-training for visual robot manipulation. In International
+Conference on Learning Representations, volume 2024, pages 10641–10662, 2024.
+[56] Fan Yang, Yuting Su, Xiaobo Wang, Yuncheng You, Fugui Fan, Yuting Wu, Minghui Wu, Chenxu Zhao, JiaHong
+Ning, and Peiguang Jing. LiLa-WAM: Lightweight latent reasoning world-action model for robotic manipulation.
+arXiv preprint arXiv:2608.03701, 2026.
+[57] Liu Yang, Kangwook Lee, Robert Nowak, and Dimitris Papailiopoulos. Looped transformers are better at learning
+learning algorithms. ArXiv, abs/2311.12424, 2023.
+[58] Sizhe Yang, Juncheng Mu, Tianming Wei, Chenhao Lu, Xiaofan Li, Linning Xu, Zhengrong Xue, Zhecheng Yuan,
+Dahua Lin, Jiangmiao Pang, et al. MemoryWAM: Efficient world action modeling with persistent memory. arXiv
+preprint arXiv:2606.20562, 2026.
+[59] Yandan Yang, Shuang Zeng, Tong Lin, Xinyuan Chang, Dekang Qi, Junjin Xiao, Haoyun Liu, Ronghan Chen,
+Yuzhi Chen, Dongjie Huo, et al. ABot-M0: VLA foundation model for robotic manipulation with action manifold
+learning. arXiv preprint arXiv:2602.11236, 2026.
+[60] Seonghyeon Ye, Yunhao Ge, Kaiyuan Zheng, Shenyuan Gao, Sihyun Yu, George Kurian, Suneel Indupuru,
+You Liang Tan, Chuning Zhu, Jiannan Xiang, et al. World action models are zero-shot policies. arXiv preprint
+arXiv:2602.15922, 2026.
+[61] Bin Yu, Shijie Lian, Xiaopeng Lin, Zhaolong Shen, Changti Wu, Yuzhuo Miao, Xinming Wang, Bailing Wang,
+Cong Huang, and Kai Chen. TwinBrainVLA: Unleashing the potential of generalist VLMs for embodied tasks
+via asymmetric mixture-of-transformers. In Findings of the Association for Computational Linguistics: EMNLP
+2026, pages 4533–4552, 2026.
+[62] Jiahui Yu and Thomas S. Huang. Universally slimmable networks and improved training techniques. 2019
+IEEE/CVF International Conference on Computer Vision (ICCV), pages 1803–1811, 2019.
+[63] Tianyuan Yuan, Zibin Dong, Yicheng Liu, and Hang Zhao. Fast-WAM: Do world action models need test-time
+future imagination? arXiv preprint arXiv:2603.16666, 2026.
+[64] WeihengZhao,HaoyiJiang,XinShi,LiuLiu,FanHuang,ZhizhongSu,WeiSui,andXinggangWang.Faster-WAM:
+Efficient inference-time future conditioning for robust world action models. arXiv preprint arXiv:2608.04404,
+2026.
+[65] Jinliang Zheng, Jianxiong Li, Zhihao Wang, Dongxiu Liu, Xirui Kang, Yuchun Feng, Yinan Zheng, Jiayin Zou,
+Yilun Chen, Jia Zeng, et al. X-VLA: Soft-prompted transformer as scalable cross-embodiment vision-language-
+action model. In International Conference on Learning Representations, volume 2026, pages 60580–60606,
+2026.
+[66] Chuning Zhu, Raymond Yu, Siyuan Feng, Benjamin Burchfiel, Paarth Shah, and Abhishek Gupta. Unified
+world models: Coupling video and action diffusion for pretraining on large robotic datasets. arXiv preprint
+arXiv:2504.02792, 2025.
+19
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+A Re-evaluated LIBERO baselines
+Every model, including the re-evaluated baselines, is run by one evaluator under the protocol of Section 4.1.
+Each model family runs its own native inference; LoopedWAM-E uses the N of each setting. Table A1
+compares our re-evaluations with the averages reported by the original papers.
+Table A1. Re-evaluated LIBERO baselines: average success (%) reported by each paper and obtained under our
+protocol with the released checkpoints (6,000 episodes).
+Method Reported Ours
+Light-WAM [35] 97.2 95.77
+Fast-WAM [63] 97.6 96.63
+Faster-WAM [64] 99.0 98.72
+B Additional elastic-inference results
+Table B1 lists the elastic student distilled from the shorter-schedule model, which is the data of Figure 3b,
+together with its teacher and the specialist, which uses the same recipe with every update at (Ka, N) = (1, 2).
+Table B2 gives the data of Figure 3a: the fixed 4/4 model and LoopedWAM-E at test-time loop counts,
+including loop counts that were not used in training.
+Table B1. Elastic student on the shorter schedule (LIBERO success %), the specialist distilled only for (1, 2), and the
+teacher; data of Figure 3b.
+Ka N Lat.(ms) Spatial Object Goal Long Avg.
+1 2 24.7 96.47 98.93 95.27 86.67 94.33
+2 2 27.6 96.40 99.27 95.67 86.80 94.53
+4 2 33.2 97.00 98.80 96.33 87.73 94.97
+1 5 33.3 97.07 99.07 96.53 85.47 94.53
+2 5 39.1 96.47 99.00 96.13 87.80 94.85
+1 10 47.9 96.73 98.60 93.87 85.53 93.68
+4 5 54.5 96.80 99.27 96.33 89.40 95.45
+2 10 59.9 96.40 98.47 95.20 85.27 93.83
+4 10 86.2 96.53 98.93 95.27 88.73 94.87
+Specialist (1, 2) 23.4 96.20 98.53 95.33 85.00 93.77
+Teacher (4, 10) 99.3 96.93 98.73 96.13 87.87 94.92
+20
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table B2. Running with Ka action loops at test time (N=10, shorter schedule): the fixed 4/4 model (trained with
+Ka=4: 94.92%) and LoopedWAM-E at loop counts it was not trained with; data of Figure 3a. LoopedWAM-E at its
+trained loop counts is in Table B1.
+Ka Spatial Object Goal Long Avg.
+Fixed 4/4 model
+1 18.73 25.13 5.07 0.27 12.30
+2 65.07 72.13 54.60 30.47 55.57
+3 95.53 92.60 92.93 76.80 89.47
+4 96.93 98.73 96.13 87.87 94.92
+5 94.47 98.87 96.20 88.87 94.60
+6 88.13 96.93 93.73 78.00 89.20
+LoopedWAM-E
+1 96.73 98.60 93.87 85.53 93.68
+2 96.40 98.47 95.20 85.27 93.83
+3 96.80 99.07 95.53 85.20 94.15
+4 96.53 98.93 95.27 88.73 94.87
+5 96.27 98.93 96.80 88.13 95.03
+6 96.53 99.07 96.60 86.93 94.78
+C Ablations per suite
+Tables C1 to C3 give the per-suite results behind Table 7.
+Where shallow settings fail. Reducing depth costs little on LIBERO-Spatial but much on LIBERO-Long
+(Tables C1 to C3): Long falls from 87.87% (4/4) to 87.07% (4/2), 86.27% (4/1), 82.07% (2/2), and 78.20%
+(1/4), below Dense-12 (79.73%) for 1/4, and every initialization and partition alternative also loses most on
+Long, except 6/6/0, which loses 6.1 points on Object and 5.8 on Long.
+Table C1. Loop allocation and dense controls on the shorter schedule (LIBERO per suite and RoboTwin-10). Latency:
+one H100, batch 1. KV-mix lets the single action loop attend to a mixture of all video loops.
+LIBERO
+Model Kv Ka Params Lat.(ms) Spatial Object Goal Long Avg. RT-10
+Dense-12 – – 0.58B 40.8 94.80 93.27 92.13 79.73 89.98 77.25
+LoopedWAM 1 4 0.58B 86.4 96.00 97.80 94.73 78.20 91.68 79.55
+LoopedWAM 2 2 0.58B 58.3 96.93 96.53 94.27 82.07 92.45 78.90
+LoopedWAM 4 1 0.58B 48.3 96.27 98.07 95.40 86.27 94.00 80.95
+LoopedWAM, KV-mix 4 1 0.58B 50.9 97.40 98.33 96.93 85.13 94.45 –
+LoopedWAM 4 2 0.58B 67.2 96.93 98.80 95.33 87.07 94.53 82.40
+LoopedWAM 4 4 0.58B 99.3 96.93 98.73 96.13 87.87 94.92 81.40
+Dense-30 – – 1.42B 90.5 97.27 98.60 95.87 90.80 95.63 83.60
+21
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table C2. Initialization of the video core (LIBERO success %, shorter schedule). Prelude and coda copy Wan2.1
+blocks 1–3 and 28–30.
+Core Spatial Object Goal Long Avg.
+Blocks 10–15 (default) 96.93 98.73 96.13 87.87 94.92
+Blocks 16–21 96.20 97.27 94.60 84.40 93.12
+Every 4th block (5, 9, ..., 25) 94.93 95.73 93.87 81.33 91.47
+Mean of 4 blocks per slot 96.27 96.47 94.40 84.13 92.82
+FFN units by weight magnitude 95.80 98.27 92.93 81.47 92.12
+Random core 92.00 91.07 85.13 60.60 82.20
+No video pretraining 91.93 92.60 90.00 68.07 85.65
+Table C3. Partition P/C/E with K loops (LIBERO success %, shorter schedule); donor blocks given as prelude / core
+/ coda.
+P/C/E K Donor blocks Spatial Object Goal Long Avg.
+3/6/3 4 1–3 / 10–15 / 28–30 96.93 98.73 96.13 87.87 94.92
+0/6/6 4 – / 13–18 / 25–30 97.20 98.73 95.27 86.47 94.42
+1/6/5 4 1 / 13–18 / 26–30 97.27 98.13 95.93 83.33 93.67
+5/6/1 4 1–5 / 13–18 / 30 96.73 97.40 93.60 84.93 93.17
+6/6/0 4 1–6 / 13–18 / – 95.07 92.67 91.27 82.07 90.27
+1/9/2 3 1 / 11–19 / 29–30 97.53 98.33 93.47 77.80 91.78
+4/3/5 7 1–4 / 14–16 / 26–30 93.33 97.87 92.47 79.33 90.75
+D RoboTwin-10
+RoboTwin-10containstentasksofgradeddifficulty(TableD1). Threearesolvedbynearlyeveryconfiguration,
+and the differences concentrate in four contact-rich tasks, whose average is 54.50% for Dense-12, 55.88% and
+61.00% for 2/2 and 1/4, and 62.63–66.25% for the three models with four video loops; Dense-30 reaches
+65.25%. Single tasks vary more than the averages: on open_microwave the models range from 45.0% (4/4) to
+77.5% (4/2). With 2,000 episodes per model, each overall average has a 95% interval of ±1.7–1.8 points.
+Table D1. RoboTwin-10 per task (success %, average of clean and randomized, 200 episodes per task) for each
+configuration (Kv/Ka).
+Task Dense-12 1/4 2/2 4/1 4/2 4/4 Dense-30
+adjust_bottle 99.5 99.5 99.5 99.0 100.0 99.5 99.5
+grab_roller 100.0 100.0 100.0 100.0 100.0 100.0 99.5
+stack_blocks_two 98.0 97.5 98.0 99.0 97.0 97.5 100.0
+press_stapler 90.5 88.5 91.0 84.5 85.0 92.5 91.5
+stamp_seal 87.0 83.0 90.0 89.0 91.5 89.5 93.5
+scan_object 79.5 83.0 87.0 83.0 85.5 84.5 91.0
+move_stapler_pad 61.0 63.5 63.5 75.5 69.5 72.5 80.0
+turn_switch 59.5 61.5 62.0 64.0 67.0 74.5 66.0
+hanging_mug 44.5 45.5 40.0 45.0 51.0 58.5 59.5
+open_microwave 53.0 73.5 58.0 70.5 77.5 45.0 55.5
+Average 77.25 79.55 78.90 80.95 82.40 81.40 83.60
+22
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+E Per-task results
+Table E2 lists all 50 RoboTwin 2.0 tasks, and Table E3 all 24 RoboCasa-GR1 tasks for LoopedWAM and its
+elastic student. Table E1 breaks the RoboCasa-GR1 result down by task group: LoopedWAM is strongest on
+the cutting-board and plate tasks and weakest on the placemat tasks.
+Table E1. RoboCasa-GR1 by task group (success %; number of tasks in parentheses in Table E3). Roll.: rollouts per
+task (–: not stated). Prior methods: means of the per-task results in their papers (GR00T-N1.6: as listed by StarVLA);
+LoopedWAM-E: (Ka, N).
+Method Roll. PnP + close Cutting board Place- mat Tray Plate Avg.
+GR00T-N1.6 [6] – 24.2 56.9 51.9 55.1 57.6 47.6
+StarVLA [13] 50 50.3 52.8 38.0 39.2 58.5 47.8
+DiT4DiT [44] 50 50.3 57.6 39.0 46.4 60.0 50.8
+ABot-M0 [59] 50 61.7 61.6 51.0 56.8 58.0 58.3
+LoopedWAM 50 52.7 55.2 46.5 48.8 57.5 52.2
+LoopedWAM-E (4, 2) 50 53.0 61.2 46.0 46.0 55.0 52.4
+LoopedWAM-E (2, 2) 50 51.0 53.2 47.0 50.4 56.5 51.6
+Table E2. RoboTwin 2.0 per task for LoopedWAM (successes out of 100 in the clean and randomized settings, and their
+average in %).
+Task Clean Rand. Avg. Task Clean Rand. Avg.
+adjust_bottle 100 99 99.5 place_can_basket 61 57 59.0
+beat_block_hammer 100 96 98.0 place_cans_plasticbox 99 96 97.5
+blocks_ranking_rgb 99 99 99.0 place_container_plate 96 97 96.5
+blocks_ranking_size 98 96 97.0 place_dual_shoes 91 89 90.0
+click_alarmclock 99 100 99.5 place_empty_cup 100 100 100.0
+click_bell 100 100 100.0 place_fan 96 93 94.5
+dump_bin_bigbin 100 98 99.0 place_mouse_pad 96 95 95.5
+grab_roller 100 100 100.0 place_object_basket 86 82 84.0
+handover_block 94 95 94.5 place_object_scale 98 97 97.5
+handover_mic 100 100 100.0 place_object_stand 92 97 94.5
+hanging_mug 57 45 51.0 place_phone_stand 99 99 99.0
+lift_pot 100 100 100.0 place_shoe 96 98 97.0
+move_can_pot 93 99 96.0 press_stapler 97 98 97.5
+move_pillbottle_pad 100 100 100.0 put_bottles_dustbin 90 89 89.5
+move_playingcard_away 100 100 100.0 put_object_cabinet 91 87 89.0
+move_stapler_pad 93 85 89.0 rotate_qrcode 82 80 81.0
+open_laptop 92 93 92.5 scan_object 85 88 86.5
+open_microwave 36 50 43.0 shake_bottle 100 100 100.0
+pick_diverse_bottles 86 85 85.5 shake_bottle_horizontally 100 100 100.0
+pick_dual_bottles 100 96 98.0 stack_blocks_three 97 96 96.5
+place_a2b_left 97 94 95.5 stack_blocks_two 100 100 100.0
+place_a2b_right 96 92 94.0 stack_bowls_three 79 83 81.0
+place_bread_basket 93 94 93.5 stack_bowls_two 95 96 95.5
+place_bread_skillet 89 87 88.0 stamp_seal 98 96 97.0
+place_burger_fries 97 98 97.5 turn_switch 60 70 65.0
+23
+LoopedWAM: Looped World Action Models for Elastic Inference Dao et al.
+Table E3. RoboCasa-GR1 per task for LoopedWAM and LoopedWAM-E at (4, 2) and (2, 2) (success %, 50 rollouts
+per task).
+Task LoopedWAM LoopedWAM-E (4, 2) LoopedWAM-E (2, 2)
+Bottle → cabinet, close 58.0 62.0 58.0
+Can → drawer, close 68.0 76.0 70.0
+Cup → drawer, close 44.0 34.0 48.0
+Milk → microwave, close 48.0 50.0 46.0
+Potato → microwave, close 44.0 42.0 36.0
+Wine → cabinet, close 54.0 54.0 48.0
+PnP + close (6) 52.7 53.0 51.0
+Cutting board → basket 66.0 58.0 52.0
+Cutting board → cardboard box 38.0 58.0 44.0
+Cutting board → pan 68.0 66.0 80.0
+Cutting board → pot 56.0 62.0 54.0
+Cutting board → tiered basket 48.0 62.0 36.0
+Cutting board (5) 55.2 61.2 53.2
+Placemat → basket 40.0 48.0 56.0
+Placemat → bowl 58.0 68.0 52.0
+Placemat → plate 64.0 42.0 50.0
+Placemat → tiered shelf 24.0 26.0 30.0
+Placemat (4) 46.5 46.0 47.0
+Tray → cardboard box 54.0 40.0 56.0
+Tray → plate 54.0 62.0 58.0
+Tray → pot 56.0 54.0 56.0
+Tray → tiered basket 52.0 44.0 50.0
+Tray → tiered shelf 28.0 30.0 32.0
+Tray (5) 48.8 46.0 50.4
+Plate → bowl 58.0 66.0 60.0
+Plate → cardboard box 44.0 42.0 44.0
+Plate → pan 48.0 52.0 42.0
+Plate → plate 80.0 60.0 80.0
+Plate (4) 57.5 55.0 56.5
+Average (24 tasks) 52.17 52.42 51.58
+24

@@ -1,0 +1,149 @@
+{
+  "task": "R14B",
+  "start": 1798093212.0,
+  "beijing": "2026-12-24T15:42:05+08:00",
+  "stage": "闭环及复核",
+  "controller": true,
+  "controller_pid": 1687240,
+  "elapsed_s": 4913.498663187027,
+  "accepted": [
+    "F150",
+    "F60",
+    "F36",
+    "L30"
+  ],
+  "published_new": [
+    "F60"
+  ],
+  "episodes": {
+    "F150": 2000,
+    "F36": 2000,
+    "F60": 2000,
+    "L30": 2000,
+    "P36": 0,
+    "P42": 476,
+    "P48": 0,
+    "P75": 0,
+    "P90": 0,
+    "P90-B": 0,
+    "S36": 0,
+    "U60": 0,
+    "U90": 0
+  },
+  "progress": {
+    "P42": {
+      "beijing": "2026-12-24T15:42:01+08:00",
+      "stage": "formal",
+      "group": "P42",
+      "waves": 119,
+      "goal": 500,
+      "devices": [
+        5,
+        0,
+        2,
+        6,
+        4,
+        1,
+        7
+      ],
+      "net_s": 721.5441207885742,
+      "wait_s": 0.03024744987487793,
+      "pid": 1829290,
+      "running": {
+        "5": 206,
+        "0": 13,
+        "2": 334,
+        "6": 78,
+        "4": 141,
+        "1": 263,
+        "7": 386
+      },
+      "attempt": "1798097400315947208",
+      "errors": 0
+    }
+  },
+  "included_new_waves": 619,
+  "new_episodes_on_disk": 2476,
+  "remaining_new": 17524,
+  "manager_formal_s_sum": 3984.859205007553,
+  "worker_pool_wait_s_sum": 0.12270927429199219,
+  "recent_episodes_h": 2394.6666666666665,
+  "recent_episodes": 1796,
+  "scoring_eta_bjt": "2026-12-24T23:01:10+08:00",
+  "device_owners": {
+    "3": "bench",
+    "5": "P42",
+    "0": "P42",
+    "2": "P42",
+    "6": "P42",
+    "4": "P42",
+    "1": "P42",
+    "7": "P42"
+  },
+  "eligible": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "devices": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 19599,
+      "util": 0,
+      "temp": 48
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 9101,
+      "util": 0,
+      "temp": 37
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 15723,
+      "util": 0,
+      "temp": 36
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 26419,
+      "util": 0,
+      "temp": 52
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 12104,
+      "util": 0,
+      "temp": 47
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 14473,
+      "util": 0,
+      "temp": 40
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 13807,
+      "util": 0,
+      "temp": 46
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 13807,
+      "util": 0,
+      "temp": 47
+    }
+  },
+  "quarantine": [],
+  "exceptions": 0,
+  "failures": 0,
+  "wave_retries": 0,
+  "bench": false,
+  "plain_b1": false,
+  "resume": "bash reproduce_commands.sh resume"
+}

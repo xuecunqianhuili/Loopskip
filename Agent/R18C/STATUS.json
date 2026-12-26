@@ -1,0 +1,102 @@
+{
+  "stage": "DONE",
+  "pid": 197440,
+  "started": "2026-12-26T00:07:50+08:00",
+  "restart": "2026-12-26T00:07:50+08:00",
+  "active": {},
+  "waves": 500,
+  "total_waves": 500,
+  "error": null,
+  "eta": null,
+  "progress_at": "2026-12-26T02:29:54+08:00",
+  "wait_s": 0.7543141841888428,
+  "retries": 0,
+  "last_submission": {
+    "time": "2026-12-26T02:28:19+08:00",
+    "stage": "formal",
+    "wave": 499,
+    "gpu": 1,
+    "sha256": "b26e4310ee3c2d2df82a93f3b53c6c15bfede00b73bf94397b270442568302cd"
+  },
+  "detail": "完整 2000 局、B1、首差与独立复算通过",
+  "recovery": "cd /home/jmguo/code/LooSkip/Agent/R18C && bash launch.sh",
+  "stage_started": "2026-12-26T02:29:54+08:00",
+  "heartbeat": "2026-12-26T02:29:54+08:00",
+  "episodes": 2000,
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 17467,
+      "util": 0,
+      "temp": 49
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 18887,
+      "util": 0,
+      "temp": 40
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 16066,
+      "util": 0,
+      "temp": 50
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 23366,
+      "util": 0,
+      "temp": 59
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 7932,
+      "util": 0,
+      "temp": 54
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 25476,
+      "util": 0,
+      "temp": 46
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 22812,
+      "util": 0,
+      "temp": 44
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 16953,
+      "util": 0,
+      "temp": 53
+    }
+  },
+  "reserved": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "children": {},
+  "assets": "PASS",
+  "b1_inputs": "0276e4b08fc2c3e00e57eb377f7348d97524fdfd0aab5b3d62d16988fac4b084",
+  "step0": "PASS",
+  "history": "3d3e31ca4edf83af59fadb68d6203a38340cbd1db0290e440bd1a252f5772fc9",
+  "current_group": "formal",
+  "group_committed": 500,
+  "group_wait_s": 0.002700328826904297,
+  "quarantine": [],
+  "eta_basis": "等待独立复核",
+  "active_compute_s": 7790.448013544083,
+  "waves_per_h": 231.05218042282166,
+  "timing": "PASS",
+  "latency_rc": 0,
+  "raw_round_counts": {
+    "1": 120
+  },
+  "report": "/home/jmguo/code/LooSkip/Agent/R18C/RETURN.md"
+}

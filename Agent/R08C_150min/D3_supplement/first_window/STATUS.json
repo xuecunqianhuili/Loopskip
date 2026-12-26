@@ -1,0 +1,66 @@
+{
+  "current": "D3",
+  "phase": "closed",
+  "session": "checks/session-1797831276462058808",
+  "phase_since": "2026-12-21T06:01:18.247552+00:00",
+  "state": "TIMEBOX_PARTIAL",
+  "updated": "2026-12-21T06:03:25.909255+00:00",
+  "remaining_s": 577.0,
+  "remaining_gpu_s": 0,
+  "elapsed_s": 8422.99,
+  "deadline": {
+    "task": "R08-C",
+    "run_id": "R08C-1797824582",
+    "host": "gpu",
+    "uid": 1023,
+    "boot_id": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "source": "任务消息不含精确接单时刻，按首条服务器命令起算。",
+    "start": 1797824582.9151428,
+    "mono": 325747.263099907,
+    "received_utc": "2026-12-21T03:43:02.915143+00:00",
+    "deadline": 1797833582.9151428,
+    "deadline_utc": "2026-12-21T06:13:02.915143+00:00",
+    "no_new_utc": "2026-12-21T06:03:02.915143+00:00",
+    "stop_utc": "2026-12-21T06:08:02.915143+00:00",
+    "mono_deadline": 334747.263099907
+  },
+  "supervisor": {
+    "pid": 893099,
+    "start_ticks": "33130881",
+    "boot": "8878c595-19df-462d-9eed-ff5303be7e8c",
+    "run_id": "R08C-1797824582"
+  },
+  "valid": 6000,
+  "by_config": {
+    "D0": 2000,
+    "D1": 2000,
+    "D2": 2000,
+    "D3": 0
+  },
+  "blocking": "剩余预算不足以验证完整四组",
+  "episodes_hour": 0,
+  "estimated_group_finish_utc": null,
+  "estimated_finish_utc": null,
+  "estimate_basis": "当前组实测速度，后续组按 B 历史墙钟及 G3 估算，未含等待",
+  "details": null,
+  "last_progress": {
+    "current": "D3",
+    "phase": "G3 pass 2",
+    "session": "checks/session-1797831276462058808",
+    "phase_since": "2026-12-21T06:01:18.247552+00:00"
+  },
+  "completed_group_episodes": 6000,
+  "incomplete_groups": [
+    "D3"
+  ],
+  "permit_revoked": true,
+  "verified_groups": [
+    "D0",
+    "D1",
+    "D2"
+  ],
+  "final_validation": "checks/final_validation.json",
+  "active_workers": [],
+  "return_sha256": "0907dc36bf785507fad019ef6a2e3714f4279b452cf28b99c0caadf91a02071e",
+  "finished": "2026-12-21T06:03:25.930702+00:00"
+}

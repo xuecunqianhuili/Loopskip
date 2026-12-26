@@ -1,0 +1,491 @@
+{
+  "updated": "2026-12-22T03:39:39.103113+00:00",
+  "next_check": null,
+  "supervisor": 1741607,
+  "stage": "COMPLETE",
+  "resources": {
+    "utc": "2026-12-22T03:39:39.102536+00:00",
+    "R08": {
+      "stage": "done",
+      "utc": "2026-12-21T10:52:58.620635+00:00",
+      "controller": 4013988
+    },
+    "R08B": "WAITING_RESOURCE",
+    "R08B_pending": {
+      "utc": "2026-12-21T00:37:22.289680+00:00",
+      "reason": "exclusive B1, single GPU 7"
+    },
+    "R08C": "COMPLETE",
+    "locks": [
+      "357209 /home/jmguo/code/LooSkip/Agent/R08B_32x10/run.lock",
+      "797321 /home/jmguo/code/LooSkip/Agent/R08B_32x10/runtime/finish_return.lock"
+    ],
+    "queue_groups": [
+      {
+        "gpu": 5,
+        "pgid": 2455647,
+        "source": "device argument"
+      },
+      {
+        "gpu": 4,
+        "pgid": 2463863,
+        "source": "device argument"
+      },
+      {
+        "gpu": 1,
+        "pgid": 2478120,
+        "source": "device argument"
+      },
+      {
+        "gpu": 0,
+        "pgid": 2486524,
+        "source": "device argument"
+      }
+    ],
+    "scheduler": [],
+    "psi": {
+      "cpu": 1.13,
+      "io": 0.0,
+      "memory": 0.0
+    },
+    "cpu_allowed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "load": [
+      21.5166015625,
+      29.15966796875,
+      30.07421875
+    ],
+    "available_GiB": 3823.411876678467,
+    "disk_GiB": 16288.943370819092,
+    "devices": [
+      {
+        "i": 0,
+        "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+        "egl": 0,
+        "pci": "0000:3d:00.0",
+        "MiB": 46481,
+        "free_MiB": 34674,
+        "util": 0,
+        "processes": [
+          [
+            577620,
+            "C"
+          ],
+          [
+            2457429,
+            "G"
+          ],
+          [
+            2465540,
+            "G"
+          ],
+          [
+            2480528,
+            "G"
+          ],
+          [
+            2486583,
+            "C"
+          ],
+          [
+            2488152,
+            "C+G"
+          ]
+        ]
+      },
+      {
+        "i": 1,
+        "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+        "egl": 1,
+        "pci": "0000:42:00.0",
+        "MiB": 38619,
+        "free_MiB": 42535,
+        "util": 0,
+        "processes": [
+          [
+            2478135,
+            "C"
+          ],
+          [
+            2480528,
+            "C+G"
+          ]
+        ]
+      },
+      {
+        "i": 2,
+        "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+        "egl": 2,
+        "pci": "0000:61:00.0",
+        "MiB": 28648,
+        "free_MiB": 52507,
+        "util": 0,
+        "processes": [
+          [
+            2386226,
+            "C"
+          ]
+        ]
+      },
+      {
+        "i": 3,
+        "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+        "egl": 3,
+        "pci": "0000:67:00.0",
+        "MiB": 5,
+        "free_MiB": 81150,
+        "util": 0,
+        "processes": []
+      },
+      {
+        "i": 4,
+        "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+        "egl": 4,
+        "pci": "0000:ad:00.0",
+        "MiB": 66100,
+        "free_MiB": 15055,
+        "util": 0,
+        "processes": [
+          [
+            2386553,
+            "C"
+          ],
+          [
+            2463877,
+            "C"
+          ],
+          [
+            2465540,
+            "C+G"
+          ]
+        ]
+      },
+      {
+        "i": 5,
+        "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+        "egl": 5,
+        "pci": "0000:b1:00.0",
+        "MiB": 65671,
+        "free_MiB": 15483,
+        "util": 0,
+        "processes": [
+          [
+            2065529,
+            "C"
+          ],
+          [
+            2074230,
+            "C"
+          ],
+          [
+            2455662,
+            "C"
+          ],
+          [
+            2457429,
+            "C+G"
+          ]
+        ]
+      },
+      {
+        "i": 6,
+        "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+        "egl": 6,
+        "pci": "0000:d0:00.0",
+        "MiB": 11315,
+        "free_MiB": 69840,
+        "util": 0,
+        "processes": [
+          [
+            2505995,
+            "C"
+          ]
+        ]
+      },
+      {
+        "i": 7,
+        "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+        "egl": 7,
+        "pci": "0000:d3:00.0",
+        "MiB": 9954,
+        "free_MiB": 71201,
+        "util": 0,
+        "processes": [
+          [
+            590664,
+            "C"
+          ]
+        ]
+      }
+    ],
+    "mode": "shared",
+    "train_eligible": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "exclusive": [
+      3
+    ],
+    "excluded": {
+      "4": [
+        "B4 free <15 GiB"
+      ]
+    },
+    "eligible": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ]
+  },
+  "current_group": null,
+  "progress": {
+    "stage": "COMPLETE",
+    "utc": "2026-12-22T03:39:33.239177+00:00",
+    "controller": 1741615
+  },
+  "evaluation": {
+    "case": "F_43",
+    "stage": "formal",
+    "utc": "2026-12-22T03:30:42.407464+00:00",
+    "completed_waves": 500,
+    "total_waves": 500,
+    "episodes": 2000,
+    "wall_s": 2441.1698383400217,
+    "eta_s": 0.0,
+    "episodes_per_hour": 2949.4056033790544
+  },
+  "anomaly": null,
+  "cpu_checks": [
+    "G0.json",
+    "G1.json",
+    "G1_deploy.json",
+    "G1_train.json",
+    "G2.json",
+    "G3.json",
+    "G4.json",
+    "alignment.json",
+    "analysis.json",
+    "calibration.json",
+    "canonical_C.json",
+    "canonical_F.json",
+    "cpu_algebra.json",
+    "cpu_interruption.json",
+    "cpu_main.json",
+    "cpu_native.json",
+    "cpu_policy.json",
+    "cpu_preflight.json",
+    "cpu_preflight_1797854485753217184.json",
+    "cpu_preflight_1797855598212799238.json",
+    "cpu_preflight_1797859705088720937.json",
+    "cpu_preflight_1797860206818192397.json",
+    "cpu_preflight_1797860506456623934.json",
+    "cpu_roundtrip.json",
+    "cpu_step0.json",
+    "egl.json",
+    "engineering.json",
+    "eval_admission_cpu.json",
+    "eval_cpu.json",
+    "eval_cpu_resident.json",
+    "eval_faults.json",
+    "eval_tasks.json",
+    "final_validation.json",
+    "four_suites.json",
+    "future_cpu.json",
+    "future_cpu_1797853319562481259.json",
+    "future_cpu_decodes.json",
+    "future_reencode.json",
+    "future_sources.json",
+    "future_tails.json",
+    "health_0.json",
+    "health_1.json",
+    "health_2.json",
+    "health_3.json",
+    "health_4.json",
+    "health_5.json",
+    "health_6.json",
+    "health_7.json",
+    "history_42.json",
+    "initial.json",
+    "inputs.json",
+    "matrices_C.json",
+    "matrices_F.json",
+    "merge_C.json",
+    "merge_F.json",
+    "optimizer_C_0.json",
+    "optimizer_F_0.json",
+    "pool_first_pass.json",
+    "probe_C_ep0.json",
+    "probe_C_ep1.json",
+    "probe_C_ep2.json",
+    "probe_C_ep3.json",
+    "probe_F_ep0.json",
+    "probe_F_ep1.json",
+    "probe_F_ep2.json",
+    "probe_F_ep3.json",
+    "r08_eval_audit.json",
+    "recompute_parity.json",
+    "repeat_B0_42.json",
+    "repeat_B0_43.json",
+    "repeat_C_42.json",
+    "repeat_C_43.json",
+    "repeat_F_42.json",
+    "repeat_F_43.json",
+    "reservations.json",
+    "source_audit.json",
+    "stats_cpu_before_history.json",
+    "stats_cpu_test.json",
+    "stats_validation.json",
+    "train_C.json",
+    "train_F.json",
+    "windows.json"
+  ],
+  "epoch": null,
+  "step": null,
+  "loss_main": null,
+  "loss_future": null,
+  "valid_fraction": null,
+  "grad_lora": null,
+  "grad_head": null,
+  "lr_lora": null,
+  "lr_head": null,
+  "steps_s": null,
+  "peak_GiB": null,
+  "eta_s": null,
+  "checkpoint": null,
+  "global_step": null,
+  "completed_gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "committed_episodes": 12000,
+  "training": {
+    "C": {
+      "step": 6510,
+      "epoch": 3,
+      "valid": 81,
+      "valid_aux": 75,
+      "valid_fraction": 0.9259259259259259,
+      "loss_main": 0.0008680480129924822,
+      "loss_future": 0.5893055216471355,
+      "loss_total": 0.010898638348093043,
+      "loss_fm": 0.0021966482202212018,
+      "loss_sc": 0.00021011628476636752,
+      "grad_lora": 0.00017714471323415637,
+      "grad_head": 0.00503453379496932,
+      "lr_lora": 5e-06,
+      "lr_head": 2.9999999999999997e-05,
+      "sample_sha256": "804dde22f1e6ae93e29ec987277b1e65e887d73324966324e3f60c656d0c9c07",
+      "sec": 1.1517663429840468,
+      "peak_GiB": 5.5902252197265625,
+      "utc": "2026-12-21T16:00:56.646730+00:00",
+      "steps_s": 0.8508584914204704,
+      "eta_s": 0.0,
+      "checkpoint": "/home/jmguo/code/LooSkip/Agent/R09/checkpoints/C/step_06510.pt",
+      "elapsed": 8030.348764153954
+    },
+    "F": {
+      "step": 6510,
+      "epoch": 3,
+      "valid": 81,
+      "valid_aux": 75,
+      "valid_fraction": 0.9259259259259259,
+      "loss_main": 0.000920291852068018,
+      "loss_future": 0.514739278157552,
+      "loss_total": 0.00968168749308047,
+      "loss_fm": 0.0023268913229306538,
+      "loss_sc": 0.0002255666601870741,
+      "grad_lora": 0.00214359606616199,
+      "grad_head": 0.004177489317953587,
+      "lr_lora": 5e-06,
+      "lr_head": 2.9999999999999997e-05,
+      "sample_sha256": "804dde22f1e6ae93e29ec987277b1e65e887d73324966324e3f60c656d0c9c07",
+      "sec": 1.4195037960307673,
+      "peak_GiB": 5.5902252197265625,
+      "utc": "2026-12-21T18:34:07.884558+00:00",
+      "steps_s": 0.7269048124791515,
+      "eta_s": 0.0,
+      "checkpoint": "/home/jmguo/code/LooSkip/Agent/R09/checkpoints/F/step_06510.pt",
+      "elapsed": 9159.929748716997
+    }
+  },
+  "training_topology": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "calibrated_lambda": 0.017021035721953886
+}

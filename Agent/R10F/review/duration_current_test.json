@@ -1,0 +1,61 @@
+{
+  "status": "PARTIAL",
+  "scope": "Closed manager receipts only, timing unit test, no scores",
+  "estimate_sha": "ad8de518d63ca56f0fd9da2ad9b5ed245227a30a9c2755c2490555e3cf90b2cf",
+  "verification_sha": "2dbd825c1517a07e6077962068f00abc989b4abc4f10e1877a3383050d2d81af",
+  "faults": [
+    {
+      "case": "C3_43",
+      "stage": "repeatA",
+      "wave": 372,
+      "attempt": "1797995182182522663",
+      "failed_gpu": 3,
+      "failed_worker": "3",
+      "failed_pid": 270179,
+      "cause": "CUDA OOM (VAE)",
+      "code": 1,
+      "receipt": "logs/eval/C3_43/repeatA/1797995182182522663/execution.json",
+      "events": "logs/eval/C3_43/repeatA/1797995182182522663/gpu3_events.jsonl",
+      "log": "logs/eval/C3_43/repeatA/1797995182182522663/gpu3.log",
+      "discarded_batches": 1,
+      "resolution": "recovered",
+      "accepted_gpu": 0,
+      "accepted_worker": 0,
+      "accepted_attempt": "1797995182182522663",
+      "accepted_pid": 270178,
+      "committed_sha256": "ad244706d201d59757bb6900cea756034192dd011626c40f8c2b9bc8c5f2b4e7"
+    },
+    {
+      "case": "C5_42",
+      "stage": "repeatA",
+      "wave": 186,
+      "attempt": "1797994884015954833",
+      "failed_gpu": 2,
+      "failed_worker": "2",
+      "failed_pid": 3723670,
+      "cause": "CUDA OOM (VAE)",
+      "code": 1,
+      "receipt": "logs/eval/C5_42/repeatA/1797994884015954833/execution.json",
+      "events": "logs/eval/C5_42/repeatA/1797994884015954833/gpu2_events.jsonl",
+      "log": "logs/eval/C5_42/repeatA/1797994884015954833/gpu2.log",
+      "discarded_batches": 0,
+      "resolution": "pending"
+    }
+  ],
+  "versions": {
+    "review/dyn_versions/aa0351010970d8083583b79e780024d457e0549daf04ed16f83775ae27592c73.txt": "aa0351010970d8083583b79e780024d457e0549daf04ed16f83775ae27592c73",
+    "review/dyn_versions/6ea679a969c13116a05ab34a37521f45bbb3a3454743ce6eceff32f0d66a7007.txt": "6ea679a969c13116a05ab34a37521f45bbb3a3454743ce6eceff32f0d66a7007",
+    "src/wavequeue.py": "6852e58ab6cb178816bf54edf67bbc14c65cad50998d3e07405db8559dd76550",
+    "review/dyn_versions/f38e1cc86f4dd371c4499c096d75a6955cbe35eb05da9fd81dafec5b007cd337.txt": "f38e1cc86f4dd371c4499c096d75a6955cbe35eb05da9fd81dafec5b007cd337"
+  },
+  "attempt_counts": {
+    "fixed": 22,
+    "dynamic": 11,
+    "transfer": 1
+  },
+  "transfer_s": 132.2096540927887,
+  "g4_s": 2528.096648018971,
+  "g4_union_s": 2198.4230663776398,
+  "resource_wait_s": 48896.763013362885,
+  "formal_execution_s": 0.0
+}

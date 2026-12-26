@@ -1,0 +1,34 @@
+{
+  "slots": {
+    "killed_slot_eof": 75,
+    "reject_positive_child_code": true
+  },
+  "sigterm": {
+    "manager_code": 75,
+    "worker": "SystemExit(75)",
+    "last_wave": 0,
+    "recovered": "INTERRUPTED",
+    "lock_wait": 75,
+    "elapsed": 0.31929317797767
+  },
+  "sigkill": {
+    "manager_code": -9,
+    "worker": "SystemExit(75)",
+    "last_wave": 0,
+    "recovered": "ORPHANED",
+    "lock_wait": 75,
+    "elapsed": 0.287782932
+  },
+  "history": {
+    "exact": true,
+    "trajectory_change_step": 3,
+    "only_on_distinct_schedule": true,
+    "refused_state": true,
+    "refused_frame": true,
+    "refused_repeat_failure": true,
+    "refused_same_protocol": true
+  },
+  "status": "PASS",
+  "real_episodes": 0,
+  "fixture_only": true
+}

@@ -1,0 +1,60 @@
+{
+  "status": "PARTIAL",
+  "scope": "R14B_1900",
+  "cases": [
+    "F150",
+    "P90-B",
+    "F60",
+    "F36",
+    "L30"
+  ],
+  "old_matrix_complete": false,
+  "planned_groups": [
+    "F150",
+    "P90-B",
+    "U90",
+    "F60",
+    "P42",
+    "F36",
+    "L30"
+  ],
+  "paused": [
+    "P36",
+    "S36",
+    "P90",
+    "P75",
+    "U60",
+    "P48"
+  ],
+  "old_primary": "not executed",
+  "tests": "exploratory",
+  "scoped_closed": "PASS",
+  "audit": "4c28efd8fcc191a0563f4b50a7970dfbb0667e0bfd710634f729c1affb3876d6",
+  "episodes": 10000,
+  "waves": 2500,
+  "task_rows": 200,
+  "excluded_new_repeats": 128,
+  "B1": {
+    "F150": 120,
+    "P90-B": 120,
+    "U90": 120,
+    "F60": 120,
+    "P42": 120,
+    "F36": 120,
+    "L30": 120
+  },
+  "timing_receipt": "3c338083499fec974074f2fd5235a37764ee1bf77f0ade68368d84058f09f3c1",
+  "B1_modules": 120,
+  "B4_modules": 48,
+  "comparisons": [
+    "P90-B-F150",
+    "F60-F150"
+  ],
+  "awaiting": [
+    "P90-B-U90",
+    "U90-F150"
+  ],
+  "code": "fedd3716064ee5642a44ac2de4b4e550033042b2237743ef3d67fe61e805ff5a",
+  "plan": "270373a4c3191fd8108d43c5d724f306672dc8fdaf48b11f156ce0dec9e952fd",
+  "reviewed_incidents": 0
+}

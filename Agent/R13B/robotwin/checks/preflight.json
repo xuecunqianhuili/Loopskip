@@ -1,0 +1,66 @@
+{
+ "gpus": [
+  {
+   "alloc_mib": 5287,
+   "pid": 2558158,
+   "reserved_mib": 5744,
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+  },
+  {
+   "alloc_mib": 5074,
+   "pid": 2558159,
+   "reserved_mib": 5320,
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+  }
+ ],
+ "identity": {
+  "contract": {
+   "GBS": 128,
+   "base": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robotwin50/LoopedWAM-E",
+   "bench": "robotwin",
+   "data_sha": "e4a1c2e139ef77962dda57afcd851f2f4cc61cd8e6a2600ff6f172f23b4d7c8f",
+   "eval_N": 2,
+   "official": "51aac2536c4857275a66f0229ad02a1351a5c341",
+   "schedule": {
+    "anchors.npy": "e4b2b501de30a3877eb170a3bccd264e14ac6ec9a7b52d6e30a055ef5e3da083",
+    "rms.npy": "6d76b427c14b437e28f80549cea0292ba9ff8b74387eb1cb17889fec78d26460",
+    "windows.npy": "b6825e633cd46e1bdda470870839c5e4834cabc47fca37aeb41e3af3b1b9a8a1"
+   },
+   "seed": 42,
+   "source": {
+    "R13A/review/wan.sha256": "c2329423a985428dca220c3e3c8e27b82b8abbcc17d4fe488b54149254e02b89",
+    "R13B/robotwin/checks/expected.sha256": "697f91b37f81d7aa4bec2849f2dde35fd6584c05c8319856d70c888ca8343ea2",
+    "R13B/robotwin/checks/g0_data.json": "93f7221790cbb955badd70f0aeb3cd2381427993f39aee9061a08af8aba0b656",
+    "R13B/robotwin/checks/scale.json": "60f6cc8f61403b9c2c2d7643624c9cdbd395053a3b74d6492b663403dc5978bc",
+    "R13B/robotwin/plans/schedule.json": "5bd0bacfc7e2e231eca258f4e99da5b00108426f086ff0330591112ad1a8d74e",
+    "R13B/robotwin/plans/text.json": "3c96f1e852160ba51f73bad3c5068619d19620bc373619765e4804dda749a61f",
+    "R13B/robotwin/src/domain_cache.py": "43d6b0e5f5a4eaca154aaeb919a10f5a66803bbb7bbec821307f9bf172545202",
+    "R13B/robotwin/src/domain_data.py": "772861a55418976c1aa1faa6fe880773c19776728d18003289da12338196d1f4",
+    "R13B/shared/src/common13.py": "cd0aff38fd6b33c12460a28a313f88084d85e2c83ffa967975f00dee62442337",
+    "R13B/shared/src/crash13.py": "e4f7f3dd5aeebe1699d58ce060dbfa772e8f2ef5b7db47e979490115d784126d",
+    "R13B/shared/src/engine13.py": "6f92fcb3dcc1396128f0bb4d53c50743085cc3558db8ee805d69e4c2c286cc81",
+    "R13B/shared/src/frames13.py": "7f5080919756c7eb8c3b43e29aa5fb231c14b14039bed8019a632cb355fcd4b4",
+    "R13B/shared/src/gates13.py": "095777b46c2a755bd2767799934fa348aaea5662901f1bde8e94c4b56eb7bb89",
+    "R13B/shared/src/model13b.py": "bded9d3497e2764614b503abc349ffb4c31a92dcedbe0c76c27ba61571729eaa",
+    "R13B/shared/src/pack13.py": "50ac371a9cfd546caa3bbef84fcd8e10a12f1b231bdce54196d1925ab35ec207",
+    "R13B/shared/src/plan13.py": "69a2984426036dd14c6a54096ed8a3e557f9d22e2ffc3acd062c35be9b9bf29e",
+    "R13B/shared/src/recover13.py": "8e9f785d4083aa7bd8d4de6b9ac3c7de635fa0964239d4a989e4c9bc250dec25",
+    "R13B/shared/src/storage13.py": "5ab14d37eb393ef1501878de340cdae6d000ba4165ba56abda2b8fbd927f2b04",
+    "R13B/shared/src/text13.py": "7177e001d06954964b93d5629733fe3447e01b03217b6e454d01aab76f67f92d",
+    "R13B/shared/src/train13.py": "0fdbb7f91c484d3eb033113fd414c3cd284713c0e470c53567d47601b7f8d608"
+   },
+   "target": 10850,
+   "torch": "2.11.0+cu128",
+   "weights_rev": "79fd79721b80dead1a38fca88183164d81d02d54"
+  },
+  "init": "b19d43393bdbb3e0f119d9ac1e260d40d67d4d04ccd2b2e85f1041e4c0e14b9b",
+  "micro": 8,
+  "recompute": true,
+  "world": 2
+ },
+ "initial_restored": true,
+ "lam": 0.025847329261026755,
+ "seconds": 576.5699356510013,
+ "status": "PASS",
+ "step": 0
+}

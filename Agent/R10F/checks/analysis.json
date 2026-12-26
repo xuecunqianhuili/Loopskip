@@ -1,0 +1,64 @@
+{
+  "episodes_sha256": {
+    "F3_42": "5372b4681cabc245ac110547000242cbeb5287b72049845cbf2df8073bfbd807",
+    "F5_42": "5a2e17aba59945d92f3858085bc6c8f9e4ff890a2b2ae19a4dd93949dc782894",
+    "C3_42": "71f8aef7e23a3c28917a21bf3225095177c4b33af735c55f93aa86811b5dbb53",
+    "C5_42": "f711a69f2f11bd4cbbdf868917b4686e844c54ee0ad7f2ee213e80a1446fc26a",
+    "F3_43": "44921f4b764554636a3929f04ad62356810e6a52b3fdb103a37b2b65229dd5c1",
+    "F5_43": "4743622a01c6929d6a2c66b86560e5eb1a3ce0664e8a7df0e7583fd7f1ded8dc",
+    "C3_43": "8a3f59046667dd0440949d71fe7e8efe651fa6ad7ac9323d9de1fa911272dcf1",
+    "C5_43": "6e92ed4e0fdb27452654b32c49c439078ef1bbe0971e17e97b5ffe03e7d9b1b3"
+  },
+  "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+  "bootstrap": {
+    "statistic": "percentage point differences, including D and flip indicators",
+    "repeats": 10000,
+    "seed": 42,
+    "draws": "PCG64 per task in suite order, then task ID, 10000x50 int64, common to all models and seeds",
+    "interval": "percentile 2.5,97.5, linear",
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ]
+  },
+  "primary": {
+    "noise_seed": 42,
+    "comparison": "F5-F3",
+    "scope": "all",
+    "alpha": 0.05,
+    "test": "two-sided exact McNemar"
+  },
+  "pending_b1": false,
+  "tables": {
+    "summary": "92131c23984dcbf2325fee6fb83b3e7b945f5ad917714c671bc188ea1b76d2b2",
+    "paired": "3f1787cb9f533814e240def98deeb7fe3659f58e2a0739f68ce937409bffd713",
+    "per_task": "3f4ac9f0214248f895fb607a252533a5857360e82afe4be228155e4d57266938",
+    "per_task_time": "1682fc1a134e2da24212856b9d6bc07aeb8716e01b589422f3c19ca91422ef21",
+    "historical_per_task_time": "af263fe5dc516cefb95c0fdd6f119216d137bee1dbb1c3a56d77236617a61d26",
+    "paired_time": "81398e8893310865e601b49fdf93ac03c52e2534af9caed7c15388b9e3fe26b4",
+    "transition": "e36c167a77b7c065b51d86b79f62b61a4ea5809b7cc9bf5aeb8c5cd6ec0e6c7d",
+    "noise_stability": "184d64287034c868fa082cb2200fcb00c6fd1179f2ad99e0ba527791a03a46aa",
+    "flip_comparison": "3604ad1d3d4efe1d057808976fa660f7b0d50ea979a5f45f3eb5502787e8dd9b",
+    "interaction": "03f802d641136407bfb0414d3233c0b203e219b01cf5f2b8f8f1f669e7d7f353",
+    "latency": "b2655ba489fdadbc3ec09a828e7d1f72e059ad15bd8ea7918a8823bb9b8564d5",
+    "index": "d18a529a2ef5b0588755446e6c1f0d3971207594816cd22a1709e8e51727397f",
+    "long_first100": "2cf4f8bf5517f567314c443211267547455fcc87e2ea884316f091d8f4e4b1f5",
+    "wave_devices": "d554995d2a583dc83e526b789c7728bec2173a8204f819f657c0841131847338"
+  },
+  "dynamic_plan_sha256": "0535daa465c76389140d648bf228c0e22198bbd3ea3790fa443354d21606c2ef",
+  "generator_sha256": "eb0799f48b5305d16b9b7dc4b9d5932733add4dec3776a1d3553762827fb752e",
+  "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+  "b1_sha256": "c42c5fe94a79ec4778e36a3fa9d19b4bb847b8dfdcca3b0d6ea575bf81bc84c2",
+  "reused": {
+    "F3_42": true,
+    "F5_42": false,
+    "C3_42": true,
+    "C5_42": false,
+    "F3_43": true,
+    "F5_43": false,
+    "C3_43": true,
+    "C5_43": false
+  }
+}

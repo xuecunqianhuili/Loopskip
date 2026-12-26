@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "device": "CPU FP32",
+  "scope": "supplemental, raw pooled difference before RMS",
+  "ids": [
+    0,
+    53229,
+    120538,
+    173433
+  ],
+  "labels": [
+    0,
+    10,
+    20,
+    30
+  ],
+  "h4_shape": [
+    4,
+    8,
+    512
+  ],
+  "h4_hash": "3a094689f2fad484839f1b6d38da38ef1b0e797fd5ef59b175e59eeb34a158a5",
+  "main": 0.0013214591890573502,
+  "future_lora_F": 0.015572436153888702,
+  "future_lora_C": null,
+  "head": 0.8101025819778442,
+  "prediction_unchanged": true,
+  "losses": [
+    0.15875856578350067,
+    0.15879616141319275
+  ],
+  "seconds": 42.8397780249943,
+  "calls_across_four_forwards": {
+    "blocks.3.self_attn.q": 16,
+    "blocks.3.self_attn.k": 16,
+    "blocks.3.self_attn.v": 16,
+    "blocks.3.self_attn.o": 16,
+    "blocks.4.self_attn.q": 16,
+    "blocks.4.self_attn.k": 16,
+    "blocks.4.self_attn.v": 16,
+    "blocks.4.self_attn.o": 16,
+    "blocks.5.self_attn.q": 16,
+    "blocks.5.self_attn.k": 16,
+    "blocks.5.self_attn.v": 16,
+    "blocks.5.self_attn.o": 16,
+    "blocks.6.self_attn.q": 16,
+    "blocks.6.self_attn.k": 16,
+    "blocks.6.self_attn.v": 16,
+    "blocks.6.self_attn.o": 16,
+    "blocks.7.self_attn.q": 16,
+    "blocks.7.self_attn.k": 16,
+    "blocks.7.self_attn.v": 16,
+    "blocks.7.self_attn.o": 16,
+    "blocks.8.self_attn.q": 16,
+    "blocks.8.self_attn.k": 16,
+    "blocks.8.self_attn.v": 16,
+    "blocks.8.self_attn.o": 16
+  }
+}

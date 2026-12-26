@@ -1,0 +1,1862 @@
+{
+  "utc": "2026-12-21T05:59:33.320316+00:00",
+  "elapsed_s": 8190.405199289322,
+  "passed": true,
+  "all_four": false,
+  "validated_groups": [
+    "D0",
+    "D1",
+    "D2"
+  ],
+  "verified_episodes": 6000,
+  "cases": {
+    "D0": {
+      "id": "D0",
+      "passed": true,
+      "episodes": 2000,
+      "waves": 500,
+      "steps": 320668,
+      "requests": 32904,
+      "success": 1933,
+      "by_suite": {
+        "spatial": 485,
+        "object": 495,
+        "goal": 492,
+        "long": 461
+      },
+      "batches": 10236,
+      "padding": 8040,
+      "sha256": "0b36d5bd22954c951e79a513a60e35d54bdba8e439f47df7f66c46917ae1b8d6",
+      "commit_index_hash": "213ab3bb118432fbcace516c0ba89e4b99ee00ff565a925bd6fedea988f5cac0",
+      "signature": {
+        "code": "5981153f92b1cf4d35ceade75f2ccae8583cb39e5075c4c74badd58f74dcce86",
+        "config": "a1eb074275428b4bcbfd81b07d80ec4e846bf8679cb0e7c61702b741a909878e",
+        "id": "D0",
+        "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+        "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+        "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+        "weights": "a52b0a2fb8246ae77c83a20bcd0a8a65e3195c520a1fefb205084f4cdce4fbca",
+        "source_code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+        "base": "A0",
+        "noise": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5"
+      },
+      "trace_hash": "5c4a40ea0b8afef97b8f5e0207906b737fbc54c6a9ea958025fa16eecd629a53",
+      "noise": {
+        "b4": "fb26871eec70ea2480e460dddf07f5526d35fb6d416d9dc3beb94004da1f6cc4",
+        "reference": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566",
+        "sha256": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5"
+      },
+      "noise_seed": 42,
+      "structure": {
+        "inputs": "bb7d68eaddfc5c571d504762f24ab7af5f3019b9c2b1c546886ce3ee76c3a700",
+        "examples": 3,
+        "reference_fields": 78,
+        "vision_blocks": 30,
+        "action_blocks": 60,
+        "noise_reference": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566",
+        "sha256": "d9cbf48fa8df9b988c209649bff0eb5374e257b45960fcc67df4a8f9c35f6aa8"
+      },
+      "g3": {
+        "episodes": 112,
+        "workers": 7,
+        "pids": {
+          "0": [
+            815789,
+            819640
+          ],
+          "1": [
+            815790,
+            819641
+          ],
+          "2": [
+            815791,
+            819642
+          ],
+          "3": [
+            815792,
+            819643
+          ],
+          "4": [
+            815793,
+            819644
+          ],
+          "5": [
+            815794,
+            819645
+          ],
+          "6": [
+            815795,
+            819646
+          ]
+        },
+        "mismatches": 0,
+        "padding_waves": 23,
+        "hash": "dda296930894cd91fa8850e5a1ec48e2f970ddf73ba39c9b92b54f4535d6b5e0",
+        "trial": "checks/session-1797824904572823940/D0",
+        "vs_formal": {
+          "n": 112,
+          "compared": {
+            "stabilized_state_hash": 112,
+            "first_frame_hash": 112,
+            "noise_hash": 112,
+            "noise_seed": 112,
+            "first_plan_hash": 112,
+            "planning_hashes": 112,
+            "first_action_hash": 112,
+            "command_hashes": 112,
+            "actions_hash": 112,
+            "success": 112,
+            "steps": 112,
+            "terminal": 112,
+            "requests": 112,
+            "batches": 112
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 0,
+            "planning_hashes": 0,
+            "first_action_hash": 0,
+            "command_hashes": 0,
+            "actions_hash": 0,
+            "success": 0,
+            "steps": 0,
+            "terminal": 0,
+            "requests": 0,
+            "batches": 0
+          },
+          "long_compared": {
+            "stabilized_state_hash": 28,
+            "first_frame_hash": 28,
+            "noise_hash": 28,
+            "noise_seed": 28,
+            "first_plan_hash": 28,
+            "planning_hashes": 28,
+            "first_action_hash": 28,
+            "command_hashes": 28,
+            "actions_hash": 28,
+            "success": 28,
+            "steps": 28,
+            "terminal": 28,
+            "requests": 28,
+            "batches": 28
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 0,
+            "planning_hashes": 0,
+            "first_action_hash": 0,
+            "command_hashes": 0,
+            "actions_hash": 0,
+            "success": 0,
+            "steps": 0,
+            "terminal": 0,
+            "requests": 0,
+            "batches": 0
+          },
+          "first_mismatch": {},
+          "unavailable": []
+        }
+      },
+      "egl": {
+        "formal": {
+          "821678": {
+            "worker": 0,
+            "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+            "waves": 72,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-0.job"
+          },
+          "821679": {
+            "worker": 1,
+            "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+            "waves": 72,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-1.job"
+          },
+          "821680": {
+            "worker": 2,
+            "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+            "waves": 72,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-2.job"
+          },
+          "821681": {
+            "worker": 3,
+            "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-3.job"
+          },
+          "821682": {
+            "worker": 4,
+            "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-4.job"
+          },
+          "821683": {
+            "worker": 5,
+            "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-5.job"
+          },
+          "821684": {
+            "worker": 6,
+            "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D0/formal/worker-6.job"
+          }
+        },
+        "formal_slot_waves": 2000,
+        "g3_slot_waves": 224,
+        "interrupted": [],
+        "missing_clock_on_interruption": [],
+        "missing_final_print": [],
+        "worker_index": "logs/workers.jsonl",
+        "renderer_index": "checks/egl"
+      },
+      "coverage": {
+        "stabilized_state_hash": 2000,
+        "first_frame_hash": 2000,
+        "first_action_hash": 2000,
+        "actions_hash": 2000,
+        "noise_hash": 2000,
+        "first_plan_hash": 2000,
+        "command_hashes": 320668,
+        "planning_hashes": 32904,
+        "noise_batches": 10236
+      },
+      "history_sha256": "9b5a06c1b61fb3fadc55b0f95508105b5a050431c5f60d5365d02f9da10241f6",
+      "historical": {
+        "n": 2000,
+        "compared": {
+          "stabilized_state_hash": 2000,
+          "first_frame_hash": 2000,
+          "noise_hash": 0,
+          "noise_seed": 0,
+          "first_plan_hash": 2000,
+          "planning_hashes": 2000,
+          "first_action_hash": 0,
+          "command_hashes": 0,
+          "actions_hash": 2000,
+          "success": 2000,
+          "steps": 2000,
+          "terminal": 2000,
+          "requests": 2000,
+          "batches": 2000
+        },
+        "differences": {
+          "stabilized_state_hash": 0,
+          "first_frame_hash": 0,
+          "noise_hash": null,
+          "noise_seed": null,
+          "first_plan_hash": 0,
+          "planning_hashes": 0,
+          "first_action_hash": null,
+          "command_hashes": null,
+          "actions_hash": 0,
+          "success": 0,
+          "steps": 0,
+          "terminal": 0,
+          "requests": 0,
+          "batches": 0
+        },
+        "long_compared": {
+          "stabilized_state_hash": 500,
+          "first_frame_hash": 500,
+          "noise_hash": 0,
+          "noise_seed": 0,
+          "first_plan_hash": 500,
+          "planning_hashes": 500,
+          "first_action_hash": 0,
+          "command_hashes": 0,
+          "actions_hash": 500,
+          "success": 500,
+          "steps": 500,
+          "terminal": 500,
+          "requests": 500,
+          "batches": 500
+        },
+        "long_differences": {
+          "stabilized_state_hash": 0,
+          "first_frame_hash": 0,
+          "noise_hash": null,
+          "noise_seed": null,
+          "first_plan_hash": 0,
+          "planning_hashes": 0,
+          "first_action_hash": null,
+          "command_hashes": null,
+          "actions_hash": 0,
+          "success": 0,
+          "steps": 0,
+          "terminal": 0,
+          "requests": 0,
+          "batches": 0
+        },
+        "first_mismatch": {},
+        "unavailable": [
+          "noise_hash",
+          "noise_seed",
+          "first_action_hash",
+          "command_hashes"
+        ],
+        "control": "A0",
+        "same_noise_seed": true,
+        "formal_field_mismatch_episodes": 0,
+        "success": 1933,
+        "current_only": 0,
+        "history_only": 0
+      },
+      "cross_group": {
+        "D1": {
+          "n": 2000,
+          "compared": {
+            "stabilized_state_hash": 2000,
+            "first_frame_hash": 2000,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 2000,
+            "steps": 2000,
+            "terminal": 2000,
+            "requests": 2000,
+            "batches": 2000
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 78,
+            "steps": 1732,
+            "terminal": 78,
+            "requests": 786,
+            "batches": 786
+          },
+          "long_compared": {
+            "stabilized_state_hash": 500,
+            "first_frame_hash": 500,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 500,
+            "steps": 500,
+            "terminal": 500,
+            "requests": 500,
+            "batches": 500
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 44,
+            "steps": 447,
+            "terminal": 44,
+            "requests": 281,
+            "batches": 281
+          },
+          "first_mismatch": {
+            "first_plan_hash": [
+              0,
+              0
+            ],
+            "planning_hashes": [
+              0,
+              0
+            ],
+            "first_action_hash": [
+              0,
+              0
+            ],
+            "command_hashes": [
+              0,
+              0
+            ],
+            "actions_hash": [
+              0,
+              0
+            ],
+            "steps": [
+              0,
+              0
+            ],
+            "requests": [
+              0,
+              0
+            ],
+            "batches": [
+              0,
+              0
+            ],
+            "success": [
+              20,
+              1
+            ],
+            "terminal": [
+              20,
+              1
+            ]
+          },
+          "unavailable": []
+        },
+        "D2": {
+          "n": 2000,
+          "compared": {
+            "stabilized_state_hash": 2000,
+            "first_frame_hash": 2000,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 2000,
+            "steps": 2000,
+            "terminal": 2000,
+            "requests": 2000,
+            "batches": 2000
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 73,
+            "steps": 1688,
+            "terminal": 73,
+            "requests": 729,
+            "batches": 729
+          },
+          "long_compared": {
+            "stabilized_state_hash": 500,
+            "first_frame_hash": 500,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 500,
+            "steps": 500,
+            "terminal": 500,
+            "requests": 500,
+            "batches": 500
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 39,
+            "steps": 455,
+            "terminal": 39,
+            "requests": 270,
+            "batches": 270
+          },
+          "first_mismatch": {
+            "noise_hash": [
+              0,
+              0
+            ],
+            "noise_seed": [
+              0,
+              0
+            ],
+            "first_plan_hash": [
+              0,
+              0
+            ],
+            "planning_hashes": [
+              0,
+              0
+            ],
+            "first_action_hash": [
+              0,
+              0
+            ],
+            "command_hashes": [
+              0,
+              0
+            ],
+            "actions_hash": [
+              0,
+              0
+            ],
+            "steps": [
+              0,
+              0
+            ],
+            "requests": [
+              6,
+              1
+            ],
+            "batches": [
+              6,
+              1
+            ],
+            "success": [
+              20,
+              1
+            ],
+            "terminal": [
+              20,
+              1
+            ]
+          },
+          "unavailable": []
+        }
+      },
+      "pairing_ok": true,
+      "historical_replay_ok": true,
+      "scope": "Structural validation only. Replay and cross-group comparisons are reported separately. First command checked against actual command index 0. No command bytes archived for rehashing. B has no historical per-command or episode noise digest."
+    },
+    "D1": {
+      "id": "D1",
+      "passed": true,
+      "episodes": 2000,
+      "waves": 500,
+      "steps": 321428,
+      "requests": 32989,
+      "success": 1933,
+      "by_suite": {
+        "spatial": 490,
+        "object": 499,
+        "goal": 491,
+        "long": 453
+      },
+      "batches": 10407,
+      "padding": 8639,
+      "sha256": "33c51993bd77442246873fc9cce93a922c4ed1a45c0cfbfc5977788f6c895b7e",
+      "commit_index_hash": "8b9743f66c5e88a21e236e203b6b082f87db1bf9f1aa7f893302bf39ac167ebe",
+      "signature": {
+        "code": "5981153f92b1cf4d35ceade75f2ccae8583cb39e5075c4c74badd58f74dcce86",
+        "config": "ea0d078b85089a6a97c9baf9581d9f7652238c51a888e743cf15afdab7336554",
+        "id": "D1",
+        "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+        "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+        "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+        "weights": "c4de254141879ff3afd0fdf04db9507ee9746d9a1123a532cbcb8bea83ebc21b",
+        "source_code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+        "base": "A1",
+        "noise": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5"
+      },
+      "trace_hash": "3f479f6a798c1a0b7486e7bb68b3ecf68702ce409a57470cc8e0839d65e8b5dd",
+      "noise": {
+        "b4": "fb26871eec70ea2480e460dddf07f5526d35fb6d416d9dc3beb94004da1f6cc4",
+        "reference": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566",
+        "sha256": "dbba7b13d98e941588338b7af192cdc03df9c52bb7eeeb656ac6fb5c91d850c5"
+      },
+      "noise_seed": 42,
+      "structure": {
+        "inputs": "bb7d68eaddfc5c571d504762f24ab7af5f3019b9c2b1c546886ce3ee76c3a700",
+        "examples": 3,
+        "reference_fields": 78,
+        "vision_blocks": 30,
+        "action_blocks": 36,
+        "noise_reference": "50eb21905eab416cc8de35dc9914b8de417375c6ceadc555172d5b2edeeb8566",
+        "sha256": "d94f46461788e6646ebd235f09747433ada7608827665507dc27fd412937c645"
+      },
+      "g3": {
+        "episodes": 112,
+        "workers": 7,
+        "pids": {
+          "0": [
+            851345,
+            853482
+          ],
+          "1": [
+            851346,
+            853483
+          ],
+          "2": [
+            851347,
+            853484
+          ],
+          "3": [
+            851348,
+            853485
+          ],
+          "4": [
+            851349,
+            853486
+          ],
+          "5": [
+            851350,
+            853487
+          ],
+          "6": [
+            851351,
+            853488
+          ]
+        },
+        "mismatches": 0,
+        "padding_waves": 23,
+        "hash": "14dd851f4579ab85773f21e578c405500174b32005850f743010637e00d80ae8",
+        "trial": "checks/session-1797824904572823940/D1",
+        "vs_formal": {
+          "n": 112,
+          "compared": {
+            "stabilized_state_hash": 112,
+            "first_frame_hash": 112,
+            "noise_hash": 112,
+            "noise_seed": 112,
+            "first_plan_hash": 112,
+            "planning_hashes": 112,
+            "first_action_hash": 112,
+            "command_hashes": 112,
+            "actions_hash": 112,
+            "success": 112,
+            "steps": 112,
+            "terminal": 112,
+            "requests": 112,
+            "batches": 112
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 0,
+            "planning_hashes": 0,
+            "first_action_hash": 0,
+            "command_hashes": 0,
+            "actions_hash": 0,
+            "success": 0,
+            "steps": 0,
+            "terminal": 0,
+            "requests": 0,
+            "batches": 0
+          },
+          "long_compared": {
+            "stabilized_state_hash": 28,
+            "first_frame_hash": 28,
+            "noise_hash": 28,
+            "noise_seed": 28,
+            "first_plan_hash": 28,
+            "planning_hashes": 28,
+            "first_action_hash": 28,
+            "command_hashes": 28,
+            "actions_hash": 28,
+            "success": 28,
+            "steps": 28,
+            "terminal": 28,
+            "requests": 28,
+            "batches": 28
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 0,
+            "planning_hashes": 0,
+            "first_action_hash": 0,
+            "command_hashes": 0,
+            "actions_hash": 0,
+            "success": 0,
+            "steps": 0,
+            "terminal": 0,
+            "requests": 0,
+            "batches": 0
+          },
+          "first_mismatch": {},
+          "unavailable": []
+        }
+      },
+      "egl": {
+        "formal": {
+          "855268": {
+            "worker": 0,
+            "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+            "waves": 72,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-0.job"
+          },
+          "855269": {
+            "worker": 1,
+            "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+            "waves": 72,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-1.job"
+          },
+          "855270": {
+            "worker": 2,
+            "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+            "waves": 72,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-2.job"
+          },
+          "855271": {
+            "worker": 3,
+            "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-3.job"
+          },
+          "855272": {
+            "worker": 4,
+            "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-4.job"
+          },
+          "855273": {
+            "worker": 5,
+            "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-5.job"
+          },
+          "855274": {
+            "worker": 6,
+            "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+            "waves": 71,
+            "job": "checks/session-1797824904572823940/D1/formal/worker-6.job"
+          }
+        },
+        "formal_slot_waves": 2000,
+        "g3_slot_waves": 224,
+        "interrupted": [],
+        "missing_clock_on_interruption": [],
+        "missing_final_print": [],
+        "worker_index": "logs/workers.jsonl",
+        "renderer_index": "checks/egl"
+      },
+      "coverage": {
+        "stabilized_state_hash": 2000,
+        "first_frame_hash": 2000,
+        "first_action_hash": 2000,
+        "actions_hash": 2000,
+        "noise_hash": 2000,
+        "first_plan_hash": 2000,
+        "command_hashes": 321428,
+        "planning_hashes": 32989,
+        "noise_batches": 10407
+      },
+      "history_sha256": "be7c10e99f5672d47bf4de21d54a025ceea2d6f521de35cd5d0d56e3207669ed",
+      "historical": {
+        "n": 2000,
+        "compared": {
+          "stabilized_state_hash": 2000,
+          "first_frame_hash": 2000,
+          "noise_hash": 0,
+          "noise_seed": 0,
+          "first_plan_hash": 2000,
+          "planning_hashes": 2000,
+          "first_action_hash": 0,
+          "command_hashes": 0,
+          "actions_hash": 2000,
+          "success": 2000,
+          "steps": 2000,
+          "terminal": 2000,
+          "requests": 2000,
+          "batches": 2000
+        },
+        "differences": {
+          "stabilized_state_hash": 0,
+          "first_frame_hash": 0,
+          "noise_hash": null,
+          "noise_seed": null,
+          "first_plan_hash": 0,
+          "planning_hashes": 0,
+          "first_action_hash": null,
+          "command_hashes": null,
+          "actions_hash": 0,
+          "success": 0,
+          "steps": 0,
+          "terminal": 0,
+          "requests": 0,
+          "batches": 0
+        },
+        "long_compared": {
+          "stabilized_state_hash": 500,
+          "first_frame_hash": 500,
+          "noise_hash": 0,
+          "noise_seed": 0,
+          "first_plan_hash": 500,
+          "planning_hashes": 500,
+          "first_action_hash": 0,
+          "command_hashes": 0,
+          "actions_hash": 500,
+          "success": 500,
+          "steps": 500,
+          "terminal": 500,
+          "requests": 500,
+          "batches": 500
+        },
+        "long_differences": {
+          "stabilized_state_hash": 0,
+          "first_frame_hash": 0,
+          "noise_hash": null,
+          "noise_seed": null,
+          "first_plan_hash": 0,
+          "planning_hashes": 0,
+          "first_action_hash": null,
+          "command_hashes": null,
+          "actions_hash": 0,
+          "success": 0,
+          "steps": 0,
+          "terminal": 0,
+          "requests": 0,
+          "batches": 0
+        },
+        "first_mismatch": {},
+        "unavailable": [
+          "noise_hash",
+          "noise_seed",
+          "first_action_hash",
+          "command_hashes"
+        ],
+        "control": "A1",
+        "same_noise_seed": true,
+        "formal_field_mismatch_episodes": 0,
+        "success": 1933,
+        "current_only": 0,
+        "history_only": 0
+      },
+      "cross_group": {
+        "D0": {
+          "n": 2000,
+          "compared": {
+            "stabilized_state_hash": 2000,
+            "first_frame_hash": 2000,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 2000,
+            "steps": 2000,
+            "terminal": 2000,
+            "requests": 2000,
+            "batches": 2000
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 78,
+            "steps": 1732,
+            "terminal": 78,
+            "requests": 786,
+            "batches": 786
+          },
+          "long_compared": {
+            "stabilized_state_hash": 500,
+            "first_frame_hash": 500,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 500,
+            "steps": 500,
+            "terminal": 500,
+            "requests": 500,
+            "batches": 500
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 44,
+            "steps": 447,
+            "terminal": 44,
+            "requests": 281,
+            "batches": 281
+          },
+          "first_mismatch": {
+            "first_plan_hash": [
+              0,
+              0
+            ],
+            "planning_hashes": [
+              0,
+              0
+            ],
+            "first_action_hash": [
+              0,
+              0
+            ],
+            "command_hashes": [
+              0,
+              0
+            ],
+            "actions_hash": [
+              0,
+              0
+            ],
+            "steps": [
+              0,
+              0
+            ],
+            "requests": [
+              0,
+              0
+            ],
+            "batches": [
+              0,
+              0
+            ],
+            "success": [
+              20,
+              1
+            ],
+            "terminal": [
+              20,
+              1
+            ]
+          },
+          "unavailable": []
+        },
+        "D2": {
+          "n": 2000,
+          "compared": {
+            "stabilized_state_hash": 2000,
+            "first_frame_hash": 2000,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 2000,
+            "steps": 2000,
+            "terminal": 2000,
+            "requests": 2000,
+            "batches": 2000
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 77,
+            "steps": 1767,
+            "terminal": 77,
+            "requests": 841,
+            "batches": 841
+          },
+          "long_compared": {
+            "stabilized_state_hash": 500,
+            "first_frame_hash": 500,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 500,
+            "steps": 500,
+            "terminal": 500,
+            "requests": 500,
+            "batches": 500
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 47,
+            "steps": 448,
+            "terminal": 47,
+            "requests": 287,
+            "batches": 287
+          },
+          "first_mismatch": {
+            "noise_hash": [
+              0,
+              0
+            ],
+            "noise_seed": [
+              0,
+              0
+            ],
+            "first_plan_hash": [
+              0,
+              0
+            ],
+            "planning_hashes": [
+              0,
+              0
+            ],
+            "first_action_hash": [
+              0,
+              0
+            ],
+            "command_hashes": [
+              0,
+              0
+            ],
+            "actions_hash": [
+              0,
+              0
+            ],
+            "steps": [
+              0,
+              0
+            ],
+            "requests": [
+              0,
+              0
+            ],
+            "batches": [
+              0,
+              0
+            ],
+            "success": [
+              35,
+              0
+            ],
+            "terminal": [
+              35,
+              0
+            ]
+          },
+          "unavailable": []
+        }
+      },
+      "pairing_ok": true,
+      "historical_replay_ok": true,
+      "scope": "Structural validation only. Replay and cross-group comparisons are reported separately. First command checked against actual command index 0. No command bytes archived for rehashing. B has no historical per-command or episode noise digest."
+    },
+    "D2": {
+      "id": "D2",
+      "passed": true,
+      "episodes": 2000,
+      "waves": 500,
+      "steps": 320535,
+      "requests": 32894,
+      "success": 1936,
+      "by_suite": {
+        "spatial": 491,
+        "object": 495,
+        "goal": 494,
+        "long": 456
+      },
+      "batches": 10386,
+      "padding": 8650,
+      "sha256": "369290d165bfb6f7b14e6c370a173162d02ba595bb1efc24754951cda6eefded",
+      "commit_index_hash": "bad1156aeab794748baf20abe435c12a2d16a548b35839442f992ddbf892bb24",
+      "signature": {
+        "code": "5981153f92b1cf4d35ceade75f2ccae8583cb39e5075c4c74badd58f74dcce86",
+        "config": "d39727e049fb0fcf259a3ffc84eb0ae0251511881ecf02db31660f2f240cce60",
+        "id": "D2",
+        "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+        "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+        "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+        "weights": "a52b0a2fb8246ae77c83a20bcd0a8a65e3195c520a1fefb205084f4cdce4fbca",
+        "source_code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+        "base": "A0",
+        "noise": "120a9590914ccc63d33cb60ce8db742ae67fe4efaf3ac4f6ccaa4e127c642f23"
+      },
+      "trace_hash": "5c4a40ea0b8afef97b8f5e0207906b737fbc54c6a9ea958025fa16eecd629a53",
+      "noise": {
+        "b4": "f3de27f8d8df978a46d456861e70898d4443e72e644610f3f6a453093b068d27",
+        "reference": "3405ed2a4634e91ea5f53fdbbf062baea05ee9c47615133356d519396643491b",
+        "sha256": "120a9590914ccc63d33cb60ce8db742ae67fe4efaf3ac4f6ccaa4e127c642f23"
+      },
+      "noise_seed": 43,
+      "structure": {
+        "inputs": "bb7d68eaddfc5c571d504762f24ab7af5f3019b9c2b1c546886ce3ee76c3a700",
+        "examples": 3,
+        "reference_fields": 78,
+        "vision_blocks": 30,
+        "action_blocks": 60,
+        "noise_reference": "3405ed2a4634e91ea5f53fdbbf062baea05ee9c47615133356d519396643491b",
+        "sha256": "5caf6cffdad84755850f386b78c13ca80da296ea59011786436c1c98b6f3d94a"
+      },
+      "g3": {
+        "episodes": 112,
+        "workers": 7,
+        "pids": {
+          "0": [
+            912077,
+            914821
+          ],
+          "1": [
+            912078,
+            914822
+          ],
+          "2": [
+            912079,
+            914823
+          ],
+          "3": [
+            912080,
+            914824
+          ],
+          "4": [
+            912081,
+            914825
+          ],
+          "5": [
+            912082,
+            914826
+          ],
+          "6": [
+            912083,
+            914827
+          ]
+        },
+        "mismatches": 0,
+        "padding_waves": 23,
+        "hash": "da45425923f7ddd9bbe2160b50c1618d7224d4a4047d7b9a9d32c08cf9a9775b",
+        "trial": "checks/session-1797831276462058808/D2",
+        "vs_formal": {
+          "n": 112,
+          "compared": {
+            "stabilized_state_hash": 112,
+            "first_frame_hash": 112,
+            "noise_hash": 112,
+            "noise_seed": 112,
+            "first_plan_hash": 112,
+            "planning_hashes": 112,
+            "first_action_hash": 112,
+            "command_hashes": 112,
+            "actions_hash": 112,
+            "success": 112,
+            "steps": 112,
+            "terminal": 112,
+            "requests": 112,
+            "batches": 112
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 0,
+            "planning_hashes": 0,
+            "first_action_hash": 0,
+            "command_hashes": 0,
+            "actions_hash": 0,
+            "success": 0,
+            "steps": 0,
+            "terminal": 0,
+            "requests": 0,
+            "batches": 0
+          },
+          "long_compared": {
+            "stabilized_state_hash": 28,
+            "first_frame_hash": 28,
+            "noise_hash": 28,
+            "noise_seed": 28,
+            "first_plan_hash": 28,
+            "planning_hashes": 28,
+            "first_action_hash": 28,
+            "command_hashes": 28,
+            "actions_hash": 28,
+            "success": 28,
+            "steps": 28,
+            "terminal": 28,
+            "requests": 28,
+            "batches": 28
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 0,
+            "noise_seed": 0,
+            "first_plan_hash": 0,
+            "planning_hashes": 0,
+            "first_action_hash": 0,
+            "command_hashes": 0,
+            "actions_hash": 0,
+            "success": 0,
+            "steps": 0,
+            "terminal": 0,
+            "requests": 0,
+            "batches": 0
+          },
+          "first_mismatch": {},
+          "unavailable": []
+        }
+      },
+      "egl": {
+        "formal": {
+          "887118": {
+            "worker": 0,
+            "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+            "waves": 15,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-0.job"
+          },
+          "887119": {
+            "worker": 1,
+            "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+            "waves": 18,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-1.job"
+          },
+          "887120": {
+            "worker": 2,
+            "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+            "waves": 15,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-2.job"
+          },
+          "887121": {
+            "worker": 3,
+            "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+            "waves": 18,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-3.job"
+          },
+          "887122": {
+            "worker": 4,
+            "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+            "waves": 18,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-4.job"
+          },
+          "887123": {
+            "worker": 5,
+            "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+            "waves": 16,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-5.job"
+          },
+          "887124": {
+            "worker": 6,
+            "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+            "waves": 19,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-6.job"
+          },
+          "898330": {
+            "worker": 0,
+            "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+            "waves": 31,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-0.job"
+          },
+          "898332": {
+            "worker": 2,
+            "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+            "waves": 30,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-2.job"
+          },
+          "898335": {
+            "worker": 5,
+            "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+            "waves": 30,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-5.job"
+          },
+          "898331": {
+            "worker": 1,
+            "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+            "waves": 32,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-1.job"
+          },
+          "898333": {
+            "worker": 3,
+            "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+            "waves": 30,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-3.job"
+          },
+          "898334": {
+            "worker": 4,
+            "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+            "waves": 34,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-4.job"
+          },
+          "898336": {
+            "worker": 6,
+            "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+            "waves": 33,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-6.job"
+          },
+          "917867": {
+            "worker": 2,
+            "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+            "waves": 27,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-2.job"
+          },
+          "917865": {
+            "worker": 0,
+            "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+            "waves": 26,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-0.job"
+          },
+          "917870": {
+            "worker": 5,
+            "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+            "waves": 25,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-5.job"
+          },
+          "917868": {
+            "worker": 3,
+            "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+            "waves": 23,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-3.job"
+          },
+          "917866": {
+            "worker": 1,
+            "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+            "waves": 22,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-1.job"
+          },
+          "917869": {
+            "worker": 4,
+            "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+            "waves": 19,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-4.job"
+          },
+          "917871": {
+            "worker": 6,
+            "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+            "waves": 19,
+            "job": "checks/session-1797831276462058808/D2/formal/worker-6.job"
+          }
+        },
+        "formal_slot_waves": 2000,
+        "g3_slot_waves": 224,
+        "interrupted": [
+          {
+            "pid": 887118,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-0.job",
+            "announced": 15
+          },
+          {
+            "pid": 887119,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-1.job",
+            "announced": 18
+          },
+          {
+            "pid": 887120,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-2.job",
+            "announced": 15
+          },
+          {
+            "pid": 887121,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-3.job",
+            "announced": 18
+          },
+          {
+            "pid": 887122,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-4.job",
+            "announced": 18
+          },
+          {
+            "pid": 887123,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-5.job",
+            "announced": 16
+          },
+          {
+            "pid": 887124,
+            "job": "checks/session-1797824904572823940/D2/formal/worker-6.job",
+            "announced": 19
+          },
+          {
+            "pid": 898330,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-0.job",
+            "announced": 31
+          },
+          {
+            "pid": 898331,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-1.job",
+            "announced": 32
+          },
+          {
+            "pid": 898332,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-2.job",
+            "announced": 30
+          },
+          {
+            "pid": 898333,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-3.job",
+            "announced": 30
+          },
+          {
+            "pid": 898334,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-4.job",
+            "announced": 34
+          },
+          {
+            "pid": 898335,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-5.job",
+            "announced": 30
+          },
+          {
+            "pid": 898336,
+            "job": "checks/session-1797830146524756385/D2/formal/worker-6.job",
+            "announced": 33
+          }
+        ],
+        "missing_clock_on_interruption": [],
+        "missing_final_print": [],
+        "worker_index": "logs/workers.jsonl",
+        "renderer_index": "checks/egl"
+      },
+      "coverage": {
+        "stabilized_state_hash": 2000,
+        "first_frame_hash": 2000,
+        "first_action_hash": 2000,
+        "actions_hash": 2000,
+        "noise_hash": 2000,
+        "first_plan_hash": 2000,
+        "command_hashes": 320535,
+        "planning_hashes": 32894,
+        "noise_batches": 10386
+      },
+      "history_sha256": "9b5a06c1b61fb3fadc55b0f95508105b5a050431c5f60d5365d02f9da10241f6",
+      "historical": {
+        "n": 2000,
+        "compared": {
+          "stabilized_state_hash": 2000,
+          "first_frame_hash": 2000,
+          "noise_hash": 0,
+          "noise_seed": 0,
+          "first_plan_hash": 2000,
+          "planning_hashes": 2000,
+          "first_action_hash": 0,
+          "command_hashes": 0,
+          "actions_hash": 2000,
+          "success": 2000,
+          "steps": 2000,
+          "terminal": 2000,
+          "requests": 2000,
+          "batches": 2000
+        },
+        "differences": {
+          "stabilized_state_hash": 0,
+          "first_frame_hash": 0,
+          "noise_hash": null,
+          "noise_seed": null,
+          "first_plan_hash": 2000,
+          "planning_hashes": 2000,
+          "first_action_hash": null,
+          "command_hashes": null,
+          "actions_hash": 2000,
+          "success": 73,
+          "steps": 1688,
+          "terminal": 73,
+          "requests": 729,
+          "batches": 729
+        },
+        "long_compared": {
+          "stabilized_state_hash": 500,
+          "first_frame_hash": 500,
+          "noise_hash": 0,
+          "noise_seed": 0,
+          "first_plan_hash": 500,
+          "planning_hashes": 500,
+          "first_action_hash": 0,
+          "command_hashes": 0,
+          "actions_hash": 500,
+          "success": 500,
+          "steps": 500,
+          "terminal": 500,
+          "requests": 500,
+          "batches": 500
+        },
+        "long_differences": {
+          "stabilized_state_hash": 0,
+          "first_frame_hash": 0,
+          "noise_hash": null,
+          "noise_seed": null,
+          "first_plan_hash": 500,
+          "planning_hashes": 500,
+          "first_action_hash": null,
+          "command_hashes": null,
+          "actions_hash": 500,
+          "success": 39,
+          "steps": 455,
+          "terminal": 39,
+          "requests": 270,
+          "batches": 270
+        },
+        "first_mismatch": {
+          "first_plan_hash": [
+            0,
+            0
+          ],
+          "planning_hashes": [
+            0,
+            0
+          ],
+          "actions_hash": [
+            0,
+            0
+          ],
+          "steps": [
+            0,
+            0
+          ],
+          "requests": [
+            6,
+            1
+          ],
+          "batches": [
+            6,
+            1
+          ],
+          "success": [
+            20,
+            1
+          ],
+          "terminal": [
+            20,
+            1
+          ]
+        },
+        "unavailable": [
+          "noise_hash",
+          "noise_seed",
+          "first_action_hash",
+          "command_hashes"
+        ],
+        "control": "A0",
+        "same_noise_seed": false,
+        "formal_field_mismatch_episodes": 0,
+        "success": 1933,
+        "current_only": 38,
+        "history_only": 35
+      },
+      "cross_group": {
+        "D0": {
+          "n": 2000,
+          "compared": {
+            "stabilized_state_hash": 2000,
+            "first_frame_hash": 2000,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 2000,
+            "steps": 2000,
+            "terminal": 2000,
+            "requests": 2000,
+            "batches": 2000
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 73,
+            "steps": 1688,
+            "terminal": 73,
+            "requests": 729,
+            "batches": 729
+          },
+          "long_compared": {
+            "stabilized_state_hash": 500,
+            "first_frame_hash": 500,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 500,
+            "steps": 500,
+            "terminal": 500,
+            "requests": 500,
+            "batches": 500
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 39,
+            "steps": 455,
+            "terminal": 39,
+            "requests": 270,
+            "batches": 270
+          },
+          "first_mismatch": {
+            "noise_hash": [
+              0,
+              0
+            ],
+            "noise_seed": [
+              0,
+              0
+            ],
+            "first_plan_hash": [
+              0,
+              0
+            ],
+            "planning_hashes": [
+              0,
+              0
+            ],
+            "first_action_hash": [
+              0,
+              0
+            ],
+            "command_hashes": [
+              0,
+              0
+            ],
+            "actions_hash": [
+              0,
+              0
+            ],
+            "steps": [
+              0,
+              0
+            ],
+            "requests": [
+              6,
+              1
+            ],
+            "batches": [
+              6,
+              1
+            ],
+            "success": [
+              20,
+              1
+            ],
+            "terminal": [
+              20,
+              1
+            ]
+          },
+          "unavailable": []
+        },
+        "D1": {
+          "n": 2000,
+          "compared": {
+            "stabilized_state_hash": 2000,
+            "first_frame_hash": 2000,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 2000,
+            "steps": 2000,
+            "terminal": 2000,
+            "requests": 2000,
+            "batches": 2000
+          },
+          "differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 2000,
+            "noise_seed": 2000,
+            "first_plan_hash": 2000,
+            "planning_hashes": 2000,
+            "first_action_hash": 2000,
+            "command_hashes": 2000,
+            "actions_hash": 2000,
+            "success": 77,
+            "steps": 1767,
+            "terminal": 77,
+            "requests": 841,
+            "batches": 841
+          },
+          "long_compared": {
+            "stabilized_state_hash": 500,
+            "first_frame_hash": 500,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 500,
+            "steps": 500,
+            "terminal": 500,
+            "requests": 500,
+            "batches": 500
+          },
+          "long_differences": {
+            "stabilized_state_hash": 0,
+            "first_frame_hash": 0,
+            "noise_hash": 500,
+            "noise_seed": 500,
+            "first_plan_hash": 500,
+            "planning_hashes": 500,
+            "first_action_hash": 500,
+            "command_hashes": 500,
+            "actions_hash": 500,
+            "success": 47,
+            "steps": 448,
+            "terminal": 47,
+            "requests": 287,
+            "batches": 287
+          },
+          "first_mismatch": {
+            "noise_hash": [
+              0,
+              0
+            ],
+            "noise_seed": [
+              0,
+              0
+            ],
+            "first_plan_hash": [
+              0,
+              0
+            ],
+            "planning_hashes": [
+              0,
+              0
+            ],
+            "first_action_hash": [
+              0,
+              0
+            ],
+            "command_hashes": [
+              0,
+              0
+            ],
+            "actions_hash": [
+              0,
+              0
+            ],
+            "steps": [
+              0,
+              0
+            ],
+            "requests": [
+              0,
+              0
+            ],
+            "batches": [
+              0,
+              0
+            ],
+            "success": [
+              35,
+              0
+            ],
+            "terminal": [
+              35,
+              0
+            ]
+          },
+          "unavailable": []
+        }
+      },
+      "pairing_ok": true,
+      "historical_replay_ok": null,
+      "scope": "Structural validation only. Replay and cross-group comparisons are reported separately. First command checked against actual command index 0. No command bytes archived for rehashing. B has no historical per-command or episode noise digest."
+    }
+  },
+  "replay_drift": {},
+  "paired_rows": 108,
+  "transition_rows": 0,
+  "replay_diff_rows": 1188,
+  "tables": {
+    "paired": {
+      "rows": 108,
+      "sha256": "c65d721c4cdd82ea2a654cc1e83348ec0c3c7e1aa3032c2f9e8e2ed4ca138b61"
+    },
+    "replay_diff": {
+      "rows": 1188,
+      "sha256": "8ea1a21b590f7fbf485bde6e5f80cf38d8890fa970d7a2fafdd628314a27bee7"
+    },
+    "replay_evidence": {
+      "rows": 0,
+      "sha256": "cb0cacbcc96fb3963272ce0793fdb53c3554536555e0efdfc225ef6865c1034d"
+    },
+    "transition": {
+      "rows": 0,
+      "sha256": "2c0c1f0345fe44428f1e0bfce2dafc824959542ca3ffe774d6e43dbb65e0b532"
+    },
+    "slow43_by_state42": {
+      "rows": 28,
+      "sha256": "7036a454ffbd60ff329e015b86c261ac117ebf9cb9875078e3afe8b809631496"
+    },
+    "retention": {
+      "rows": 0,
+      "sha256": "f8521b2669288dfb3d1c53f6c223870b01e38ec2cbf9938dabbd49bd3d4c6168"
+    },
+    "transition_episodes": {
+      "rows": 0,
+      "sha256": "7bf20126a9f180cd011ad0ccc923a9f10a474ce3fb8a280e3091935c6bee7b1d"
+    },
+    "original28": {
+      "rows": 28,
+      "sha256": "db4f5da2080ea4fa75b67ba54733843631a6454bf3c9777d187de006fb1b597d"
+    },
+    "pairing_errors": {
+      "rows": 0,
+      "sha256": "8ab54e45525a5866b7621017cd0215273b568010a5162ce47102d02580d50a1c"
+    }
+  },
+  "historical_verified": true,
+  "partial_proofs": {},
+  "incomplete": [
+    "D3"
+  ],
+  "scripts": {
+    "src/check_cases_c.py": "e618958d4547712fd3ee21f7f8126fdb085d6adf73eff7ede2c16f6c43cb67d9",
+    "src/finalize_c.py": "8175b6c29edf3c7088008af1a5419036cce0ab852dff394127c14ee2292ff820",
+    "src/partial_c.py": "01c141ca1df4c4dc97838560d5d02dd4a937c368c6bc0c88aecb54cba99135ec",
+    "src/report_c.py": "4e194595780b57e1ca2e2622e08a07b765f057f65eb987700e81b2f47093dd43",
+    "src/run_c.py": "7a3ae26f3f163b0b265e90e63fe4720e9846e2065bea4b010949d047e39d6d6c",
+    "src/stats_c.py": "c6ad8911b504a097c1723bb59c8279e1386e4e1ae749047d3dd7e2463b028319",
+    "src/verify_c.py": "78d7c2058f6b9247823a89da83217b5d8181a24b8f192bb8759c49e9f0c48849"
+  }
+}

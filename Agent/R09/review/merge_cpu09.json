@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "device": "CPU",
+  "gpu_initialized": false,
+  "scope": "synthetic EMA export regression only",
+  "seed": 9021,
+  "source_sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "elapsed_s": 45.62968271301361,
+  "source_code": {
+    "/home/jmguo/code/LooSkip/Agent/R09/review/test_merge_cpu09.py": "81df234938747c0a34c55fbbcc5aeffe27d88bcc62b3f363989c14895c97fe17",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/deploy09.py": "f35509a6054b247097cf57dea59068f5091219cb940a066ebeb16133688bca08",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/state09.py": "812cb808cbfa3964049909054ad2d009b2ca1d676c0370ec1222e98e1013c9a8",
+    "/home/jmguo/code/LooSkip/Agent/R09/src/policy09.py": "8f1edba86867b2abcc50fd359b1112a012deaf07a53ac076581edbca714afb1f"
+  },
+  "changed": 24,
+  "unchanged_named_entries": 973,
+  "dual_name_storage_aliases": 24,
+  "all_action_aliases_equal": true,
+  "independent_fp64_abs_max": 2.961083026861808e-08,
+  "residuals": [
+    {
+      "key": "blocks.3.self_attn.q.weight",
+      "abs_max": 1.4756297212048367e-08,
+      "rel_l2": 1.154940840159252e-05
+    },
+    {
+      "key": "blocks.3.self_attn.k.weight",
+      "abs_max": 1.4851266325893058e-08,
+      "rel_l2": 1.1800861615333504e-05
+    },
+    {
+      "key": "blocks.3.self_attn.v.weight",
+      "abs_max": 1.3814010201544267e-08,
+      "rel_l2": 1.1308055785580888e-05
+    },
+    {
+      "key": "blocks.3.self_attn.o.weight",
+      "abs_max": 7.441575844820353e-09,
+      "rel_l2": 6.7779417608946e-06
+    },
+    {
+      "key": "blocks.4.self_attn.q.weight",
+      "abs_max": 1.4778765542494319e-08,
+      "rel_l2": 1.1634024713417223e-05
+    },
+    {
+      "key": "blocks.4.self_attn.k.weight",
+      "abs_max": 1.4556824692112222e-08,
+      "rel_l2": 1.232258622335688e-05
+    },
+    {
+      "key": "blocks.4.self_attn.v.weight",
+      "abs_max": 1.4865668193598733e-08,
+      "rel_l2": 1.1336179797538199e-05
+    },
+    {
+      "key": "blocks.4.self_attn.o.weight",
+      "abs_max": 7.45011406165089e-09,
+      "rel_l2": 6.755359217672969e-06
+    },
+    {
+      "key": "blocks.5.self_attn.q.weight",
+      "abs_max": 2.961083026861808e-08,
+      "rel_l2": 1.1562577535809668e-05
+    },
+    {
+      "key": "blocks.5.self_attn.k.weight",
+      "abs_max": 1.488544886278035e-08,
+      "rel_l2": 1.1978495485463366e-05
+    },
+    {
+      "key": "blocks.5.self_attn.v.weight",
+      "abs_max": 1.4029725862725433e-08,
+      "rel_l2": 1.1399544916976885e-05
+    },
+    {
+      "key": "blocks.5.self_attn.o.weight",
+      "abs_max": 7.447956578123731e-09,
+      "rel_l2": 6.963822119355462e-06
+    },
+    {
+      "key": "blocks.6.self_attn.q.weight",
+      "abs_max": 2.719169626822556e-08,
+      "rel_l2": 1.1635043308940413e-05
+    },
+    {
+      "key": "blocks.6.self_attn.k.weight",
+      "abs_max": 1.4858541510389778e-08,
+      "rel_l2": 1.1925476832775564e-05
+    },
+    {
+      "key": "blocks.6.self_attn.v.weight",
+      "abs_max": 1.4314029349267237e-08,
+      "rel_l2": 1.1487521506219555e-05
+    },
+    {
+      "key": "blocks.6.self_attn.o.weight",
+      "abs_max": 7.472047453156976e-09,
+      "rel_l2": 6.951966466601802e-06
+    },
+    {
+      "key": "blocks.7.self_attn.q.weight",
+      "abs_max": 2.119607883476057e-08,
+      "rel_l2": 1.1444931540526238e-05
+    },
+    {
+      "key": "blocks.7.self_attn.k.weight",
+      "abs_max": 1.4869324980108344e-08,
+      "rel_l2": 1.1929774840656101e-05
+    },
+    {
+      "key": "blocks.7.self_attn.v.weight",
+      "abs_max": 1.4361755493132091e-08,
+      "rel_l2": 1.0967335009462691e-05
+    },
+    {
+      "key": "blocks.7.self_attn.o.weight",
+      "abs_max": 7.4370678669805936e-09,
+      "rel_l2": 6.884917104653469e-06
+    },
+    {
+      "key": "blocks.8.self_attn.q.weight",
+      "abs_max": 2.5648861050597003e-08,
+      "rel_l2": 1.1271046059070433e-05
+    },
+    {
+      "key": "blocks.8.self_attn.k.weight",
+      "abs_max": 2.7753305393017668e-08,
+      "rel_l2": 1.1954194262747601e-05
+    },
+    {
+      "key": "blocks.8.self_attn.v.weight",
+      "abs_max": 1.4686905446589099e-08,
+      "rel_l2": 1.1038253547620323e-05
+    },
+    {
+      "key": "blocks.8.self_attn.o.weight",
+      "abs_max": 7.405354527804725e-09,
+      "rel_l2": 6.86488803034684e-06
+    }
+  ],
+  "synthetic_ema_digest": "7986cf3095fa33ea8bbe46fd139b9a3368bd416e5c7094b5eb21fc3db9a35974",
+  "interrupted_bytes": 65536,
+  "prior_checkpoint_verified": true,
+  "orphan_recovered": true,
+  "temporary_export_sha256": "29c2523ade73617c75a44a08e5cc8dcfe8867f385428a61c963e579fc24ce59f",
+  "temporary_export_bytes": 2340197993,
+  "native_loader": {
+    "pid": 1601518,
+    "keys": 338,
+    "step_condition": true
+  },
+  "deleted_temporary_tree": true,
+  "command": "source env.sh && nice -n 10 \"$TRAIN\" review/test_merge_cpu09.py"
+}

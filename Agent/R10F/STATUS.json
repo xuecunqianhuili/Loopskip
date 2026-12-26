@@ -1,0 +1,299 @@
+{
+  "identity": {
+    "name": "R10F-F3-F5-10850",
+    "start": 6510,
+    "end": 10850,
+    "F3": "79ced846c0493c96a763407b90176ad354a9ea7226bb13a41fc7a78099df5e69",
+    "C5": "3ff206a98e001a46a1191baf1268a028a4ffe6e1d3ff70967404013842b1f8be"
+  },
+  "beijing": "2026-12-23T15:00:56+08:00",
+  "utc": "2026-12-23T07:00:56.122880+00:00",
+  "stage": "COMPLETE",
+  "phase": {
+    "stage": "COMPLETE",
+    "next": "见 RETURN.md，共享 B1 已测，独占精测待补",
+    "driver": 3318862,
+    "utc": "2026-12-23T07:00:50.840942+00:00"
+  },
+  "devices": [
+    {
+      "i": 0,
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "pids": [
+        9545,
+        14422,
+        1596670,
+        1652222,
+        1654955,
+        2257142,
+        2720826,
+        2788467,
+        2855951,
+        2855989,
+        2856009,
+        2856010
+      ],
+      "free_MiB": 17688,
+      "used_MiB": 63467,
+      "util": 0
+    },
+    {
+      "i": 1,
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "pids": [
+        9546,
+        1043840,
+        2788468,
+        2856353,
+        2856354,
+        2856355,
+        2856356
+      ],
+      "free_MiB": 17021,
+      "used_MiB": 64134,
+      "util": 0
+    },
+    {
+      "i": 2,
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "pids": [
+        9547,
+        1698208,
+        2257142,
+        2788469,
+        2858796,
+        2858797,
+        2858798,
+        2858799
+      ],
+      "free_MiB": 6461,
+      "used_MiB": 74693,
+      "util": 0
+    },
+    {
+      "i": 3,
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pids": [
+        9548,
+        1654955,
+        2788470,
+        2788474,
+        2854066,
+        2854067,
+        2854068,
+        2854069,
+        2854970,
+        2854997,
+        2855028,
+        2855029
+      ],
+      "free_MiB": 19188,
+      "used_MiB": 61967,
+      "util": 0
+    },
+    {
+      "i": 4,
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "pids": [
+        9549,
+        1302139,
+        1596670,
+        2788471,
+        2859137,
+        2859138,
+        2859139,
+        2859140
+      ],
+      "free_MiB": 2352,
+      "used_MiB": 78803,
+      "util": 0
+    },
+    {
+      "i": 5,
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "pids": [
+        9550,
+        1043836,
+        2788472,
+        2856236,
+        2856237,
+        2856238,
+        2856239
+      ],
+      "free_MiB": 17275,
+      "used_MiB": 63880,
+      "util": 0
+    },
+    {
+      "i": 6,
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "pids": [
+        9551,
+        2159250,
+        2720826,
+        2788473,
+        2856817,
+        2856819,
+        2856821,
+        2856822
+      ],
+      "free_MiB": 9698,
+      "used_MiB": 71457,
+      "util": 0
+    },
+    {
+      "i": 7,
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pids": [
+        9552,
+        581153,
+        1079059
+      ],
+      "free_MiB": 6970,
+      "used_MiB": 74185,
+      "util": 0
+    }
+  ],
+  "gpu_error": null,
+  "step": 10850,
+  "extra_steps": 4340,
+  "epoch": 5,
+  "loss_main": 0.0015763581534962595,
+  "loss_future": 0.5889449676910004,
+  "loss_total": 0.011600811486829754,
+  "train": {
+    "step": 10850,
+    "added": 4340,
+    "epoch": 5,
+    "valid": 81,
+    "valid_aux": 77,
+    "valid_fraction": 0.9506172839506173,
+    "n_fm": 60,
+    "n_sc": 21,
+    "loss_main": 0.0015763581534962595,
+    "loss_future": 0.5889449676910004,
+    "loss_total": 0.011600811486829754,
+    "loss_fm": 0.004061824083328247,
+    "loss_sc": 0.00027763311352048604,
+    "grad_lora": 0.004528344608843327,
+    "grad_head": 0.005130276549607515,
+    "clip_factor": 1.0,
+    "clip_head": 1.0,
+    "lr_lora": 5e-06,
+    "lr_head": 2.9999999999999997e-05,
+    "sample_sha256": "77530d5f28d87cae7a37a5578f3e87d9f82afea30b2b440d1f274c539647216c",
+    "aux_sha256": "7a428842bd4638b3ba3da531b6ce161599f47d574c2c65414a1a1cae933a3b5d",
+    "sec": 1.6663578680017963,
+    "peak_GiB": 5.5902252197265625,
+    "reserved_GiB": 5.61328125,
+    "utc": "2026-12-22T12:43:23.004252+00:00",
+    "steps_s": 0.41981168795785606,
+    "eta_s": 0.0,
+    "checkpoint": "/home/jmguo/code/LooSkip/Agent/R10F/checkpoints/step_10850.pt",
+    "elapsed": 8112.843609624999
+  },
+  "throughput": null,
+  "eta_s": null,
+  "eta_beijing": null,
+  "eval": {
+    "case": "F5_43",
+    "stage": "formal",
+    "utc": "2026-12-23T06:53:47.476378+00:00",
+    "completed_waves": 500,
+    "total_waves": 500,
+    "episodes": 2000,
+    "wall_s": 2582.0628626089892,
+    "eta_s": 0.0,
+    "episodes_per_hour": 2788.468129209262
+  },
+  "completed_waves": 500,
+  "formal": {
+    "F3_43": 2000,
+    "C5_43": 2000,
+    "F5_42": 2000,
+    "F3_42": 2000,
+    "C3_43": 2000,
+    "F5_43": 2000,
+    "C5_42": 2000,
+    "C3_42": 2000
+  },
+  "checkpoint": "/home/jmguo/code/LooSkip/Agent/R10F/checkpoints/step_10850.pt",
+  "next": "见 RETURN.md，共享 B1 已测，独占精测待补",
+  "anomaly": null,
+  "watcher": 254286,
+  "next_check_seconds": 1170,
+  "selfcheck_waves": {
+    "F3_42": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "C3_42": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "C3_43": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "F3_43": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "F5_42": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "C5_42": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "C5_43": {
+      "repeatA": 8,
+      "repeatB": 8
+    },
+    "F5_43": {
+      "repeatA": 8,
+      "repeatB": 8
+    }
+  },
+  "selfcheck_done": 128,
+  "selfcheck_required": 128,
+  "committed_waves_by_group": {
+    "F3_42": 500,
+    "C3_42": 500,
+    "C3_43": 500,
+    "F3_43": 500,
+    "F5_42": 500,
+    "C5_42": 500,
+    "C5_43": 500,
+    "F5_43": 500
+  },
+  "required_new_episodes": 8000,
+  "new_episodes_committed": 8000,
+  "published_cases": [
+    "F3_42",
+    "C3_42",
+    "C3_43",
+    "F3_43",
+    "F5_42",
+    "C5_42",
+    "C5_43",
+    "F5_43"
+  ],
+  "B1_measured": true,
+  "B1_exclusive": false,
+  "sixty_minute_target": "2000 formal episodes per group, full elapsed only",
+  "physical_schedule": "dynamic B4",
+  "cross_device_validated": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "admit_single_MiB": 12032,
+  "admit_double_MiB": 24576
+}

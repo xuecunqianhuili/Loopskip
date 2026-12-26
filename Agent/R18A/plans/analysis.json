@@ -1,0 +1,64 @@
+{
+  "signature": "115120d1461c6ac7e6be06544790ec9d2a4dc0bfdfb3de1931c3cc5435c3f04a",
+  "spec": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "anchors": {
+      "../R10F/src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "../R10F/src/adapter/harness.py": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+      "../R14B/plans/frozen.sha256": "ab2d695f6ae21f5e9f21c16fb7b68eb293c1b8a16eb990dcebcf127c0ea06983",
+      "../R14C/plans/frozen.sha256": "18a2d8890a895153c723779bf640a96952ec116a0f26b953302177ee62417123",
+      "../R16/DONE": "a6e9fdfbd3fe414f980f77351e8bcf3660b812e84cddbe609c5cd5e8a35315e7",
+      "../R17/DONE": "439f92091be43c11e03baca8b3372243fa3b736db9ea655b2163b9d0cf56334a",
+      "../R17/checks/history.json": "6faca72c3ea0cb57e8b38df448edb855654cb2126c0c0ca643568e2a10fac896",
+      "../R17/checks/labels.json": "e54095240e5c2d0bce4da3985b7fcb64ecf1155f66df1449dd52c80912562c31",
+      "../R17/checks/waves_audit.json": "89899095d6fc8edfb6f288e7f11dda349df377f9070703c00db86c9702d58c52",
+      "../R17/plans/deployment.json": "a9c8df79dd8c4d0f9296de41c3217e32b20e9529daf7585f9e82ae3487318281",
+      "../R17/plans/run.json": "616edb2699ab2581127ce946b8e3bc46e9b1f32440919b7976cb1a7bb6ea7550",
+      "/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/specs.py": "57a7704eb197e53b095a100841bc57b6a8f2fa76f2539f5e8e0b48bee12c75d4"
+    },
+    "baseline_map": {
+      "B": "BS2-42",
+      "P": "P42",
+      "R": "R17",
+      "S": "R16"
+    },
+    "cpu_only": true,
+    "executable": "/home/jmguo/miniconda3/envs/easywam/bin/python",
+    "join": [
+      "suite",
+      "task_id",
+      "init_state",
+      "stabilized_state_hash"
+    ],
+    "numpy": "1.26.4",
+    "prefix": 8,
+    "python": "3.10.22 (main, Oct  1 2026, 20:14:04) [GCC 14.3.0]",
+    "raw_sources": [
+      "checks/sources.json",
+      "checks/dev_sources.json",
+      "checks/fields.json"
+    ],
+    "reps": 5000,
+    "router": "2730346011507da938bdc8f0371e5ee36c2c1e2346267a61284f465332eeed77",
+    "scripts": {
+      "env.sh": "fdeee5f3ade78700d91cd3ae43022ee8aab60e0eba2f9e62fee467dd6f6abf23",
+      "launch.sh": "f25e8925e4365945f9f0ebde36c4ed173618402e1c9fa2cb53ca4faa3758c367",
+      "reproduce_commands.sh": "851625286f327499f2283cf222b757e9391b8d794a1e952ffb7d3b7e51bea4e3",
+      "run_all.sh": "27811fa7a81ad7ad5d5dae6dbaed9be645887ae49ef1c839740c4b717d5262b5",
+      "src/dev18.py": "ef1d285cf699af04a26a2e601cdfa938e0fd83a6a6eee3d4950468c78bb31111",
+      "src/events18.py": "ab3acc0bf871ce5ca92fcc27667d8c176d516229e4b5bab68b2c8be24848d413",
+      "src/join18.py": "a3f0a484f7857ce643a18b27971caac81a997ef2185580ac079f8ac4a326219b",
+      "src/prefix18.py": "0e0a83eaffaf40038981f6400b6093940bd15c9727b2c1d3585e24ef2d276b3d",
+      "src/report18.py": "0f5f5bcd6af2a0022433454653cf3d3fb4453b71feb731116c69983a0c9cbb15",
+      "src/section2.py": "5eb27c4f2ec7c9b1cff88296a777a5920d0f7f32e89fed4d1d237910289936ec",
+      "src/signature18.py": "251b1f1e0658d7fd9df0f5579a4060c5362ba5301e4722f1d471d16842485191",
+      "src/verify18.py": "0e0c7c3f5a966257df98dfe6db16f058913e47a62b84e141a37d32a1cfe6b07e"
+    },
+    "seed": 18042,
+    "task": "R18A",
+    "threads": 1,
+    "units": "Within-task and outcome, resample whole episodes. Dev anchors share a root.",
+    "workdir": "/home/jmguo/code/LooSkip/Agent/R18A"
+  }
+}

@@ -1,0 +1,257 @@
+{
+ "active_workers": 0,
+ "beijing": "2026-12-22T23:59:24+08:00",
+ "blockers": [
+  "gr1 PnPCanToDrawerClose seed 0, EGL raw RGB[7,1162,2] 79 vs 80, same MuJoCo state. See review/render_issue.json and checks/gr1/e88*/render_gate.json."
+ ],
+ "cold_trials": 32,
+ "delivery": "RETURN.md",
+ "disk_free_GiB": 16360,
+ "downloads": {
+  "gr1_assets": {
+   "bytes": 3989976494,
+   "total": 3989976494,
+   "verified": true
+  },
+  "robocasa_gr1": {
+   "bytes": 2340640237,
+   "total": 2340640237,
+   "verified": true
+  },
+  "robotwin50": {
+   "bytes": 2340331885,
+   "total": 2340331885,
+   "verified": true
+  }
+ },
+ "eta": null,
+ "full_started": false,
+ "gpu": [
+  {
+   "free_MiB": 9235,
+   "id": 0,
+   "jobs": [
+    [
+     "9545",
+     "40102"
+    ],
+    [
+     "14422",
+     "10078"
+    ],
+    [
+     "1315645",
+     "15298"
+    ],
+    [
+     "1906585",
+     "6325"
+    ]
+   ],
+   "pci": "0000:3d:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+  },
+  {
+   "free_MiB": 11015,
+   "id": 1,
+   "jobs": [
+    [
+     "9546",
+     "40102"
+    ],
+    [
+     "3978681",
+     "30010"
+    ]
+   ],
+   "pci": "0000:42:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+  },
+  {
+   "free_MiB": 18483,
+   "id": 2,
+   "jobs": [
+    [
+     "9547",
+     "40102"
+    ],
+    [
+     "1315647",
+     "15298"
+    ],
+    [
+     "1888880",
+     "7214"
+    ]
+   ],
+   "pci": "0000:61:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+  },
+  {
+   "free_MiB": 8380,
+   "id": 3,
+   "jobs": [
+    [
+     "9548",
+     "40102"
+    ],
+    [
+     "766381",
+     "24248"
+    ],
+    [
+     "3843040",
+     "5622"
+    ]
+   ],
+   "pci": "0000:67:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+  },
+  {
+   "free_MiB": 9274,
+   "id": 4,
+   "jobs": [
+    [
+     "9549",
+     "40102"
+    ],
+    [
+     "1775206",
+     "27062"
+    ],
+    [
+     "1891307",
+     "4658"
+    ]
+   ],
+   "pci": "0000:ad:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+  },
+  {
+   "free_MiB": 10917,
+   "id": 5,
+   "jobs": [
+    [
+     "9550",
+     "40102"
+    ],
+    [
+     "3349829",
+     "30110"
+    ]
+   ],
+   "pci": "0000:b1:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+  },
+  {
+   "free_MiB": 22702,
+   "id": 6,
+   "jobs": [
+    [
+     "9551",
+     "40102"
+    ],
+    [
+     "1315640",
+     "15298"
+    ],
+    [
+     "1907454",
+     "2994"
+    ]
+   ],
+   "pci": "0000:d0:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+  },
+  {
+   "free_MiB": 7856,
+   "id": 7,
+   "jobs": [
+    [
+     "9552",
+     "40102"
+    ],
+    [
+     "15254",
+     "17868"
+    ],
+    [
+     "1315574",
+     "15298"
+    ]
+   ],
+   "pci": "0000:d3:00.0",
+   "protected": [],
+   "util": 0,
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+  }
+ ],
+ "gr1": "UNSTABLE",
+ "gr1_gate": "16/16 signed, 8 policy and command pairs equal. Raw renderer drift at 20/480 paired planning points. Full blocked.",
+ "gr1_measurements": {
+  "NVML_process_group_peak_MiB": 5485,
+  "card_min_free_MiB": 8173,
+  "cold_trials": 16,
+  "cold_trials_per_hour": 29.966643299127252,
+  "control_wall_s": 1100.0047470530008,
+  "issued_controls": 11520,
+  "planning_requests": 960,
+  "planning_s": 337.6964531559679,
+  "reserved_MiB": 5010,
+  "samples": 253,
+  "shared_gpu_util_mean_pct": 0,
+  "wall_to_last_commit_s": 1922.137205193
+ },
+ "gr1_signature": "e88e27bfc7749f99a33c64b32ac42da7a8c8ff277bbb7ce55cfdc9721108cdc4",
+ "last_authorized_stage": "selftest twin --gpu 2",
+ "resource_hold_s": 3024,
+ "scored": false,
+ "stage": "engineering complete, stopped",
+ "throughput": {
+  "gr1": {
+   "episodes_h": 29.966643299127252,
+   "scope": "engineering wall time including interruptions"
+  },
+  "twin": {
+   "episodes_h": 10.997209375749133,
+   "scope": "engineering wall time including interruptions"
+  }
+ },
+ "training_started": false,
+ "twin": "READY",
+ "twin_gate": "Step-0 clean and randomized, 16/16, 8 exact cold pairs, recovery verified",
+ "twin_measurements": {
+  "NVML_process_group_peak_MiB": 11374,
+  "card_min_free_MiB": 2184,
+  "cold_trials": 16,
+  "cold_trials_per_hour": 10.997209375749133,
+  "control_wall_s": 337.40239028499855,
+  "issued_controls": 1836,
+  "planning_requests": 82,
+  "planning_s": 76.62193494200983,
+  "reserved_MiB": 5010,
+  "samples": 307,
+  "shared_gpu_util_mean_pct": 0,
+  "wall_to_last_commit_s": 5237.692402858
+ },
+ "twin_signature": "407959e34ccbe2584241425ec15bc576137ca69b8f22487f5c5360c3bba797af",
+ "verify": {
+  "gr1": 1,
+  "log": "logs/final_verify.log",
+  "twin": 0
+ }
+}

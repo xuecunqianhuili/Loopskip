@@ -1,0 +1,80 @@
+{
+ "backend": "31be4ec1d8187e1aaad34688cb745a015300a699a4f03739070c987394a24ef3",
+ "bench": "robocasa_gr1",
+ "checkpoint": {
+  "candidate": "E",
+  "checkpoint_sha256": "1269f152bf669beabc6967073be0403a22666653e73611d26fdf5bfdcc0f3932",
+  "stats_sha256": "4c5e6d8b68c947665b0729cb7de3eaf7472f815e83428bc86ede5eeb7474c544",
+  "weights": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E/policy.pt"
+ },
+ "command": {
+  "action.left_arm": {
+   "dtype": "float32",
+   "max": 0.5070741772651672,
+   "min": -2.135355234146118,
+   "sha256": "c4597845b63121fab1f6cb65c51e7438bbeb5368ee0318d94f4dc275251d05fe",
+   "shape": [
+    1,
+    12,
+    7
+   ]
+  },
+  "action.left_hand": {
+   "dtype": "float32",
+   "max": 3.007317066192627,
+   "min": -2.997044324874878,
+   "sha256": "de42ecf5516f452e9fa2a7952449e89a20c4c65de13c1bf10baf345990e24195",
+   "shape": [
+    1,
+    12,
+    6
+   ]
+  },
+  "action.right_arm": {
+   "dtype": "float32",
+   "max": 0.25180307030677795,
+   "min": -2.2736518383026123,
+   "sha256": "3071ca3794182f865299631d83305c03a15601c48c66a222873500eb5df2f32f",
+   "shape": [
+    1,
+    12,
+    7
+   ]
+  },
+  "action.right_hand": {
+   "dtype": "float32",
+   "max": 3.0022013187408447,
+   "min": -3.0182714462280273,
+   "sha256": "d546af59ea76a6e8010cbb9283ec833b1016c7578196a3aa8b085fd400a0a40d",
+   "shape": [
+    1,
+    12,
+    6
+   ]
+  },
+  "action.waist": {
+   "dtype": "float32",
+   "max": 0.004401440732181072,
+   "min": -0.008919773623347282,
+   "sha256": "d2220b6c36529ab9d365b18451a8c89f414d18f095db33f4dd367fdb83feda7a",
+   "shape": [
+    1,
+    12,
+    3
+   ]
+  }
+ },
+ "compared": 156,
+ "demo": 0,
+ "frame": 0,
+ "full_allowed": false,
+ "graph_tested": false,
+ "input": "1d81d379737f65fa9957161a97b69d74bd971c672fce1e3a31805d57c5cd693e",
+ "mode": "CPU FP32, graph body eager, frozen prompt, unscored",
+ "native_gpu_gate": false,
+ "prompt_sha256": "ec78c840de01a4563dbb3347582516a10072d36c9a86c1e99d19833fb6bd2237",
+ "simulated": false,
+ "status": "PASS",
+ "time": "2026-12-25T16:55:00+08:00",
+ "trace": "5ba00a800946db3adf6166b3f565c0dec46b66bd1025af2334b245c73a5831ee"
+}

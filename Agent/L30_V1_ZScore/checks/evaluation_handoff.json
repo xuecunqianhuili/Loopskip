@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-18T16:18:30.182319+00:00",
+  "old_parent": 3171941,
+  "old_idle_child": 52777,
+  "new_pid": 1423541,
+  "prior": {
+    "label": "WAIT_FOR_RESERVED_UUIDS",
+    "utc": "2026-12-18T16:16:17.458592+00:00",
+    "required": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "eligible": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "reason": "Retire only the idle 32 GiB scheduling wait after B0_N5. No active workers.",
+  "required_free_mib": 20480,
+  "measured_peak_gib": 8.685546875
+}

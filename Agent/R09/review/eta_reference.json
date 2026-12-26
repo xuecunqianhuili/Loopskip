@@ -1,0 +1,30 @@
+{
+  "scope": "Historical R08 measurements and budget arithmetic only. No R09 formal timing yet.",
+  "train_R08_8gpu_h": 23.787529621015008,
+  "optimizer_s": 1.3154394260469129,
+  "two_arm_h_at_historical_rate": 4.757505924203001,
+  "eval_8gpu_case_minutes": 35.89510486125946,
+  "six_case_h_at_historical_rate": 3.589510486125946,
+  "historical_requests": 40139,
+  "historical_asynchronous_batches": 27955,
+  "synchronous_if_historical_lengths": {
+    "total_batches": 16247,
+    "by_worker": {
+      "0": 2999,
+      "1": 2169,
+      "2": 2173,
+      "3": 1732,
+      "4": 2047,
+      "5": 1286,
+      "6": 1991,
+      "7": 1850
+    },
+    "padding_fraction": 0.3823628977657414
+  },
+  "caveats": [
+    "R09 adds auxiliary action paths and freezes video parameters",
+    "synchronous B4 waves differ from historical asynchronous scheduling",
+    "wait, gates, self-tests, restarts, B1 and review are extra",
+    "no reliable release time from the host"
+  ]
+}

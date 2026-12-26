@@ -1,0 +1,205 @@
+{
+  "config": {
+    "cards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sharing": true,
+    "optimizer": "DDP + sharded FP32 fused AdamW and EMA",
+    "allocator_reserve_gib": 5,
+    "shards": [
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "micro_cap": 10,
+    "accum": 2,
+    "workers": 2,
+    "pack": true,
+    "recompute": true,
+    "init_sha256": "b29382988d3fcf32a5f2973ceaefde3c5f70d0ea442dfaa451f7f792ef7da6ed",
+    "stats": "d00704a5c3280d4361ba0fa4abb3d73d97c8198d797557a65b71a9aaf063b920",
+    "attempt": "a1"
+  },
+  "models": {
+    "M1": {
+      "name": "M1",
+      "step": 100,
+      "config": {
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "sharing": true,
+        "optimizer": "DDP + sharded FP32 fused AdamW and EMA",
+        "allocator_reserve_gib": 5,
+        "shards": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ],
+        "micro_cap": 10,
+        "accum": 2,
+        "workers": 2,
+        "pack": true,
+        "recompute": true,
+        "init_sha256": "b29382988d3fcf32a5f2973ceaefde3c5f70d0ea442dfaa451f7f792ef7da6ed",
+        "stats": "d00704a5c3280d4361ba0fa4abb3d73d97c8198d797557a65b71a9aaf063b920",
+        "attempt": "a1"
+      },
+      "device_metrics": [
+        {
+          "physical": 0,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.62432861328125,
+          "wall_s": 491.56706258199847,
+          "steady_s": 460.9855637520013,
+          "data_wait_fraction": 0.000215998284663434
+        },
+        {
+          "physical": 1,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.64971923828125,
+          "wall_s": 491.5624892199994,
+          "steady_s": 460.9794596460015,
+          "data_wait_fraction": 0.00018799217667757947
+        },
+        {
+          "physical": 2,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.63214111328125,
+          "wall_s": 491.5621776620028,
+          "steady_s": 460.9845379340004,
+          "data_wait_fraction": 0.00017199062320638703
+        },
+        {
+          "physical": 3,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.63800048828125,
+          "wall_s": 491.56223137399866,
+          "steady_s": 460.98291987500124,
+          "data_wait_fraction": 0.0002033653481284319
+        },
+        {
+          "physical": 4,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.61456298828125,
+          "wall_s": 491.5617165460026,
+          "steady_s": 460.98057170200263,
+          "data_wait_fraction": 0.0002014437520521152
+        },
+        {
+          "physical": 5,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.66925048828125,
+          "wall_s": 491.56044094000026,
+          "steady_s": 460.9836114080026,
+          "data_wait_fraction": 0.00019604500199372194
+        },
+        {
+          "physical": 6,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.67510986328125,
+          "wall_s": 491.55949465899903,
+          "steady_s": 460.9816300069979,
+          "data_wait_fraction": 0.00019354192923594571
+        },
+        {
+          "physical": 7,
+          "peak_reserved_gib": 29.490234375,
+          "peak_alloc_gib": 29.31539011001587,
+          "margin_gib": 8.68292236328125,
+          "wall_s": 491.5602255220001,
+          "steady_s": 460.98392645700005,
+          "data_wait_fraction": 0.00018376474563502516
+        }
+      ],
+      "steady_steps_s": 0.20608020612790298,
+      "peak_reserved_gib": 29.490234375,
+      "min_free_gib": 8.61456298828125,
+      "eta_full_seconds": 105298.80772019399,
+      "max_data_wait": 0.000215998284663434,
+      "total_wall_s": 491.56706258199847,
+      "gpu_hours": 1.092371250182219,
+      "unused": [],
+      "finite": true
+    }
+  }
+}

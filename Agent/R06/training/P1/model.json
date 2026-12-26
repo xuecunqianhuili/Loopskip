@@ -1,0 +1,4838 @@
+{
+  "utc": "2026-12-19T07:53:22.163381+00:00",
+  "params": {
+    "total": 1534479559,
+    "trainable": 117964800,
+    "sides": {
+      "video": 76677120,
+      "action": 41287680
+    },
+    "lora_modules": 600
+  },
+  "trainable": {
+    "mot.mixtures.video.blocks.0.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.0.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.0.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.0.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.1.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.1.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.1.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.2.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.2.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.2.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.3.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.3.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.3.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.4.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.4.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.4.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.5.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.5.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.5.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.6.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.6.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.6.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.7.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.7.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.7.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.8.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.8.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.8.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.9.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.9.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.9.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.10.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.10.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.10.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.11.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.11.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.11.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.12.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.12.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.12.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.13.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.13.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.13.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.14.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.14.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.14.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.15.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.15.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.15.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.16.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.16.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.16.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.17.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.17.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.17.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.18.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.18.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.18.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.19.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.19.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.19.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.20.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.20.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.20.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.21.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.21.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.21.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.22.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.22.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.22.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.23.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.23.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.23.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.24.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.24.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.24.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.25.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.25.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.25.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.26.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.26.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.26.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.27.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.27.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.27.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.28.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.28.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.28.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.self_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.q.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.k.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.v.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.cross_attn.o.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.ffn.0.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.video.blocks.29.ffn.0.B": [
+      6144,
+      64
+    ],
+    "mot.mixtures.video.blocks.29.ffn.2.A": [
+      64,
+      6144
+    ],
+    "mot.mixtures.video.blocks.29.ffn.2.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.0.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.0.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.0.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.0.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.0.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.1.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.1.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.1.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.1.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.1.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.2.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.2.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.2.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.2.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.2.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.3.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.3.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.3.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.3.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.3.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.4.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.4.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.4.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.4.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.4.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.5.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.5.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.5.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.5.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.5.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.6.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.6.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.6.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.6.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.6.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.7.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.7.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.7.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.7.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.7.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.8.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.8.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.8.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.8.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.8.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.9.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.9.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.9.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.9.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.9.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.10.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.10.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.10.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.10.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.10.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.11.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.11.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.11.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.11.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.11.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.12.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.12.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.12.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.12.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.12.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.13.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.13.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.13.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.13.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.13.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.14.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.14.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.14.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.14.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.14.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.15.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.15.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.15.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.15.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.15.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.16.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.16.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.16.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.16.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.16.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.17.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.17.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.17.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.17.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.17.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.18.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.18.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.18.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.18.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.18.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.19.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.19.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.19.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.19.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.19.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.20.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.20.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.20.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.20.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.20.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.21.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.21.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.21.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.21.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.21.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.22.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.22.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.22.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.22.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.22.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.23.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.23.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.23.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.23.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.23.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.24.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.24.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.24.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.24.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.24.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.25.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.25.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.25.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.25.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.25.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.26.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.26.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.26.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.26.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.26.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.27.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.27.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.27.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.27.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.27.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.28.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.28.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.28.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.28.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.28.ffn.2.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.29.self_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.q.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.q.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.k.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.k.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.v.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.v.B": [
+      1536,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.o.A": [
+      64,
+      1536
+    ],
+    "mot.mixtures.action.blocks.29.cross_attn.o.B": [
+      512,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.ffn.0.A": [
+      64,
+      512
+    ],
+    "mot.mixtures.action.blocks.29.ffn.0.B": [
+      2048,
+      64
+    ],
+    "mot.mixtures.action.blocks.29.ffn.2.A": [
+      64,
+      2048
+    ],
+    "mot.mixtures.action.blocks.29.ffn.2.B": [
+      512,
+      64
+    ]
+  },
+  "config": {
+    "stage": "P1",
+    "dry": false,
+    "source": "523c5c7e1cfada350231ce90c464a239d64e3b5141355dd0fdec809e03844131",
+    "micro": 16,
+    "recompute": true,
+    "workers": 2,
+    "graph_train": true,
+    "directory": "training/P1",
+    "available_gib": 40.0712890625,
+    "cards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "accum": 1,
+    "resume": false
+  },
+  "torch": "2.11.0+cu128"
+}

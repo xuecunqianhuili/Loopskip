@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-18T16:22:01.684990+00:00",
+  "step": 21700,
+  "rows": 2171,
+  "csv_sha256": "7166de1b24fb44933603ea009cd4e99cba3b67e5cfce84dfa404d98306762980",
+  "raw_sha256": "7457adfe8e74ea091ad4f42900abbc11c6b0a25b2cd36ceb0a2beb0c62444d4d",
+  "ema_sha256": "409c79e7ebbb050dbc09337205299013c84f43d06bb166174c9f2721b4b16f02",
+  "stats_file_sha256": "1f385bc207c21b20c4e9390a9cbe47efc5454839a7a67ace276de2dd10583718",
+  "raw_ema_export_equal": true,
+  "tensors": 1656,
+  "latency_cases": [
+    "B0_N2",
+    "B0_N5",
+    "E1a",
+    "E1b",
+    "E1d",
+    "E1d_N6",
+    "E1c"
+  ],
+  "eval_cases": [
+    "B0_N5",
+    "E1a",
+    "E1b",
+    "E1d",
+    "E1c"
+  ],
+  "latency_sha256": "15de08a9a00ded14073a6416fcf69bf6bec100dd74142cc7632d66fef9f0cb92",
+  "last_1000_logged_means": {
+    "loss_total": 0.13662324760854244,
+    "loss_k1": 0.13692951515316965,
+    "loss_k2": 0.13641906924545766,
+    "grad_norm": 0.6176107978820801,
+    "delta2_batch": 0.03219331381842494,
+    "beta2_mean": 0.5014248484373093
+  }
+}

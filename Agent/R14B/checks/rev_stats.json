@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "cases": [
+    "F150",
+    "U90",
+    "P90-B",
+    "F60",
+    "P42",
+    "F36",
+    "L30"
+  ],
+  "primary": "S36-P36",
+  "comparison_sha256": "852e4292ef0db7211d29901270c0008de5a704c7dd7e77653997a13aa8a33138",
+  "bootstrap": {
+    "rng": "numpy.PCG64",
+    "seed": 1420261224,
+    "draws": 10000,
+    "method": "Within each fixed task sample 50 paired initial states with replacement, shared draws across all contrasts, linear percentile 95% intervals in percentage points"
+  },
+  "sources": {
+    "F150": "9470fab828404d228e853e50111553be4d32639f7e0fa29911dac88239b61db0",
+    "U90": "85bc87bae95f3e5c560467e92489ecce588ac37d1c7d79367c0adfa393e5fc7b",
+    "P90-B": "04bfcd90391f8b88b07efdbd4533159945a4d1f478a9229483f01017c6b5d520",
+    "F60": "34b7246504459894bdd96966a13e52ea72128b018754ef547e1aef772a857bf6",
+    "P42": "681cb76494564ed303ce24dbee2ab29d31d62ad9773931e4b5fb626a809766b2",
+    "F36": "f1a50fec845a7ad744db32cb7a8de8571064e565df7cc13eb7d41234e250d700",
+    "L30": "61533ef288bb8d3e138ef103840eccb57329e5c6c158b5e06da6318357dfb067"
+  },
+  "verified": {
+    "initial_evidence": {
+      "archive_acceptance": "6a1f3ebbb4a30129d915c2dc790c57393d220953242d810cb16d3f2962c35c4c",
+      "archive_score": "67fb3cbe3a35271e0013f7676e9577515e122cdae70c8491e9e699738cd01e32",
+      "direct_proprio_cases": [
+        "U90",
+        "P90-B",
+        "F60",
+        "P42"
+      ],
+      "combined_only_cases": [
+        "F36",
+        "L30"
+      ],
+      "stable_state_RGB_only": [
+        "F150"
+      ],
+      "aligned_keys": 2000,
+      "key_fingerprints": "a566ac34d5d17e1eba462cd87cf42eed6f74f05cfbe7538260730b515098e10c"
+    },
+    "complete_cases": [
+      "F150",
+      "U90",
+      "P90-B",
+      "F60",
+      "P42",
+      "F36",
+      "L30"
+    ],
+    "rows": {
+      "summary": 7,
+      "per_task_time": 280,
+      "paired": 506,
+      "paired_time": 506,
+      "index": 14000,
+      "wave_devices": 3500,
+      "gpu_time": 55,
+      "scope_times": 70,
+      "task_episode_mean_s": 40,
+      "task_planning_mean_s": 40,
+      "task_success_pct": 40,
+      "infrastructure": 0
+    },
+    "matched_pairs": 22000
+  },
+  "complete": false,
+  "tables": {
+    "summary": "7ec3f4442a48bdb6e33345f535406bfaffd273501ef80d94c842a1553be4faf5",
+    "per_task_time": "818d5cc886c5db70a84fd943fe56521a2469e9e045516006f368b278c19ff808",
+    "paired": "5bf2fcd42a047cfc5bd3e5614c308fa52dabaaca15ef2118454b5a185ca58798",
+    "paired_time": "e0721696d083780f95f0b91f51428979a2f1ceedb0ef4ceaf7f07e1badf11ed8",
+    "index": "6da008a9a67ba578e5618b55a6ee723a4c2c048585a6f5fd67a32148a622d400",
+    "wave_devices": "c018fcf7e5540f1848f9b073ca48c0db3064061461e64183803449c85f08197a",
+    "gpu_time": "17d5a6f2e3ae03fb7fed673c9324da86ad5c69b12138599bbdc08b5c0cf52fd2",
+    "scope_times": "eb635c9c178a06a067edbdacfe5dfec645874d5c2a41c3412a18db99042931fb",
+    "task_episode_mean_s": "39d705e9da3fcb6394c1b98d70d090cbe5dd8e39337152912cc33363528c7dc6",
+    "task_planning_mean_s": "d967fce9232251b67966facc74b63ff92eae21bf1dddbfe0671904311a11b28e",
+    "task_success_pct": "1550876ac8a0a123db5c1d0b583510edcbe1bf3e9fdc7c87066b7020ad027f1f",
+    "infrastructure": "64bcc2e5dbc684151acfcc29f2f2b2ce065bd750fff2f03084cebcc15795e8bf"
+  },
+  "code": {
+    "rev_stats.py": "b394891517e96c2fdbf61eea85c54c222dc2e375cadb283e99dae2ff0a674dcb",
+    "rev_raw.py": "5d6cd83c8a90f581cbc5606ac973f20b3adc83d4e047ffb3feab6c5576f92712",
+    "rev_verify.py": "b5abe186781e199db6cb30e0f4da612f14c187e97aac07419e312c13346f6f35",
+    "rev_sessions.py": "88c7bbd699e92f79e3a83c6da4a9498852500e08ad5471105d3a3f3d99719b61",
+    "rev_history.py": "22df68f5c358ed43af204e65328751fcfdbd4830a2d75c523d1a3341253455e4",
+    "rev_timing.py": "feba40858ea1e07060bcb6896474287b804978c0eb6d60fc0a9e05a6f52e196a",
+    "rev_archive.py": "0db9813dd17f1aa2b1b6ea2cedc707e0230c3a0c564f36d9f01cae4861297e2e",
+    "rev_replay.py": "897dfc225d39178264c9711f23f8b4da6fd43ded031be95afb1b168be8e4dfa1"
+  }
+}

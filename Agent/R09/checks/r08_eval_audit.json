@@ -1,0 +1,230 @@
+{
+  "plan_sha256": "6c09b0f409cfca467325e12503e6da5e69eb2bde4a3711390f1dd259789cd77c",
+  "r08_protocol": "edba982e2c2397e03023ac2d4756ca05e7ea7780cd32f095c5e38bd6ef50f498",
+  "weight": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "harness": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+  "source": "/home/jmguo/code/LooSkip/Agent/R08/plans/H8_ep30_N5.json",
+  "wait_ms": 15,
+  "padding": "independent static zero image/state, last cached task, ignored output",
+  "mixed_step_examples": [
+    {
+      "gpu": 0,
+      "process": 1375210,
+      "batch": 4,
+      "events": [
+        [
+          1,
+          "libero_10",
+          8,
+          0,
+          16,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          2,
+          "libero_object",
+          6,
+          0,
+          0,
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "gpu": 0,
+      "process": 1375210,
+      "batch": 6,
+      "events": [
+        [
+          0,
+          "libero_10",
+          0,
+          0,
+          0,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1,
+          "libero_10",
+          8,
+          0,
+          24,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          2,
+          "libero_object",
+          6,
+          0,
+          8,
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "gpu": 0,
+      "process": 1375210,
+      "batch": 8,
+      "events": [
+        [
+          0,
+          "libero_10",
+          0,
+          0,
+          8,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1,
+          "libero_10",
+          8,
+          0,
+          32,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          2,
+          "libero_object",
+          6,
+          0,
+          16,
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "gpu": 0,
+      "process": 1375210,
+      "batch": 10,
+      "events": [
+        [
+          0,
+          "libero_10",
+          0,
+          0,
+          16,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1,
+          "libero_10",
+          8,
+          0,
+          40,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          2,
+          "libero_object",
+          6,
+          0,
+          24,
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    }
+  ],
+  "batches": 27955,
+  "counts": {
+    "active_1": 17695,
+    "mixed_step_batches": 10047,
+    "active_2": 8336,
+    "active_3": 1924
+  },
+  "source_code": {
+    "src/common.py": "29cfc2a6982de480b21d445aca8cf57ed6fead91f16aba2b0ededeb681586290",
+    "src/eval_cases.py": "82c3965cae2856ee1582e62c33097d47592f81ac3c4a1bcdf868acac1189e701",
+    "src/inference.py": "8d9082f341540e7a056f1ecb3246ef0ebd40a75d14eb99ce42e119c5bf4ed8d3",
+    "src/devices.py": "01a8b0d534e6f06f7a0214171f6f6b7d2f65a6453c8015cc39fbdb054ab35e29",
+    "src/evaluate.py": "a945945f10c32c4ada2a69bd409e54e79299825ca238e61c6ac52fbcb8fc3b14",
+    "src/fullbench.py": "428a8de67d825d7cf4791a25cbf6bf643a2b9ac8c9d6d59bf6d0588ddad397ab",
+    "src/adapter/harness.py": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+    "src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+    "src/adapter/rendering.py": "a127f8eef4cdd24e81237c6e5fba65d9f420439609c832a6a068053f8a0fe0bf"
+  },
+  "jobs_per_card_slot": {
+    "(0, 0)": 1,
+    "(0, 1)": 1,
+    "(0, 2)": 2,
+    "(0, 3)": 1,
+    "(1, 0)": 1,
+    "(1, 1)": 1,
+    "(1, 2)": 2,
+    "(1, 3)": 1,
+    "(2, 0)": 1,
+    "(2, 1)": 1,
+    "(2, 2)": 2,
+    "(2, 3)": 1,
+    "(3, 0)": 1,
+    "(3, 1)": 1,
+    "(3, 2)": 2,
+    "(3, 3)": 1,
+    "(4, 0)": 1,
+    "(4, 1)": 1,
+    "(4, 2)": 2,
+    "(4, 3)": 1,
+    "(5, 0)": 1,
+    "(5, 1)": 1,
+    "(5, 2)": 2,
+    "(5, 3)": 1,
+    "(6, 0)": 1,
+    "(6, 1)": 1,
+    "(6, 2)": 2,
+    "(6, 3)": 1,
+    "(7, 0)": 1,
+    "(7, 1)": 1,
+    "(7, 2)": 2,
+    "(7, 3)": 1
+  },
+  "historical_successes": [
+    491,
+    490,
+    485,
+    467
+  ],
+  "episodes": 2000,
+  "episode_digest": "4cd194547dffc9e3715200cb9d572afd42e244612b86be233ae137e5bb0a37b2"
+}

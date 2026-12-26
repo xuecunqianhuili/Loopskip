@@ -1,0 +1,1061 @@
+{
+ "D": 14,
+ "E": 24,
+ "H": 32,
+ "Ka": 4,
+ "Kv": 4,
+ "V": 3,
+ "augmentation": "none",
+ "batch": 128,
+ "bench": "robotwin",
+ "calibration_zero_based": [
+  3416,
+  2295,
+  2240,
+  3347,
+  2148,
+  9514,
+  3138,
+  5529,
+  9693,
+  6269,
+  8778,
+  4172,
+  8651,
+  6548,
+  8575,
+  3521
+ ],
+ "covered_episodes": 27500,
+ "epochs": 0.22860517755830642,
+ "eval_N": 2,
+ "future": 1238230,
+ "index": "e4a1c2e139ef77962dda57afcd851f2f4cc61cd8e6a2600ff6f172f23b4d7c8f",
+ "noise": 42,
+ "norm": "E original",
+ "planner": "69a2984426036dd14c6a54096ed8a3e557f9d22e2ffc3acd062c35be9b9bf29e",
+ "positions": 1388800,
+ "probe_zero_based": 3416,
+ "repeat_fraction": 0.0,
+ "revision": "aac262c35d02cc71b2f6ef670bd65fd9f2bb2547",
+ "rms": 12800,
+ "rms_method": "up to 128 valid scheduled pairs per stratum spread over episodes, RMS over views and space per channel",
+ "seed": 42,
+ "sha256": {
+  "anchors.npy": "e4b2b501de30a3877eb170a3bccd264e14ac6ec9a7b52d6e30a055ef5e3da083",
+  "rms.npy": "6d76b427c14b437e28f80549cea0292ba9ff8b74387eb1cb17889fec78d26460",
+  "windows.npy": "b6825e633cd46e1bdda470870839c5e4834cabc47fca37aeb41e3af3b1b9a8a1"
+ },
+ "step_denominator": [
+  8,
+  5,
+  4,
+  2
+ ],
+ "steps": 10850,
+ "strata": {
+  "adjust_bottle/clean": {
+   "covered_eps": 50,
+   "draws": 1643,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7188,
+   "unique": 1643,
+   "valid_future": 1386
+  },
+  "adjust_bottle/randomized": {
+   "covered_eps": 500,
+   "draws": 16282,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 71223,
+   "unique": 16282,
+   "valid_future": 13601
+  },
+  "beat_block_hammer/clean": {
+   "covered_eps": 50,
+   "draws": 1299,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 5682,
+   "unique": 1299,
+   "valid_future": 1031
+  },
+  "beat_block_hammer/randomized": {
+   "covered_eps": 500,
+   "draws": 13079,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 57214,
+   "unique": 13079,
+   "valid_future": 10294
+  },
+  "blocks_ranking_rgb/clean": {
+   "covered_eps": 50,
+   "draws": 5267,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 23041,
+   "unique": 5267,
+   "valid_future": 4978
+  },
+  "blocks_ranking_rgb/randomized": {
+   "covered_eps": 500,
+   "draws": 52360,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 229040,
+   "unique": 52360,
+   "valid_future": 49633
+  },
+  "blocks_ranking_size/clean": {
+   "covered_eps": 50,
+   "draws": 5297,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 23170,
+   "unique": 5297,
+   "valid_future": 5031
+  },
+  "blocks_ranking_size/randomized": {
+   "covered_eps": 500,
+   "draws": 52548,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 229862,
+   "unique": 52548,
+   "valid_future": 49784
+  },
+  "click_alarmclock/clean": {
+   "covered_eps": 50,
+   "draws": 972,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 4252,
+   "unique": 972,
+   "valid_future": 698
+  },
+  "click_alarmclock/randomized": {
+   "covered_eps": 500,
+   "draws": 9662,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 42267,
+   "unique": 9662,
+   "valid_future": 6949
+  },
+  "click_bell/clean": {
+   "covered_eps": 50,
+   "draws": 881,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 3855,
+   "unique": 881,
+   "valid_future": 587
+  },
+  "click_bell/randomized": {
+   "covered_eps": 500,
+   "draws": 8804,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 38513,
+   "unique": 8804,
+   "valid_future": 6023
+  },
+  "dump_bin_bigbin/clean": {
+   "covered_eps": 50,
+   "draws": 2771,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 12122,
+   "unique": 2771,
+   "valid_future": 2498
+  },
+  "dump_bin_bigbin/randomized": {
+   "covered_eps": 500,
+   "draws": 27007,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 118137,
+   "unique": 27007,
+   "valid_future": 24253
+  },
+  "grab_roller/clean": {
+   "covered_eps": 50,
+   "draws": 1081,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 4728,
+   "unique": 1081,
+   "valid_future": 805
+  },
+  "grab_roller/randomized": {
+   "covered_eps": 500,
+   "draws": 10932,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 47821,
+   "unique": 10932,
+   "valid_future": 8255
+  },
+  "handover_block/clean": {
+   "covered_eps": 50,
+   "draws": 3220,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 14084,
+   "unique": 3220,
+   "valid_future": 2923
+  },
+  "handover_block/randomized": {
+   "covered_eps": 500,
+   "draws": 32518,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 142246,
+   "unique": 32518,
+   "valid_future": 29723
+  },
+  "handover_mic/clean": {
+   "covered_eps": 50,
+   "draws": 2536,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 11092,
+   "unique": 2536,
+   "valid_future": 2288
+  },
+  "handover_mic/randomized": {
+   "covered_eps": 500,
+   "draws": 25396,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 111092,
+   "unique": 25396,
+   "valid_future": 22653
+  },
+  "hanging_mug/clean": {
+   "covered_eps": 50,
+   "draws": 3861,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 16889,
+   "unique": 3861,
+   "valid_future": 3615
+  },
+  "hanging_mug/randomized": {
+   "covered_eps": 500,
+   "draws": 38612,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 168904,
+   "unique": 38612,
+   "valid_future": 35848
+  },
+  "lift_pot/clean": {
+   "covered_eps": 50,
+   "draws": 1270,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 5554,
+   "unique": 1270,
+   "valid_future": 1006
+  },
+  "lift_pot/randomized": {
+   "covered_eps": 500,
+   "draws": 12843,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 56178,
+   "unique": 12843,
+   "valid_future": 10118
+  },
+  "move_can_pot/clean": {
+   "covered_eps": 50,
+   "draws": 1730,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7568,
+   "unique": 1730,
+   "valid_future": 1481
+  },
+  "move_can_pot/randomized": {
+   "covered_eps": 500,
+   "draws": 17471,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 76425,
+   "unique": 17471,
+   "valid_future": 14785
+  },
+  "move_pillbottle_pad/clean": {
+   "covered_eps": 50,
+   "draws": 1679,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7345,
+   "unique": 1679,
+   "valid_future": 1378
+  },
+  "move_pillbottle_pad/randomized": {
+   "covered_eps": 500,
+   "draws": 16886,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 73866,
+   "unique": 16886,
+   "valid_future": 14167
+  },
+  "move_playingcard_away/clean": {
+   "covered_eps": 50,
+   "draws": 1345,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 5884,
+   "unique": 1345,
+   "valid_future": 1064
+  },
+  "move_playingcard_away/randomized": {
+   "covered_eps": 500,
+   "draws": 13341,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 58360,
+   "unique": 13341,
+   "valid_future": 10650
+  },
+  "move_stapler_pad/clean": {
+   "covered_eps": 50,
+   "draws": 1771,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7749,
+   "unique": 1771,
+   "valid_future": 1503
+  },
+  "move_stapler_pad/randomized": {
+   "covered_eps": 500,
+   "draws": 17552,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 76777,
+   "unique": 17552,
+   "valid_future": 14819
+  },
+  "open_laptop/clean": {
+   "covered_eps": 50,
+   "draws": 2380,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 10412,
+   "unique": 2380,
+   "valid_future": 2107
+  },
+  "open_laptop/randomized": {
+   "covered_eps": 500,
+   "draws": 25465,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 111393,
+   "unique": 25465,
+   "valid_future": 22686
+  },
+  "open_microwave/clean": {
+   "covered_eps": 50,
+   "draws": 5563,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 24333,
+   "unique": 5563,
+   "valid_future": 5281
+  },
+  "open_microwave/randomized": {
+   "covered_eps": 500,
+   "draws": 62991,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 275544,
+   "unique": 62991,
+   "valid_future": 60290
+  },
+  "pick_diverse_bottles/clean": {
+   "covered_eps": 50,
+   "draws": 1385,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 6060,
+   "unique": 1385,
+   "valid_future": 1091
+  },
+  "pick_diverse_bottles/randomized": {
+   "covered_eps": 500,
+   "draws": 14058,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 61495,
+   "unique": 14058,
+   "valid_future": 11328
+  },
+  "pick_dual_bottles/clean": {
+   "covered_eps": 50,
+   "draws": 1401,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 6129,
+   "unique": 1401,
+   "valid_future": 1145
+  },
+  "pick_dual_bottles/randomized": {
+   "covered_eps": 500,
+   "draws": 14018,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 61319,
+   "unique": 14018,
+   "valid_future": 11302
+  },
+  "place_a2b_left/clean": {
+   "covered_eps": 50,
+   "draws": 1703,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7451,
+   "unique": 1703,
+   "valid_future": 1419
+  },
+  "place_a2b_left/randomized": {
+   "covered_eps": 500,
+   "draws": 17005,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 74386,
+   "unique": 17005,
+   "valid_future": 14228
+  },
+  "place_a2b_right/clean": {
+   "covered_eps": 50,
+   "draws": 1680,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7349,
+   "unique": 1680,
+   "valid_future": 1410
+  },
+  "place_a2b_right/randomized": {
+   "covered_eps": 500,
+   "draws": 16965,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 74212,
+   "unique": 16965,
+   "valid_future": 14299
+  },
+  "place_bread_basket/clean": {
+   "covered_eps": 50,
+   "draws": 2733,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 11956,
+   "unique": 2733,
+   "valid_future": 2487
+  },
+  "place_bread_basket/randomized": {
+   "covered_eps": 500,
+   "draws": 26311,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 115095,
+   "unique": 26311,
+   "valid_future": 23594
+  },
+  "place_bread_skillet/clean": {
+   "covered_eps": 50,
+   "draws": 1892,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 8277,
+   "unique": 1892,
+   "valid_future": 1631
+  },
+  "place_bread_skillet/randomized": {
+   "covered_eps": 500,
+   "draws": 18892,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 82639,
+   "unique": 18892,
+   "valid_future": 16205
+  },
+  "place_burger_fries/clean": {
+   "covered_eps": 50,
+   "draws": 2754,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 12046,
+   "unique": 2754,
+   "valid_future": 2466
+  },
+  "place_burger_fries/randomized": {
+   "covered_eps": 500,
+   "draws": 27576,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 120625,
+   "unique": 27576,
+   "valid_future": 24802
+  },
+  "place_can_basket/clean": {
+   "covered_eps": 50,
+   "draws": 2885,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 12618,
+   "unique": 2885,
+   "valid_future": 2620
+  },
+  "place_can_basket/randomized": {
+   "covered_eps": 500,
+   "draws": 28772,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 125857,
+   "unique": 28772,
+   "valid_future": 26052
+  },
+  "place_cans_plasticbox/clean": {
+   "covered_eps": 50,
+   "draws": 3286,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 14375,
+   "unique": 3286,
+   "valid_future": 3019
+  },
+  "place_cans_plasticbox/randomized": {
+   "covered_eps": 500,
+   "draws": 32623,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 142703,
+   "unique": 32623,
+   "valid_future": 29881
+  },
+  "place_container_plate/clean": {
+   "covered_eps": 50,
+   "draws": 1814,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7934,
+   "unique": 1814,
+   "valid_future": 1538
+  },
+  "place_container_plate/randomized": {
+   "covered_eps": 500,
+   "draws": 17981,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 78657,
+   "unique": 17981,
+   "valid_future": 15242
+  },
+  "place_dual_shoes/clean": {
+   "covered_eps": 50,
+   "draws": 2631,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 11510,
+   "unique": 2631,
+   "valid_future": 2349
+  },
+  "place_dual_shoes/randomized": {
+   "covered_eps": 500,
+   "draws": 26458,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 115738,
+   "unique": 26458,
+   "valid_future": 23627
+  },
+  "place_empty_cup/clean": {
+   "covered_eps": 50,
+   "draws": 1970,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 8617,
+   "unique": 1970,
+   "valid_future": 1660
+  },
+  "place_empty_cup/randomized": {
+   "covered_eps": 500,
+   "draws": 19605,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 85761,
+   "unique": 19605,
+   "valid_future": 16847
+  },
+  "place_fan/clean": {
+   "covered_eps": 50,
+   "draws": 1682,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7358,
+   "unique": 1682,
+   "valid_future": 1409
+  },
+  "place_fan/randomized": {
+   "covered_eps": 500,
+   "draws": 16653,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 72844,
+   "unique": 16653,
+   "valid_future": 13906
+  },
+  "place_mouse_pad/clean": {
+   "covered_eps": 50,
+   "draws": 1722,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7531,
+   "unique": 1722,
+   "valid_future": 1447
+  },
+  "place_mouse_pad/randomized": {
+   "covered_eps": 500,
+   "draws": 17416,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 76182,
+   "unique": 17416,
+   "valid_future": 14704
+  },
+  "place_object_basket/clean": {
+   "covered_eps": 50,
+   "draws": 2811,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 12298,
+   "unique": 2811,
+   "valid_future": 2544
+  },
+  "place_object_basket/randomized": {
+   "covered_eps": 500,
+   "draws": 28260,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 123619,
+   "unique": 28260,
+   "valid_future": 25562
+  },
+  "place_object_scale/clean": {
+   "covered_eps": 50,
+   "draws": 1661,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7266,
+   "unique": 1661,
+   "valid_future": 1354
+  },
+  "place_object_scale/randomized": {
+   "covered_eps": 500,
+   "draws": 16725,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 73161,
+   "unique": 16725,
+   "valid_future": 13944
+  },
+  "place_object_stand/clean": {
+   "covered_eps": 50,
+   "draws": 1589,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 6952,
+   "unique": 1589,
+   "valid_future": 1322
+  },
+  "place_object_stand/randomized": {
+   "covered_eps": 500,
+   "draws": 15868,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 69414,
+   "unique": 15868,
+   "valid_future": 13194
+  },
+  "place_phone_stand/clean": {
+   "covered_eps": 50,
+   "draws": 1453,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 6357,
+   "unique": 1453,
+   "valid_future": 1194
+  },
+  "place_phone_stand/randomized": {
+   "covered_eps": 500,
+   "draws": 14522,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 63524,
+   "unique": 14522,
+   "valid_future": 11787
+  },
+  "place_shoe/clean": {
+   "covered_eps": 50,
+   "draws": 2053,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 8982,
+   "unique": 2053,
+   "valid_future": 1775
+  },
+  "place_shoe/randomized": {
+   "covered_eps": 500,
+   "draws": 20058,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 87739,
+   "unique": 20058,
+   "valid_future": 17315
+  },
+  "press_stapler/clean": {
+   "covered_eps": 50,
+   "draws": 1361,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 5953,
+   "unique": 1361,
+   "valid_future": 1083
+  },
+  "press_stapler/randomized": {
+   "covered_eps": 500,
+   "draws": 13524,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 59157,
+   "unique": 13524,
+   "valid_future": 10758
+  },
+  "put_bottles_dustbin/clean": {
+   "covered_eps": 50,
+   "draws": 7140,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 31231,
+   "unique": 7140,
+   "valid_future": 6846
+  },
+  "put_bottles_dustbin/randomized": {
+   "covered_eps": 500,
+   "draws": 71254,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 311691,
+   "unique": 71254,
+   "valid_future": 68561
+  },
+  "put_object_cabinet/clean": {
+   "covered_eps": 50,
+   "draws": 3077,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 13460,
+   "unique": 3077,
+   "valid_future": 2806
+  },
+  "put_object_cabinet/randomized": {
+   "covered_eps": 500,
+   "draws": 31038,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 135772,
+   "unique": 31038,
+   "valid_future": 28268
+  },
+  "rotate_qrcode/clean": {
+   "covered_eps": 50,
+   "draws": 1766,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7724,
+   "unique": 1766,
+   "valid_future": 1487
+  },
+  "rotate_qrcode/randomized": {
+   "covered_eps": 500,
+   "draws": 17556,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 76794,
+   "unique": 17556,
+   "valid_future": 14752
+  },
+  "scan_object/clean": {
+   "covered_eps": 50,
+   "draws": 1935,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 8463,
+   "unique": 1935,
+   "valid_future": 1673
+  },
+  "scan_object/randomized": {
+   "covered_eps": 500,
+   "draws": 19253,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 84221,
+   "unique": 19253,
+   "valid_future": 16598
+  },
+  "shake_bottle/clean": {
+   "covered_eps": 50,
+   "draws": 2843,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 12436,
+   "unique": 2843,
+   "valid_future": 2568
+  },
+  "shake_bottle/randomized": {
+   "covered_eps": 500,
+   "draws": 28450,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 124450,
+   "unique": 28450,
+   "valid_future": 25737
+  },
+  "shake_bottle_horizontally/clean": {
+   "covered_eps": 50,
+   "draws": 3180,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 13911,
+   "unique": 3180,
+   "valid_future": 2909
+  },
+  "shake_bottle_horizontally/randomized": {
+   "covered_eps": 500,
+   "draws": 31811,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 139151,
+   "unique": 31811,
+   "valid_future": 29034
+  },
+  "stack_blocks_three/clean": {
+   "covered_eps": 50,
+   "draws": 5399,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 23619,
+   "unique": 5399,
+   "valid_future": 5112
+  },
+  "stack_blocks_three/randomized": {
+   "covered_eps": 500,
+   "draws": 53697,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 234890,
+   "unique": 53697,
+   "valid_future": 50961
+  },
+  "stack_blocks_two/clean": {
+   "covered_eps": 50,
+   "draws": 3577,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 15647,
+   "unique": 3577,
+   "valid_future": 3299
+  },
+  "stack_blocks_two/randomized": {
+   "covered_eps": 500,
+   "draws": 35749,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 156380,
+   "unique": 35749,
+   "valid_future": 32967
+  },
+  "stack_bowls_three/clean": {
+   "covered_eps": 50,
+   "draws": 5384,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 23550,
+   "unique": 5384,
+   "valid_future": 5083
+  },
+  "stack_bowls_three/randomized": {
+   "covered_eps": 500,
+   "draws": 53902,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 235785,
+   "unique": 53902,
+   "valid_future": 51176
+  },
+  "stack_bowls_two/clean": {
+   "covered_eps": 50,
+   "draws": 3575,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 15637,
+   "unique": 3575,
+   "valid_future": 3321
+  },
+  "stack_bowls_two/randomized": {
+   "covered_eps": 500,
+   "draws": 35882,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 156961,
+   "unique": 35882,
+   "valid_future": 33080
+  },
+  "stamp_seal/clean": {
+   "covered_eps": 50,
+   "draws": 1664,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 7279,
+   "unique": 1664,
+   "valid_future": 1380
+  },
+  "stamp_seal/randomized": {
+   "covered_eps": 500,
+   "draws": 16207,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 70897,
+   "unique": 16207,
+   "valid_future": 13453
+  },
+  "turn_switch/clean": {
+   "covered_eps": 50,
+   "draws": 1112,
+   "episodes": 50,
+   "rms": 128,
+   "rms_eps": 50,
+   "total": 4863,
+   "unique": 1112,
+   "valid_future": 845
+  },
+  "turn_switch/randomized": {
+   "covered_eps": 500,
+   "draws": 11278,
+   "episodes": 500,
+   "rms": 128,
+   "rms_eps": 128,
+   "total": 49335,
+   "unique": 11278,
+   "valid_future": 8583
+  }
+ },
+ "unique": 1388800,
+ "valid_windows": 5415103,
+ "windows": 6075103
+}

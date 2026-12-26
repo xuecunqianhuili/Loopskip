@@ -1,0 +1,149 @@
+{
+  "training": {
+    "config": {
+      "source": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+      "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+      "micro": 16,
+      "recompute": true,
+      "use_gradient_checkpointing": true,
+      "checkpoint_stride": 3,
+      "workers": 2,
+      "accum": 1,
+      "world": 8,
+      "global_batch": 128,
+      "horizon": 8,
+      "execution": 8,
+      "loops": 4,
+      "epochs": 30,
+      "per_epoch": 2170,
+      "steps": 65100,
+      "warmup": 3255,
+      "min_lr_factor": 0.01,
+      "peak": [
+        0.0001,
+        2e-05
+      ],
+      "seed": 42,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "decay": 0.01,
+      "clip": 1.0,
+      "amp": "bf16",
+      "weights": "fp32",
+      "tf32": true,
+      "sdpa": true,
+      "fused": true,
+      "normalization": "min/max",
+      "loss": {
+        "fm": 0.5,
+        "local": 1,
+        "end": 0.5,
+        "grip": 0.1,
+        "sc_fraction": 0.25,
+        "N": [
+          8,
+          5,
+          4,
+          2
+        ]
+      }
+    },
+    "pid": 4026236,
+    "step": 65100,
+    "started_step": 0,
+    "elapsed": 85635.10663565403,
+    "ended": "2026-12-21T08:29:56.427566+00:00",
+    "lr": [
+      1.0000000000000002e-06,
+      2.0000000000000002e-07
+    ]
+  },
+  "manifest": {
+    "files": {
+      "checkpoints/latest.pt": {
+        "sha256": "0291d375e35eda5aa80c3a7c1ee6030ff86a2d939c58a79831221e35ab9ea6f5",
+        "size_bytes": 9360205420,
+        "step": 65100,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/latest.pt"
+      },
+      "weights/H8_ep10_ema.pt": {
+        "sha256": "25d4df54c54f24f10cfd9f1a15574c1a37ee2c8d173444fab7b191dedf467943",
+        "size_bytes": 2340205481,
+        "step": 21700,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep10_ema.pt"
+      },
+      "checkpoints/H8_ep10_ema.pt": {
+        "sha256": "25d4df54c54f24f10cfd9f1a15574c1a37ee2c8d173444fab7b191dedf467943",
+        "size_bytes": 2340205481,
+        "step": 21700,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep10_ema.pt"
+      },
+      "weights/H8_ep15_ema.pt": {
+        "sha256": "db5f51c201e190a53999d78a071c9f9e99f4bd526700ea5096e5374218ac86f4",
+        "size_bytes": 2340205481,
+        "step": 32550,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep15_ema.pt"
+      },
+      "checkpoints/H8_ep15_ema.pt": {
+        "sha256": "db5f51c201e190a53999d78a071c9f9e99f4bd526700ea5096e5374218ac86f4",
+        "size_bytes": 2340205481,
+        "step": 32550,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep15_ema.pt"
+      },
+      "checkpoints/ckpt_ep15.pt": {
+        "sha256": "f69a4dc977f1e62d7d2a9a65d3324ef3ac2daeab2c2c60854417e7194a26b134",
+        "size_bytes": 9360205420,
+        "step": 32550,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/ckpt_ep15.pt"
+      },
+      "weights/H8_ep20_ema.pt": {
+        "sha256": "d14a86fff1332d7fd87746d692899666552e078a8b603e98333ef9030e0adbcc",
+        "size_bytes": 2340205481,
+        "step": 43400,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep20_ema.pt"
+      },
+      "checkpoints/H8_ep20_ema.pt": {
+        "sha256": "d14a86fff1332d7fd87746d692899666552e078a8b603e98333ef9030e0adbcc",
+        "size_bytes": 2340205481,
+        "step": 43400,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep20_ema.pt"
+      },
+      "weights/H8_ep25_ema.pt": {
+        "sha256": "38a3a7b60a031e10f06da77bece5b746b0cc3f2f6c0ee7c90751c97f9251b83e",
+        "size_bytes": 2340205481,
+        "step": 54250,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep25_ema.pt"
+      },
+      "checkpoints/H8_ep25_ema.pt": {
+        "sha256": "38a3a7b60a031e10f06da77bece5b746b0cc3f2f6c0ee7c90751c97f9251b83e",
+        "size_bytes": 2340205481,
+        "step": 54250,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep25_ema.pt"
+      },
+      "weights/H8_ep30_ema.pt": {
+        "sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+        "size_bytes": 2340205481,
+        "step": 65100,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/weights/H8_ep30_ema.pt"
+      },
+      "checkpoints/H8_ep30_ema.pt": {
+        "sha256": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+        "size_bytes": 2340205481,
+        "step": 65100,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/H8_ep30_ema.pt"
+      },
+      "checkpoints/ckpt_ep30.pt": {
+        "sha256": "0291d375e35eda5aa80c3a7c1ee6030ff86a2d939c58a79831221e35ab9ea6f5",
+        "size_bytes": 9360205420,
+        "step": 65100,
+        "path": "/home/jmguo/code/LooSkip/Agent/R08/checkpoints/ckpt_ep30.pt"
+      }
+    },
+    "source_sha256": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+    "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "horizon": 8
+  }
+}

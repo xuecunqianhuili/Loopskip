@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "unchanged": 973,
+  "changed": {
+    "blocks.3.self_attn.q.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4721264241423972e-08,
+      "delta": 0.28566959500312805
+    },
+    "blocks.3.self_attn.k.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4750810973699442e-08,
+      "delta": 0.2728763222694397
+    },
+    "blocks.3.self_attn.v.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.3910878495502262e-08,
+      "delta": 0.2614139914512634
+    },
+    "blocks.3.self_attn.o.weight": {
+      "shape": [
+        512,
+        1536
+      ],
+      "max_fp64_error": 7.4156256738532045e-09,
+      "delta": 0.1998014897108078
+    },
+    "blocks.4.self_attn.q.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4791659437308471e-08,
+      "delta": 0.2956332862377167
+    },
+    "blocks.4.self_attn.k.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4504988260629834e-08,
+      "delta": 0.24604903161525726
+    },
+    "blocks.4.self_attn.v.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4650101049277185e-08,
+      "delta": 0.2542063891887665
+    },
+    "blocks.4.self_attn.o.weight": {
+      "shape": [
+        512,
+        1536
+      ],
+      "max_fp64_error": 7.372782664060145e-09,
+      "delta": 0.19768130779266357
+    },
+    "blocks.5.self_attn.q.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 2.810077815232348e-08,
+      "delta": 0.28564390540122986
+    },
+    "blocks.5.self_attn.k.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4609853448885844e-08,
+      "delta": 0.2386104017496109
+    },
+    "blocks.5.self_attn.v.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4112142363595457e-08,
+      "delta": 0.2528623044490814
+    },
+    "blocks.5.self_attn.o.weight": {
+      "shape": [
+        512,
+        1536
+      ],
+      "max_fp64_error": 7.416781571496431e-09,
+      "delta": 0.19654451310634613
+    },
+    "blocks.6.self_attn.q.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 2.7316731741628547e-08,
+      "delta": 0.30758005380630493
+    },
+    "blocks.6.self_attn.k.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 2.7238748872930856e-08,
+      "delta": 0.3075285851955414
+    },
+    "blocks.6.self_attn.v.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.3816640583540468e-08,
+      "delta": 0.2600569725036621
+    },
+    "blocks.6.self_attn.o.weight": {
+      "shape": [
+        512,
+        1536
+      ],
+      "max_fp64_error": 7.421482246295925e-09,
+      "delta": 0.1886196732521057
+    },
+    "blocks.7.self_attn.q.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 2.279662621586069e-08,
+      "delta": 0.2966926693916321
+    },
+    "blocks.7.self_attn.k.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.4871704645048108e-08,
+      "delta": 0.24470309913158417
+    },
+    "blocks.7.self_attn.v.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.3431950033184013e-08,
+      "delta": 0.2494647353887558
+    },
+    "blocks.7.self_attn.o.weight": {
+      "shape": [
+        512,
+        1536
+      ],
+      "max_fp64_error": 7.515878277597823e-09,
+      "delta": 0.18609029054641724
+    },
+    "blocks.8.self_attn.q.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 2.075879332042981e-08,
+      "delta": 0.27744925022125244
+    },
+    "blocks.8.self_attn.k.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.5692406193489744e-08,
+      "delta": 0.24415141344070435
+    },
+    "blocks.8.self_attn.v.weight": {
+      "shape": [
+        1536,
+        512
+      ],
+      "max_fp64_error": 1.2083586068540025e-08,
+      "delta": 0.24739372730255127
+    },
+    "blocks.8.self_attn.o.weight": {
+      "shape": [
+        512,
+        1536
+      ],
+      "max_fp64_error": 7.459799433392773e-09,
+      "delta": 0.18746434152126312
+    }
+  },
+  "sha256": "97b565b38afac3a67136cd635339ec099e2e3945b3ed4ecd577d933e28d0875d"
+}

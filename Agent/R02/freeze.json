@@ -1,0 +1,81 @@
+{
+  "split_sha256": "e7a108837cfea6cda15af96485d3721c0b99dba59556bff239d2253822f340f0",
+  "dev_sha256": "fc813b2425bb097761eb7e041d8e92385a06d600f6e7447dc996acc5cdae0a5a",
+  "student_identity": "4d34df7d10934b7dbbf1712e11602117",
+  "engine_sha256": "824e8d6d6a4f1b7aa15a786e739e8a46df3fdf60d4e6077f2182acf1ff18dfec",
+  "decision": {
+    "dev_best": {
+      "three": "P10",
+      "four": "P10",
+      "X0": "P00",
+      "X1": "P10"
+    },
+    "gates": {
+      "X0": {
+        "family": "three",
+        "family_upper": 0.0033567513671988337,
+        "family_pass": false,
+        "tests": {
+          "A": {
+            "delta": 0.0029845895340057096,
+            "hi": 0.0038649530071730724,
+            "trimmed": 0.002498985625004653,
+            "passed": false
+          },
+          "dev_all": {
+            "delta": -0.00015756959159443016,
+            "hi": 0.00018671480127939466,
+            "trimmed": -7.38244894086426e-05,
+            "passed": false
+          },
+          "dev_same": {
+            "delta": -0.0002034729031990629,
+            "hi": -0.00014581529001178665,
+            "trimmed": -0.00015050037339239038,
+            "passed": true
+          }
+        },
+        "eligible": false,
+        "extension": false
+      },
+      "X1": {
+        "family": "four",
+        "family_upper": 0.0033196109931445707,
+        "family_pass": false,
+        "tests": {
+          "A": {
+            "delta": 0.002934663016241569,
+            "hi": 0.0038560181301054704,
+            "trimmed": 0.002312177218272707,
+            "passed": false
+          },
+          "dev_all": {
+            "delta": -0.0002074961093585708,
+            "hi": -0.0001474278774168154,
+            "trimmed": -0.00015185282399212075,
+            "passed": true
+          },
+          "dev_same": {
+            "delta": -0.0002074961093585708,
+            "hi": -0.0001474278774168154,
+            "trimmed": -0.00015185282399212075,
+            "passed": true
+          }
+        },
+        "eligible": false,
+        "extension": true
+      }
+    },
+    "selected_x": null,
+    "action": "stop"
+  },
+  "files": {
+    "PLAN.md": "4ee28578e9de40186355de119383b5a2c8f371d95eb26f1b243e376eff7e848b",
+    "freeze.py": "3eca8d509e9250ebc09638e5de2072abea63dfc3f4b2950e0a1a263c2c9c85ce",
+    "stats.py": "74756e90d8bae3a4d1e3ee903ec98d006ffa6ec80d81a82eafc9d07ac1fb6f30",
+    "sample_lock.json": "22ba0ca35f194bc642db0e852379aa35f1ae8c96deac4e4a86de45ea5593fa25"
+  },
+  "model": null,
+  "status": "no training",
+  "time": 1797353797.67387
+}

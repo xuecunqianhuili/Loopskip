@@ -1,0 +1,96 @@
+{
+  "suites": {
+    "libero_spatial": {
+      "successes": 492,
+      "trials": 500,
+      "per_task": [
+        50,
+        50,
+        49,
+        50,
+        47,
+        48,
+        50,
+        50,
+        48,
+        50
+      ]
+    },
+    "libero_object": {
+      "successes": 495,
+      "trials": 500,
+      "per_task": [
+        50,
+        50,
+        50,
+        50,
+        49,
+        50,
+        49,
+        50,
+        48,
+        49
+      ]
+    },
+    "libero_goal": {
+      "successes": 483,
+      "trials": 500,
+      "per_task": [
+        50,
+        49,
+        45,
+        47,
+        49,
+        50,
+        46,
+        50,
+        49,
+        48
+      ]
+    },
+    "libero_10": {
+      "successes": 457,
+      "trials": 500,
+      "per_task": [
+        47,
+        50,
+        48,
+        48,
+        39,
+        50,
+        38,
+        49,
+        39,
+        49
+      ]
+    }
+  },
+  "successes": 1927,
+  "trials": 2000,
+  "sqlite_checked": 40,
+  "case": "P1_N6",
+  "errors": 0,
+  "root": "/home/jmguo/code/LooSkip/Agent/R06/results/P1_N6",
+  "plan_id": "96e57337b2fa5e006e8297c2e59462e9f2bdb1e34f37fcc250daef56a1356f37",
+  "weight": "/home/jmguo/code/LooSkip/Agent/R06/weights/P1_ep6_merged.pt",
+  "sha256": "8841efab5eabb2052432a61943aaa47f4f2704fa59f02b60d882d06280dc02ad",
+  "K": 1,
+  "N": 6,
+  "action_blocks": 180,
+  "visual_blocks": 30,
+  "started": 1797694944.960426,
+  "ended": 1797697534.037989,
+  "wall_s": 2589.0775628089905,
+  "mixed_batch": {
+    "requests": 32894,
+    "requests_s": 12.704910997070334,
+    "episodes_min": 46.34855352491154,
+    "calls": 23495,
+    "mean_batch": 1.4000425622472867,
+    "histogram": {
+      "3": 1793,
+      "2": 5813,
+      "1": 15889
+    }
+  }
+}

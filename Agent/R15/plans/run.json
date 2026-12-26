@@ -1,0 +1,140 @@
+{
+  "spec": {
+    "task": "R15",
+    "root": "/home/jmguo/code/LooSkip/Agent/R15",
+    "model": {
+      "path": "/home/jmguo/code/LooSkip/Agent/R10F/weights/F5_ep5_merged.pt",
+      "step": 10850,
+      "bytes": 2340197993,
+      "sha256": "4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696"
+    },
+    "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+    "harness": "a7d3f9d7f2beee0e834ed713ed0496be55cc6fd8",
+    "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+    "device_map": [
+      {
+        "gpu": 0,
+        "worker": 0,
+        "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+        "egl": 0,
+        "pci": "0000:3d:00.0"
+      },
+      {
+        "gpu": 1,
+        "worker": 1,
+        "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+        "egl": 1,
+        "pci": "0000:42:00.0"
+      },
+      {
+        "gpu": 2,
+        "worker": 2,
+        "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+        "egl": 2,
+        "pci": "0000:61:00.0"
+      },
+      {
+        "gpu": 3,
+        "worker": 3,
+        "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+        "egl": 3,
+        "pci": "0000:67:00.0"
+      },
+      {
+        "gpu": 4,
+        "worker": 4,
+        "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+        "egl": 4,
+        "pci": "0000:ad:00.0"
+      },
+      {
+        "gpu": 5,
+        "worker": 5,
+        "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+        "egl": 5,
+        "pci": "0000:b1:00.0"
+      },
+      {
+        "gpu": 6,
+        "worker": 6,
+        "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+        "egl": 6,
+        "pci": "0000:d0:00.0"
+      },
+      {
+        "gpu": 7,
+        "worker": 7,
+        "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+        "egl": 7,
+        "pci": "0000:d3:00.0"
+      }
+    ],
+    "label_signature": "738ca478c084bd388d945f47ef40a9784aa76582bd8f1f8263f8fc33e015c31a",
+    "seed": 42,
+    "steps": 2,
+    "step_size": 0.5,
+    "K": 4,
+    "H": 8,
+    "E": 8,
+    "allowable_paths": 21,
+    "logical_calls": 42,
+    "batch": 4,
+    "train_episodes": 1542,
+    "train_windows": 30598,
+    "dev_episodes": 170,
+    "dev_windows": 3372,
+    "morning": "2026-12-25T10:00:00+08:00",
+    "steps_order": [
+      "PREFLIGHT",
+      "LABEL",
+      "TRAIN",
+      "SELECT",
+      "DEPLOY_CHECK",
+      "EVAL",
+      "VERIFY",
+      "DONE"
+    ],
+    "releases": {
+      "index": "0b42c3d0f818e368679dcd9f4bc37a440818407d4b14c5ad8dc0b997992d7490",
+      "pipeline": "07f204a7043b6dcf5bc16ccbefbe2186ba974eef01acb3adee7c0bea12e556d8",
+      "night": "d22f54dc1f1f372253978e76fa7d272dbda1ecddaab4547cb4dd6d8b3073e3b9",
+      "fleet": "c66e22308ea75bac769d02de38705db8bad8e4dd838c8a1a447e4779a6cb3aee",
+      "label": "9ff39a5dfa11490a2cd11a2a7b7137e7ebdb7e41e0ba7a83fecd5fc38533086b",
+      "train": "f784e0a7ba42e06433dc62a0c2eba14ee4dc086153aa02878263b1649e00ec75",
+      "precheck": "5fe6cd71f7f3fb29711c96e84794aa75aea198f2d5753ce09385637294858700",
+      "smoke": "c150b1fc0dbf722fba1ebcff5f38d6f8ab6b0d8f9fb45529f9965684fd170fc8",
+      "verify": "f55a5eb8e9f63f3233a2ba7824b3cb40b0c20e847e46b331dfc50edbfacb56b2"
+    },
+    "files": {
+      "src/night.py": "661f666b57d83f3716b4bf5834c84a92772a4a3843ef330fff912fc996eae840",
+      "src/labels_index.py": "6cc5f08c92f30c0fb4537c94fb96338ad69863769d547754bc88ba64adbdd45e",
+      "src/smoke15.py": "92df9e0a18ede0922168560e45f3abb8219412b5f5936818c8375e1fef61bbc4",
+      "src/train.py": "50046df2f59a5a99af6bdbc4993bc30099c628d11a8bc9c98ea260766d7fb8d1",
+      "src/router.py": "cd0c1870f27773f0a0d2b55b0f4a209425b5b407329b2dc8741c6ee687031278",
+      "src/eval15.py": "93ec2e8bb88132d77efb9ea9d5c891299d5af993318570d58813de8e70383cc3",
+      "src/evalproto.py": "b1597104f126d8dbfa68d75bb52bca21094c6d53ee809425e46ad66664c193f6",
+      "src/dynamic15.py": "8b4f3a0e6d742a28048fcd395978c6a2a0cbc0ad37ecb5d328116b21e738e314",
+      "src/labels.py": "deee0cd936449218e77505a6eb3436b85ec46d8fcf23b7a0af9bd25964009a1a",
+      "src/labels_features.py": "115601ba5e4d096871c38f95215508ce32ec41e591b1ff68d77bde5c61964db6",
+      "src/latency15.py": "d5bd64c8312c2806acde35016834e5529a8c9e4ebfdac1602eb9243080f4917b",
+      "src/fleet15.py": "7b5d5c08486c0f6f01d130874a4a05b2cf8d40c525f4cd0c04b0ec1680b83a3e",
+      "src/pipeline.py": "fa9de71383c5a46164c71e6d9d27861fad4791b5ebbb6e0fe2272c5683f3c49f",
+      "src/history15.py": "294d274c4abf418781d07fa39f83698c8622b7aef703e396b0990c55fdb7f181",
+      "src/precheck.py": "3df91e4fc220f5938f3b38ab9aea32467657c3e254d8a345fff630fb5e684a49",
+      "src/supervisor.py": "9c90d158b902d24f29bb9234fdcc3e316fa9351620f9f6301d09a95c04ceab48",
+      "env.sh": "dd8e3211fb954d3d3e31ae7956de80ba26fd709680ee05674665f51066402782",
+      "run_all.sh": "cf7dcbbe9623cda5613664faaeadceeb3cb437812d157535d043d109ac7188bb",
+      "launch.sh": "fc001c1a74a8a60a07620c28b681f1555e316241b5f96857a81b7968389972be",
+      "src/audit_waves.py": "9dcd305669e06e39237dd3bc5b44bdd112a11f7daed856bf544c34f0d06368d4",
+      "src/audit_offline.py": "40f9057e88bdaba34955203375accaa1340dacbf9434387c241fa4d9a47d68d2",
+      "src/report15.py": "23b17a79d8be3e755ed43b492387016fc345147a70a1483a82f626c7b7e22a2c",
+      "src/accept15.py": "8a5f8baef89fe8d2a96b912f82edfd455fe678c4f3dd6345b290e6e46971aea8",
+      "src/readiness15.py": "636f21adad1696032fad2bc8f9ce83021be25ef097afd5f2a2fa368fa255cc05",
+      "src/release.py": "ce47aca3716914d0532dee95131199a863d5fe5dd7c93b938c55ee35ba37e8fc",
+      "reproduce_commands.sh": "41f12a581f2f7c8463b053705847ac057747480c91a1a7d1043c939f9dd3696d"
+    },
+    "valid_launch": "2026-12-25T00:37:03+08:00",
+    "smoke_check": "5425bf2e4e47bba299371e31ccd4708a2529dae3cd5a2e35866126a56ab4eef1"
+  },
+  "signature": "6600a6df1c7f1f8c73d27824a922633da8b6412ec29c815b590d6f60beb3b395"
+}

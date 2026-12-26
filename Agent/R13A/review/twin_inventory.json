@@ -1,0 +1,245 @@
+{
+ "assets": {
+  "repo": "TianxingChen/RoboTwin2.0",
+  "repo_type": "dataset",
+  "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+  "allow_patterns": [
+   "objects.zip",
+   "embodiments.zip",
+   "background_texture.zip"
+  ]
+ },
+ "training": {
+  "repo": "yuanty/robotwin2.0-fastwam",
+  "source": "https://huggingface.co/datasets/yuanty/robotwin2.0-fastwam",
+  "path": "/home/shared/RoboSIM/RoboTwin/robotwin2.0",
+  "local_hf_revisions": [
+   "aac262c35d02cc71b2f6ef670bd65fd9f2bb2547"
+  ],
+  "metadata_sha256": "441a98fffe047bb642dba617bd6d89bbe313dd1379858744844536d73c493609",
+  "stats_sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095",
+  "model_stats_sha256": "7a02c46cfc8c5e746c0afbe41fca73f723eda34cbc083f8ca54f76d8f7468095",
+  "files": {
+   "*.parquet": 27500,
+   "*.mp4": 82500
+  },
+  "size_bytes": 79938487595,
+  "metadata": {
+   "robot_type": "aloha",
+   "codebase_version": "v2.1",
+   "fps": 50,
+   "total_episodes": 27500,
+   "total_frames": 6075103,
+   "total_videos": 82500,
+   "total_chunks": 28,
+   "data_path": "data/chunk-{episode_chunk:03d}/episode_{episode_index:06d}.parquet",
+   "video_path": "videos/chunk-{episode_chunk:03d}/{video_key}/episode_{episode_index:06d}.mp4",
+   "features": {
+    "observation.state": {
+     "dtype": "float32",
+     "shape": [
+      14
+     ],
+     "names": [
+      [
+       "left_waist",
+       "left_shoulder",
+       "left_elbow",
+       "left_forearm_roll",
+       "left_wrist_angle",
+       "left_wrist_rotate",
+       "left_gripper",
+       "right_waist",
+       "right_shoulder",
+       "right_elbow",
+       "right_forearm_roll",
+       "right_wrist_angle",
+       "right_wrist_rotate",
+       "right_gripper"
+      ]
+     ]
+    },
+    "action": {
+     "dtype": "float32",
+     "shape": [
+      14
+     ],
+     "names": [
+      [
+       "left_waist",
+       "left_shoulder",
+       "left_elbow",
+       "left_forearm_roll",
+       "left_wrist_angle",
+       "left_wrist_rotate",
+       "left_gripper",
+       "right_waist",
+       "right_shoulder",
+       "right_elbow",
+       "right_forearm_roll",
+       "right_wrist_angle",
+       "right_wrist_rotate",
+       "right_gripper"
+      ]
+     ]
+    },
+    "observation.images.cam_high": {
+     "dtype": "video",
+     "shape": [
+      480,
+      640,
+      3
+     ],
+     "names": [
+      "height",
+      "width",
+      "rgb"
+     ],
+     "info": {
+      "video.height": 480,
+      "video.width": 640,
+      "video.codec": "av1",
+      "video.pix_fmt": "yuv420p",
+      "video.is_depth_map": false,
+      "video.fps": 50,
+      "video.channels": 3,
+      "has_audio": false
+     }
+    },
+    "observation.images.cam_left_wrist": {
+     "dtype": "video",
+     "shape": [
+      480,
+      640,
+      3
+     ],
+     "names": [
+      "height",
+      "width",
+      "rgb"
+     ],
+     "info": {
+      "video.height": 480,
+      "video.width": 640,
+      "video.codec": "av1",
+      "video.pix_fmt": "yuv420p",
+      "video.is_depth_map": false,
+      "video.fps": 50,
+      "video.channels": 3,
+      "has_audio": false
+     }
+    },
+    "observation.images.cam_right_wrist": {
+     "dtype": "video",
+     "shape": [
+      480,
+      640,
+      3
+     ],
+     "names": [
+      "height",
+      "width",
+      "rgb"
+     ],
+     "info": {
+      "video.height": 480,
+      "video.width": 640,
+      "video.codec": "av1",
+      "video.pix_fmt": "yuv420p",
+      "video.is_depth_map": false,
+      "video.fps": 50,
+      "video.channels": 3,
+      "has_audio": false
+     }
+    },
+    "timestamp": {
+     "dtype": "float32",
+     "shape": [
+      1
+     ],
+     "names": null
+    },
+    "frame_index": {
+     "dtype": "int64",
+     "shape": [
+      1
+     ],
+     "names": null
+    },
+    "episode_index": {
+     "dtype": "int64",
+     "shape": [
+      1
+     ],
+     "names": null
+    },
+    "index": {
+     "dtype": "int64",
+     "shape": [
+      1
+     ],
+     "names": null
+    },
+    "task_index": {
+     "dtype": "int64",
+     "shape": [
+      1
+     ],
+     "names": null
+    }
+   }
+  }
+ },
+ "limits": {
+  "adjust_bottle": 400,
+  "beat_block_hammer": 400,
+  "blocks_ranking_rgb": 1200,
+  "blocks_ranking_size": 1200,
+  "click_alarmclock": 400,
+  "click_bell": 400,
+  "dump_bin_bigbin": 600,
+  "grab_roller": 400,
+  "handover_block": 800,
+  "handover_mic": 600,
+  "lift_pot": 400,
+  "move_can_pot": 400,
+  "move_playingcard_away": 400,
+  "move_stapler_pad": 400,
+  "hanging_mug": 900,
+  "open_laptop": 700,
+  "open_microwave": 1500,
+  "pick_diverse_bottles": 400,
+  "pick_dual_bottles": 400,
+  "place_a2b_left": 400,
+  "place_a2b_right": 400,
+  "place_bread_basket": 700,
+  "place_bread_skillet": 500,
+  "place_can_basket": 700,
+  "place_cans_plasticbox": 800,
+  "place_container_plate": 400,
+  "place_dual_shoes": 600,
+  "place_empty_cup": 500,
+  "place_fan": 400,
+  "place_burger_fries": 500,
+  "place_mouse_pad": 400,
+  "place_object_basket": 700,
+  "place_object_scale": 400,
+  "place_object_stand": 400,
+  "place_phone_stand": 400,
+  "move_pillbottle_pad": 400,
+  "place_shoe": 500,
+  "press_stapler": 400,
+  "put_bottles_dustbin": 1700,
+  "put_object_cabinet": 700,
+  "rotate_qrcode": 400,
+  "scan_object": 500,
+  "shake_bottle": 700,
+  "shake_bottle_horizontally": 700,
+  "stack_blocks_three": 1200,
+  "stack_blocks_two": 800,
+  "stack_bowls_three": 1200,
+  "stack_bowls_two": 900,
+  "stamp_seal": 400,
+  "turn_switch": 400
+ }
+}

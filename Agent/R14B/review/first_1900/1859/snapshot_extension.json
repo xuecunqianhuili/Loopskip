@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "snapshot_sha256": "ffb8318510ad8b3601400d05210ae722c06b30a7bc5478f642950ca9139d6396",
+  "report": "RETURN_1900.md",
+  "cases": [
+    "F150",
+    "U90",
+    "P90-B",
+    "F60",
+    "F36",
+    "L30"
+  ],
+  "script_sha256": "70cd54538b090e702d9540c7b186713e0f91f598d91ebbbaa221188dfd325bd7",
+  "signed_timing": "checks/bench.json",
+  "source_rev_stats_sha256": "05324b1827e0cc3eed5442555d37363f5c6f5d169a12fe3aca67f83a4ff845a7",
+  "links": {
+    "plans/update_1900.md": 4,
+    "RETURN_1900.md": 23,
+    "plans/acceptance_1900.md": 0,
+    "review/closed_loop.md": 19,
+    "review/timing.md": 5,
+    "review/paths.md": 10,
+    "review/runbook.md": 4,
+    "review/first_1900/README.md": 0
+  },
+  "files": {
+    "results/index.csv": "c81a58c45d4dfbfe5206dce7884bc8cbb7d0c22da43f99662bcb2dcc98894003",
+    "results/wave_devices.csv": "51cd0b81d6a4700024c19c379759d774ca7a57ef70bb79b2cf927d3880af77a5",
+    "results/gpu_time.csv": "c1ce7f08e0b5add95a39ed529c55ebc1e83708ee8d510cea06c41768ef75b32e",
+    "results/infrastructure.csv": "64bcc2e5dbc684151acfcc29f2f2b2ce065bd750fff2f03084cebcc15795e8bf",
+    "results/task_success_pct.csv": "17edf0cbbe059b809da433c48ce50dd2dafa0bfe12e3c179767d04f47049bd69",
+    "results/task_planning_mean_s.csv": "fac8730755db405dc7a62bf7735334a2827a931f3cd6688c78bd289966242a2b",
+    "results/task_episode_mean_s.csv": "d47bd03660b0aba009f0c520346133f64b53b80d52d85b7e641a8c2b18c4712c",
+    "results/b1_rounds.csv": "c07fb6b22f3c9996d8a778f79c52bed3c8fd998e8c2f2d568631684965609112",
+    "results/b1_paired.csv": "d62caef215a064add35ce540f662c536cac9f3c5dcff15949c4806b48bb79ef2",
+    "results/module_rounds.csv": "c0b00e90c87d76ca6d7ff51b5955e117a2e1dc6d9eafba2f293966e045776dd0",
+    "results/profile_overhead.csv": "eddad6a865a16c826b47d13fb86df4ce05d8ab98d685877a942f6dd2ba1e2dad",
+    "results/latency_decomposition.csv": "573be6524f64bbdb8cd98e2e65b1ec890bdc39758ab675e1478d13664dd1f606",
+    "plans/frozen.json": "814d4e34785537cba7e3838fb52499c98fcac6997abe1d214d74a1cb18e99c44",
+    "plans/acceptance_1900.md": "f4bc20836e10dff2b4be309febd822b73ad3bcf27a7b00d3303bc7ad3a3a7c10",
+    "plans/scope_1900.json": "cdd9ccb7e2a50b87c9ad3ea5586f402bb9dc36c610f7dcf27585c1e16c10c13a",
+    "plans/comparisons.json": "852e4292ef0db7211d29901270c0008de5a704c7dd7e77653997a13aa8a33138",
+    "logs/scope.jsonl": "7927c8b5c9a4f2b7b7cb6810653295b6feb6f71b59e693533871b7fc85fd3651",
+    "logs/bench.jsonl": "5818d904609c455ca92e0f4530ee2e29a9a0df150b16dd1a276bde298b65d937",
+    "review/closed_loop.md": "9280a664f23f462026c4518e6a0433662b8df60381ddba86ca6af4d9c0f11b4d",
+    "review/timing.md": "6c0a3b5f57e2d19b12455e34e4e96a887376eb718b877f50e1611b3357456a83",
+    "review/paths.md": "bdcd52aefb2b501ffa1a58868be373d0031402e3d7719dd66114fee97e3e4753",
+    "review/runbook.md": "879ef72b6e0e8ee92c23aed4ac2c52f1a7e74adfde663b2f43a5a45c4bb73cf4",
+    "review/first_1900/README.md": "edbb039cdb895d0564d4ef10dc18175538377bda91c33c64cae1e71f0dd6538e"
+  },
+  "sources": {
+    "results/index.csv": {
+      "kind": "filtered_closed_loop",
+      "rows": 12000,
+      "source_sha256": "c81a58c45d4dfbfe5206dce7884bc8cbb7d0c22da43f99662bcb2dcc98894003"
+    },
+    "results/wave_devices.csv": {
+      "kind": "filtered_closed_loop",
+      "rows": 3000,
+      "source_sha256": "51cd0b81d6a4700024c19c379759d774ca7a57ef70bb79b2cf927d3880af77a5"
+    },
+    "results/gpu_time.csv": {
+      "kind": "filtered_closed_loop",
+      "rows": 47,
+      "source_sha256": "c1ce7f08e0b5add95a39ed529c55ebc1e83708ee8d510cea06c41768ef75b32e"
+    },
+    "results/infrastructure.csv": {
+      "kind": "filtered_closed_loop",
+      "rows": 0,
+      "source_sha256": "64bcc2e5dbc684151acfcc29f2f2b2ce065bd750fff2f03084cebcc15795e8bf"
+    },
+    "results/task_success_pct.csv": {
+      "kind": "pivot_snapshot_task_table",
+      "source_sha256": "7170867acfde17ad1b7600ebcaa45312e74a7ec994ec8fbc0935e30cdf496e1a"
+    },
+    "results/task_planning_mean_s.csv": {
+      "kind": "pivot_snapshot_task_table",
+      "source_sha256": "7170867acfde17ad1b7600ebcaa45312e74a7ec994ec8fbc0935e30cdf496e1a"
+    },
+    "results/task_episode_mean_s.csv": {
+      "kind": "pivot_snapshot_task_table",
+      "source_sha256": "7170867acfde17ad1b7600ebcaa45312e74a7ec994ec8fbc0935e30cdf496e1a"
+    },
+    "results/b1_rounds.csv": {
+      "kind": "signed_timing",
+      "receipt": "checks/bench.json",
+      "source_sha256": "c07fb6b22f3c9996d8a778f79c52bed3c8fd998e8c2f2d568631684965609112"
+    },
+    "results/b1_paired.csv": {
+      "kind": "signed_timing",
+      "receipt": "checks/bench.json",
+      "source_sha256": "d62caef215a064add35ce540f662c536cac9f3c5dcff15949c4806b48bb79ef2"
+    },
+    "results/module_rounds.csv": {
+      "kind": "signed_timing",
+      "receipt": "checks/bench.json",
+      "source_sha256": "c0b00e90c87d76ca6d7ff51b5955e117a2e1dc6d9eafba2f293966e045776dd0"
+    },
+    "results/profile_overhead.csv": {
+      "kind": "signed_timing",
+      "receipt": "checks/bench.json",
+      "source_sha256": "eddad6a865a16c826b47d13fb86df4ce05d8ab98d685877a942f6dd2ba1e2dad"
+    },
+    "results/latency_decomposition.csv": {
+      "kind": "signed_timing",
+      "receipt": "checks/bench.json",
+      "source_sha256": "573be6524f64bbdb8cd98e2e65b1ec890bdc39758ab675e1478d13664dd1f606"
+    },
+    "plans/frozen.json": {
+      "kind": "frozen_plan",
+      "source_sha256": "814d4e34785537cba7e3838fb52499c98fcac6997abe1d214d74a1cb18e99c44"
+    },
+    "plans/acceptance_1900.md": {
+      "kind": "frozen_plan",
+      "source_sha256": "f4bc20836e10dff2b4be309febd822b73ad3bcf27a7b00d3303bc7ad3a3a7c10"
+    },
+    "plans/scope_1900.json": {
+      "kind": "frozen_plan",
+      "source_sha256": "cdd9ccb7e2a50b87c9ad3ea5586f402bb9dc36c610f7dcf27585c1e16c10c13a"
+    },
+    "plans/comparisons.json": {
+      "kind": "frozen_plan",
+      "source_sha256": "852e4292ef0db7211d29901270c0008de5a704c7dd7e77653997a13aa8a33138"
+    },
+    "logs/scope.jsonl": {
+      "kind": "log_as_of_snapshot",
+      "cutoff": "2026-12-24T18:59:01+08:00",
+      "rows": 18
+    },
+    "logs/bench.jsonl": {
+      "kind": "log_as_of_snapshot",
+      "cutoff": "2026-12-24T18:59:01+08:00",
+      "rows": 578
+    },
+    "review/closed_loop.md": {
+      "kind": "method_copy_with_local_links",
+      "source_sha256": "3e7d16ae5361fcdd9a5d489c97c0dfd5c9a639338589998b249762f7537ed660"
+    },
+    "review/timing.md": {
+      "kind": "method_copy_with_local_links",
+      "source_sha256": "fe9913c031394bd2ad6a0ee2ded858f7f3b9deea2c0154145304d3b13447906d"
+    },
+    "review/paths.md": {
+      "kind": "method_copy_with_local_links",
+      "source_sha256": "309056236271e6b8f3b69e35154d1590c11256e628f45cd484a2557f628d67c5"
+    },
+    "review/runbook.md": {
+      "kind": "method_copy_with_local_links",
+      "source_sha256": "60e8d17efb4c13199a72c4da3e1c4cd28ca96724765e805c745da7e3564aeb57"
+    },
+    "review/first_1900/README.md": {
+      "kind": "local_navigation"
+    }
+  }
+}

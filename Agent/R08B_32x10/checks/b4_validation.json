@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "passed": true,
+  "configs": 17,
+  "episodes": 34000,
+  "episodes_per_group": 2000,
+  "long_per_group": 500,
+  "per_task": 50,
+  "waves": 8500,
+  "duplicates": 0,
+  "omissions": 0,
+  "stabilized_state_mismatches": 0,
+  "protocol": "1d083c61dea6b819eb84771692c8d49887197e12147b297556d16d0ffec27dde",
+  "plan": "096f93c17e40daf6b1fa5995a08a0c336d91aa1610efd486bc3c6291e615305d",
+  "topology": "78b16899a219a3b31d78e8468961337ae126d457e35d8b243d81c0fd5a187660",
+  "code": "da1a8725df171f32534772f2607090b637917d526044cce3422b21319318604b",
+  "raw_sha256": {
+    "A4": "6f28aa01b502c1366c58abd7e2dafb5cbe7d53c971d71dc5921544cd7954fc77",
+    "M1": "3438be6d7cd16399db89ffd4e94a8d297c895a9692a89164f47d600b5eb4ee28",
+    "A0": "9b5a06c1b61fb3fadc55b0f95508105b5a050431c5f60d5365d02f9da10241f6",
+    "A1": "be7c10e99f5672d47bf4de21d54a025ceea2d6f521de35cd5d0d56e3207669ed",
+    "A2": "6628762dc69a9476a863de1e4e5a016963311835cb5c8f55e6a4aa75e397fadb",
+    "A3": "ee53802e13dd31696ebb38039ecc986e5f4eedeb6f6de7768fbd7a71607a4534",
+    "VC": "18b313a719650eb82a2b34955359bcd195330f3e7cf941c44ea07f97dc104aa8",
+    "V2": "9d7058f15af3866e69ac427a3fdf6f49d84558534be8aa8cfaddaeb3dff2145b",
+    "M2": "c75cd8b78959b881c688d15d2522cd66b6778fcc074ab1c5793f57ddd27697a2",
+    "M3": "d6748414917433a89f5dd7a984ac260733c525ef1103366c2ba97e5798c0fac6",
+    "A5": "0bb7b24f60f0cc867c4fb9a18a170ca7841917dfbc0edd3e5d01024f3797c447",
+    "A6": "340a32c70b72ec4318cadbbb45cbd3ae0f9e1299673728fcbeaeb8532e2f1185",
+    "A7": "ab68f818c39f19dd5c04d4006b771de05744467010fb1171ccd91066a31a5397",
+    "A8": "53c82883728c42df7a72aa2c2d5155f70f9cf85501642099d1228c46fb81f2e5",
+    "V1": "8d69d58a941b0bb303d19f79ba7b1f6cee7639e85a108d37bd1e4faf7a690a2f",
+    "V3": "f09648a0e2162331651e914baa3cfe1b9fcabaeb746ef923ffef2f97badbc54b",
+    "V4": "c14b92df24f0db802f53dfb6d2494a3a905a962a3ee6feb4605d83892d4e5c64"
+  },
+  "tables": {
+    "summary": {
+      "rows": 17,
+      "sha256": "3c723f81157e4243260bb5e9ceedaf155f4a91cd17e1049a1d726f7c5e8d05f1"
+    },
+    "per_task": {
+      "rows": 680,
+      "sha256": "1949e5e0d75a5464d24ff5ba2e9f72dc57eb1708d90a52e5bc65f98a3760b3d1"
+    },
+    "per_suite": {
+      "rows": 68,
+      "sha256": "5be4ba19ddd871a22b7a482e37b27a7569c8731b4165cfff3a02c1f4d02c4f4a"
+    },
+    "latency": {
+      "rows": 17,
+      "sha256": "33d648c11552ef63067911489a57640548af12a3c7decd8079258f99b7d9c134"
+    },
+    "paired": {
+      "rows": 1927,
+      "sha256": "3b840d6250c8d471dde2b22bbe330784b51ae7ffcbad31ddbb52ae738d6131a5"
+    },
+    "interaction": {
+      "rows": 2,
+      "sha256": "1246649f7776cb1d05e757db7dbeff115b4159848306828b7975ea32773e47fe"
+    },
+    "changes": {
+      "rows": 3068,
+      "sha256": "0622af2a9f2ea3b96be0e788fe859611f8b779f9e31d301ee215dc41c7bb5595"
+    }
+  },
+  "first_frame_mismatches": 0,
+  "g3_compared": 1904,
+  "g3_mismatches": 0,
+  "b1": "PENDING_EXCLUSIVE",
+  "scope": "B4 only. Checks raw episodes against wave commits and recomputes CSVs. Does not check B1 or declare COMPLETE. Gate and resource claims require archived evidence. Does not infer absence of external writes."
+}

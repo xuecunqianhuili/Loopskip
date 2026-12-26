@@ -1,0 +1,327 @@
+{
+  "b123_vs_p": {
+    "both_fail": 46,
+    "both_fail_roots": 18,
+    "both_success": 1847,
+    "both_success_roots": 621,
+    "losses": 16,
+    "losses_roots": 14,
+    "mean": -0.0026041666666666665,
+    "n": 1920,
+    "net": -5,
+    "nonzero_roots": 23,
+    "roots": 640,
+    "wins": 11,
+    "wins_roots": 9
+  },
+  "cell_order": [
+    "R0",
+    "RU",
+    "R123"
+  ],
+  "cells": {
+    "000": {
+      "accept16": {
+        "n": 4,
+        "roots": 3
+      },
+      "accept17": {
+        "n": 7,
+        "roots": 5
+      },
+      "n": 44,
+      "reject16": {
+        "n": 40,
+        "roots": 18
+      },
+      "reject17": {
+        "n": 37,
+        "roots": 17
+      },
+      "roots": 18
+    },
+    "001": {
+      "accept16": {
+        "n": 0,
+        "roots": 0
+      },
+      "accept17": {
+        "n": 3,
+        "roots": 2
+      },
+      "n": 3,
+      "reject16": {
+        "n": 3,
+        "roots": 2
+      },
+      "reject17": {
+        "n": 0,
+        "roots": 0
+      },
+      "roots": 2
+    },
+    "010": {
+      "accept16": {
+        "n": 0,
+        "roots": 0
+      },
+      "accept17": {
+        "n": 0,
+        "roots": 0
+      },
+      "n": 2,
+      "reject16": {
+        "n": 2,
+        "roots": 2
+      },
+      "reject17": {
+        "n": 2,
+        "roots": 2
+      },
+      "roots": 2
+    },
+    "011": {
+      "accept16": {
+        "n": 0,
+        "roots": 0
+      },
+      "accept17": {
+        "n": 2,
+        "roots": 2
+      },
+      "n": 8,
+      "reject16": {
+        "n": 8,
+        "roots": 8
+      },
+      "reject17": {
+        "n": 6,
+        "roots": 6
+      },
+      "roots": 8
+    },
+    "100": {
+      "accept16": {
+        "n": 1,
+        "roots": 1
+      },
+      "accept17": {
+        "n": 3,
+        "roots": 3
+      },
+      "n": 10,
+      "reject16": {
+        "n": 9,
+        "roots": 9
+      },
+      "reject17": {
+        "n": 7,
+        "roots": 6
+      },
+      "roots": 9
+    },
+    "101": {
+      "accept16": {
+        "n": 0,
+        "roots": 0
+      },
+      "accept17": {
+        "n": 2,
+        "roots": 2
+      },
+      "n": 5,
+      "reject16": {
+        "n": 5,
+        "roots": 5
+      },
+      "reject17": {
+        "n": 3,
+        "roots": 3
+      },
+      "roots": 5
+    },
+    "110": {
+      "accept16": {
+        "n": 0,
+        "roots": 0
+      },
+      "accept17": {
+        "n": 0,
+        "roots": 0
+      },
+      "n": 6,
+      "reject16": {
+        "n": 6,
+        "roots": 6
+      },
+      "reject17": {
+        "n": 6,
+        "roots": 6
+      },
+      "roots": 6
+    },
+    "111": {
+      "accept16": {
+        "n": 33,
+        "roots": 29
+      },
+      "accept17": {
+        "n": 469,
+        "roots": 311
+      },
+      "n": 1842,
+      "reject16": {
+        "n": 1809,
+        "roots": 621
+      },
+      "reject17": {
+        "n": 1373,
+        "roots": 576
+      },
+      "roots": 621
+    }
+  },
+  "distinct_forks": 3518,
+  "gate": {
+    "R16": {
+      "G": -0.0005208333333333333,
+      "accept": {
+        "both_fail": 4,
+        "both_fail_roots": 3,
+        "both_success": 33,
+        "both_success_roots": 29,
+        "losses": 1,
+        "losses_roots": 1,
+        "mean": -0.02631578947368421,
+        "n": 38,
+        "net": -1,
+        "nonzero_roots": 1,
+        "roots": 33,
+        "wins": 0,
+        "wins_roots": 0
+      },
+      "reject": {
+        "both_fail": 43,
+        "both_fail_roots": 19,
+        "both_success": 1815,
+        "both_success_roots": 621,
+        "losses": 14,
+        "losses_roots": 14,
+        "mean": -0.0021253985122210413,
+        "n": 1882,
+        "net": -4,
+        "nonzero_roots": 23,
+        "roots": 640,
+        "wins": 10,
+        "wins_roots": 9
+      }
+    },
+    "R17": {
+      "G": -0.0015625,
+      "accept": {
+        "both_fail": 10,
+        "both_fail_roots": 6,
+        "both_success": 469,
+        "both_success_roots": 311,
+        "losses": 5,
+        "losses_roots": 5,
+        "mean": -0.006172839506172839,
+        "n": 486,
+        "net": -3,
+        "nonzero_roots": 7,
+        "roots": 322,
+        "wins": 2,
+        "wins_roots": 2
+      },
+      "reject": {
+        "both_fail": 37,
+        "both_fail_roots": 17,
+        "both_success": 1379,
+        "both_success_roots": 576,
+        "losses": 10,
+        "losses_roots": 9,
+        "mean": -0.001394700139470014,
+        "n": 1434,
+        "net": -2,
+        "nonzero_roots": 16,
+        "roots": 594,
+        "wins": 8,
+        "wins_roots": 7
+      }
+    }
+  },
+  "hindsight": {
+    "added": 2,
+    "mean_difference": 0.0010416666666666667,
+    "three_success": 1876,
+    "two_success": 1874
+  },
+  "n": 1920,
+  "pre_anchor": {
+    "block_counts": {
+      "close": 117,
+      "hold_close": 775,
+      "hold_open": 850,
+      "multi": 23,
+      "open": 42,
+      "unknown": 113
+    },
+    "last_change": {
+      "close": 895,
+      "none": 844,
+      "open": 181
+    },
+    "no_prior_block": 113,
+    "unknown_command": 0
+  },
+  "reuse123": 322,
+  "roots": 640,
+  "scope": "R17 dev used for lambda selection. Three correlated anchors per root. One intervention then P42. No adjacent routing or causal switch estimate.",
+  "u_vs_123": {
+    "all": {
+      "both_fail": 54,
+      "both_fail_roots": 27,
+      "both_success": 1850,
+      "both_success_roots": 629,
+      "losses": 8,
+      "losses_roots": 7,
+      "mean": 0.0,
+      "n": 1920,
+      "net": 0,
+      "nonzero_roots": 15,
+      "roots": 640,
+      "wins": 8,
+      "wins_roots": 8
+    },
+    "different": {
+      "both_fail": 44,
+      "both_fail_roots": 23,
+      "both_success": 1538,
+      "both_success_roots": 611,
+      "losses": 8,
+      "losses_roots": 7,
+      "mean": 0.0,
+      "n": 1598,
+      "net": 0,
+      "nonzero_roots": 15,
+      "roots": 623,
+      "wins": 8,
+      "wins_roots": 8
+    }
+  },
+  "u_vs_p": {
+    "both_fail": 47,
+    "both_fail_roots": 19,
+    "both_success": 1848,
+    "both_success_roots": 621,
+    "losses": 15,
+    "losses_roots": 14,
+    "mean": -0.0026041666666666665,
+    "n": 1920,
+    "net": -5,
+    "nonzero_roots": 23,
+    "roots": 640,
+    "wins": 10,
+    "wins_roots": 9
+  }
+}

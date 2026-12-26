@@ -1,0 +1,42 @@
+from launch10 import *
+from zoneinfo import ZoneInfo
+from monitor09 import resources as snap
+def bj():
+    return datetime.datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(timespec='seconds')
+def get(p):
+    return read(p) if p.exists() else {}
+def pulse():
+    g=get(LOG/'stagef.json');t=get(LOG/'train_live.json');e=get(LOG/'eval_live.json')
+    stage=g.get('stage','PREFLIGHT')
+    try:dev=snap()
+    except Exception as error:dev=dict(error=repr(error),devices=[])
+    threshold=g.get('min_free_MiB',12493)
+    insufficient=[k['i'] for k in dev['devices'] if k['free_MiB']<threshold]
+    waiting=stage.startswith('WAIT') or stage=='PREFLIGHT'
+    active=e if stage.startswith(('HISTORY','EVAL')) else t if stage in ['TRAIN','TRAIN_PROBE'] else {}
+    eta=active.get('eta_s')
+    msg=g.get('reason')
+    if waiting and insufficient:msg=f'物理卡 {insufficient} 余量不足，所需空闲 {threshold} MiB，90 秒内复查，其他作业释放时间未知'
+    info=dict(identity=read(OUT/'plans/identity.json'),beijing=bj(),utc=now(),stage=stage,phase=g,devices=dev['devices'],gpu_error=dev.get('error'),
+      step=t.get('step',6510),extra_steps=t.get('step',6510)-6510,epoch=t.get('epoch',3),loss_main=t.get('loss_main'),loss_future=t.get('loss_future'),
+      loss_total=t.get('loss_total'),train=t,throughput=active.get('steps_s',active.get('episodes_per_hour')),eta_s=eta,
+      eta_beijing=(datetime.datetime.now(ZoneInfo('Asia/Shanghai'))+datetime.timedelta(seconds=eta)).isoformat(timespec='seconds') if eta else None,
+      eval=e,completed_waves=e.get('completed_waves',0),formal={p.parent.name:read(p)['episodes'] for p in (OUT/'results').glob('*/run.json')},
+      checkpoint=t.get('checkpoint',str(OUT.parent/'R09/checkpoints/F/step_06510.pt')),next=g.get('next','审计标签、样本流、F3 与 C5，容量满足即启动八卡门禁'),
+      anomaly=msg,watcher=os.getpid(),next_check_seconds=90 if waiting else 1170)
+    log('monitor.jsonl',info);save(OUT/'STATUS.json',info)
+    print(bj(),stage,info['step'],info['completed_waves'],info['throughput'],msg,flush=True)
+    return info
+if __name__=='__main__':
+    with (RUN/'watch.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        last=None;end=0
+        while True:
+            try:
+                ev=get(LOG/'eval_live.json')
+                key=(get(LOG/'stagef.json'),ev.get('case'),ev.get('stage'))
+                if key!=last or time.monotonic()>=end:
+                    q=pulse();last=key;end=time.monotonic()+q['next_check_seconds']-3
+                    if q['stage']=='COMPLETE':break
+            except Exception as exc:print(now(),repr(exc),flush=True)
+            time.sleep(3)

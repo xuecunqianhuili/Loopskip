@@ -1,0 +1,777 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-22T08:52:19.702909+00:00",
+  "frozen": "df67858ec969d8420230e253d8a01f8023669c6b11e4c4e714e2e8ce851ac849",
+  "devices": {
+    "0": {
+      "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0"
+    },
+    "1": {
+      "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0"
+    },
+    "2": {
+      "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0"
+    },
+    "3": {
+      "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pci": "0000:67:00.0",
+      "egl": 3
+    },
+    "4": {
+      "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0"
+    },
+    "5": {
+      "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0"
+    },
+    "6": {
+      "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0"
+    },
+    "7": {
+      "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pci": "0000:d3:00.0",
+      "egl": 7
+    }
+  },
+  "modules": [
+    {
+      "name": "blocks.3.self_attn.q",
+      "id": 140644584957904,
+      "A": 140644492694512,
+      "B": 140644492694352,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.3.self_attn.k",
+      "id": 140627235437296,
+      "A": 140627240831872,
+      "B": 140644492694592,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.3.self_attn.v",
+      "id": 140627235437872,
+      "A": 140644492694192,
+      "B": 140644492693872,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.3.self_attn.o",
+      "id": 140627235437200,
+      "A": 140644492694032,
+      "B": 140644492693552,
+      "shape": [
+        512,
+        1536
+      ],
+      "slots": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.q",
+      "id": 140627235437488,
+      "A": 140644492693712,
+      "B": 140644492693392,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.k",
+      "id": 140627235438256,
+      "A": 140644492693472,
+      "B": 140644492693232,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.v",
+      "id": 140627235437584,
+      "A": 140644492693312,
+      "B": 140644492693072,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.4.self_attn.o",
+      "id": 140627235438496,
+      "A": 140644492693152,
+      "B": 140644492692912,
+      "shape": [
+        512,
+        1536
+      ],
+      "slots": [
+        4,
+        10,
+        16,
+        22
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.q",
+      "id": 140627235437968,
+      "A": 140644492692992,
+      "B": 140644492692752,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.k",
+      "id": 140627235437728,
+      "A": 140644492692832,
+      "B": 140644492692592,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.v",
+      "id": 140627235438448,
+      "A": 140644492692672,
+      "B": 140644492692432,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.5.self_attn.o",
+      "id": 140627234062688,
+      "A": 140627236930320,
+      "B": 140644492692512,
+      "shape": [
+        512,
+        1536
+      ],
+      "slots": [
+        5,
+        11,
+        17,
+        23
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.q",
+      "id": 140627234062544,
+      "A": 140644492692352,
+      "B": 140644492692192,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.k",
+      "id": 140627234062496,
+      "A": 140644492692272,
+      "B": 140644492692032,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.v",
+      "id": 140627234062592,
+      "A": 140644492692112,
+      "B": 140644492691872,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.6.self_attn.o",
+      "id": 140627234062448,
+      "A": 140644492691952,
+      "B": 140644492691712,
+      "shape": [
+        512,
+        1536
+      ],
+      "slots": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.q",
+      "id": 140627234062640,
+      "A": 140644492691792,
+      "B": 140644492691552,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.k",
+      "id": 140627234062736,
+      "A": 140644492691632,
+      "B": 140644492691392,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.v",
+      "id": 140627234062784,
+      "A": 140644492691472,
+      "B": 140644492691232,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.7.self_attn.o",
+      "id": 140627234062832,
+      "A": 140644492691312,
+      "B": 140644492691072,
+      "shape": [
+        512,
+        1536
+      ],
+      "slots": [
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.q",
+      "id": 140627234062880,
+      "A": 140644492691152,
+      "B": 140644492690912,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.k",
+      "id": 140627234062928,
+      "A": 140644492690992,
+      "B": 140644492690752,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.v",
+      "id": 140627234062976,
+      "A": 140644492690832,
+      "B": 140644492690592,
+      "shape": [
+        1536,
+        512
+      ],
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "name": "blocks.8.self_attn.o",
+      "id": 140627234063024,
+      "A": 140644492690672,
+      "B": 140644492690432,
+      "shape": [
+        512,
+        1536
+      ],
+      "slots": [
+        8,
+        14,
+        20,
+        26
+      ]
+    }
+  ],
+  "params": [
+    1572864,
+    526336
+  ],
+  "trainable": [
+    "policy.mot.mixtures.action.blocks.3.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.3.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.3.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.4.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.4.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.5.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.5.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.6.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.6.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.7.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.7.self_attn.o.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.q.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.q.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.k.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.k.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.v.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.v.B",
+    "policy.mot.mixtures.action.blocks.8.self_attn.o.A",
+    "policy.mot.mixtures.action.blocks.8.self_attn.o.B",
+    "head.0.weight",
+    "head.0.bias",
+    "head.1.weight",
+    "head.1.bias",
+    "head.3.weight",
+    "head.3.bias"
+  ],
+  "frozen_n": 584936647,
+  "param_ids": [
+    [
+      140644492694512,
+      140644492694352,
+      140627240831872,
+      140644492694592,
+      140644492694192,
+      140644492693872,
+      140644492694032,
+      140644492693552,
+      140644492693712,
+      140644492693392,
+      140644492693472,
+      140644492693232,
+      140644492693312,
+      140644492693072,
+      140644492693152,
+      140644492692912,
+      140644492692992,
+      140644492692752,
+      140644492692832,
+      140644492692592,
+      140644492692672,
+      140644492692432,
+      140627236930320,
+      140644492692512,
+      140644492692352,
+      140644492692192,
+      140644492692272,
+      140644492692032,
+      140644492692112,
+      140644492691872,
+      140644492691952,
+      140644492691712,
+      140644492691792,
+      140644492691552,
+      140644492691632,
+      140644492691392,
+      140644492691472,
+      140644492691232,
+      140644492691312,
+      140644492691072,
+      140644492691152,
+      140644492690912,
+      140644492690992,
+      140644492690752,
+      140644492690832,
+      140644492690592,
+      140644492690672,
+      140644492690432
+    ],
+    [
+      140644492489120,
+      140644492488960,
+      140644492689632,
+      140644492690192,
+      140644492492640,
+      140644492492480
+    ]
+  ],
+  "alias_count": 338,
+  "load_map": [
+    "mot",
+    "proprio_encoder",
+    "step_condition",
+    "student_action"
+  ],
+  "base": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "F3": "79ced846c0493c96a763407b90176ad354a9ea7226bb13a41fc7a78099df5e69",
+  "head_buffers": 0,
+  "hashes": {
+    "lora": "01884cd4dc379ce2bf09af01e87695d5a77fb3cb2e1352f5a787b5cd9fe4bbd7",
+    "head": "8881ddfbb4448a97dcb31e421c36365e2d9b37304623de08ae9cc0a2a955fa9c",
+    "ema": "7b92d28dfbcbd1976b8738333862ba0a2a6e88ecde9ba17e08e57175e2653bd2",
+    "optimizers": "4005414934ba685cffb33002e6f6beef3760a46f0978c7c194b37896c54982c7",
+    "schedulers": "b1c7751aaddfb3ba9a7632d64d792fca4fc713fd0855477e2bc924ed5d5a11e2",
+    "rng_states": "201d90dab84055bb885419feff29e4af57386622d311a755064bb9f6007ce061"
+  },
+  "last_applied": [
+    5e-06,
+    2.9999999999999997e-05
+  ],
+  "schedulers": [
+    {
+      "step": 6510,
+      "peak": 5e-05,
+      "warm": 200,
+      "total": 6510,
+      "end": 0.1,
+      "lr": 5e-06
+    },
+    {
+      "step": 6510,
+      "peak": 0.0003,
+      "warm": 200,
+      "total": 6510,
+      "end": 0.1,
+      "lr": 2.9999999999999997e-05
+    }
+  ],
+  "next_lr": [
+    5e-06,
+    2.9999999999999997e-05
+  ],
+  "first_6511": [
+    5e-06,
+    2.9999999999999997e-05
+  ],
+  "original_preset_next": null,
+  "lam": 0.017021035721953886,
+  "boundaries": {
+    "episodes": 1712,
+    "last_eight_invalid": 13696,
+    "last_nine_first_valid": 1712,
+    "cross_episode_rejected": 1711,
+    "empty_rank": true,
+    "all_placeholder": true,
+    "mixed_ids": [
+      -1,
+      0,
+      89,
+      90,
+      97,
+      98,
+      277712,
+      -1
+    ],
+    "mixed_valid": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "probe80_valid": 80
+  },
+  "scale": [
+    0.05626970902085304,
+    0.10841540992259979,
+    0.1000434085726738,
+    0.09638161957263947,
+    0.10429777950048447,
+    0.13610884547233582,
+    0.10225243121385574,
+    0.09150723367929459,
+    0.0929068922996521,
+    0.07278285175561905,
+    0.0860564336180687,
+    0.11116953194141388,
+    0.11634393781423569,
+    0.09118146449327469,
+    0.08522418141365051,
+    0.10581256449222565
+  ],
+  "groups": [
+    [
+      {
+        "lr": 5e-06,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": true,
+        "decoupled_weight_decay": true,
+        "params": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      }
+    ],
+    [
+      {
+        "lr": 2.9999999999999997e-05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": true,
+        "decoupled_weight_decay": true,
+        "params": [
+          0,
+          1
+        ]
+      },
+      {
+        "weight_decay": 0.0,
+        "lr": 2.9999999999999997e-05,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": true,
+        "decoupled_weight_decay": true,
+        "params": [
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  ],
+  "rank_rng": [
+    "0b2554d48d90ffbbf2e28aa2c94733646b7a36aa121865a0b005557afd13afbd",
+    "cdfc1038b0b1c94cf2b1116befd80555e2d50333696f325bf0c1934cb2596f02",
+    "2ec7e691f4b6befb51fb19d3d0db3d3bd97e07c86eaeeb41b2b16d9441d5243d",
+    "6559fc78fa9aaa82f5a03045dce27f42bbb51dbb9f80071d64b96aee53711c5d",
+    "cc7b507f21f0db7f8bea4f9ad2399b74e8bfcbb03c9ce6db02ce06efd7b7f574",
+    "7f2130519c153f9281e909a5108741a4ca43a5e6e54aace39c0c6b3f324a60e3",
+    "898bf190a2ff0475feefc8df11b2fcf96df68d4acce20598236b3991fbc50b86",
+    "aa4badbc1f2d89fcb70ba00ec924feb72b6d1fec6d2b6b961479e1b30f8e6ce3"
+  ],
+  "environment": "aa41669c40bc2629e13ac7274ec6827e6e225e4a512e839288e915bac32a0c2c"
+}

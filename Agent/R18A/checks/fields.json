@@ -1,0 +1,191 @@
+{
+  "archive": "/home/jmguo/code/LooSkip/Agent/R17/recordings/wave_NNN.json",
+  "call_trace_fields": [
+    "U",
+    "accepted",
+    "batch_slots",
+    "gap",
+    "gate",
+    "last_depth",
+    "logical_calls",
+    "physical_calls",
+    "proposal",
+    "score",
+    "steps_slots"
+  ],
+  "denominator": {
+    "boundary_changes": 1621,
+    "command_changes": 6579,
+    "control_steps": 316419,
+    "discarded_planned_steps": 7189,
+    "episodes": 2000,
+    "executed_negative": 164927,
+    "executed_positive": 151492,
+    "executed_zero": 0,
+    "real_requests": 40451,
+    "settling_steps_excluded": 60000,
+    "truncated_last_plans": 1697
+  },
+  "event_rules": {
+    "change": "close、open、multi 的并集。每条执行命令与本局上一条比较，含块间边界。",
+    "close": "执行块内恰一次变化至 +1",
+    "hold_close": "无变化且均为 +1",
+    "hold_open": "无变化且均为 −1",
+    "limits": "命令发生在选路之后。仅描述轨迹，不能解释为选路前信息或阶段因果效应。各组均按机会汇总，长局贡献更大。",
+    "multi": "同块至少两次变化",
+    "open": "执行块内恰一次变化至 −1",
+    "overlap": "near 中覆盖至少两个同类事件块的规划计入 overlap_plans，overlap_episodes 为涉及局数。window_hits 是去重前匹配次数，按事件块计，multi 也只计一块。",
+    "rates": "split_rate 为窗口内拆分数除以规划数，split_share 为窗口内拆分数除以该组总拆分数。bounce_rate 以窗口内 j≥2 的规划为机会，010 或 101 归到第三次规划。三连前两次可以在窗口外。",
+    "unknown": "命令含 0 或块首前一命令为 0。全局第一条控制命令不与稳定动作比较。",
+    "windows": "before、on、after 是事件前一规划、当次、后一次。near 取三者并集，outside 是同组其他规划。每个类别及窗口内按局和规划去重，只在本局计数。不同事件或不同偏移窗可能交叠。"
+  },
+  "fields": {
+    "call_trace": "真实请求 j 读取 call_trace[j].U 和 accepted，对照 active_slots、Gate 严格正判定、proposal 及 episodes.masks。规划和命令均从 0 编号。",
+    "commands": "rows[slot].commands[step][0:7] 是环境收到的控制命令。末维为 FP32 sign(1−2g)，+1 闭合，−1 张开。稳定 30 步后动作日志清空。每局重置跨块比较。",
+    "initial_state": "每局仅有稳定后的初始仿真状态，按 FP64 校验 initial_state_sha256。",
+    "plans": "rows[slot].plans[j] 的 8 行为映射后的规划命令。只统计 [8j,min(8j+8,steps))，逐字节比对 commands、action_sha256 和各 plan_sha256。",
+    "proprio_sha256": "本体含夹爪关节，但仅存每次规划的哈希。input_sha256 包括 contact_delta，即夹爪关节位移范数，未保留其值，不能用作接触标记。",
+    "rgb_sha256": "双相机合并哈希。normalized_sha256 与 raw_plan_sha256 也只有摘要，不能反演。",
+    "terminal": "每局一次终局标签和终止步，无连续任务谓词。"
+  },
+  "interpretation": "正式波中无动态夹爪本体数值、物体位姿、接触或子任务谓词。所有任务只描述夹爪命令。接近、抓取成功、搬运、释放、掉落均不可判定，抽屉等非典型任务不套用抓放阶段。",
+  "row_fields": [
+    "E",
+    "H",
+    "K",
+    "N",
+    "action_blocks",
+    "action_sha256",
+    "active_slots",
+    "batch",
+    "batch_ms",
+    "call_trace",
+    "case",
+    "code_sha256",
+    "commands",
+    "d",
+    "egl",
+    "end_ns",
+    "env_seed",
+    "episode",
+    "episode_s",
+    "first_frame_sha256",
+    "gpu",
+    "initial_state",
+    "initial_state_sha256",
+    "input_sha256",
+    "model",
+    "model_sha256",
+    "noise_seed",
+    "noise_sha256",
+    "normalized_sha256",
+    "pci",
+    "physical",
+    "plan_sha256",
+    "planning_s",
+    "plans",
+    "proprio_sha256",
+    "protocol_sha256",
+    "raw_plan_sha256",
+    "request_end_ns",
+    "request_ms",
+    "request_start_ns",
+    "requests",
+    "reset_start_ns",
+    "rgb_sha256",
+    "router_sha256",
+    "service_end_ns",
+    "service_start_ns",
+    "signature_sha256",
+    "slot",
+    "slots_sha256",
+    "smoke",
+    "start_ns",
+    "stats_sha256",
+    "steps",
+    "success",
+    "suite",
+    "task_id",
+    "terminal",
+    "topology_sha256",
+    "uuid",
+    "wall_s",
+    "wave",
+    "worker"
+  ],
+  "sha256_episodes": "b3727a670bfc4adf99830a8700013f73edbcb9a283fd86beb3bf23f5bd9bd2a5",
+  "sha256_wave_index": "89899095d6fc8edfb6f288e7f11dda349df377f9070703c00db86c9702d58c52",
+  "source_checks": {
+    "/home/jmguo/code/LooSkip/Agent/R10F/src/adapter/eval_libero.py": {
+      "sha256": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "source_lines": {
+        "SETTLING_STEPS = 30": [
+          9
+        ],
+        "np.sign(-(2.0 * actions[:, -1] - 1.0))": [
+          64
+        ]
+      }
+    },
+    "/home/jmguo/code/LooSkip/Agent/R10F/src/adapter/harness.py": {
+      "sha256": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+      "source_lines": {
+        "cmd = to_libero_actions(raw)": [
+          243
+        ],
+        "self._env.step(cmd.tolist())": [
+          145
+        ],
+        "self.actions, self.frames = [], []": [
+          114
+        ]
+      }
+    },
+    "/home/jmguo/code/LooSkip/Agent/R17/src/eval17.py": {
+      "sha256": "42783c20a69266240de7a47a82a24a9dafae24e003a35c694b58cef59d57701f",
+      "source_lines": {
+        "commands=bench.actions": [
+          131
+        ],
+        "proprio_sha256": [
+          187,
+          254
+        ],
+        "self.chunk[j].copy()": [
+          79
+        ]
+      }
+    },
+    "/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py": {
+      "sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "source_lines": {
+        "-1 => open, 1 => closed": [
+          46
+        ]
+      }
+    },
+    "/home/shared/RoboSIM/vla-evaluation-harness/src/vla_eval/specs.py": {
+      "sha256": "57a7704eb197e53b095a100841bc57b6a8f2fa76f2539f5e8e0b48bee12c75d4",
+      "source_lines": {
+        "\"binary_close_positive\"": [
+          38,
+          163
+        ]
+      }
+    }
+  },
+  "timelines": "按 0 起算，RLE 为起止规划序号（含两端）=类别。first_block_change 限相邻均拆分，first_changed_split_ignoring_gaps 忽略中间回退。夹爪变化以实际控制步编号，首次回跳按第三次规划。",
+  "unavailable_fraction": {
+    "commands_per_control_step": 0,
+    "contact_per_control_step": 1,
+    "gripper_position_per_control_step": 1,
+    "masks_per_request": 0,
+    "objects_per_control_step": 1,
+    "plans_per_request": 0,
+    "proprio_hash_per_request": 0,
+    "rgb_hash_per_request": 0,
+    "stabilized_state_per_episode": 0,
+    "subtask_predicates_per_control_step": 1,
+    "terminal_per_episode": 0
+  }
+}

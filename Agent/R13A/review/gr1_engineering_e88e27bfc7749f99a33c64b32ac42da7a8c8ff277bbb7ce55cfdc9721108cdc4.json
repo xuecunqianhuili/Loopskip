@@ -1,0 +1,1288 @@
+{
+ "data": {
+  "benchmark": "gr1",
+  "cold": [
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "5dd4c88a819713cc1f5877bc7ab81c1adb6a40b77eeb4ca535a6a4df1c163704",
+     "aff85d6480c613244740d87a6800fe5b5e4a6649c07e6309e3d416dc0f38270c"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "C",
+    "steps": 720
+   },
+   {
+    "cell": 1,
+    "cold_sha256": [
+     "d7c9512ada179bf90044eedd01641981b37a0bdb0e4c5274d43661154c12914d",
+     "1049b2037787358d0bf3d8600b492661f9acf9b3848c6c413a767d211733c945"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "C",
+    "steps": 720
+   },
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "ff43bbe63bb1311ad6c948547735acee6bda1e2ca795b2e3a46302d5fa634ad7",
+     "db2be6d52ddc2fe551cda36feb6f647276ac5f091d945c186c981da25ce85155"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "A",
+    "steps": 720
+   },
+   {
+    "cell": 1,
+    "cold_sha256": [
+     "59587361c5361f857428381fe3338e50c36eeaa3f9f2b751b64473632984ee02",
+     "b08cc6c1c2dff5060e32394ec33fd5a52d35e19500774bc3a97f82bcaa8be487"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "A",
+    "steps": 720
+   },
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "9af7188bbb0292455e9562ee1f9f5a49b592ec962ac5130f71c968483364c3d2",
+     "1e19d650385fac7c5067f145d9f9b22b2039073f0fe442de6623c8bd28d8fa2f"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "B",
+    "steps": 720
+   },
+   {
+    "cell": 1,
+    "cold_sha256": [
+     "027ca1712744c93fd6143fba086942c235cbfba866859e65e9120485f728a36e",
+     "658eb490ad39c75b382487d8c69e9725b78912f49754140fa16e3c6bfeec1353"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "B",
+    "steps": 720
+   },
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "992e73d8095a3969ee7bb2af9828f1cde6ae0b2be1e284cf5255412b2e41de34",
+     "70c1c6d21e3a5b0bd762b44461d2256b75bf347b6f96c2bdf5b66fc168d19fb3"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "S",
+    "steps": 720
+   },
+   {
+    "cell": 1,
+    "cold_sha256": [
+     "68888d90e1ed0ea0cef8f36fb1e07cd2e5cbb1ed6a6e709a954cae2022229366",
+     "af8510a68f0f8d4528260b8277e540d241a3c71f7ed47a2e7734f228825dfc75"
+    ],
+    "equal": true,
+    "queries": 60,
+    "route": "S",
+    "steps": 720
+   }
+  ],
+  "first_difference": "raw render drift [0, 'A', 'cold pair', 'raw', ('/46/frame/ego_upright/sha256', '47939c2426e14cd9fdd87091f568731b36b4dc7aee57cdce7c8c06fd29efb0af', '26c37eaea8b1ccd27dfa21dd047def92922df15dad47c7b157529d9cf11ca687')]",
+  "gate": "UNSTABLE",
+  "latency_ms": {
+   "A": {
+    "mean": 230.479938025,
+    "n": 40,
+    "p50": 219.95113299999997,
+    "p95": 319.62297799999993
+   },
+   "B": {
+    "mean": 210.447983575,
+    "n": 40,
+    "p50": 203.048577,
+    "p95": 272.9734469999999
+   },
+   "C": {
+    "mean": 338.08548165,
+    "n": 40,
+    "p50": 265.524989,
+    "p95": 576.5083472499999
+   },
+   "S": {
+    "mean": 492.74143079999993,
+    "n": 40,
+    "p50": 461.31893549999995,
+    "p95": 627.5764501999998
+   }
+  },
+  "measurements": {
+   "NVML_process_group_peak_MiB": 5485,
+   "card_min_free_MiB": 8173,
+   "cold_trials": 16,
+   "cold_trials_per_hour": 29.966643299127252,
+   "control_wall_s": 1100.0047470530008,
+   "issued_controls": 11520,
+   "planning_requests": 960,
+   "planning_s": 337.6964531559679,
+   "reserved_MiB": 5010,
+   "samples": 253,
+   "shared_gpu_util_mean_pct": 0,
+   "wall_to_last_commit_s": 1922.137205193
+  },
+  "raw_pairs": [
+   {
+    "cell": 0,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "C"
+   },
+   {
+    "cell": 1,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [
+      36,
+      84,
+      276,
+      312,
+      348,
+      492,
+      516
+     ],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "C"
+   },
+   {
+    "cell": 0,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [
+      552
+     ],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "A"
+   },
+   {
+    "cell": 1,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "A"
+   },
+   {
+    "cell": 0,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "B"
+   },
+   {
+    "cell": 1,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [
+      336,
+      384,
+      408,
+      444,
+      468,
+      552,
+      624
+     ],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "B"
+   },
+   {
+    "cell": 0,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "S"
+   },
+   {
+    "cell": 1,
+    "different_at_control": {
+     "cropped": [],
+     "ego_upright": [
+      108,
+      432,
+      516,
+      660,
+      696
+     ],
+     "latest_rgb": [],
+     "padded": [],
+     "resized": []
+    },
+    "n_a": 60,
+    "n_b": 60,
+    "route": "S"
+   }
+  ],
+  "resume": {
+   "after": {
+    "beijing": "2026-12-22T21:53:58+08:00",
+    "hash": "5dd4c88a819713cc1f5877bc7ab81c1adb6a40b77eeb4ca535a6a4df1c163704",
+    "pid": 1967797,
+    "sig": "e88e27bfc7749f99a33c64b32ac42da7a8c8ff277bbb7ce55cfdc9721108cdc4"
+   },
+   "before": {
+    "beijing": "2026-12-22T21:53:29+08:00",
+    "hash": "5dd4c88a819713cc1f5877bc7ab81c1adb6a40b77eeb4ca535a6a4df1c163704",
+    "pid": 1424958,
+    "sig": "e88e27bfc7749f99a33c64b32ac42da7a8c8ff277bbb7ce55cfdc9721108cdc4"
+   }
+  },
+  "scored": false,
+  "signature": "e88e27bfc7749f99a33c64b32ac42da7a8c8ff277bbb7ce55cfdc9721108cdc4",
+  "tasks": [
+   {
+    "byte_equal": true,
+    "empty_deletion_A": "0b3e565ef8de7899804dadccef68ed678b433943f041f17af987f8525fcf6fa1",
+    "first_native_command": {
+     "dtype": "float64",
+     "max": 3.006063461303711,
+     "min": -2.9829392433166504,
+     "sha256": "eabb542e23dfbc625fb745508166a7c6104e62b1bcea2012fc9d051aee0d3411",
+     "shape": [
+      29
+     ]
+    },
+    "io": {
+     "command": {
+      "action.left_arm": {
+       "dtype": "float32",
+       "max": 0.47762390971183777,
+       "min": -2.401003360748291,
+       "sha256": "840b06e3abe0b1495b5efe1bb168861671cbd4c7cd5bc009973419a103516d5b",
+       "shape": [
+        1,
+        12,
+        7
+       ]
+      },
+      "action.left_hand": {
+       "dtype": "float32",
+       "max": 3.0159294605255127,
+       "min": -3.0020129680633545,
+       "sha256": "3b92d6ee075762c1227464f1bbb5789cbb01ee663b4bdccc26095ac3dbd56139",
+       "shape": [
+        1,
+        12,
+        6
+       ]
+      },
+      "action.right_arm": {
+       "dtype": "float32",
+       "max": 0.2399086058139801,
+       "min": -2.300492286682129,
+       "sha256": "5b602d48ee78e9549b9b73d072d8282e7a32bd7c0de0033a12fa6e017c1bbeb1",
+       "shape": [
+        1,
+        12,
+        7
+       ]
+      },
+      "action.right_hand": {
+       "dtype": "float32",
+       "max": 3.007577657699585,
+       "min": -3.011296272277832,
+       "sha256": "d0c7406ac25bc3c0eb2b911c23888cf1cd914e9b0642df0de4df39fddaf833be",
+       "shape": [
+        1,
+        12,
+        6
+       ]
+      },
+      "action.waist": {
+       "dtype": "float32",
+       "max": 0.04167465493083,
+       "min": -0.00824936106801033,
+       "sha256": "7f5baef2f505ab643da1e194eb80d12691b5f689bbaad6c31366b9469df0a601",
+       "shape": [
+        1,
+        12,
+        3
+       ]
+      }
+     },
+     "instruction": "unlocked_waist: pick up the bottled water, place it into the cabinet and close the cabinet",
+     "raw": {
+      "state.left_arm": {
+       "dtype": "float64",
+       "max": 0.13216811418533325,
+       "min": -2.0999999046325684,
+       "sha256": "1ac7772f1d8718b5bfff89a02ed1aa8503d3517584f0a3b3d98fc6d8b76a2387",
+       "shape": [
+        1,
+        1,
+        7
+       ]
+      },
+      "state.left_hand": {
+       "dtype": "float64",
+       "max": 0.005153466481715441,
+       "min": 0.0007318448624573648,
+       "sha256": "fa7b5988594b4938eea7478b1c9f104659199e5f1e91d10e598945c973caaa04",
+       "shape": [
+        1,
+        1,
+        6
+       ]
+      },
+      "state.right_arm": {
+       "dtype": "float64",
+       "max": 0.044815562665462494,
+       "min": -2.0999999046325684,
+       "sha256": "642c96058db72a0110dfc6f1d3bd8741e00492c3018799131bef7cdc57ec5a38",
+       "shape": [
+        1,
+        1,
+        7
+       ]
+      },
+      "state.right_hand": {
+       "dtype": "float64",
+       "max": 0.026790786534547806,
+       "min": 0.0011473079212009907,
+       "sha256": "4c561dd3b38de876dea4def63e2cc555eeaa2bd31e47872e4568729780f2a1ef",
+       "shape": [
+        1,
+        1,
+        6
+       ]
+      },
+      "state.waist": {
+       "dtype": "float64",
+       "max": 0.03555235266685486,
+       "min": 0.0062445239163935184,
+       "sha256": "fe421ac2b728377d2752185da3944336527922a15fbde612ecca4d4a1db7a7a9",
+       "shape": [
+        1,
+        1,
+        3
+       ]
+      },
+      "video.ego_view": {
+       "dtype": "uint8",
+       "max": 255,
+       "min": 0,
+       "sha256": "d6913d811e4083476b6181ee33ceae9e6e50e82d61b5fb46f236e22e3a7b23d2",
+       "shape": [
+        1,
+        1,
+        256,
+        256,
+        3
+       ]
+      }
+     },
+     "text_sha256": "828d3da1412d8363fe5e4022d787d8d7a4271cfc5bf4856ea633c9414e0770ac"
+    },
+    "policy": {
+     "deltas": {
+      "dtype": "float32",
+      "max": -0.5,
+      "min": -0.5,
+      "sha256": "3d52d25cfe43a8513f27d09e9e56df26583c6c0d14228241cb240a52ea331233",
+      "shape": [
+       2
+      ]
+     },
+     "noise": {
+      "dtype": "float32",
+      "max": 3.0250484943389893,
+      "min": -3.1016058921813965,
+      "sha256": "599d51b02b59851a5b56d53ab1d5f6d4527e087e7302fc4d11468b919a6737ba",
+      "shape": [
+       1,
+       32,
+       29
+      ]
+     },
+     "normalized": {
+      "dtype": "float32",
+      "max": 1.0106196403503418,
+      "min": -1.0291683673858643,
+      "sha256": "d414a8c94e05592bbb848296e584877f94862d808f7dfcc2bc1a1ada0dd6b32a",
+      "shape": [
+       32,
+       29
+      ]
+     },
+     "physical": {
+      "dtype": "float32",
+      "max": 3.0159294605255127,
+      "min": -3.018096923828125,
+      "sha256": "7691b3638e7dcb6038a10862134badff2f5b60637afdb43f9fd0979fd5eb9c51",
+      "shape": [
+       32,
+       29
+      ]
+     },
+     "prepared_image": {
+      "dtype": "bfloat16",
+      "max": 1.0,
+      "min": -1.0,
+      "sha256": "df6450e374d950cf6f4dcf6b12d616c9b2eaaa578afa26ef1b8bd93cfad21a15",
+      "shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     "prompt": "A video recorded from a robot's point of view executing the following instruction: unlocked_waist: pick up the bottled water, place it into the cabinet and close the cabinet",
+     "proprio": {
+      "dtype": "float32",
+      "max": 0.9373704195022583,
+      "min": -0.8059345483779907,
+      "sha256": "e74f0f2fcf73aac18e92d17005f3a41d6a96499645f2f2a91e083a199e0c75a6",
+      "shape": [
+       29
+      ]
+     },
+     "state": {
+      "dtype": "float32",
+      "max": 0.13216811418533325,
+      "min": -2.0999999046325684,
+      "sha256": "016ac0cb6265d858c20442d2c7226be13cc73ee2f37b67dabd178bf01773f4de",
+      "shape": [
+       29
+      ]
+     },
+     "text": {
+      "dtype": "bfloat16",
+      "max": 1.5625,
+      "min": -1.5,
+      "sha256": "6528cd0e2016dc84fd7339293a31b6084324fd3a077bcd800b100019aed2f23b",
+      "shape": [
+       128,
+       4096
+      ]
+     },
+     "text_mask": {
+      "dtype": "bool",
+      "max": true,
+      "min": false,
+      "sha256": "ea2f25150b5024f80f28407e29f0a5adc49492c09912bc17cfe376decb440f78",
+      "shape": [
+       128
+      ]
+     },
+     "times": {
+      "dtype": "float32",
+      "max": 1000.0,
+      "min": 500.0,
+      "sha256": "13f21763bb8afead48fc60b66cf871cd70c327abe4fa80ea472d77c998ea9727",
+      "shape": [
+       2
+      ]
+     },
+     "update/0": {
+      "dtype": "float32",
+      "max": 1.5953609943389893,
+      "min": -2.0547308921813965,
+      "sha256": "af943794fe3c563c1de0fd057a2a1bff7f988032ad3b23c8eac8ec19a952605a",
+      "shape": [
+       1,
+       32,
+       29
+      ]
+     },
+     "velocity/0": {
+      "dtype": "bfloat16",
+      "max": 3.703125,
+      "min": -3.015625,
+      "sha256": "03f827508a62d201e88dea9963cd48a0884413eee00ce24d5c752c54dbbfe4b4",
+      "shape": [
+       1,
+       32,
+       29
+      ]
+     }
+    },
+    "raw_stages": {
+     "control": 0,
+     "frame": {
+      "cropped": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "7e62d5fefa28cbe1a7d26d7210dea0c7407f5dc88d924f09bb60b6abc7aa2545",
+       "shape": [
+        460,
+        1020,
+        3
+       ]
+      },
+      "ego_upright": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "d5cb374a3b194568c3ef81ef2992d4957b4724235623eb3dcc7674696f1da46f",
+       "shape": [
+        800,
+        1280,
+        3
+       ]
+      },
+      "latest_rgb": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "d6913d811e4083476b6181ee33ceae9e6e50e82d61b5fb46f236e22e3a7b23d2",
+       "shape": [
+        256,
+        256,
+        3
+       ]
+      },
+      "padded": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "0acc4f45bc1d91832ce7b6a835e6cc356541118b55816f18e02c75729f27d27c",
+       "shape": [
+        720,
+        720,
+        3
+       ]
+      },
+      "resized": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "73585cf133741ac7e9a94a8ebb62b2afa898cd22c2f31579c052cf610cf32b27",
+       "shape": [
+        480,
+        720,
+        3
+       ]
+      }
+     },
+     "initial_id": "29f2886db73090fe339407b32a7f24f4b33497177aaea46411f6adf5c703a304",
+     "task": "gr1_unified/PnPBottleToCabinetClose_GR1ArmsAndWaistFourierHands_Env",
+     "trial": 0
+    },
+    "scene": {
+     "control_slices": {
+      "left": [
+       7,
+       14
+      ],
+      "left_gripper": [
+       23,
+       29
+      ],
+      "right": [
+       0,
+       7
+      ],
+      "right_gripper": [
+       17,
+       23
+      ],
+      "torso": [
+       14,
+       17
+      ]
+     },
+     "fields": {
+      "annotation.human.coarse_action": [
+       "<U90",
+       [
+        1
+       ],
+       "2345d81cd843ca3e247cb6e185a826ebc50cd3f86cdd561e0f2c86f495e833fe"
+      ],
+      "state.left_arm": [
+       "<f8",
+       [
+        1,
+        1,
+        7
+       ],
+       "1ac7772f1d8718b5bfff89a02ed1aa8503d3517584f0a3b3d98fc6d8b76a2387"
+      ],
+      "state.left_hand": [
+       "<f8",
+       [
+        1,
+        1,
+        6
+       ],
+       "fa7b5988594b4938eea7478b1c9f104659199e5f1e91d10e598945c973caaa04"
+      ],
+      "state.right_arm": [
+       "<f8",
+       [
+        1,
+        1,
+        7
+       ],
+       "642c96058db72a0110dfc6f1d3bd8741e00492c3018799131bef7cdc57ec5a38"
+      ],
+      "state.right_hand": [
+       "<f8",
+       [
+        1,
+        1,
+        6
+       ],
+       "4c561dd3b38de876dea4def63e2cc555eeaa2bd31e47872e4568729780f2a1ef"
+      ],
+      "state.waist": [
+       "<f8",
+       [
+        1,
+        1,
+        3
+       ],
+       "fe421ac2b728377d2752185da3944336527922a15fbde612ecca4d4a1db7a7a9"
+      ],
+      "video.ego_view": [
+       "|u1",
+       [
+        1,
+        1,
+        256,
+        256,
+        3
+       ],
+       "d6913d811e4083476b6181ee33ceae9e6e50e82d61b5fb46f236e22e3a7b23d2"
+      ]
+     },
+     "frame_evidence": {
+      "cropped": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "7e62d5fefa28cbe1a7d26d7210dea0c7407f5dc88d924f09bb60b6abc7aa2545",
+       "shape": [
+        460,
+        1020,
+        3
+       ]
+      },
+      "latest_rgb": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "d6913d811e4083476b6181ee33ceae9e6e50e82d61b5fb46f236e22e3a7b23d2",
+       "shape": [
+        256,
+        256,
+        3
+       ]
+      },
+      "padded": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "0acc4f45bc1d91832ce7b6a835e6cc356541118b55816f18e02c75729f27d27c",
+       "shape": [
+        720,
+        720,
+        3
+       ]
+      },
+      "resized": {
+       "dtype": "uint8",
+       "max": 255.0,
+       "min": 0.0,
+       "sha256": "73585cf133741ac7e9a94a8ebb62b2afa898cd22c2f31579c052cf610cf32b27",
+       "shape": [
+        480,
+        720,
+        3
+       ]
+      }
+     },
+     "initial_id": "29f2886db73090fe339407b32a7f24f4b33497177aaea46411f6adf5c703a304",
+     "initial_obs": "3ffb3f9f204fc59a5c7972819d77475353c3824d097fdabd35b2a0e7b48e1b47",
+     "instruction": "unlocked_waist: pick up the bottled water, place it into the cabinet and close the cabinet",
+     "ordinal": 0,
+     "rng_sha256": "200aec2ba874a02241ba4eabf1127524d3aa5db01b369be20270ddbfe7d0e356",
+     "scene_seed": 0
+    },
+    "traces": {
+     "A": "0b3e565ef8de7899804dadccef68ed678b433943f041f17af987f8525fcf6fa1",
+     "B": "079144de734cd0cdb37ae1208a1920145789df075d9208891945ed929b9bc4b4",
+     "C": "809928a1df1f6e1d3411b13f061ea3ab408cc915d506a9e5c2635ddc6ff17214",
+     "S": "64b0aba56de271e67fe7d509020b47c2e6ac9541e51e0b2942c41ea2fd18fe60"
+    },
+    "trial": {
+     "B": 1,
+     "benchmark": "gr1",
+     "cell": 0,
+     "condition": "tabletop",
+     "device": {
+      "egl": 2,
+      "id": 2,
+      "pci": "0000:61:00.0",
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "vk": 2
+     },
+     "env_seed": 0,
+     "initial_id": "29f2886db73090fe339407b32a7f24f4b33497177aaea46411f6adf5c703a304",
+     "initial_obs": "3ffb3f9f204fc59a5c7972819d77475353c3824d097fdabd35b2a0e7b48e1b47",
+     "instruction": "unlocked_waist: pick up the bottled water, place it into the cabinet and close the cabinet",
+     "limit": 720,
+     "noise_seed": 42,
+     "scene_seed": 0,
+     "slot": 0,
+     "task": "gr1_unified/PnPBottleToCabinetClose_GR1ArmsAndWaistFourierHands_Env",
+     "trial": 0,
+     "valid_ordinal": 0,
+     "worker": 0
+    }
+   },
+   {
+    "byte_equal": true,
+    "empty_deletion_A": "3372345f0f5f8399ab05c39317c4cdfeef223e84f093355678f07d347193e997",
+    "first_native_command": {
+     "dtype": "float64",
+     "max": 3.006063461303711,
+     "min": -3.0063767433166504,
+     "sha256": "ba47b8516030368e182a58fcf521ce7f98aab4b2bd291b191fb69a43ad1dedd7",
+     "shape": [
+      29
+     ]
+    },
+    "io": {
+     "command": {
+      "action.left_arm": {
+       "dtype": "float32",
+       "max": 0.2998102307319641,
+       "min": -2.1120450496673584,
+       "sha256": "4f269f291d57eb48a273ef42ad4d25c01219c5c21252abbcbd9633a6e6525b3d",
+       "shape": [
+        1,
+        12,
+        7
+       ]
+      },
+      "action.left_hand": {
+       "dtype": "float32",
+       "max": 3.0159294605255127,
+       "min": -3.0164759159088135,
+       "sha256": "cfd6355ecefb39ea2d8ef82f362305d8b358ca7352e3651e5aba90c2ea859dfe",
+       "shape": [
+        1,
+        12,
+        6
+       ]
+      },
+      "action.right_arm": {
+       "dtype": "float32",
+       "max": 0.22818979620933533,
+       "min": -2.097722053527832,
+       "sha256": "8d8692242b23195349ae336d5b81af0623ac0ac84214007afe4b3f9fb84d753c",
+       "shape": [
+        1,
+        12,
+        7
+       ]
+      },
+      "action.right_hand": {
+       "dtype": "float32",
+       "max": 3.0096497535705566,
+       "min": -3.018611192703247,
+       "sha256": "ad2cb015d53f68b653d122fb922197aa04b31840db74b34ac4c25e42340beb32",
+       "shape": [
+        1,
+        12,
+        6
+       ]
+      },
+      "action.waist": {
+       "dtype": "float32",
+       "max": 0.00987126212567091,
+       "min": -0.00922724511474371,
+       "sha256": "6f7860abf33e95865051303b6dbf3bce5348cc598c0850e86329e108e1dd69aa",
+       "shape": [
+        1,
+        12,
+        3
+       ]
+      }
+     },
+     "instruction": "unlocked_waist: pick up the can, place it into the drawer and close the drawer",
+     "raw": {
+      "state.left_arm": {
+       "dtype": "float64",
+       "max": 0.12908600270748138,
+       "min": -2.0999999046325684,
+       "sha256": "2d2f11297b25318f4ccf55691061a035b9dd03aeca02b8056b573957cff04a77",
+       "shape": [
+        1,
+        1,
+        7
+       ]
+      },
+      "state.left_hand": {
+       "dtype": "float64",
+       "max": 0.0049743386916816235,
+       "min": 0.0007150824530981481,
+       "sha256": "f455b19090297cbc18ae0d52d4c5705ea972669e216da30cfeafcfbd0f0d20ae",
+       "shape": [
+        1,
+        1,
+        6
+       ]
+      },
+      "state.right_arm": {
+       "dtype": "float64",
+       "max": 0.04481881856918335,
+       "min": -2.0999999046325684,
+       "sha256": "394e906e8aa9e2eeb5ece93efb3764f1fc41260cf67a0cdcece489200f2d6d8f",
+       "shape": [
+        1,
+        1,
+        7
+       ]
+      },
+      "state.right_hand": {
+       "dtype": "float64",
+       "max": 0.027088360860943794,
+       "min": 0.0012182268546894193,
+       "sha256": "2937bca4219ff3ef82d7fc21541520e12ca7440a07b364a481d666df423fe0d5",
+       "shape": [
+        1,
+        1,
+        6
+       ]
+      },
+      "state.waist": {
+       "dtype": "float64",
+       "max": 0.03528061881661415,
+       "min": 0.008002499118447304,
+       "sha256": "303991650b7d4b250bff3a824d46638265e7d100d1f6471087a1ac92300de705",
+       "shape": [
+        1,
+        1,
+        3
+       ]
+      },
+      "video.ego_view": {
+       "dtype": "uint8",
+       "max": 251,
+       "min": 0,
+       "sha256": "6e6d479cb3852fbdd3075752b634486f126ce4b937c6bca24c8c414c4ac4b6bf",
+       "shape": [
+        1,
+        1,
+        256,
+        256,
+        3
+       ]
+      }
+     },
+     "text_sha256": "2efd685219453d1a4dc00e8dcd92c5b43e581900ea18a555f827217ffe70fc77"
+    },
+    "policy": {
+     "deltas": {
+      "dtype": "float32",
+      "max": -0.5,
+      "min": -0.5,
+      "sha256": "3d52d25cfe43a8513f27d09e9e56df26583c6c0d14228241cb240a52ea331233",
+      "shape": [
+       2
+      ]
+     },
+     "noise": {
+      "dtype": "float32",
+      "max": 3.0250484943389893,
+      "min": -3.1016058921813965,
+      "sha256": "599d51b02b59851a5b56d53ab1d5f6d4527e087e7302fc4d11468b919a6737ba",
+      "shape": [
+       1,
+       32,
+       29
+      ]
+     },
+     "normalized": {
+      "dtype": "float32",
+      "max": 1.0106196403503418,
+      "min": -1.0156683921813965,
+      "sha256": "93382c7c9746dd88156ba0cad7099c2f912364880e34db66c07946527d1e5688",
+      "shape": [
+       32,
+       29
+      ]
+     },
+     "physical": {
+      "dtype": "float32",
+      "max": 3.0159294605255127,
+      "min": -3.0339677333831787,
+      "sha256": "84be6353c9683a1e26df36dafe378240483a0acf4589d3703f6b49b195fc51cb",
+      "shape": [
+       32,
+       29
+      ]
+     },
+     "prepared_image": {
+      "dtype": "bfloat16",
+      "max": 0.96875,
+      "min": -1.0,
+      "sha256": "e7b3b12d4595475e9e0931db437725e24bc5951a39cf11ea2397ce3e74c8745b",
+      "shape": [
+       3,
+       256,
+       256
+      ]
+     },
+     "prompt": "A video recorded from a robot's point of view executing the following instruction: unlocked_waist: pick up the can, place it into the drawer and close the drawer",
+     "proprio": {
+      "dtype": "float32",
+      "max": 0.9373754858970642,
+      "min": -0.8054818511009216,
+      "sha256": "403e706b4328034d22b8e790e9d8b8afd036f75759caf7aca9cebcd5096e4651",
+      "shape": [
+       29
+      ]
+     },
+     "state": {
+      "dtype": "float32",
+      "max": 0.12908600270748138,
+      "min": -2.0999999046325684,
+      "sha256": "1c63817183af6d15d9d810437d283bb373e8caa6d75fb0a9794c499018eb6851",
+      "shape": [
+       29
+      ]
+     },
+     "text": {
+      "dtype": "bfloat16",
+      "max": 0.9765625,
+      "min": -1.21875,
+      "sha256": "beda16070b64e4faf49d7c125c4af52de54eacda88fdffbc738fa83c8867cca1",
+      "shape": [
+       128,
+       4096
+      ]
+     },
+     "text_mask": {
+      "dtype": "bool",
+      "max": true,
+      "min": false,
+      "sha256": "ea2f25150b5024f80f28407e29f0a5adc49492c09912bc17cfe376decb440f78",
+      "shape": [
+       128
+      ]
+     },
+     "times": {
+      "dtype": "float32",
+      "max": 1000.0,
+      "min": 500.0,
+      "sha256": "13f21763bb8afead48fc60b66cf871cd70c327abe4fa80ea472d77c998ea9727",
+      "shape": [
+       2
+      ]
+     },
+     "update/0": {
+      "dtype": "float32",
+      "max": 1.5696382522583008,
+      "min": -2.0625433921813965,
+      "sha256": "0dfe7beb906bbf5ab99b8c40b25ceda5cc73a6cf9a9f2d55f463dc453d350243",
+      "shape": [
+       1,
+       32,
+       29
+      ]
+     },
+     "velocity/0": {
+      "dtype": "bfloat16",
+      "max": 3.734375,
+      "min": -2.90625,
+      "sha256": "385d31d50b4f40211b920d685f51402fbcb70d881a799350c1bb8ab0e7eb954e",
+      "shape": [
+       1,
+       32,
+       29
+      ]
+     }
+    },
+    "raw_stages": {
+     "control": 0,
+     "frame": {
+      "cropped": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "d01f376b6df6c5daeb02bc2f18ec83b375a9a2d3b8f028a9d3fba1de8b600705",
+       "shape": [
+        460,
+        1020,
+        3
+       ]
+      },
+      "ego_upright": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "46c160ae2441d8098295ec8f715c3c78390859d0227ec7b29cc6125f0028d92a",
+       "shape": [
+        800,
+        1280,
+        3
+       ]
+      },
+      "latest_rgb": {
+       "dtype": "uint8",
+       "max": 251.0,
+       "min": 0.0,
+       "sha256": "6e6d479cb3852fbdd3075752b634486f126ce4b937c6bca24c8c414c4ac4b6bf",
+       "shape": [
+        256,
+        256,
+        3
+       ]
+      },
+      "padded": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "15c27daa02f1d4d83db6243cfca680a7efd0f4922dce5ce1f0c4a88a52ec8d04",
+       "shape": [
+        720,
+        720,
+        3
+       ]
+      },
+      "resized": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "168d01fc3bd0f339aa43e0dd9f621f93b931736f07f963460784bd6d922ecba0",
+       "shape": [
+        480,
+        720,
+        3
+       ]
+      }
+     },
+     "initial_id": "996b8746374f8fff5156a27ba0421301abd2125f98a4c8b4e4d33ef87ce51f96",
+     "task": "gr1_unified/PnPCanToDrawerClose_GR1ArmsAndWaistFourierHands_Env",
+     "trial": 0
+    },
+    "scene": {
+     "control_slices": {
+      "left": [
+       7,
+       14
+      ],
+      "left_gripper": [
+       23,
+       29
+      ],
+      "right": [
+       0,
+       7
+      ],
+      "right_gripper": [
+       17,
+       23
+      ],
+      "torso": [
+       14,
+       17
+      ]
+     },
+     "fields": {
+      "annotation.human.coarse_action": [
+       "<U78",
+       [
+        1
+       ],
+       "7bcdc8736f135f37dc6f295a65a79ba0f0dddd6a7c370288a6a7d0107724ed95"
+      ],
+      "state.left_arm": [
+       "<f8",
+       [
+        1,
+        1,
+        7
+       ],
+       "2d2f11297b25318f4ccf55691061a035b9dd03aeca02b8056b573957cff04a77"
+      ],
+      "state.left_hand": [
+       "<f8",
+       [
+        1,
+        1,
+        6
+       ],
+       "f455b19090297cbc18ae0d52d4c5705ea972669e216da30cfeafcfbd0f0d20ae"
+      ],
+      "state.right_arm": [
+       "<f8",
+       [
+        1,
+        1,
+        7
+       ],
+       "394e906e8aa9e2eeb5ece93efb3764f1fc41260cf67a0cdcece489200f2d6d8f"
+      ],
+      "state.right_hand": [
+       "<f8",
+       [
+        1,
+        1,
+        6
+       ],
+       "2937bca4219ff3ef82d7fc21541520e12ca7440a07b364a481d666df423fe0d5"
+      ],
+      "state.waist": [
+       "<f8",
+       [
+        1,
+        1,
+        3
+       ],
+       "303991650b7d4b250bff3a824d46638265e7d100d1f6471087a1ac92300de705"
+      ],
+      "video.ego_view": [
+       "|u1",
+       [
+        1,
+        1,
+        256,
+        256,
+        3
+       ],
+       "6e6d479cb3852fbdd3075752b634486f126ce4b937c6bca24c8c414c4ac4b6bf"
+      ]
+     },
+     "frame_evidence": {
+      "cropped": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "d01f376b6df6c5daeb02bc2f18ec83b375a9a2d3b8f028a9d3fba1de8b600705",
+       "shape": [
+        460,
+        1020,
+        3
+       ]
+      },
+      "latest_rgb": {
+       "dtype": "uint8",
+       "max": 251.0,
+       "min": 0.0,
+       "sha256": "6e6d479cb3852fbdd3075752b634486f126ce4b937c6bca24c8c414c4ac4b6bf",
+       "shape": [
+        256,
+        256,
+        3
+       ]
+      },
+      "padded": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "15c27daa02f1d4d83db6243cfca680a7efd0f4922dce5ce1f0c4a88a52ec8d04",
+       "shape": [
+        720,
+        720,
+        3
+       ]
+      },
+      "resized": {
+       "dtype": "uint8",
+       "max": 252.0,
+       "min": 0.0,
+       "sha256": "168d01fc3bd0f339aa43e0dd9f621f93b931736f07f963460784bd6d922ecba0",
+       "shape": [
+        480,
+        720,
+        3
+       ]
+      }
+     },
+     "initial_id": "996b8746374f8fff5156a27ba0421301abd2125f98a4c8b4e4d33ef87ce51f96",
+     "initial_obs": "c879dd5592e54c355ec658ae469eb04d0d1d08ee443318bea285401b5d364b90",
+     "instruction": "unlocked_waist: pick up the can, place it into the drawer and close the drawer",
+     "ordinal": 0,
+     "rng_sha256": "8baded420da13f289a35563dbba4387dcbd387713fb68fe183beaf7cf0ecc0e6",
+     "scene_seed": 0
+    },
+    "traces": {
+     "A": "3372345f0f5f8399ab05c39317c4cdfeef223e84f093355678f07d347193e997",
+     "B": "a1304b40709418dc072f25b409c3cd7525627fc9e0062a14f03b988f26083ae7",
+     "C": "571eee8921f674a2ed35f55e812f887eee6da5ddff4c0d2c8ffc430a8f2a0654",
+     "S": "4c22a38b9cb1a683fb51cba5e5ac033228a46bdfb20c07ad7405072972a22440"
+    },
+    "trial": {
+     "B": 1,
+     "benchmark": "gr1",
+     "cell": 1,
+     "condition": "tabletop",
+     "device": {
+      "egl": 2,
+      "id": 2,
+      "pci": "0000:61:00.0",
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "vk": 2
+     },
+     "env_seed": 0,
+     "initial_id": "996b8746374f8fff5156a27ba0421301abd2125f98a4c8b4e4d33ef87ce51f96",
+     "initial_obs": "c879dd5592e54c355ec658ae469eb04d0d1d08ee443318bea285401b5d364b90",
+     "instruction": "unlocked_waist: pick up the can, place it into the drawer and close the drawer",
+     "limit": 720,
+     "noise_seed": 42,
+     "scene_seed": 0,
+     "slot": 0,
+     "task": "gr1_unified/PnPCanToDrawerClose_GR1ArmsAndWaistFourierHands_Env",
+     "trial": 0,
+     "valid_ordinal": 0,
+     "worker": 0
+    }
+   }
+  ]
+ },
+ "sha256": "cf71a3894f2e9cafba88466cebff8669d3d265507e847bde6011d8b570fcedf3"
+}

@@ -1,0 +1,176 @@
+{
+  "ETA": null,
+  "G1_batches": 82,
+  "G1_cross_device": 65,
+  "G1_full_batch_replays": 80,
+  "GPU_hours_committed": 1.852805329296324,
+  "R11": {
+    "decision": "unlocked",
+    "handoff": false,
+    "model": "C3",
+    "routes": "SAB",
+    "stage": "EVAL"
+  },
+  "additional_worker": null,
+  "anomalies": [
+    "G1 audit trace overwrote main trace in test instrumentation. Separate trace channels, restart gates in new signature. No production shards generated."
+  ],
+  "batches": {
+    "dev": 843,
+    "train": 7650
+  },
+  "beijing": "2026-12-22T20:41:13+08:00",
+  "blocked": [
+    "phase failed, see logs/errors.jsonl"
+  ],
+  "committed_batches": 8493,
+  "committed_shards": 535,
+  "current_version": "C3-ae2f6648c10bcfbe6098",
+  "devices": [],
+  "devices_used": [
+    0,
+    1,
+    4,
+    5,
+    7
+  ],
+  "episodes": 1712,
+  "generation_pids": [
+    167449,
+    1224140,
+    1227916,
+    1374465,
+    3446506,
+    3725917,
+    3785039
+  ],
+  "generation_wall_s": 1943.4411973953247,
+  "independent_check": "/home/jmguo/code/LooSkip/Agent/R12A/checks/C3-ae2f6648c10bcfbe6098/verification/SAB-33970-d5d7a729ec15d177.json",
+  "max_label_FP64_abs": 2.1109978376454563e-08,
+  "metrics": {
+    "A": {
+      "correlation": 0.917782909140724,
+      "dev_mean": 0.04478646956164885,
+      "flip": 0.0029655990510083037,
+      "table": "results/candidates/C3-ae2f6648c10bcfbe6098/17ff0dcc81b50ab0/A/results/per_task.csv",
+      "train_mean": 0.0451350127441413
+    },
+    "B": {
+      "correlation": 0.9423442308119524,
+      "dev_mean": 0.056252067579975085,
+      "flip": 0.0014827995255041518,
+      "table": "results/candidates/C3-ae2f6648c10bcfbe6098/17ff0dcc81b50ab0/B/results/per_task.csv",
+      "train_mean": 0.05659437168321866
+    }
+  },
+  "near_zero_sign_differences": 0,
+  "next_check_bjt": null,
+  "observed_leases": 7,
+  "out": "/home/jmguo/code/LooSkip/Agent/R12A",
+  "peak_MiB": 5622,
+  "peak_allocated_MiB": 4996.64501953125,
+  "peak_reserved_MiB": 5112.0,
+  "preprocessing": {
+    "first_middle_last_views": 10272,
+    "independent_seek": 714,
+    "status": "PASS",
+    "video_files_complete": 26
+  },
+  "probe": {
+    "admission_MiB": 6656,
+    "allocated_MiB": 4996.64501953125,
+    "batch": 4,
+    "bitwise": "1e9207b4399bc433d5253c20db0700f9e8ffefa80409a1173894634509a9cbb3",
+    "diagnostic_only": true,
+    "first_s": 1.2437135439995473,
+    "gpu": 1,
+    "observed_MiB": 5622,
+    "pid": 2247728,
+    "reserved_MiB": 5112.0,
+    "samples_s": 6.436080014332914,
+    "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "wall_s": [
+      1.2437135439995473,
+      0.6294230359999347,
+      0.6293676609993781,
+      0.6261453179995442,
+      0.6271801900002174,
+      0.6448604619999969,
+      0.6298231060000035,
+      0.5636744190005629
+    ]
+  },
+  "progress": {
+    "A": 33970,
+    "B": 33970,
+    "S": 33970,
+    "dev_audit": 3372,
+    "features": 33970
+  },
+  "raw_frames": 277713,
+  "recent_samples_s": 0.0,
+  "recovery": "bash reproduce_commands.sh resume",
+  "routes": "SAB",
+  "samples_s": 17.479304259644135,
+  "shared_gpu_0": null,
+  "splits": {
+    "dev": 3372,
+    "train": 30598
+  },
+  "stage": "NEEDS_REVIEW",
+  "started": 1797931252,
+  "summary": {
+    "bytes": 3717,
+    "path": "results/candidates/C3-ae2f6648c10bcfbe6098/17ff0dcc81b50ab0/index.json",
+    "sha256": "0835a0620bb937bac6bd2c7c3cb0765c9f0f4a366501e3a3e6878732abe20f1a"
+  },
+  "supervisor": null,
+  "tail_placeholders_excluded": 2,
+  "verified_at_epoch": 1797934263.3830397,
+  "view_cache_bytes": 40907489280,
+  "wall_s": 3011.383039712906,
+  "weights": {
+    "C3": "97b565b38afac3a67136cd635339ec099e2e3945b3ed4ecd577d933e28d0875d",
+    "stats": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4"
+  },
+  "windows": 33970,
+  "workers": {},
+  "yields": [
+    {
+      "beijing": "2026-12-22T17:27:36+08:00",
+      "gpu": 0,
+      "pid": 2138777,
+      "reason": "R11 B1"
+    },
+    {
+      "beijing": "2026-12-22T17:36:04+08:00",
+      "gpu": 4,
+      "pid": 3197867,
+      "reason": "free 8963 MiB < 12288 MiB"
+    },
+    {
+      "beijing": "2026-12-22T17:58:52+08:00",
+      "committed": 5116,
+      "gpu": 1,
+      "next_batch": 4175,
+      "pid": 3725917,
+      "reason": "free 12046 MiB < 12288 MiB"
+    },
+    {
+      "beijing": "2026-12-22T17:58:54+08:00",
+      "committed": 3412,
+      "gpu": 0,
+      "next_batch": 4213,
+      "pid": 167449,
+      "reason": "free 10120 MiB < 10622 MiB"
+    },
+    {
+      "beijing": "2026-12-22T18:03:19+08:00",
+      "committed": 1052,
+      "gpu": 0,
+      "next_batch": 5591,
+      "pid": 1224140,
+      "reason": "free 12266 MiB < 12288 MiB"
+    }
+  ]
+}

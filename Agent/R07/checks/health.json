@@ -1,0 +1,343 @@
+{
+  "status": "PASS",
+  "utc": "2026-12-20T03:24:52.537168+00:00",
+  "initial": {
+    "utc": "2026-12-20T03:24:40.511231+00:00",
+    "devices": [
+      {
+        "id": 0,
+        "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+        "egl": 0,
+        "pci": "0000:3d:00.0",
+        "idle": false,
+        "used_mib": 28306,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513465
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52849
+      },
+      {
+        "id": 1,
+        "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+        "egl": 1,
+        "pci": "0000:42:00.0",
+        "idle": false,
+        "used_mib": 28601,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513466
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52553
+      },
+      {
+        "id": 2,
+        "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+        "egl": 2,
+        "pci": "0000:61:00.0",
+        "idle": false,
+        "used_mib": 28585,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513467
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52569
+      },
+      {
+        "id": 3,
+        "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+        "pci": "0000:67:00.0",
+        "egl": 3,
+        "idle": false,
+        "used_mib": 28601,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513468
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52553
+      },
+      {
+        "id": 4,
+        "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+        "egl": 4,
+        "pci": "0000:ad:00.0",
+        "idle": false,
+        "used_mib": 28617,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513469
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52537
+      },
+      {
+        "id": 5,
+        "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+        "egl": 5,
+        "pci": "0000:b1:00.0",
+        "idle": false,
+        "used_mib": 28599,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513470
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52555
+      },
+      {
+        "id": 6,
+        "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+        "egl": 6,
+        "pci": "0000:d0:00.0",
+        "idle": false,
+        "used_mib": 28605,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513471
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52549
+      },
+      {
+        "id": 7,
+        "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+        "pci": "0000:d3:00.0",
+        "egl": 7,
+        "idle": false,
+        "used_mib": 28383,
+        "total_mib": 81920,
+        "util_percent": 0,
+        "pids": [
+          3513472
+        ],
+        "backend": "nvidia-smi/uuid",
+        "available_mib": 52771
+      }
+    ],
+    "idle": [],
+    "required_free_mib": 14336,
+    "eligible": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "results": [
+    {
+      "id": 0,
+      "visible": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0",
+      "idle": false,
+      "used_mib": 28306,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513465
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52849,
+      "checked": "2026-12-20T03:24:48.694992+00:00",
+      "gl_uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "cuda_uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54855401472,
+        85095874560
+      ]
+    },
+    {
+      "id": 1,
+      "visible": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0",
+      "idle": false,
+      "used_mib": 28601,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513466
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52553,
+      "checked": "2026-12-20T03:24:49.039273+00:00",
+      "gl_uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "cuda_uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54545678336,
+        85095874560
+      ]
+    },
+    {
+      "id": 2,
+      "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0",
+      "idle": false,
+      "used_mib": 28585,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513467
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52569,
+      "checked": "2026-12-20T03:24:48.597597+00:00",
+      "gl_uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "cuda_uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54562455552,
+        85095874560
+      ]
+    },
+    {
+      "id": 3,
+      "visible": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "pci": "0000:67:00.0",
+      "egl": 3,
+      "idle": false,
+      "used_mib": 28601,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513468
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52553,
+      "checked": "2026-12-20T03:24:51.150383+00:00",
+      "gl_uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "cuda_uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54545678336,
+        85095874560
+      ]
+    },
+    {
+      "id": 4,
+      "visible": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0",
+      "idle": false,
+      "used_mib": 28617,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513469
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52537,
+      "checked": "2026-12-20T03:24:50.705617+00:00",
+      "gl_uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "cuda_uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54528835584,
+        85095874560
+      ]
+    },
+    {
+      "id": 5,
+      "visible": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0",
+      "idle": false,
+      "used_mib": 28599,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513470
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52555,
+      "checked": "2026-12-20T03:24:49.422917+00:00",
+      "gl_uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "cuda_uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54547775488,
+        85095874560
+      ]
+    },
+    {
+      "id": 6,
+      "visible": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0",
+      "idle": false,
+      "used_mib": 28605,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513471
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52549,
+      "checked": "2026-12-20T03:24:49.098202+00:00",
+      "gl_uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "cuda_uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54541484032,
+        85095874560
+      ]
+    },
+    {
+      "id": 7,
+      "visible": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "pci": "0000:d3:00.0",
+      "egl": 7,
+      "idle": false,
+      "used_mib": 28383,
+      "total_mib": 81920,
+      "util_percent": 0,
+      "pids": [
+        3513472
+      ],
+      "backend": "nvidia-smi/uuid",
+      "available_mib": 52771,
+      "checked": "2026-12-20T03:24:49.723839+00:00",
+      "gl_uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "cuda_uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "bf16": true,
+      "torch": "2.11.0+cu128",
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memory": [
+        54774202368,
+        85095874560
+      ]
+    }
+  ]
+}

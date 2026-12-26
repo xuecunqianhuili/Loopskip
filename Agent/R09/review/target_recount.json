@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "suites": {
+    "libero_spatial": {
+      "episodes": 434,
+      "windows": 53229,
+      "valid": 49757,
+      "missing_t8_no_padding": 434,
+      "padding": 3038
+    },
+    "libero_object": {
+      "episodes": 457,
+      "windows": 67309,
+      "valid": 63653,
+      "missing_t8_no_padding": 457,
+      "padding": 3199
+    },
+    "libero_goal": {
+      "episodes": 433,
+      "windows": 52895,
+      "valid": 49431,
+      "missing_t8_no_padding": 433,
+      "padding": 3031
+    },
+    "libero_10": {
+      "episodes": 388,
+      "windows": 104280,
+      "valid": 101176,
+      "missing_t8_no_padding": 388,
+      "padding": 2716
+    }
+  },
+  "windows": 277713,
+  "valid": 264017,
+  "missing_t8_no_padding": 1712,
+  "padding": 11984,
+  "zero_delta_normalized_mse": 1.0000000337480213,
+  "rms_fp64_check": [
+    0.05626970577020691,
+    0.10841540793070593,
+    0.10004343389573901,
+    0.09638162998443962,
+    0.10429777856351763,
+    0.13610883103451812,
+    0.10225242205843525,
+    0.09150723084369598,
+    0.09290690013080138,
+    0.07278285254189744,
+    0.08605642179499912,
+    0.11116954606109215,
+    0.11634395991945783,
+    0.09118145437170293,
+    0.08522418105246472,
+    0.10581257095632537
+  ],
+  "max_abs_scale_error": 2.5323065214188922e-08,
+  "mapping_sha256": "c75dee36cc7f19a4462e1fbc081ec8300e4503a469329d0ad705f814c50e39e3",
+  "pooled_sha256": "3a177e1b2b4326c69cd46ae169c03cf38882e4258c88c461dadffda124a3f64b"
+}

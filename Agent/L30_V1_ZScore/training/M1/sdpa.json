@@ -1,0 +1,13 @@
+{
+  "rank": 0,
+  "step": 2,
+  "micro": 0,
+  "operators": {
+    "aten::scaled_dot_product_attention": 140,
+    "aten::_scaled_dot_product_flash_attention": 70,
+    "aten::_scaled_dot_product_efficient_attention": 70
+  },
+  "tf32": true,
+  "fused": true,
+  "dtype": "torch.bfloat16"
+}

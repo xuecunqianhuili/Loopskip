@@ -1,0 +1,1069 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R18A · 22 局路由及夹爪命令</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#152e39;font:15px/1.55 system-ui,sans-serif}
+header,main{padding:18px 3vw}header{background:#143b43;color:white}h1{font-size:24px;margin:0 0 5px}
+h2{font-size:18px;margin:18px 0 6px}a{color:#12635b}header p{margin:4px 0;font-size:14px}
+#note{background:#fff2c9;min-height:56px;padding:8px 3vw;position:sticky;top:0;z-index:5;border-bottom:1px solid #c9b785}
+.plot{overflow:auto}table{border-spacing:0 5px;font:13px ui-monospace,monospace}
+th{min-width:195px;text-align:left;position:sticky;left:0;z-index:2;background:#faf9f6}td{padding:0;text-align:center}
+button{font:13px ui-monospace,monospace;cursor:pointer;display:block;position:relative;width:32px;height:35px;padding:0;border:0;border-right:2px solid #faf9f6}
+button:hover,button:focus{outline:2px solid #161412;z-index:1}td:nth-child(10) button{box-shadow:inset 2px 0 0 #152e39}
+em{display:block;font:12px system-ui,sans-serif}.u{background:#b3e2d6;color:#133b38}.b{background:#194d70;color:white}.p{background:#e3e6e6;color:#293f48}
+.r{border-top:4px solid #c74521}span{display:inline-block;padding:2px 7px;margin-right:8px}
+.small{font-size:13px;color:#455e68}main{padding-top:0}
+</style><header><h1>R18A · 22 局路由与夹爪命令</h1>
+<p>每格为一次真实规划。列号从 0 起，深色竖线右侧超出固定前 8 次。空白表示已终止。任务号 / 初态号均从 0 起。</p>
+<p>上排为实际掩码，下排为命令。闭、开表示一次变化，多表示同块多次变化，＋和 − 分别表示保持闭合、保持张开。</p>
+<p><span class=p>∅ P42</span><span class=b>123</span><span class=u>其他非空组合</span><span class="r p">红线标记 010 或 101 的第三次规划</span></p></header>
+<div id="note" aria-live="polite">悬停、点击或用键盘聚焦格子，查看实际控制步、掩码与夹爪命令。可横向滚动。</div>
+<main><p class=small>列号仅定位本局时间，跨局没有状态配对含义。夹爪命令不能确认物理抓取、接触或掉落。完整字段见 <a href="timelines.csv">时间线 CSV</a>。</p>
+<h2>双败挽回 A · 6 局</h2><div class="plot"><table><tr><th>套件 · 任务 / 初态</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+<tr><th title="open the top drawer and put the bowl inside">Goal 3/25 · 22 次</th>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 0　控制步 0–7　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 3/25　波 87 槽 3　规划 1　控制步 8–15　125　保持张开　变化 0 次　open the top drawer and put the bowl inside">125<em>−</em></button></td>
+<td><button class="p r" aria-label="Goal 3/25　波 87 槽 3　规划 2　控制步 16–23　P42　保持张开　变化 0 次　回跳 010　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 3　控制步 24–31　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 4　控制步 32–39　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 5　控制步 40–47　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 6　控制步 48–55　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 7　控制步 56–63　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 8　控制步 64–71　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 9　控制步 72–79　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 10　控制步 80–87　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 11　控制步 88–95　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 12　控制步 96–103　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 13　控制步 104–111　P42　变为闭合　变化 1 次　110=close　open the top drawer and put the bowl inside">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 15　控制步 120–127　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 16　控制步 128–135　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 17　控制步 136–143　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 18　控制步 144–151　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 19　控制步 152–159　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 20　控制步 160–167　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/25　波 87 槽 3　规划 21　控制步 168–171　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+</tr>
+<tr><th title="put the cream cheese in the bowl">Goal 6/36 · 10 次</th>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 0　控制步 0–7　P42　保持张开　变化 0 次　put the cream cheese in the bowl">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 6/36　波 284 槽 1　规划 1　控制步 8–15　235　保持张开　变化 0 次　put the cream cheese in the bowl">235<em>−</em></button></td>
+<td><button class="p r" aria-label="Goal 6/36　波 284 槽 1　规划 2　控制步 16–23　P42　保持张开　变化 0 次　回跳 010　put the cream cheese in the bowl">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 3　控制步 24–31　P42　保持张开　变化 0 次　put the cream cheese in the bowl">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 4　控制步 32–39　P42　变为闭合　变化 1 次　39=close　put the cream cheese in the bowl">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　put the cream cheese in the bowl">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　put the cream cheese in the bowl">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　put the cream cheese in the bowl">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　put the cream cheese in the bowl">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 6/36　波 284 槽 1　规划 9　控制步 72–78　P42　保持闭合　变化 0 次　put the cream cheese in the bowl">∅<em>＋</em></button></td>
+</tr>
+<tr><th title="pick up the butter and place it in the basket">Object 6/5 · 23 次</th>
+<td><button class="b" aria-label="Object 6/5　波 5 槽 2　规划 0　控制步 0–7　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/5　波 5 槽 2　规划 1　控制步 8–15　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/5　波 5 槽 2　规划 2　控制步 16–23　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/5　波 5 槽 2　规划 3　控制步 24–31　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 4　控制步 32–39　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+<td><button class="p" aria-label="Object 6/5　波 5 槽 2　规划 6　控制步 48–55　P42　变为闭合　变化 1 次　51=close　pick up the butter and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="u r" aria-label="Object 6/5　波 5 槽 2　规划 7　控制步 56–63　234　保持闭合　变化 0 次　回跳 101　pick up the butter and place it in the basket">234<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 8　控制步 64–71　145　保持闭合　变化 0 次　pick up the butter and place it in the basket">145<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 9　控制步 72–79　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 10　控制步 80–87　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 6/5　波 5 槽 2　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the butter and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="u r" aria-label="Object 6/5　波 5 槽 2　规划 12　控制步 96–103　125　保持闭合　变化 0 次　回跳 101　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 13　控制步 104–111　235　保持闭合　变化 0 次　pick up the butter and place it in the basket">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 14　控制步 112–119　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 16　控制步 128–135　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 17　控制步 136–143　236　变为张开　变化 1 次　143=open　pick up the butter and place it in the basket">236<em>开</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 18　控制步 144–151　236　块内多变　变化 2 次　144=close 151=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 19　控制步 152–159　236　块内多变　变化 2 次　152=close 159=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 20　控制步 160–167　236　块内多变　变化 2 次　160=close 165=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 21　控制步 168–175　236　块内多变　变化 2 次　168=close 171=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/5　波 5 槽 2　规划 22　控制步 176–177　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+</tr>
+<tr><th title="pick up the butter and place it in the basket">Object 6/44 · 20 次</th>
+<td><button class="b" aria-label="Object 6/44　波 44 槽 2　规划 0　控制步 0–7　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/44　波 44 槽 2　规划 1　控制步 8–15　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/44　波 44 槽 2　规划 2　控制步 16–23　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 3　控制步 24–31　236　保持张开　变化 0 次　pick up the butter and place it in the basket">236<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 4　控制步 32–39　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 6　控制步 48–55　234　变为闭合　变化 1 次　50=close　pick up the butter and place it in the basket">234<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 7　控制步 56–63　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 8　控制步 64–71　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 9　控制步 72–79　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 10　控制步 80–87　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 11　控制步 88–95　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 12　控制步 96–103　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 13　控制步 104–111　235　保持闭合　变化 0 次　pick up the butter and place it in the basket">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 14　控制步 112–119　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 16　控制步 128–135　234　保持闭合　变化 0 次　pick up the butter and place it in the basket">234<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 17　控制步 136–143　234　变为张开　变化 1 次　141=open　pick up the butter and place it in the basket">234<em>开</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 18　控制步 144–151　234　块内多变　变化 2 次　144=close 147=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/44　波 44 槽 2　规划 19　控制步 152–153　236　保持张开　变化 0 次　pick up the butter and place it in the basket">236<em>−</em></button></td>
+</tr>
+<tr><th title="pick up the butter and place it in the basket">Object 6/46 · 28 次</th>
+<td><button class="b" aria-label="Object 6/46　波 46 槽 2　规划 0　控制步 0–7　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/46　波 46 槽 2　规划 1　控制步 8–15　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 2　控制步 16–23　134　保持张开　变化 0 次　pick up the butter and place it in the basket">134<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/46　波 46 槽 2　规划 3　控制步 24–31　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/46　波 46 槽 2　规划 4　控制步 32–39　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 6　控制步 48–55　346　变为闭合　变化 1 次　48=close　pick up the butter and place it in the basket">346<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 7　控制步 56–63　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 8　控制步 64–71　345　保持闭合　变化 0 次　pick up the butter and place it in the basket">345<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 9　控制步 72–79　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 6/46　波 46 槽 2　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the butter and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="u r" aria-label="Object 6/46　波 46 槽 2　规划 11　控制步 88–95　125　保持闭合　变化 0 次　回跳 101　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 12　控制步 96–103　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 13　控制步 104–111　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 14　控制步 112–119　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 16　控制步 128–135　236　变为张开　变化 1 次　135=open　pick up the butter and place it in the basket">236<em>开</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 17　控制步 136–143　236　块内多变　变化 2 次　136=close 141=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 18　控制步 144–151　236　块内多变　变化 2 次　144=close 150=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 19　控制步 152–159　236　块内多变　变化 2 次　152=close 158=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 20　控制步 160–167　236　块内多变　变化 2 次　160=close 166=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 21　控制步 168–175　236　块内多变　变化 2 次　168=close 174=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 22　控制步 176–183　236　块内多变　变化 2 次　176=close 182=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 23　控制步 184–191　236　块内多变　变化 2 次　184=close 190=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 24　控制步 192–199　236　块内多变　变化 2 次　192=close 199=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 25　控制步 200–207　236　块内多变　变化 2 次　200=close 206=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 26　控制步 208–215　236　块内多变　变化 2 次　208=close 211=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/46　波 46 槽 2　规划 27　控制步 216–217　236　保持张开　变化 0 次　pick up the butter and place it in the basket">236<em>−</em></button></td>
+</tr>
+<tr><th title="pick up the chocolate pudding and place it in the basket">Object 8/16 · 20 次</th>
+<td><button class="u" aria-label="Object 8/16　波 178 槽 1　规划 0　控制步 0–7　235　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/16　波 178 槽 1　规划 1　控制步 8–15　235　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">235<em>−</em></button></td>
+<td><button class="b" aria-label="Object 8/16　波 178 槽 1　规划 2　控制步 16–23　123　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 8/16　波 178 槽 1　规划 3　控制步 24–31　123　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 8/16　波 178 槽 1　规划 4　控制步 32–39　123　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/16　波 178 槽 1　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/16　波 178 槽 1　规划 6　控制步 48–55　236　变为闭合　变化 1 次　52=close　pick up the chocolate pudding and place it in the basket">236<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 12　控制步 96–103　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 13　控制步 104–111　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 8/16　波 178 槽 1　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 8/16　波 178 槽 1　规划 16　控制步 128–135　236　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">236<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 17　控制步 136–143　P42　变为张开　变化 1 次　140=open　pick up the chocolate pudding and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 18　控制步 144–151　P42　块内多变　变化 2 次　144=close 147=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/16　波 178 槽 1　规划 19　控制步 152–153　P42　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>−</em></button></td>
+</tr>
+</table></div>
+<h2>双胜新败 D · 16 局</h2><div class="plot"><table><tr><th>套件 · 任务 / 初态</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td><td>41</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td><td>48</td><td>49</td><td>50</td><td>51</td><td>52</td><td>53</td><td>54</td><td>55</td><td>56</td><td>57</td><td>58</td><td>59</td><td>60</td><td>61</td><td>62</td><td>63</td><td>64</td><td>65</td><td>66</td><td>67</td><td>68</td><td>69</td><td>70</td><td>71</td><td>72</td><td>73</td><td>74</td><td>75</td><td>76</td><td>77</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>83</td><td>84</td><td>85</td><td>86</td><td>87</td></tr>
+<tr><th title="put both moka pots on the stove">Long 8/2 · 88 次</th>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 0　控制步 0–7　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 1　控制步 8–15　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 2　控制步 16–23　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 3　控制步 24–31　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 4　控制步 32–39　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 5　控制步 40–47　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 6　控制步 48–55　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 7　控制步 56–63　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 8　控制步 64–71　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 9　控制步 72–79　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 10　控制步 80–87　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 11　控制步 88–95　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 12　控制步 96–103　P42　变为闭合　变化 1 次　103=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 13　控制步 104–111　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 15　控制步 120–127　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 16　控制步 128–135　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 17　控制步 136–143　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 18　控制步 144–151　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 19　控制步 152–159　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 20　控制步 160–167　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 21　控制步 168–175　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 22　控制步 176–183　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 23　控制步 184–191　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 24　控制步 192–199　P42　变为张开　变化 1 次　192=open　put both moka pots on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 25　控制步 200–207　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 26　控制步 208–215　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 27　控制步 216–223　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 28　控制步 224–231　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 29　控制步 232–239　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="p r" aria-label="Long 8/2　波 2 槽 1　规划 30　控制步 240–247　P42　保持张开　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 31　控制步 248–255　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 32　控制步 256–263　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 33　控制步 264–271　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 34　控制步 272–279　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 35　控制步 280–287　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 36　控制步 288–295　P42　变为闭合　变化 1 次　288=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 37　控制步 296–303　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 38　控制步 304–311　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 39　控制步 312–319　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 40　控制步 320–327　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 41　控制步 328–335　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 42　控制步 336–343　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 43　控制步 344–351　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 44　控制步 352–359　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 45　控制步 360–367　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 46　控制步 368–375　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="b" aria-label="Long 8/2　波 2 槽 1　规划 47　控制步 376–383　123　保持闭合　变化 0 次　put both moka pots on the stove">123<em>＋</em></button></td>
+<td><button class="p r" aria-label="Long 8/2　波 2 槽 1　规划 48　控制步 384–391　P42　变为张开　变化 1 次　391=open　回跳 010　put both moka pots on the stove">∅<em>开</em></button></td>
+<td><button class="u r" aria-label="Long 8/2　波 2 槽 1　规划 49　控制步 392–399　236　块内多变　变化 2 次　392=close 395=open　回跳 101　put both moka pots on the stove">236<em>多</em></button></td>
+<td><button class="p r" aria-label="Long 8/2　波 2 槽 1　规划 50　控制步 400–407　P42　保持张开　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 51　控制步 408–415　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/2　波 2 槽 1　规划 52　控制步 416–423　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/2　波 2 槽 1　规划 53　控制步 424–431　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/2　波 2 槽 1　规划 54　控制步 432–439　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 55　控制步 440–447　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 56　控制步 448–455　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 57　控制步 456–463　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 58　控制步 464–471　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 59　控制步 472–479　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 60　控制步 480–487　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 61　控制步 488–495　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 62　控制步 496–503　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 63　控制步 504–511　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/2　波 2 槽 1　规划 64　控制步 512–519　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="p r" aria-label="Long 8/2　波 2 槽 1　规划 65　控制步 520–527　P42　保持张开　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="u r" aria-label="Long 8/2　波 2 槽 1　规划 66　控制步 528–535　234　保持张开　变化 0 次　回跳 101　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="p r" aria-label="Long 8/2　波 2 槽 1　规划 67　控制步 536–543　P42　保持张开　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 68　控制步 544–551　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 69　控制步 552–559　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 70　控制步 560–567　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 71　控制步 568–575　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 72　控制步 576–583　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 73　控制步 584–591　P42　变为闭合　变化 1 次　589=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 74　控制步 592–599　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 75　控制步 600–607　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 76　控制步 608–615　P42　变为张开　变化 1 次　611=open　put both moka pots on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 77　控制步 616–623　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 78　控制步 624–631　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 79　控制步 632–639　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 80　控制步 640–647　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 81　控制步 648–655　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 82　控制步 656–663　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 83　控制步 664–671　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 84　控制步 672–679　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 85　控制步 680–687　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 86　控制步 688–695　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/2　波 2 槽 1　规划 87　控制步 696–699　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+</tr>
+<tr><th title="put both moka pots on the stove">Long 8/20 · 88 次</th>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 0　控制步 0–7　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 1　控制步 8–15　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 2　控制步 16–23　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 3　控制步 24–31　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 4　控制步 32–39　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 5　控制步 40–47　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 6　控制步 48–55　123　保持张开　变化 0 次　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 7　控制步 56–63　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 8　控制步 64–71　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 9　控制步 72–79　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 10　控制步 80–87　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 11　控制步 88–95　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 12　控制步 96–103　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 13　控制步 104–111　P42　变为闭合　变化 1 次　110=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 15　控制步 120–127　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 16　控制步 128–135　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 17　控制步 136–143　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 18　控制步 144–151　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 19　控制步 152–159　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 20　控制步 160–167　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 21　控制步 168–175　123　保持闭合　变化 0 次　put both moka pots on the stove">123<em>＋</em></button></td>
+<td><button class="p r" aria-label="Long 8/20　波 20 槽 1　规划 22　控制步 176–183　P42　保持闭合　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 23　控制步 184–191　P42　变为张开　变化 1 次　188=open　put both moka pots on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 24　控制步 192–199　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 25　控制步 200–207　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="p r" aria-label="Long 8/20　波 20 槽 1　规划 26　控制步 208–215　P42　保持张开　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="b r" aria-label="Long 8/20　波 20 槽 1　规划 27　控制步 216–223　123　保持张开　变化 0 次　回跳 101　put both moka pots on the stove">123<em>−</em></button></td>
+<td><button class="p r" aria-label="Long 8/20　波 20 槽 1　规划 28　控制步 224–231　P42　保持张开　变化 0 次　回跳 010　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 29　控制步 232–239　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 30　控制步 240–247　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 31　控制步 248–255　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 32　控制步 256–263　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 33　控制步 264–271　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 34　控制步 272–279　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 35　控制步 280–287　P42　变为闭合　变化 1 次　286=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 36　控制步 288–295　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 37　控制步 296–303　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 38　控制步 304–311　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 39　控制步 312–319　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 40　控制步 320–327　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 41　控制步 328–335　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 42　控制步 336–343　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 43　控制步 344–351　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 44　控制步 352–359　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 45　控制步 360–367　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 46　控制步 368–375　P42　保持闭合　变化 0 次　put both moka pots on the stove">∅<em>＋</em></button></td>
+<td><button class="b" aria-label="Long 8/20　波 20 槽 1　规划 47　控制步 376–383　123　变为张开　变化 1 次　383=open　put both moka pots on the stove">123<em>开</em></button></td>
+<td><button class="p r" aria-label="Long 8/20　波 20 槽 1　规划 48　控制步 384–391　P42　块内多变　变化 2 次　384=close 387=open　回跳 010　put both moka pots on the stove">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 49　控制步 392–399　P42　块内多变　变化 2 次　392=close 394=open　put both moka pots on the stove">∅<em>多</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 50　控制步 400–407　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 51　控制步 408–415　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 52　控制步 416–423　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 53　控制步 424–431　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 54　控制步 432–439　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 55　控制步 440–447　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="u" aria-label="Long 8/20　波 20 槽 1　规划 56　控制步 448–455　234　保持张开　变化 0 次　put both moka pots on the stove">234<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 57　控制步 456–463　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 58　控制步 464–471　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 59　控制步 472–479　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 60　控制步 480–487　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 61　控制步 488–495　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 62　控制步 496–503　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 63　控制步 504–511　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 64　控制步 512–519　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 65　控制步 520–527　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 66　控制步 528–535　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 67　控制步 536–543　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 68　控制步 544–551　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 69　控制步 552–559　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 70　控制步 560–567　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 71　控制步 568–575　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 72　控制步 576–583　P42　变为闭合　变化 1 次　581=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 73　控制步 584–591　P42　变为张开　变化 1 次　584=open　put both moka pots on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 74　控制步 592–599　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 75　控制步 600–607　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 76　控制步 608–615　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 77　控制步 616–623　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 78　控制步 624–631　P42　变为闭合　变化 1 次　629=close　put both moka pots on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 79　控制步 632–639　P42　变为张开　变化 1 次　632=open　put both moka pots on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 80　控制步 640–647　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 81　控制步 648–655　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 82　控制步 656–663　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 83　控制步 664–671　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 84　控制步 672–679　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 85　控制步 680–687　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 86　控制步 688–695　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Long 8/20　波 20 槽 1　规划 87　控制步 696–699　P42　保持张开　变化 0 次　put both moka pots on the stove">∅<em>−</em></button></td>
+</tr>
+<tr><th title="put the bowl on the stove">Goal 1/18 · 50 次</th>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 0　控制步 0–7　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 1　控制步 8–15　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 2　控制步 16–23　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 3　控制步 24–31　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 4　控制步 32–39　P42　变为闭合　变化 1 次　38=close　put the bowl on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="b" aria-label="Goal 1/18　波 452 槽 3　规划 8　控制步 64–71　123　保持闭合　变化 0 次　put the bowl on the stove">123<em>＋</em></button></td>
+<td><button class="p r" aria-label="Goal 1/18　波 452 槽 3　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　回跳 010　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 10　控制步 80–87　P42　变为张开　变化 1 次　84=open　put the bowl on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 11　控制步 88–95　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 12　控制步 96–103　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/18　波 452 槽 3　规划 13　控制步 104–111　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 14　控制步 112–119　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 15　控制步 120–127　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 16　控制步 128–135　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 17　控制步 136–143　235　变为闭合　变化 1 次　142=close　put the bowl on the stove">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 18　控制步 144–151　235　变为张开　变化 1 次　144=open　put the bowl on the stove">235<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 19　控制步 152–159　235　变为闭合　变化 1 次　158=close　put the bowl on the stove">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 20　控制步 160–167　135　块内多变　变化 2 次　160=open 166=close　put the bowl on the stove">135<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 21　控制步 168–175　356　变为张开　变化 1 次　168=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 22　控制步 176–183　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 23　控制步 184–191　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 24　控制步 192–199　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 25　控制步 200–207　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 26　控制步 208–215　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 27　控制步 216–223　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 28　控制步 224–231　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 29　控制步 232–239　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 30　控制步 240–247　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 31　控制步 248–255　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 32　控制步 256–263　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 33　控制步 264–271　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 34　控制步 272–279　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 35　控制步 280–287　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 36　控制步 288–295　356　变为闭合　变化 1 次　295=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 37　控制步 296–303　356　变为张开　变化 1 次　296=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 38　控制步 304–311　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 39　控制步 312–319　356　变为闭合　变化 1 次　319=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 40　控制步 320–327　356　块内多变　变化 2 次　320=open 327=close　put the bowl on the stove">356<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 41　控制步 328–335　356　变为张开　变化 1 次　328=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 42　控制步 336–343　356　变为闭合　变化 1 次　343=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 43　控制步 344–351　235　块内多变　变化 2 次　344=open 351=close　put the bowl on the stove">235<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 44　控制步 352–359　235　变为张开　变化 1 次　352=open　put the bowl on the stove">235<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 45　控制步 360–367　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 46　控制步 368–375　235　变为闭合　变化 1 次　375=close　put the bowl on the stove">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 47　控制步 376–383　235　块内多变　变化 2 次　376=open 382=close　put the bowl on the stove">235<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 48　控制步 384–391　135　块内多变　变化 2 次　384=open 390=close　put the bowl on the stove">135<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 1/18　波 452 槽 3　规划 49　控制步 392–399　356　变为张开　变化 1 次　392=open　put the bowl on the stove">356<em>开</em></button></td>
+</tr>
+<tr><th title="put the bowl on the stove">Goal 1/24 · 50 次</th>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 0　控制步 0–7　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 1　控制步 8–15　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 2　控制步 16–23　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 3　控制步 24–31　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 4　控制步 32–39　P42　变为闭合　变化 1 次　36=close　put the bowl on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 10　控制步 80–87　P42　变为张开　变化 1 次　87=open　put the bowl on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 11　控制步 88–95　P42　块内多变　变化 2 次　88=close 90=open　put the bowl on the stove">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 12　控制步 96–103　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 13　控制步 104–111　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 14　控制步 112–119　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/24　波 458 槽 3　规划 15　控制步 120–127　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 16　控制步 128–135　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 17　控制步 136–143　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 18　控制步 144–151　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 19　控制步 152–159　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 20　控制步 160–167　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 21　控制步 168–175　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 22　控制步 176–183　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 23　控制步 184–191　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 24　控制步 192–199　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 25　控制步 200–207　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 26　控制步 208–215　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 27　控制步 216–223　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 28　控制步 224–231　356　变为闭合　变化 1 次　230=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 29　控制步 232–239　356　变为张开　变化 1 次　232=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 30　控制步 240–247　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 31　控制步 248–255　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 32　控制步 256–263　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 33　控制步 264–271　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 34　控制步 272–279　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 35　控制步 280–287　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 36　控制步 288–295　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 37　控制步 296–303　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 38　控制步 304–311　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 39　控制步 312–319　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 40　控制步 320–327　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 41　控制步 328–335　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 42　控制步 336–343　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 43　控制步 344–351　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 44　控制步 352–359　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 45　控制步 360–367　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 46　控制步 368–375　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 47　控制步 376–383　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 48　控制步 384–391　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/24　波 458 槽 3　规划 49　控制步 392–399　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+</tr>
+<tr><th title="put the bowl on the stove">Goal 1/39 · 50 次</th>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 0　控制步 0–7　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 1　控制步 8–15　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 2　控制步 16–23　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 3　控制步 24–31　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 4　控制步 32–39　P42　变为闭合　变化 1 次　38=close　put the bowl on the stove">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 7　控制步 56–63　123　保持闭合　变化 0 次　put the bowl on the stove">123<em>＋</em></button></td>
+<td><button class="p r" aria-label="Goal 1/39　波 473 槽 3　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　回跳 010　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　put the bowl on the stove">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 11　控制步 88–95　P42　变为张开　变化 1 次　89=open　put the bowl on the stove">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 12　控制步 96–103　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 13　控制步 104–111　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 14　控制步 112–119　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 15　控制步 120–127　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 16　控制步 128–135　235　保持张开　变化 0 次　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 1/39　波 473 槽 3　规划 17　控制步 136–143　P42　保持张开　变化 0 次　put the bowl on the stove">∅<em>−</em></button></td>
+<td><button class="u r" aria-label="Goal 1/39　波 473 槽 3　规划 18　控制步 144–151　235　保持张开　变化 0 次　回跳 101　put the bowl on the stove">235<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 19　控制步 152–159　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 20　控制步 160–167　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 21　控制步 168–175　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 1/39　波 473 槽 3　规划 22　控制步 176–183　123　保持张开　变化 0 次　put the bowl on the stove">123<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 23　控制步 184–191　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 24　控制步 192–199　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 25　控制步 200–207　356　变为闭合　变化 1 次　207=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 26　控制步 208–215　356　块内多变　变化 2 次　208=open 215=close　put the bowl on the stove">356<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 27　控制步 216–223　356　变为张开　变化 1 次　216=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 28　控制步 224–231　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 29　控制步 232–239　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 30　控制步 240–247　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 31　控制步 248–255　356　变为闭合　变化 1 次　255=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 32　控制步 256–263　356　变为张开　变化 1 次　256=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 33　控制步 264–271　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 34　控制步 272–279　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 35　控制步 280–287　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 36　控制步 288–295　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 37　控制步 296–303　356　变为闭合　变化 1 次　303=close　put the bowl on the stove">356<em>闭</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 38　控制步 304–311　356　变为张开　变化 1 次　304=open　put the bowl on the stove">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 39　控制步 312–319　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 40　控制步 320–327　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 41　控制步 328–335　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 42　控制步 336–343　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 43　控制步 344–351　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 44　控制步 352–359　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 45　控制步 360–367　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 46　控制步 368–375　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 47　控制步 376–383　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 48　控制步 384–391　135　保持张开　变化 0 次　put the bowl on the stove">135<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 1/39　波 473 槽 3　规划 49　控制步 392–399　356　保持张开　变化 0 次　put the bowl on the stove">356<em>−</em></button></td>
+</tr>
+<tr><th title="open the top drawer and put the bowl inside">Goal 3/8 · 50 次</th>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 0　控制步 0–7　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 3/8　波 70 槽 3　规划 1　控制步 8–15　123　保持张开　变化 0 次　open the top drawer and put the bowl inside">123<em>−</em></button></td>
+<td><button class="p r" aria-label="Goal 3/8　波 70 槽 3　规划 2　控制步 16–23　P42　保持张开　变化 0 次　回跳 010　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 3　控制步 24–31　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 4　控制步 32–39　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 5　控制步 40–47　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 6　控制步 48–55　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 7　控制步 56–63　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 8　控制步 64–71　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 9　控制步 72–79　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 10　控制步 80–87　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 11　控制步 88–95　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 12　控制步 96–103　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 13　控制步 104–111　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 14　控制步 112–119　P42　变为闭合　变化 1 次　117=close　open the top drawer and put the bowl inside">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 15　控制步 120–127　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 16　控制步 128–135　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 17　控制步 136–143　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 18　控制步 144–151　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 19　控制步 152–159　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 20　控制步 160–167　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 21　控制步 168–175　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 22　控制步 176–183　P42　块内多变　变化 2 次　179=open 180=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 23　控制步 184–191　P42　变为张开　变化 1 次　184=open　open the top drawer and put the bowl inside">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 24　控制步 192–199　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 25　控制步 200–207　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 26　控制步 208–215　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 27　控制步 216–223　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 28　控制步 224–231　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 29　控制步 232–239　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 30　控制步 240–247　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 31　控制步 248–255　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 32　控制步 256–263　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 33　控制步 264–271　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 34　控制步 272–279　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 35　控制步 280–287　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 36　控制步 288–295　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 37　控制步 296–303　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 38　控制步 304–311　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 39　控制步 312–319　P42　变为闭合　变化 1 次　317=close　open the top drawer and put the bowl inside">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 40　控制步 320–327　P42　块内多变　变化 2 次　320=open 325=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 41　控制步 328–335　P42　块内多变　变化 2 次　328=open 333=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 42　控制步 336–343　P42　块内多变　变化 2 次　336=open 341=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 43　控制步 344–351　P42　块内多变　变化 2 次　344=open 349=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 44　控制步 352–359　P42　块内多变　变化 2 次　352=open 357=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 45　控制步 360–367　P42　块内多变　变化 2 次　360=open 366=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 46　控制步 368–375　P42　块内多变　变化 2 次　368=open 374=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 47　控制步 376–383　P42　块内多变　变化 2 次　376=open 381=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 48　控制步 384–391　P42　块内多变　变化 2 次　384=open 391=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Goal 3/8　波 70 槽 3　规划 49　控制步 392–399　P42　块内多变　变化 2 次　392=open 398=close　open the top drawer and put the bowl inside">∅<em>多</em></button></td>
+</tr>
+<tr><th title="open the top drawer and put the bowl inside">Goal 3/48 · 50 次</th>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 0　控制步 0–7　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 1　控制步 8–15　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 2　控制步 16–23　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 3　控制步 24–31　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 4　控制步 32–39　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 5　控制步 40–47　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 6　控制步 48–55　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 7　控制步 56–63　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 8　控制步 64–71　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 9　控制步 72–79　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 10　控制步 80–87　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 11　控制步 88–95　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="b" aria-label="Goal 3/48　波 110 槽 3　规划 12　控制步 96–103　123　保持张开　变化 0 次　open the top drawer and put the bowl inside">123<em>−</em></button></td>
+<td><button class="p r" aria-label="Goal 3/48　波 110 槽 3　规划 13　控制步 104–111　P42　保持张开　变化 0 次　回跳 010　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 14　控制步 112–119　P42　变为闭合　变化 1 次　117=close　open the top drawer and put the bowl inside">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 15　控制步 120–127　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 16　控制步 128–135　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 17　控制步 136–143　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 18　控制步 144–151　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 19　控制步 152–159　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 20　控制步 160–167　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 21　控制步 168–175　P42　保持闭合　变化 0 次　open the top drawer and put the bowl inside">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 22　控制步 176–183　P42　变为张开　变化 1 次　181=open　open the top drawer and put the bowl inside">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 23　控制步 184–191　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 24　控制步 192–199　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 25　控制步 200–207　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 26　控制步 208–215　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 27　控制步 216–223　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 28　控制步 224–231　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 29　控制步 232–239　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 30　控制步 240–247　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 31　控制步 248–255　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 32　控制步 256–263　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 33　控制步 264–271　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 34　控制步 272–279　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 35　控制步 280–287　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 36　控制步 288–295　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 37　控制步 296–303　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 38　控制步 304–311　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 39　控制步 312–319　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 40　控制步 320–327　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 41　控制步 328–335　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 42　控制步 336–343　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 43　控制步 344–351　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 44　控制步 352–359　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 45　控制步 360–367　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 46　控制步 368–375　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 47　控制步 376–383　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 48　控制步 384–391　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 3/48　波 110 槽 3　规划 49　控制步 392–399　P42　保持张开　变化 0 次　open the top drawer and put the bowl inside">∅<em>−</em></button></td>
+</tr>
+<tr><th title="put the bowl on top of the cabinet">Goal 4/26 · 50 次</th>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 0　控制步 0–7　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 1　控制步 8–15　235　保持张开　变化 0 次　put the bowl on top of the cabinet">235<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 2　控制步 16–23　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 3　控制步 24–31　P42　变为闭合　变化 1 次　31=close　put the bowl on top of the cabinet">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 4　控制步 32–39　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 9　控制步 72–79　235　保持闭合　变化 0 次　put the bowl on top of the cabinet">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 10　控制步 80–87　235　保持闭合　变化 0 次　put the bowl on top of the cabinet">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 11　控制步 88–95　235　变为张开　变化 1 次　91=open　put the bowl on top of the cabinet">235<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 12　控制步 96–103　236　保持张开　变化 0 次　put the bowl on top of the cabinet">236<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 13　控制步 104–111　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 14　控制步 112–119　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 15　控制步 120–127　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 16　控制步 128–135　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 17　控制步 136–143　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 18　控制步 144–151　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 19　控制步 152–159　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 20　控制步 160–167　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 21　控制步 168–175　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 22　控制步 176–183　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 23　控制步 184–191　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 24　控制步 192–199　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 25　控制步 200–207　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 26　控制步 208–215　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 27　控制步 216–223　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 28　控制步 224–231　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 29　控制步 232–239　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 30　控制步 240–247　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 31　控制步 248–255　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/26　波 150 槽 1　规划 32　控制步 256–263　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 33　控制步 264–271　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 34　控制步 272–279　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 35　控制步 280–287　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 36　控制步 288–295　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 37　控制步 296–303　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 38　控制步 304–311　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 39　控制步 312–319　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 40　控制步 320–327　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 41　控制步 328–335　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 42　控制步 336–343　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 43　控制步 344–351　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 44　控制步 352–359　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 45　控制步 360–367　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 46　控制步 368–375　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 47　控制步 376–383　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 48　控制步 384–391　234　保持张开　变化 0 次　put the bowl on top of the cabinet">234<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/26　波 150 槽 1　规划 49　控制步 392–399　235　保持张开　变化 0 次　put the bowl on top of the cabinet">235<em>−</em></button></td>
+</tr>
+<tr><th title="put the bowl on top of the cabinet">Goal 4/38 · 50 次</th>
+<td><button class="u" aria-label="Goal 4/38　波 162 槽 1　规划 0　控制步 0–7　135　保持张开　变化 0 次　put the bowl on top of the cabinet">135<em>−</em></button></td>
+<td><button class="u" aria-label="Goal 4/38　波 162 槽 1　规划 1　控制步 8–15　235　保持张开　变化 0 次　put the bowl on top of the cabinet">235<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 2　控制步 16–23　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 3　控制步 24–31　P42　变为闭合　变化 1 次　28=close　put the bowl on top of the cabinet">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 4　控制步 32–39　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="u" aria-label="Goal 4/38　波 162 槽 1　规划 8　控制步 64–71　235　保持闭合　变化 0 次　put the bowl on top of the cabinet">235<em>＋</em></button></td>
+<td><button class="p r" aria-label="Goal 4/38　波 162 槽 1　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　回跳 010　put the bowl on top of the cabinet">∅<em>＋</em></button></td>
+<td><button class="u r" aria-label="Goal 4/38　波 162 槽 1　规划 10　控制步 80–87　356　变为张开　变化 1 次　86=open　回跳 101　put the bowl on top of the cabinet">356<em>开</em></button></td>
+<td><button class="u" aria-label="Goal 4/38　波 162 槽 1　规划 11　控制步 88–95　356　块内多变　变化 2 次　88=close 90=open　put the bowl on top of the cabinet">356<em>多</em></button></td>
+<td><button class="u" aria-label="Goal 4/38　波 162 槽 1　规划 12　控制步 96–103　356　保持张开　变化 0 次　put the bowl on top of the cabinet">356<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 13　控制步 104–111　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 14　控制步 112–119　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 15　控制步 120–127　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 16　控制步 128–135　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 17　控制步 136–143　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 18　控制步 144–151　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 19　控制步 152–159　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 20　控制步 160–167　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 21　控制步 168–175　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 22　控制步 176–183　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 23　控制步 184–191　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 24　控制步 192–199　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 25　控制步 200–207　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 26　控制步 208–215　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 27　控制步 216–223　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 28　控制步 224–231　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 29　控制步 232–239　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 30　控制步 240–247　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 31　控制步 248–255　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 32　控制步 256–263　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 33　控制步 264–271　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 34　控制步 272–279　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 35　控制步 280–287　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 36　控制步 288–295　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 37　控制步 296–303　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 38　控制步 304–311　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 39　控制步 312–319　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 40　控制步 320–327　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 41　控制步 328–335　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 42　控制步 336–343　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 43　控制步 344–351　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 44　控制步 352–359　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 45　控制步 360–367　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 46　控制步 368–375　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 47　控制步 376–383　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 48　控制步 384–391　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Goal 4/38　波 162 槽 1　规划 49　控制步 392–399　P42　保持张开　变化 0 次　put the bowl on top of the cabinet">∅<em>−</em></button></td>
+</tr>
+<tr><th title="pick up the alphabet soup and place it in the basket">Object 0/2 · 50 次</th>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 0　控制步 0–7　P42　保持张开　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>−</em></button></td>
+<td><button class="b" aria-label="Object 0/2　波 126 槽 2　规划 1　控制步 8–15　123　保持张开　变化 0 次　pick up the alphabet soup and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 0/2　波 126 槽 2　规划 2　控制步 16–23　123　保持张开　变化 0 次　pick up the alphabet soup and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 0/2　波 126 槽 2　规划 3　控制步 24–31　123　保持张开　变化 0 次　pick up the alphabet soup and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 0/2　波 126 槽 2　规划 4　控制步 32–39　123　保持张开　变化 0 次　pick up the alphabet soup and place it in the basket">123<em>−</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 5　控制步 40–47　P42　保持张开　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 6　控制步 48–55　P42　变为闭合　变化 1 次　50=close　pick up the alphabet soup and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 12　控制步 96–103　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 13　控制步 104–111　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 15　控制步 120–127　P42　保持闭合　变化 0 次　pick up the alphabet soup and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 16　控制步 128–135　P42　变为张开　变化 1 次　132=open　pick up the alphabet soup and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 17　控制步 136–143　P42　块内多变　变化 2 次　136=close 139=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 18　控制步 144–151　P42　块内多变　变化 2 次　144=close 150=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 19　控制步 152–159　P42　块内多变　变化 2 次　152=close 156=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 20　控制步 160–167　P42　块内多变　变化 2 次　160=close 165=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 21　控制步 168–175　P42　块内多变　变化 2 次　168=close 173=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 22　控制步 176–183　P42　块内多变　变化 2 次　176=close 181=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 23　控制步 184–191　P42　块内多变　变化 2 次　184=close 190=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 24　控制步 192–199　P42　块内多变　变化 2 次　192=close 196=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 25　控制步 200–207　P42　块内多变　变化 2 次　200=close 207=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 26　控制步 208–215　P42　块内多变　变化 2 次　208=close 214=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 27　控制步 216–223　P42　块内多变　变化 2 次　216=close 221=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 28　控制步 224–231　P42　块内多变　变化 2 次　224=close 230=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 29　控制步 232–239　P42　块内多变　变化 2 次　232=close 237=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 30　控制步 240–247　P42　块内多变　变化 2 次　240=close 246=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 31　控制步 248–255　P42　块内多变　变化 2 次　248=close 252=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 32　控制步 256–263　P42　块内多变　变化 2 次　256=close 263=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 33　控制步 264–271　P42　块内多变　变化 2 次　264=close 267=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 34　控制步 272–279　P42　块内多变　变化 2 次　272=close 279=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 35　控制步 280–287　P42　块内多变　变化 2 次　280=close 283=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 36　控制步 288–295　P42　块内多变　变化 2 次　288=close 295=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 37　控制步 296–303　P42　块内多变　变化 2 次　296=close 298=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 38　控制步 304–311　P42　变为闭合　变化 1 次　304=close　pick up the alphabet soup and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 39　控制步 312–319　P42　变为张开　变化 1 次　315=open　pick up the alphabet soup and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 40　控制步 320–327　P42　块内多变　变化 2 次　320=close 327=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 41　控制步 328–335　P42　块内多变　变化 2 次　328=close 331=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 42　控制步 336–343　P42　变为闭合　变化 1 次　336=close　pick up the alphabet soup and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 43　控制步 344–351　P42　变为张开　变化 1 次　347=open　pick up the alphabet soup and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 44　控制步 352–359　P42　变为闭合　变化 1 次　352=close　pick up the alphabet soup and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 45　控制步 360–367　P42　变为张开　变化 1 次　363=open　pick up the alphabet soup and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 46　控制步 368–375　P42　变为闭合　变化 1 次　368=close　pick up the alphabet soup and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 47　控制步 376–383　P42　变为张开　变化 1 次　379=open　pick up the alphabet soup and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 48　控制步 384–391　P42　块内多变　变化 2 次　384=close 390=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 0/2　波 126 槽 2　规划 49　控制步 392–399　P42　块内多变　变化 2 次　392=close 395=open　pick up the alphabet soup and place it in the basket">∅<em>多</em></button></td>
+</tr>
+<tr><th title="pick up the tomato sauce and place it in the basket">Object 5/47 · 50 次</th>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 0　控制步 0–7　235　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 1　控制步 8–15　235　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 2　控制步 16–23　125　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">125<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 3　控制步 24–31　234　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 4　控制步 32–39　234　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 6　控制步 48–55　234　变为闭合　变化 1 次　55=close　pick up the tomato sauce and place it in the basket">234<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 7　控制步 56–63　234　块内多变　变化 2 次　56=open 62=close　pick up the tomato sauce and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 8　控制步 64–71　234　块内多变　变化 2 次　64=open 71=close　pick up the tomato sauce and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 9　控制步 72–79　234　变为张开　变化 1 次　72=open　pick up the tomato sauce and place it in the basket">234<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 10　控制步 80–87　234　变为闭合　变化 1 次　87=close　pick up the tomato sauce and place it in the basket">234<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 11　控制步 88–95　234　块内多变　变化 2 次　88=open 94=close　pick up the tomato sauce and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 12　控制步 96–103　234　保持闭合　变化 0 次　pick up the tomato sauce and place it in the basket">234<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 13　控制步 104–111　235　块内多变　变化 3 次　107=open 108=close 109=open　pick up the tomato sauce and place it in the basket">235<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 14　控制步 112–119　235　块内多变　变化 2 次　112=close 114=open　pick up the tomato sauce and place it in the basket">235<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 15　控制步 120–127　235　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 16　控制步 128–135　234　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 17　控制步 136–143　136　变为闭合　变化 1 次　138=close　pick up the tomato sauce and place it in the basket">136<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 18　控制步 144–151　235　保持闭合　变化 0 次　pick up the tomato sauce and place it in the basket">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 19　控制步 152–159　235　变为张开　变化 1 次　157=open　pick up the tomato sauce and place it in the basket">235<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 20　控制步 160–167　235　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 21　控制步 168–175　236　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">236<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 22　控制步 176–183　234　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 23　控制步 184–191　136　变为闭合　变化 1 次　190=close　pick up the tomato sauce and place it in the basket">136<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 24　控制步 192–199　136　保持闭合　变化 0 次　pick up the tomato sauce and place it in the basket">136<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 25　控制步 200–207　235　变为张开　变化 1 次　207=open　pick up the tomato sauce and place it in the basket">235<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 26　控制步 208–215　235　块内多变　变化 2 次　208=close 213=open　pick up the tomato sauce and place it in the basket">235<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 27　控制步 216–223　235　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 28　控制步 224–231　236　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">236<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 29　控制步 232–239　136　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">136<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 30　控制步 240–247　136　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">136<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 31　控制步 248–255　136　变为闭合　变化 1 次　254=close　pick up the tomato sauce and place it in the basket">136<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 32　控制步 256–263　136　保持闭合　变化 0 次　pick up the tomato sauce and place it in the basket">136<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 33　控制步 264–271　235　变为张开　变化 1 次　271=open　pick up the tomato sauce and place it in the basket">235<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 34　控制步 272–279　235　块内多变　变化 2 次　272=close 275=open　pick up the tomato sauce and place it in the basket">235<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 35　控制步 280–287　236　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">236<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 36　控制步 288–295　136　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">136<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 37　控制步 296–303　136　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">136<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 38　控制步 304–311　134　变为闭合　变化 1 次　311=close　pick up the tomato sauce and place it in the basket">134<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 39　控制步 312–319　136　块内多变　变化 2 次　312=open 319=close　pick up the tomato sauce and place it in the basket">136<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 40　控制步 320–327　136　变为张开　变化 1 次　320=open　pick up the tomato sauce and place it in the basket">136<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 41　控制步 328–335　136　变为闭合　变化 1 次　333=close　pick up the tomato sauce and place it in the basket">136<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 42　控制步 336–343　236　变为张开　变化 1 次　338=open　pick up the tomato sauce and place it in the basket">236<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 43　控制步 344–351　236　块内多变　变化 2 次　344=close 346=open　pick up the tomato sauce and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 44　控制步 352–359　136　变为闭合　变化 1 次　359=close　pick up the tomato sauce and place it in the basket">136<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 45　控制步 360–367　136　块内多变　变化 2 次　360=open 365=close　pick up the tomato sauce and place it in the basket">136<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 46　控制步 368–375　236　变为张开　变化 1 次　369=open　pick up the tomato sauce and place it in the basket">236<em>开</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 47　控制步 376–383　236　块内多变　变化 2 次　376=close 377=open　pick up the tomato sauce and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 48　控制步 384–391　236　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">236<em>−</em></button></td>
+<td><button class="u" aria-label="Object 5/47　波 481 槽 2　规划 49　控制步 392–399　236　保持张开　变化 0 次　pick up the tomato sauce and place it in the basket">236<em>−</em></button></td>
+</tr>
+<tr><th title="pick up the butter and place it in the basket">Object 6/25 · 50 次</th>
+<td><button class="b" aria-label="Object 6/25　波 25 槽 2　规划 0　控制步 0–7　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="b" aria-label="Object 6/25　波 25 槽 2　规划 1　控制步 8–15　123　保持张开　变化 0 次　pick up the butter and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 2　控制步 16–23　134　保持张开　变化 0 次　pick up the butter and place it in the basket">134<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 3　控制步 24–31　134　保持张开　变化 0 次　pick up the butter and place it in the basket">134<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 4　控制步 32–39　134　保持张开　变化 0 次　pick up the butter and place it in the basket">134<em>−</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the butter and place it in the basket">234<em>−</em></button></td>
+<td><button class="p" aria-label="Object 6/25　波 25 槽 2　规划 6　控制步 48–55　P42　变为闭合　变化 1 次　52=close　pick up the butter and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="u r" aria-label="Object 6/25　波 25 槽 2　规划 7　控制步 56–63　234　保持闭合　变化 0 次　回跳 101　pick up the butter and place it in the basket">234<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 8　控制步 64–71　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 9　控制步 72–79　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 10　控制步 80–87　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 11　控制步 88–95　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 12　控制步 96–103　125　保持闭合　变化 0 次　pick up the butter and place it in the basket">125<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 13　控制步 104–111　235　保持闭合　变化 0 次　pick up the butter and place it in the basket">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 14　控制步 112–119　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 16　控制步 128–135　236　保持闭合　变化 0 次　pick up the butter and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 17　控制步 136–143　234　变为张开　变化 1 次　143=open　pick up the butter and place it in the basket">234<em>开</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 18　控制步 144–151　234　块内多变　变化 2 次　144=close 151=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 19　控制步 152–159　234　块内多变　变化 2 次　152=close 159=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 20　控制步 160–167　234　块内多变　变化 2 次　160=close 167=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 21　控制步 168–175　234　块内多变　变化 2 次　168=close 175=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 22　控制步 176–183　234　块内多变　变化 2 次　176=close 183=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 23　控制步 184–191　236　块内多变　变化 2 次　184=close 191=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 24　控制步 192–199　236　块内多变　变化 2 次　192=close 199=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 25　控制步 200–207　236　块内多变　变化 2 次　200=close 207=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 26　控制步 208–215　236　块内多变　变化 2 次　208=close 215=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 27　控制步 216–223　236　块内多变　变化 2 次　216=close 223=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 28　控制步 224–231　236　块内多变　变化 2 次　224=close 231=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 29　控制步 232–239　236　块内多变　变化 2 次　232=close 238=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 30　控制步 240–247　236　块内多变　变化 2 次　240=close 246=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 31　控制步 248–255　236　块内多变　变化 2 次　248=close 255=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 32　控制步 256–263　236　块内多变　变化 2 次　256=close 263=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 33　控制步 264–271　236　块内多变　变化 2 次　264=close 270=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 34　控制步 272–279　236　块内多变　变化 2 次　272=close 278=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 35　控制步 280–287　236　块内多变　变化 2 次　280=close 287=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 36　控制步 288–295　236　块内多变　变化 2 次　288=close 294=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 37　控制步 296–303　236　块内多变　变化 2 次　296=close 303=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 38　控制步 304–311　236　块内多变　变化 2 次　304=close 310=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 39　控制步 312–319　236　块内多变　变化 2 次　312=close 319=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 40　控制步 320–327　236　块内多变　变化 2 次　320=close 327=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 41　控制步 328–335　236　块内多变　变化 2 次　328=close 335=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 42　控制步 336–343　236　块内多变　变化 2 次　336=close 343=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 43　控制步 344–351　236　块内多变　变化 2 次　344=close 351=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 44　控制步 352–359　236　块内多变　变化 2 次　352=close 358=open　pick up the butter and place it in the basket">236<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 45　控制步 360–367　234　块内多变　变化 2 次　360=close 366=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 46　控制步 368–375　234　块内多变　变化 2 次　368=close 375=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 47　控制步 376–383　234　块内多变　变化 2 次　376=close 383=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 48　控制步 384–391　234　块内多变　变化 2 次　384=close 391=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+<td><button class="u" aria-label="Object 6/25　波 25 槽 2　规划 49　控制步 392–399　234　块内多变　变化 2 次　392=close 399=open　pick up the butter and place it in the basket">234<em>多</em></button></td>
+</tr>
+<tr><th title="pick up the chocolate pudding and place it in the basket">Object 8/1 · 50 次</th>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 0　控制步 0–7　235　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">235<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 1　控制步 8–15　235　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">235<em>−</em></button></td>
+<td><button class="b" aria-label="Object 8/1　波 175 槽 0　规划 2　控制步 16–23　123　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 3　控制步 24–31　135　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">135<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 4　控制步 32–39　234　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 6　控制步 48–55　234　变为闭合　变化 1 次　52=close　pick up the chocolate pudding and place it in the basket">234<em>闭</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 7　控制步 56–63　234　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 12　控制步 96–103　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 13　控制步 104–111　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 8/1　波 175 槽 0　规划 16　控制步 128–135　234　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 17　控制步 136–143　P42　变为张开　变化 1 次　139=open　pick up the chocolate pudding and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 18　控制步 144–151　P42　块内多变　变化 2 次　144=close 149=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 19　控制步 152–159　P42　块内多变　变化 2 次　152=close 159=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 20　控制步 160–167　P42　块内多变　变化 2 次　160=close 166=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 21　控制步 168–175　P42　块内多变　变化 2 次　168=close 174=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 22　控制步 176–183　P42　块内多变　变化 2 次　176=close 182=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 23　控制步 184–191　P42　块内多变　变化 2 次　184=close 189=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 24　控制步 192–199　P42　块内多变　变化 2 次　192=close 198=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 25　控制步 200–207　P42　块内多变　变化 2 次　200=close 205=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 26　控制步 208–215　P42　块内多变　变化 2 次　208=close 214=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 27　控制步 216–223　P42　块内多变　变化 2 次　216=close 221=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 28　控制步 224–231　P42　块内多变　变化 2 次　224=close 229=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 29　控制步 232–239　P42　块内多变　变化 2 次　232=close 237=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 30　控制步 240–247　P42　块内多变　变化 2 次　240=close 245=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 31　控制步 248–255　P42　块内多变　变化 2 次　248=close 253=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 32　控制步 256–263　P42　块内多变　变化 2 次　256=close 261=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 33　控制步 264–271　P42　块内多变　变化 2 次　264=close 269=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 34　控制步 272–279　P42　块内多变　变化 2 次　272=close 277=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 35　控制步 280–287　P42　块内多变　变化 2 次　280=close 284=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 36　控制步 288–295　P42　块内多变　变化 2 次　288=close 294=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 37　控制步 296–303　P42　块内多变　变化 2 次　296=close 301=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 38　控制步 304–311　P42　块内多变　变化 2 次　304=close 309=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 39　控制步 312–319　P42　块内多变　变化 2 次　312=close 317=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 40　控制步 320–327　P42　块内多变　变化 2 次　320=close 323=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 41　控制步 328–335　P42　块内多变　变化 2 次　328=close 334=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 42　控制步 336–343　P42　块内多变　变化 2 次　336=close 341=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 43　控制步 344–351　P42　块内多变　变化 2 次　344=close 349=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 44　控制步 352–359　P42　块内多变　变化 2 次　352=close 357=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 45　控制步 360–367　P42　块内多变　变化 2 次　360=close 365=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 46　控制步 368–375　P42　块内多变　变化 2 次　368=close 373=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 47　控制步 376–383　P42　块内多变　变化 2 次　376=close 381=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 48　控制步 384–391　P42　块内多变　变化 2 次　384=close 389=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/1　波 175 槽 0　规划 49　控制步 392–399　P42　块内多变　变化 2 次　392=close 397=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+</tr>
+<tr><th title="pick up the chocolate pudding and place it in the basket">Object 8/31 · 50 次</th>
+<td><button class="b" aria-label="Object 8/31　波 181 槽 2　规划 0　控制步 0–7　123　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/31　波 181 槽 2　规划 1　控制步 8–15　235　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">235<em>−</em></button></td>
+<td><button class="b" aria-label="Object 8/31　波 181 槽 2　规划 2　控制步 16–23　123　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">123<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/31　波 181 槽 2　规划 3　控制步 24–31　234　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/31　波 181 槽 2　规划 4　控制步 32–39　234　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>−</em></button></td>
+<td><button class="u" aria-label="Object 8/31　波 181 槽 2　规划 5　控制步 40–47　234　保持张开　变化 0 次　pick up the chocolate pudding and place it in the basket">234<em>−</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 6　控制步 48–55　P42　变为闭合　变化 1 次　50=close　pick up the chocolate pudding and place it in the basket">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 12　控制步 96–103　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 13　控制步 104–111　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 14　控制步 112–119　P42　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">∅<em>＋</em></button></td>
+<td><button class="u" aria-label="Object 8/31　波 181 槽 2　规划 15　控制步 120–127　236　保持闭合　变化 0 次　pick up the chocolate pudding and place it in the basket">236<em>＋</em></button></td>
+<td><button class="p r" aria-label="Object 8/31　波 181 槽 2　规划 16　控制步 128–135　P42　变为张开　变化 1 次　132=open　回跳 010　pick up the chocolate pudding and place it in the basket">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 17　控制步 136–143　P42　块内多变　变化 2 次　136=close 142=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 18　控制步 144–151　P42　块内多变　变化 2 次　144=close 150=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 19　控制步 152–159　P42　块内多变　变化 2 次　152=close 159=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 20　控制步 160–167　P42　块内多变　变化 2 次　160=close 167=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 21　控制步 168–175　P42　块内多变　变化 2 次　168=close 175=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 22　控制步 176–183　P42　块内多变　变化 2 次　176=close 183=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 23　控制步 184–191　P42　块内多变　变化 2 次　184=close 191=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 24　控制步 192–199　P42　块内多变　变化 2 次　192=close 199=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 25　控制步 200–207　P42　块内多变　变化 2 次　200=close 207=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 26　控制步 208–215　P42　块内多变　变化 2 次　208=close 215=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 27　控制步 216–223　P42　块内多变　变化 2 次　216=close 223=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 28　控制步 224–231　P42　块内多变　变化 2 次　224=close 230=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 29　控制步 232–239　P42　块内多变　变化 2 次　232=close 239=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 30　控制步 240–247　P42　块内多变　变化 2 次　240=close 246=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 31　控制步 248–255　P42　块内多变　变化 2 次　248=close 254=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 32　控制步 256–263　P42　块内多变　变化 2 次　256=close 263=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 33　控制步 264–271　P42　块内多变　变化 2 次　264=close 270=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 34　控制步 272–279　P42　块内多变　变化 2 次　272=close 278=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 35　控制步 280–287　P42　块内多变　变化 2 次　280=close 286=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 36　控制步 288–295　P42　块内多变　变化 2 次　288=close 294=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 37　控制步 296–303　P42　块内多变　变化 2 次　296=close 302=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 38　控制步 304–311　P42　块内多变　变化 2 次　304=close 310=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 39　控制步 312–319　P42　块内多变　变化 2 次　312=close 318=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 40　控制步 320–327　P42　块内多变　变化 2 次　320=close 326=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 41　控制步 328–335　P42　块内多变　变化 2 次　328=close 334=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 42　控制步 336–343　P42　块内多变　变化 2 次　336=close 342=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 43　控制步 344–351　P42　块内多变　变化 2 次　344=close 350=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 44　控制步 352–359　P42　块内多变　变化 2 次　352=close 358=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 45　控制步 360–367　P42　块内多变　变化 2 次　360=close 366=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 46　控制步 368–375　P42　块内多变　变化 2 次　368=close 374=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 47　控制步 376–383　P42　块内多变　变化 2 次　376=close 383=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 48　控制步 384–391　P42　块内多变　变化 2 次　384=close 390=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Object 8/31　波 181 槽 2　规划 49　控制步 392–399　P42　块内多变　变化 2 次　392=close 398=open　pick up the chocolate pudding and place it in the basket">∅<em>多</em></button></td>
+</tr>
+<tr><th title="pick up the black bowl from table center and place it on the plate">Spatial 2/7 · 50 次</th>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 0　控制步 0–7　P42　保持张开　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 1　控制步 8–15　235　保持张开　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>−</em></button></td>
+<td><button class="p r" aria-label="Spatial 2/7　波 429 槽 0　规划 2　控制步 16–23　P42　保持张开　变化 0 次　回跳 010　pick up the black bowl from table center and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 3　控制步 24–31　P42　保持张开　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 4　控制步 32–39　P42　变为闭合　变化 1 次　35=close　pick up the black bowl from table center and place it on the plate">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 2/7　波 429 槽 0　规划 12　控制步 96–103　P42　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 13　控制步 104–111　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 14　控制步 112–119　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 15　控制步 120–127　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 16　控制步 128–135　235　变为张开　变化 1 次　135=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 17　控制步 136–143　235　块内多变　变化 2 次　136=close 139=open　pick up the black bowl from table center and place it on the plate">235<em>多</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 18　控制步 144–151　235　变为闭合　变化 1 次　149=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 19　控制步 152–159　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 20　控制步 160–167　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 21　控制步 168–175　235　变为张开　变化 1 次　173=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 22　控制步 176–183　235　变为闭合　变化 1 次　176=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 23　控制步 184–191　235　变为张开　变化 1 次　187=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 24　控制步 192–199　235　变为闭合　变化 1 次　192=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 25　控制步 200–207　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 26　控制步 208–215　235　变为张开　变化 1 次　211=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 27　控制步 216–223　235　变为闭合　变化 1 次　216=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 28　控制步 224–231　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 29　控制步 232–239　235　变为张开　变化 1 次　235=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 30　控制步 240–247　235　变为闭合　变化 1 次　240=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 31　控制步 248–255　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 32　控制步 256–263　235　变为张开　变化 1 次　259=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 33　控制步 264–271　235　变为闭合　变化 1 次　264=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 34　控制步 272–279　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 35　控制步 280–287　235　变为张开　变化 1 次　283=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 36　控制步 288–295　235　变为闭合　变化 1 次　288=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 37　控制步 296–303　235　变为张开　变化 1 次　303=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 38　控制步 304–311　235　块内多变　变化 2 次　304=close 309=open　pick up the black bowl from table center and place it on the plate">235<em>多</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 39　控制步 312–319　235　变为闭合　变化 1 次　312=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 40　控制步 320–327　235　变为张开　变化 1 次　323=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 41　控制步 328–335　235　变为闭合　变化 1 次　328=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 42　控制步 336–343　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 43　控制步 344–351　235　变为张开　变化 1 次　347=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 44　控制步 352–359　235　变为闭合　变化 1 次　352=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 45　控制步 360–367　235　保持闭合　变化 0 次　pick up the black bowl from table center and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 46　控制步 368–375　235　变为张开　变化 1 次　371=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 47　控制步 376–383　235　变为闭合　变化 1 次　376=close　pick up the black bowl from table center and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 48　控制步 384–391　235　变为张开　变化 1 次　391=open　pick up the black bowl from table center and place it on the plate">235<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 2/7　波 429 槽 0　规划 49　控制步 392–399　235　块内多变　变化 2 次　392=close 397=open　pick up the black bowl from table center and place it on the plate">235<em>多</em></button></td>
+</tr>
+<tr><th title="pick up the black bowl on the stove and place it on the plate">Spatial 7/14 · 50 次</th>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 0　控制步 0–7　135　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">135<em>−</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 1　控制步 8–15　235　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">235<em>−</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 2　控制步 16–23　156　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">156<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 3　控制步 24–31　P42　变为闭合　变化 1 次　30=close　pick up the black bowl on the stove and place it on the plate">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 4　控制步 32–39　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 5　控制步 40–47　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 6　控制步 48–55　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 7　控制步 56–63　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 8　控制步 64–71　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 9　控制步 72–79　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 10　控制步 80–87　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 11　控制步 88–95　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 12　控制步 96–103　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 13　控制步 104–111　P42　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 14　控制步 112–119　P42　变为张开　变化 1 次　115=open　pick up the black bowl on the stove and place it on the plate">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 15　控制步 120–127　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 16　控制步 128–135　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 17　控制步 136–143　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 18　控制步 144–151　245　变为闭合　变化 1 次　148=close　pick up the black bowl on the stove and place it on the plate">245<em>闭</em></button></td>
+<td><button class="p r" aria-label="Spatial 7/14　波 200 槽 3　规划 19　控制步 152–159　P42　变为张开　变化 1 次　152=open　回跳 010　pick up the black bowl on the stove and place it on the plate">∅<em>开</em></button></td>
+<td><button class="u r" aria-label="Spatial 7/14　波 200 槽 3　规划 20　控制步 160–167　136　变为闭合　变化 1 次　164=close　回跳 101　pick up the black bowl on the stove and place it on the plate">136<em>闭</em></button></td>
+<td><button class="p r" aria-label="Spatial 7/14　波 200 槽 3　规划 21　控制步 168–175　P42　保持闭合　变化 0 次　回跳 010　pick up the black bowl on the stove and place it on the plate">∅<em>＋</em></button></td>
+<td><button class="u r" aria-label="Spatial 7/14　波 200 槽 3　规划 22　控制步 176–183　235　保持闭合　变化 0 次　回跳 101　pick up the black bowl on the stove and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 23　控制步 184–191　235　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">235<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 24　控制步 192–199　236　保持闭合　变化 0 次　pick up the black bowl on the stove and place it on the plate">236<em>＋</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 25　控制步 200–207　136　块内多变　变化 3 次　203=open 204=close 206=open　pick up the black bowl on the stove and place it on the plate">136<em>多</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 26　控制步 208–215　136　块内多变　变化 4 次　208=close 211=open 213=close 215=open　pick up the black bowl on the stove and place it on the plate">136<em>多</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 27　控制步 216–223　235　变为闭合　变化 1 次　216=close　pick up the black bowl on the stove and place it on the plate">235<em>闭</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 28　控制步 224–231　245　变为张开　变化 1 次　231=open　pick up the black bowl on the stove and place it on the plate">245<em>开</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 29　控制步 232–239　245　块内多变　变化 2 次　232=close 239=open　pick up the black bowl on the stove and place it on the plate">245<em>多</em></button></td>
+<td><button class="u" aria-label="Spatial 7/14　波 200 槽 3　规划 30　控制步 240–247　156　块内多变　变化 2 次　240=close 243=open　pick up the black bowl on the stove and place it on the plate">156<em>多</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 31　控制步 248–255　P42　变为闭合　变化 1 次　255=close　pick up the black bowl on the stove and place it on the plate">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 32　控制步 256–263　P42　块内多变　变化 2 次　256=open 261=close　pick up the black bowl on the stove and place it on the plate">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 33　控制步 264–271　P42　变为张开　变化 1 次　264=open　pick up the black bowl on the stove and place it on the plate">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 34　控制步 272–279　P42　变为闭合　变化 1 次　276=close　pick up the black bowl on the stove and place it on the plate">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 35　控制步 280–287　P42　变为张开　变化 1 次　282=open　pick up the black bowl on the stove and place it on the plate">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 36　控制步 288–295　P42　块内多变　变化 2 次　288=close 290=open　pick up the black bowl on the stove and place it on the plate">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 37　控制步 296–303　P42　变为闭合　变化 1 次　302=close　pick up the black bowl on the stove and place it on the plate">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 38　控制步 304–311　P42　块内多变　变化 2 次　307=open 308=close　pick up the black bowl on the stove and place it on the plate">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 39　控制步 312–319　P42　变为张开　变化 1 次　313=open　pick up the black bowl on the stove and place it on the plate">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 40　控制步 320–327　P42　块内多变　变化 2 次　320=close 321=open　pick up the black bowl on the stove and place it on the plate">∅<em>多</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 41　控制步 328–335　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 42　控制步 336–343　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 43　控制步 344–351　P42　变为闭合　变化 1 次　351=close　pick up the black bowl on the stove and place it on the plate">∅<em>闭</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 44　控制步 352–359　P42　变为张开　变化 1 次　352=open　pick up the black bowl on the stove and place it on the plate">∅<em>开</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 45　控制步 360–367　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 46　控制步 368–375　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 47　控制步 376–383　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 48　控制步 384–391　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+<td><button class="p" aria-label="Spatial 7/14　波 200 槽 3　规划 49　控制步 392–399　P42　保持张开　变化 0 次　pick up the black bowl on the stove and place it on the plate">∅<em>−</em></button></td>
+</tr>
+</table></div>
+</main><script>for(const b of document.querySelectorAll("button")){for(const e of ["mouseenter","focus","click"])b.addEventListener(e,()=>document.getElementById("note").textContent=b.getAttribute("aria-label"))}</script></html>

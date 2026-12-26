@@ -1,0 +1,478 @@
+{
+  "status": "PASS",
+  "started": "2026-12-21T13:37:40.664426+00:00",
+  "script": "59bc139c81fff84bbd757a5e43dd0da3d66dd6f63b5e134897269bd346e095af",
+  "policy": "6422c1ccf653ef057bc98c9b399acdb26030866b2fc7cb92e8a8beaf11fd8185",
+  "elastic": "9cfb9277111eb330fcfcb8655bb8f79e7f341928a24ac6d5844450bcff8e4228",
+  "base": "797f0e87fbd7ee99c988de8484c957b1c3ff4d7384d5416e0ce164ebf4142bce",
+  "data": "real B16 lane 0",
+  "use_gradient_checkpointing": true,
+  "amp": "BF16",
+  "fp32_grad": true,
+  "device": {
+    "id": 2,
+    "visible": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "egl": 2,
+    "pci": "0000:61:00.0",
+    "idle": false,
+    "used_mib": 39312,
+    "total_mib": 81920,
+    "util_percent": 0,
+    "pids": [
+      1720233,
+      1725295,
+      1739155
+    ],
+    "backend": "nvidia-smi/uuid",
+    "available_mib": 41843
+  },
+  "seed": 42,
+  "production_optimizer_steps": 0,
+  "test_vjp_scale": 0.375,
+  "scope": "forward and backward, no optimizer or DDP",
+  "initial": "a80da11b400e3f8caa773b17aaf3701eafdf521d1b332fafb1a4c75b3216527c",
+  "arms": {
+    "C": {
+      "segments": {
+        "median_s": 1.2365029425127432,
+        "mean_s": 1.307942939500208,
+        "max_reserved_GiB": 4.69921875,
+        "max_allocated_GiB": 4.53849983215332,
+        "records": [
+          {
+            "step": 1,
+            "warmup": true,
+            "elapsed": 2.006618832994718,
+            "main": 0.0283279400318861,
+            "future": 12.217534065246582,
+            "hashes": {
+              "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+              "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+              "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+              "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+              "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+              "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de",
+              "grad_lora": "2dcd3be456f1e42ddb6405941f3c6f009e67cfc2ce06395f89a1bfb1c0681a89",
+              "grad_head": "53c97820500de25c8d7b2d74bda59ed732731d54e73c15e3c213bc11d9c22b79"
+            },
+            "calls": [
+              20
+            ]
+          },
+          {
+            "step": 2,
+            "warmup": false,
+            "elapsed": 1.229726199992001,
+            "main": 0.021197466179728508,
+            "future": 16.047021865844727,
+            "hashes": {
+              "main": "104cd48ac12d932c11d4b29278600e5e0be57e6f58e9fa42d20ea686503381b0",
+              "future": "bfc66e8cd8167177b19351e8175e64a3c4d2e9024575d73e6e59974861ba6d12",
+              "h4": "76cd695ac6c186db2a77cb6191c567ecc8a34e928cb0522f9047434a92ae24db",
+              "pred": "d1d696854a35228d0dea9f35f33563dd13ae71f06c39d6c744cd5f5cb32a2dee",
+              "sc": "ae7c8459ca41c88ea128055fadd0a0beb3ddba36024904c22bf9212e598a793c",
+              "fm": "eff02cbc9a05aa667ed92a7bf1a01e784e5ce26bdf21b643ed1c4be46cb3348f",
+              "grad_lora": "7e2b664fdc07d680ae9bb2b86805b7c03c80836548e8c3a71cecad2d72c72d7c",
+              "grad_head": "20533d627bfb91aa870b6aabd1c14f1def35c2522954540f3a1d769c1f3583be"
+            },
+            "calls": [
+              20
+            ]
+          },
+          {
+            "step": 3,
+            "warmup": false,
+            "elapsed": 1.2368572360137478,
+            "main": 0.024776361882686615,
+            "future": 13.67919921875,
+            "hashes": {
+              "main": "0d8c2aa8c2810d73671f7fa22e460d76c172def811325e5d5c54d3d09be7cb22",
+              "future": "e781cdd28a4e00bde5ec1c9ce1d5430edd8a6b2dc300f9a0aa9128d7effb1bc0",
+              "h4": "9d1d35adb1e8b84333bee252ed8c1f24e2836a622772fc6893ad6a2a0bf56ab2",
+              "pred": "0a7ac3513f5789c1a3cb633127289ea322a276a17ea7ae5081f9649b81e14c0a",
+              "sc": "8690e2345d7d6f8175f9024f546393fbfea6c9ce4297becd299a6d24095b27aa",
+              "fm": "06d17a0f55c16ceefee797c679eb045eb773f12ae048bd23fb3a518fb25dfedb",
+              "grad_lora": "a218e43a6339edc0c976df67c861b846e58391692c739543f5c344d4819a20dd",
+              "grad_head": "799b1417e3a0c6d4dae2453bda43902824513e440ca4f19dbac05f72ab04ddaa"
+            },
+            "calls": [
+              20
+            ]
+          },
+          {
+            "step": 4,
+            "warmup": false,
+            "elapsed": 1.2361486490117386,
+            "main": 0.0276666097342968,
+            "future": 15.226253509521484,
+            "hashes": {
+              "main": "2d2d8441791ec5301f1e624a94943ded3187ba256b9ed6993f13cda6d21e8b94",
+              "future": "8e6cb8b08c43175d895c259aef5c93ea65fbf56cf155cb49f6b1ce0f98b26eee",
+              "h4": "4b78040b38f561e59fe5e45260a5302245cd478d8d8f9049770158b284d7aeba",
+              "pred": "71d1a760a42c7f82b20d0cfbf40150922560995e53dc7b8c43647d8d4f4cdb88",
+              "sc": "5b1ab2d7c34da8535eaeda411938a5ecd894cb8c4cd90493b4a747e6c79895af",
+              "fm": "a8c1c30783e3135069e2b962c96533a765a7a4d9f3b7f48697d0ad4b2c6cb3d1",
+              "grad_lora": "4fc2b54c35c936dfcbc07c10f834cfc74033500baa69b399206b769bb1bd66d5",
+              "grad_head": "d10c30e5e0593bc6d5197beca67b2071a31fde918e11499eba3de38ad14e62da"
+            },
+            "calls": [
+              20
+            ]
+          },
+          {
+            "step": 5,
+            "warmup": false,
+            "elapsed": 1.5290396729833446,
+            "main": 0.011545602232217789,
+            "future": 21.056737899780273,
+            "hashes": {
+              "main": "065f4310af5b881d393e345c7060f285ae583b4a52beb7d7e07c8f304b995b83",
+              "future": "a264169ba5dee72d28d391b94006889c8cba49124fd4cf35e5a4b3133ae20c71",
+              "h4": "220ee4221f60a0cf8070c7a96bc4932f1c46dd8be8f7d6a5a93249da7c2a592c",
+              "pred": "db8c452b164e211374ac97365178b4fa5aabb0898b804a0b1ea6b110be693b3d",
+              "sc": "c565aea90237d7b0fa1f04a13c9c745d582d5c930625c92dc19f8f018b5fe505",
+              "fm": "21e5d165681f047d26974eec8aff7e0456473478555016cd36e6615d09a52ce3",
+              "grad_lora": "443c5ade2f5ba58125262f18b77d30ab4a650be1eeeecd1a4d1db76795b34afd",
+              "grad_head": "4ca768e19c5d7be62b38dfc5d1b4ffc252dd6edbee1274eede0460e4ed805173"
+            },
+            "calls": [
+              20
+            ]
+          }
+        ]
+      },
+      "attention": {
+        "median_s": 1.0255439589673188,
+        "mean_s": 1.0461777879827423,
+        "max_reserved_GiB": 5.576171875,
+        "max_allocated_GiB": 5.561865329742432,
+        "records": [
+          {
+            "step": 1,
+            "warmup": true,
+            "elapsed": 1.0910825390019454,
+            "main": 0.0283279400318861,
+            "future": 12.217534065246582,
+            "hashes": {
+              "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+              "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+              "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+              "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+              "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+              "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de",
+              "grad_lora": "2dcd3be456f1e42ddb6405941f3c6f009e67cfc2ce06395f89a1bfb1c0681a89",
+              "grad_head": "53c97820500de25c8d7b2d74bda59ed732731d54e73c15e3c213bc11d9c22b79"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 2,
+            "warmup": false,
+            "elapsed": 1.0202056319685653,
+            "main": 0.021197466179728508,
+            "future": 16.047021865844727,
+            "hashes": {
+              "main": "104cd48ac12d932c11d4b29278600e5e0be57e6f58e9fa42d20ea686503381b0",
+              "future": "bfc66e8cd8167177b19351e8175e64a3c4d2e9024575d73e6e59974861ba6d12",
+              "h4": "76cd695ac6c186db2a77cb6191c567ecc8a34e928cb0522f9047434a92ae24db",
+              "pred": "d1d696854a35228d0dea9f35f33563dd13ae71f06c39d6c744cd5f5cb32a2dee",
+              "sc": "ae7c8459ca41c88ea128055fadd0a0beb3ddba36024904c22bf9212e598a793c",
+              "fm": "eff02cbc9a05aa667ed92a7bf1a01e784e5ce26bdf21b643ed1c4be46cb3348f",
+              "grad_lora": "7e2b664fdc07d680ae9bb2b86805b7c03c80836548e8c3a71cecad2d72c72d7c",
+              "grad_head": "20533d627bfb91aa870b6aabd1c14f1def35c2522954540f3a1d769c1f3583be"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 3,
+            "warmup": false,
+            "elapsed": 1.1222038959967904,
+            "main": 0.024776361882686615,
+            "future": 13.67919921875,
+            "hashes": {
+              "main": "0d8c2aa8c2810d73671f7fa22e460d76c172def811325e5d5c54d3d09be7cb22",
+              "future": "e781cdd28a4e00bde5ec1c9ce1d5430edd8a6b2dc300f9a0aa9128d7effb1bc0",
+              "h4": "9d1d35adb1e8b84333bee252ed8c1f24e2836a622772fc6893ad6a2a0bf56ab2",
+              "pred": "0a7ac3513f5789c1a3cb633127289ea322a276a17ea7ae5081f9649b81e14c0a",
+              "sc": "8690e2345d7d6f8175f9024f546393fbfea6c9ce4297becd299a6d24095b27aa",
+              "fm": "06d17a0f55c16ceefee797c679eb045eb773f12ae048bd23fb3a518fb25dfedb",
+              "grad_lora": "a218e43a6339edc0c976df67c861b846e58391692c739543f5c344d4819a20dd",
+              "grad_head": "799b1417e3a0c6d4dae2453bda43902824513e440ca4f19dbac05f72ab04ddaa"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 4,
+            "warmup": false,
+            "elapsed": 1.0114193379995413,
+            "main": 0.0276666097342968,
+            "future": 15.226253509521484,
+            "hashes": {
+              "main": "2d2d8441791ec5301f1e624a94943ded3187ba256b9ed6993f13cda6d21e8b94",
+              "future": "8e6cb8b08c43175d895c259aef5c93ea65fbf56cf155cb49f6b1ce0f98b26eee",
+              "h4": "4b78040b38f561e59fe5e45260a5302245cd478d8d8f9049770158b284d7aeba",
+              "pred": "71d1a760a42c7f82b20d0cfbf40150922560995e53dc7b8c43647d8d4f4cdb88",
+              "sc": "5b1ab2d7c34da8535eaeda411938a5ecd894cb8c4cd90493b4a747e6c79895af",
+              "fm": "a8c1c30783e3135069e2b962c96533a765a7a4d9f3b7f48697d0ad4b2c6cb3d1",
+              "grad_lora": "4fc2b54c35c936dfcbc07c10f834cfc74033500baa69b399206b769bb1bd66d5",
+              "grad_head": "d10c30e5e0593bc6d5197beca67b2071a31fde918e11499eba3de38ad14e62da"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 5,
+            "warmup": false,
+            "elapsed": 1.0308822859660722,
+            "main": 0.011545602232217789,
+            "future": 21.056737899780273,
+            "hashes": {
+              "main": "065f4310af5b881d393e345c7060f285ae583b4a52beb7d7e07c8f304b995b83",
+              "future": "a264169ba5dee72d28d391b94006889c8cba49124fd4cf35e5a4b3133ae20c71",
+              "h4": "220ee4221f60a0cf8070c7a96bc4932f1c46dd8be8f7d6a5a93249da7c2a592c",
+              "pred": "db8c452b164e211374ac97365178b4fa5aabb0898b804a0b1ea6b110be693b3d",
+              "sc": "c565aea90237d7b0fa1f04a13c9c745d582d5c930625c92dc19f8f018b5fe505",
+              "fm": "21e5d165681f047d26974eec8aff7e0456473478555016cd36e6615d09a52ce3",
+              "grad_lora": "443c5ade2f5ba58125262f18b77d30ab4a650be1eeeecd1a4d1db76795b34afd",
+              "grad_head": "4ca768e19c5d7be62b38dfc5d1b4ffc252dd6edbee1274eede0460e4ed805173"
+            },
+            "calls": [
+              16
+            ]
+          }
+        ]
+      },
+      "bitwise_equal": true,
+      "median_speedup": 1.205704476829888
+    },
+    "F": {
+      "attention": {
+        "median_s": 1.200771544012241,
+        "mean_s": 1.212932024995098,
+        "max_reserved_GiB": 5.57421875,
+        "max_allocated_GiB": 5.561865329742432,
+        "records": [
+          {
+            "step": 1,
+            "warmup": true,
+            "elapsed": 1.2583943359786645,
+            "main": 0.0283279400318861,
+            "future": 12.217534065246582,
+            "hashes": {
+              "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+              "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+              "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+              "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+              "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+              "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de",
+              "grad_lora": "e11f1ee98380cbf3444b217074c51390b9f7c33f9454b43feac84a43c3d27f93",
+              "grad_head": "53c97820500de25c8d7b2d74bda59ed732731d54e73c15e3c213bc11d9c22b79"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 2,
+            "warmup": false,
+            "elapsed": 1.221020288998261,
+            "main": 0.021197466179728508,
+            "future": 16.047021865844727,
+            "hashes": {
+              "main": "104cd48ac12d932c11d4b29278600e5e0be57e6f58e9fa42d20ea686503381b0",
+              "future": "bfc66e8cd8167177b19351e8175e64a3c4d2e9024575d73e6e59974861ba6d12",
+              "h4": "76cd695ac6c186db2a77cb6191c567ecc8a34e928cb0522f9047434a92ae24db",
+              "pred": "d1d696854a35228d0dea9f35f33563dd13ae71f06c39d6c744cd5f5cb32a2dee",
+              "sc": "ae7c8459ca41c88ea128055fadd0a0beb3ddba36024904c22bf9212e598a793c",
+              "fm": "eff02cbc9a05aa667ed92a7bf1a01e784e5ce26bdf21b643ed1c4be46cb3348f",
+              "grad_lora": "a065d39fa6499222d4ee9f8bbbaedc79f7fa83e95925a727a9f144401432003f",
+              "grad_head": "20533d627bfb91aa870b6aabd1c14f1def35c2522954540f3a1d769c1f3583be"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 3,
+            "warmup": false,
+            "elapsed": 1.2759787789545953,
+            "main": 0.024776361882686615,
+            "future": 13.67919921875,
+            "hashes": {
+              "main": "0d8c2aa8c2810d73671f7fa22e460d76c172def811325e5d5c54d3d09be7cb22",
+              "future": "e781cdd28a4e00bde5ec1c9ce1d5430edd8a6b2dc300f9a0aa9128d7effb1bc0",
+              "h4": "9d1d35adb1e8b84333bee252ed8c1f24e2836a622772fc6893ad6a2a0bf56ab2",
+              "pred": "0a7ac3513f5789c1a3cb633127289ea322a276a17ea7ae5081f9649b81e14c0a",
+              "sc": "8690e2345d7d6f8175f9024f546393fbfea6c9ce4297becd299a6d24095b27aa",
+              "fm": "06d17a0f55c16ceefee797c679eb045eb773f12ae048bd23fb3a518fb25dfedb",
+              "grad_lora": "090e156fc7298341a8c3703024ff2961094a5fb08390eb8f0a89f7359e8187e8",
+              "grad_head": "799b1417e3a0c6d4dae2453bda43902824513e440ca4f19dbac05f72ab04ddaa"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 4,
+            "warmup": false,
+            "elapsed": 1.180522799026221,
+            "main": 0.0276666097342968,
+            "future": 15.226253509521484,
+            "hashes": {
+              "main": "2d2d8441791ec5301f1e624a94943ded3187ba256b9ed6993f13cda6d21e8b94",
+              "future": "8e6cb8b08c43175d895c259aef5c93ea65fbf56cf155cb49f6b1ce0f98b26eee",
+              "h4": "4b78040b38f561e59fe5e45260a5302245cd478d8d8f9049770158b284d7aeba",
+              "pred": "71d1a760a42c7f82b20d0cfbf40150922560995e53dc7b8c43647d8d4f4cdb88",
+              "sc": "5b1ab2d7c34da8535eaeda411938a5ecd894cb8c4cd90493b4a747e6c79895af",
+              "fm": "a8c1c30783e3135069e2b962c96533a765a7a4d9f3b7f48697d0ad4b2c6cb3d1",
+              "grad_lora": "e8dadab8aeee37e9e9d2b2250c99734ed5d2194fdc537533d97df0b9ac5a4c55",
+              "grad_head": "d10c30e5e0593bc6d5197beca67b2071a31fde918e11499eba3de38ad14e62da"
+            },
+            "calls": [
+              16
+            ]
+          },
+          {
+            "step": 5,
+            "warmup": false,
+            "elapsed": 1.174206233001314,
+            "main": 0.011545602232217789,
+            "future": 21.056737899780273,
+            "hashes": {
+              "main": "065f4310af5b881d393e345c7060f285ae583b4a52beb7d7e07c8f304b995b83",
+              "future": "a264169ba5dee72d28d391b94006889c8cba49124fd4cf35e5a4b3133ae20c71",
+              "h4": "220ee4221f60a0cf8070c7a96bc4932f1c46dd8be8f7d6a5a93249da7c2a592c",
+              "pred": "db8c452b164e211374ac97365178b4fa5aabb0898b804a0b1ea6b110be693b3d",
+              "sc": "c565aea90237d7b0fa1f04a13c9c745d582d5c930625c92dc19f8f018b5fe505",
+              "fm": "21e5d165681f047d26974eec8aff7e0456473478555016cd36e6615d09a52ce3",
+              "grad_lora": "e142723867a28cb2f8befc7e600f3b5ea2d4f2cfb29843caa8af948f462aaf31",
+              "grad_head": "4ca768e19c5d7be62b38dfc5d1b4ffc252dd6edbee1274eede0460e4ed805173"
+            },
+            "calls": [
+              16
+            ]
+          }
+        ]
+      },
+      "segments": {
+        "median_s": 1.581332737026969,
+        "mean_s": 1.5868143369880272,
+        "max_reserved_GiB": 4.701171875,
+        "max_allocated_GiB": 4.53849983215332,
+        "records": [
+          {
+            "step": 1,
+            "warmup": true,
+            "elapsed": 1.612470249994658,
+            "main": 0.0283279400318861,
+            "future": 12.217534065246582,
+            "hashes": {
+              "main": "72f724b011c86167c16d35c5f319bf396c8679d1a19471611bec55e64803c27d",
+              "future": "677831083dcd9ea769aa8c6ef9e19f54e8ab8526b141de341ce5341e5b0525f6",
+              "h4": "f05371b1160cd2e12c5d54415ff829da16cd4ec811994666a70cbcbe22cc8aa7",
+              "pred": "3d14e5ef94b3d14bd5a6437b9951901f7957e9836464233aedc600490cae837a",
+              "sc": "86fa44d0b09a410681aad4b4ca3cf0584232f90022dbe225cedfee8947326c33",
+              "fm": "872a125eb306cbf0a51e467276881b12217b8dc4636587e0fd87307e7b7a28de",
+              "grad_lora": "e11f1ee98380cbf3444b217074c51390b9f7c33f9454b43feac84a43c3d27f93",
+              "grad_head": "53c97820500de25c8d7b2d74bda59ed732731d54e73c15e3c213bc11d9c22b79"
+            },
+            "calls": [
+              24
+            ]
+          },
+          {
+            "step": 2,
+            "warmup": false,
+            "elapsed": 1.6252017990336753,
+            "main": 0.021197466179728508,
+            "future": 16.047021865844727,
+            "hashes": {
+              "main": "104cd48ac12d932c11d4b29278600e5e0be57e6f58e9fa42d20ea686503381b0",
+              "future": "bfc66e8cd8167177b19351e8175e64a3c4d2e9024575d73e6e59974861ba6d12",
+              "h4": "76cd695ac6c186db2a77cb6191c567ecc8a34e928cb0522f9047434a92ae24db",
+              "pred": "d1d696854a35228d0dea9f35f33563dd13ae71f06c39d6c744cd5f5cb32a2dee",
+              "sc": "ae7c8459ca41c88ea128055fadd0a0beb3ddba36024904c22bf9212e598a793c",
+              "fm": "eff02cbc9a05aa667ed92a7bf1a01e784e5ce26bdf21b643ed1c4be46cb3348f",
+              "grad_lora": "a065d39fa6499222d4ee9f8bbbaedc79f7fa83e95925a727a9f144401432003f",
+              "grad_head": "20533d627bfb91aa870b6aabd1c14f1def35c2522954540f3a1d769c1f3583be"
+            },
+            "calls": [
+              24
+            ]
+          },
+          {
+            "step": 3,
+            "warmup": false,
+            "elapsed": 1.5374636750202626,
+            "main": 0.024776361882686615,
+            "future": 13.67919921875,
+            "hashes": {
+              "main": "0d8c2aa8c2810d73671f7fa22e460d76c172def811325e5d5c54d3d09be7cb22",
+              "future": "e781cdd28a4e00bde5ec1c9ce1d5430edd8a6b2dc300f9a0aa9128d7effb1bc0",
+              "h4": "9d1d35adb1e8b84333bee252ed8c1f24e2836a622772fc6893ad6a2a0bf56ab2",
+              "pred": "0a7ac3513f5789c1a3cb633127289ea322a276a17ea7ae5081f9649b81e14c0a",
+              "sc": "8690e2345d7d6f8175f9024f546393fbfea6c9ce4297becd299a6d24095b27aa",
+              "fm": "06d17a0f55c16ceefee797c679eb045eb773f12ae048bd23fb3a518fb25dfedb",
+              "grad_lora": "090e156fc7298341a8c3703024ff2961094a5fb08390eb8f0a89f7359e8187e8",
+              "grad_head": "799b1417e3a0c6d4dae2453bda43902824513e440ca4f19dbac05f72ab04ddaa"
+            },
+            "calls": [
+              24
+            ]
+          },
+          {
+            "step": 4,
+            "warmup": false,
+            "elapsed": 1.6612614029436372,
+            "main": 0.0276666097342968,
+            "future": 15.226253509521484,
+            "hashes": {
+              "main": "2d2d8441791ec5301f1e624a94943ded3187ba256b9ed6993f13cda6d21e8b94",
+              "future": "8e6cb8b08c43175d895c259aef5c93ea65fbf56cf155cb49f6b1ce0f98b26eee",
+              "h4": "4b78040b38f561e59fe5e45260a5302245cd478d8d8f9049770158b284d7aeba",
+              "pred": "71d1a760a42c7f82b20d0cfbf40150922560995e53dc7b8c43647d8d4f4cdb88",
+              "sc": "5b1ab2d7c34da8535eaeda411938a5ecd894cb8c4cd90493b4a747e6c79895af",
+              "fm": "a8c1c30783e3135069e2b962c96533a765a7a4d9f3b7f48697d0ad4b2c6cb3d1",
+              "grad_lora": "e8dadab8aeee37e9e9d2b2250c99734ed5d2194fdc537533d97df0b9ac5a4c55",
+              "grad_head": "d10c30e5e0593bc6d5197beca67b2071a31fde918e11499eba3de38ad14e62da"
+            },
+            "calls": [
+              24
+            ]
+          },
+          {
+            "step": 5,
+            "warmup": false,
+            "elapsed": 1.5233304709545337,
+            "main": 0.011545602232217789,
+            "future": 21.056737899780273,
+            "hashes": {
+              "main": "065f4310af5b881d393e345c7060f285ae583b4a52beb7d7e07c8f304b995b83",
+              "future": "a264169ba5dee72d28d391b94006889c8cba49124fd4cf35e5a4b3133ae20c71",
+              "h4": "220ee4221f60a0cf8070c7a96bc4932f1c46dd8be8f7d6a5a93249da7c2a592c",
+              "pred": "db8c452b164e211374ac97365178b4fa5aabb0898b804a0b1ea6b110be693b3d",
+              "sc": "c565aea90237d7b0fa1f04a13c9c745d582d5c930625c92dc19f8f018b5fe505",
+              "fm": "21e5d165681f047d26974eec8aff7e0456473478555016cd36e6615d09a52ce3",
+              "grad_lora": "e142723867a28cb2f8befc7e600f3b5ea2d4f2cfb29843caa8af948f462aaf31",
+              "grad_head": "4ca768e19c5d7be62b38dfc5d1b4ffc252dd6edbee1274eede0460e4ed805173"
+            },
+            "calls": [
+              24
+            ]
+          }
+        ]
+      },
+      "bitwise_equal": true,
+      "median_speedup": 1.316930555951656
+    }
+  },
+  "ended": "2026-12-21T13:38:18.725676+00:00",
+  "unchanged": true
+}

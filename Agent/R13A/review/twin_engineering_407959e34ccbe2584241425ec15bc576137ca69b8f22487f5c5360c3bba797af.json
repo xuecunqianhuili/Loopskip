@@ -1,0 +1,716 @@
+{
+ "data": {
+  "benchmark": "twin",
+  "cold": [
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "d7eeebe100e7581c8d75d04879250a3dd88883e3bf7abe83d15997d0d7726a6c",
+     "00d80a79a8cd3e174ffcac1bf0478f0f21116209541f575708f05a0288d21f12"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "C",
+    "steps": 114
+   },
+   {
+    "cell": 3,
+    "cold_sha256": [
+     "7c79f4fa81f0461285b3f0f98301d493a2f3634f26deb282ba540664c5b54ffa",
+     "24ff7e6dc63371cf39e9649c2ca1c0b9b2fefbc6ac617647e7370e67df675ba6"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "C",
+    "steps": 112
+   },
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "b80642e34f95c716cb5d38eeea346855121ee3ef0c3b4e6404586eca9373b7c3",
+     "e28ce306b189e495a60facc29309e08abb28d3d3b97c6187c4f99858d6f40334"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "A",
+    "steps": 115
+   },
+   {
+    "cell": 3,
+    "cold_sha256": [
+     "acca9ca3e18521d3714a007ef1c892caf44c02b7d516beb20b4c90f3336f7af3",
+     "04fbbeca5f9cfefccc1873071506a8304684ab1309792a42b91fb0d358e16710"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "A",
+    "steps": 112
+   },
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "6fd78bf70c834b3254e1e55e01e98d89061f18d7f5c2d0bacf0be78169147e52",
+     "fddb830b98db9fb21661c94258859091f4710890bc2207043192515585a7fbf2"
+    ],
+    "equal": true,
+    "queries": 6,
+    "route": "B",
+    "steps": 125
+   },
+   {
+    "cell": 3,
+    "cold_sha256": [
+     "44239936368d9d6603a5fae0287d92b3df3a7a27390aadf77d09cbf517bb0b31",
+     "f148ff374da5f6b63ae295621dcb969dff1f5b4d1c85ef4b67745edcfe6a2197"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "B",
+    "steps": 112
+   },
+   {
+    "cell": 0,
+    "cold_sha256": [
+     "707e3b9c404f933046b868403199f1f422c9669b949af2bae4a287633c9615ce",
+     "2f27de71583ea83d095c1ec436f8cb6cdfff52951eaf4a4e1cf4e1b767d0c95e"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "S",
+    "steps": 116
+   },
+   {
+    "cell": 3,
+    "cold_sha256": [
+     "2cfb1dced216f28f020cae4e1b99668697a8da7067560f6da4bb440699818dd8",
+     "e05e7a8b9f09ac8daf9a27d5ca86f892ce5189ced906296b4dcef469278c2601"
+    ],
+    "equal": true,
+    "queries": 5,
+    "route": "S",
+    "steps": 112
+   }
+  ],
+  "gate": "READY",
+  "latency_ms": {
+   "A": {
+    "mean": 213.585660225,
+    "n": 40,
+    "p50": 207.57923949999997,
+    "p95": 237.87191755
+   },
+   "B": {
+    "mean": 194.24954439999996,
+    "n": 40,
+    "p50": 190.93729399999998,
+    "p95": 222.71387099999998
+   },
+   "C": {
+    "mean": 252.45337222499998,
+    "n": 40,
+    "p50": 253.0754245,
+    "p95": 262.92921429999996
+   },
+   "S": {
+    "mean": 431.2799392499999,
+    "n": 40,
+    "p50": 429.631214,
+    "p95": 443.3854672
+   }
+  },
+  "measurements": {
+   "NVML_process_group_peak_MiB": 11374,
+   "card_min_free_MiB": 2184,
+   "cold_trials": 16,
+   "cold_trials_per_hour": 10.997209375749133,
+   "control_wall_s": 337.40239028499855,
+   "issued_controls": 1836,
+   "planning_requests": 82,
+   "planning_s": 76.62193494200983,
+   "reserved_MiB": 5010,
+   "samples": 307,
+   "shared_gpu_util_mean_pct": 0,
+   "wall_to_last_commit_s": 5237.692402858
+  },
+  "raw_pairs": [],
+  "resume": {
+   "after": {
+    "beijing": "2026-12-22T22:32:03+08:00",
+    "hash": "d7eeebe100e7581c8d75d04879250a3dd88883e3bf7abe83d15997d0d7726a6c",
+    "pid": 2568308,
+    "sig": "407959e34ccbe2584241425ec15bc576137ca69b8f22487f5c5360c3bba797af"
+   },
+   "before": {
+    "beijing": "2026-12-22T22:31:39+08:00",
+    "hash": "d7eeebe100e7581c8d75d04879250a3dd88883e3bf7abe83d15997d0d7726a6c",
+    "pid": 1500983,
+    "sig": "407959e34ccbe2584241425ec15bc576137ca69b8f22487f5c5360c3bba797af"
+   }
+  },
+  "scored": false,
+  "signature": "407959e34ccbe2584241425ec15bc576137ca69b8f22487f5c5360c3bba797af",
+  "tasks": [
+   {
+    "byte_equal": true,
+    "empty_deletion_A": "d9725dda2254a74b6734f0e09ab758501df24d64a362db56912a79abf9c101c3",
+    "first_native_command": {
+     "dtype": "float32",
+     "max": 0.9992697834968567,
+     "min": -0.005495448596775532,
+     "sha256": "d22a415b34e01c5b963780a9e82e5160643430e151a8edce27b5845259b67681",
+     "shape": [
+      14
+     ]
+    },
+    "io": {
+     "command": {
+      "qpos": {
+       "dtype": "float32",
+       "max": 1.8417906761169434,
+       "min": -1.307565689086914,
+       "sha256": "b45aebf1e28ea8371570e937915078f608248e9b13e54b01d6ecf78466c1417c",
+       "shape": [
+        24,
+        14
+       ]
+      }
+     },
+     "instruction": "Use the left arm to grab the bottle with red screw cap head-up.",
+     "raw": {
+      "head_camera": {
+       "dtype": "uint8",
+       "max": 255,
+       "min": 14,
+       "sha256": "cb0fa59222df6cf990e5c70deedbc5e34ff53e534b8b7df9928d84c9fb547c08",
+       "shape": [
+        240,
+        320,
+        3
+       ]
+      },
+      "joint_action.vector": {
+       "dtype": "float64",
+       "max": 1.0,
+       "min": 0.0,
+       "sha256": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214",
+       "shape": [
+        14
+       ]
+      },
+      "left_camera": {
+       "dtype": "uint8",
+       "max": 255,
+       "min": 39,
+       "sha256": "267723c54cf23dede72bb1c90ba7d9e6b341910742a7db49cfe16f4b1e6f9bac",
+       "shape": [
+        240,
+        320,
+        3
+       ]
+      },
+      "right_camera": {
+       "dtype": "uint8",
+       "max": 255,
+       "min": 41,
+       "sha256": "d236257a41c5d12f930505393b82dadfcf583df76985bd94e38f6cefe57bd40f",
+       "shape": [
+        240,
+        320,
+        3
+       ]
+      }
+     },
+     "text_sha256": "af40c45364c8695d309c75cb4b078032e476792d77af60e0ea4ac9f547abe085"
+    },
+    "policy": {
+     "deltas": {
+      "dtype": "float32",
+      "max": -0.5,
+      "min": -0.5,
+      "sha256": "3d52d25cfe43a8513f27d09e9e56df26583c6c0d14228241cb240a52ea331233",
+      "shape": [
+       2
+      ]
+     },
+     "noise": {
+      "dtype": "float32",
+      "max": 2.218075752258301,
+      "min": -2.5849502086639404,
+      "sha256": "85c365abcaf0154bfe45d3fda53cfd614263ea230a27fdbc76a5fe8b117379e9",
+      "shape": [
+       1,
+       32,
+       14
+      ]
+     },
+     "normalized": {
+      "dtype": "float32",
+      "max": 1.700081467628479,
+      "min": -1.6612427234649658,
+      "sha256": "910a93897877903ef3c340d89bc39f4c53bcbd197c1d4f1adb49f5f38157feef",
+      "shape": [
+       32,
+       14
+      ]
+     },
+     "physical": {
+      "dtype": "float32",
+      "max": 2.327028274536133,
+      "min": -1.4999951124191284,
+      "sha256": "9cf4d4665d4c35bbf5e0d22cb3352fa6b8fd39f848c19d2f7b19e1e67569bf84",
+      "shape": [
+       32,
+       14
+      ]
+     },
+     "prepared_image": {
+      "dtype": "bfloat16",
+      "max": 1.0,
+      "min": -0.890625,
+      "sha256": "234b0035c82d98dd91f258e44d8cd1c70d83c4a695c5472bf1dde01241408c71",
+      "shape": [
+       3,
+       384,
+       320
+      ]
+     },
+     "prompt": "A video recorded from a robot's point of view executing the following instruction: Use the left arm to grab the bottle with red screw cap head-up.",
+     "proprio": {
+      "dtype": "float32",
+      "max": 0.7379987239837646,
+      "min": -1.080033302307129,
+      "sha256": "56d448849de7d4f17dfe5d59aa0026914927150433c612d0628ca9efb5bb2993",
+      "shape": [
+       14
+      ]
+     },
+     "state": {
+      "dtype": "float32",
+      "max": 1.0,
+      "min": 0.0,
+      "sha256": "aed9607efe0f26286bd388129c3f8720abc4de43b417ae34e0a12dfec2d25747",
+      "shape": [
+       14
+      ]
+     },
+     "text": {
+      "dtype": "bfloat16",
+      "max": 0.89453125,
+      "min": -1.2109375,
+      "sha256": "3167343b48b668b9f0201b5895a872c3c03db0d9a10bb818b7a1df424e01258a",
+      "shape": [
+       128,
+       4096
+      ]
+     },
+     "text_mask": {
+      "dtype": "bool",
+      "max": true,
+      "min": false,
+      "sha256": "a1d79930703a8506bd4a408b90418f4d60f0fe118909ea486e01728850e16de7",
+      "shape": [
+       128
+      ]
+     },
+     "times": {
+      "dtype": "float32",
+      "max": 1000.0,
+      "min": 500.0,
+      "sha256": "13f21763bb8afead48fc60b66cf871cd70c327abe4fa80ea472d77c998ea9727",
+      "shape": [
+       2
+      ]
+     },
+     "update/0": {
+      "dtype": "float32",
+      "max": 1.4605743885040283,
+      "min": -1.8857314586639404,
+      "sha256": "3bf52feb497160d36df42522bf025466ccf6bd0c00f79e70fb94a1a72db41982",
+      "shape": [
+       1,
+       32,
+       14
+      ]
+     },
+     "velocity/0": {
+      "dtype": "bfloat16",
+      "max": 3.4375,
+      "min": -3.53125,
+      "sha256": "22970edee55ddd714a7546380d7d01dd238bb266b469de05e242c45d69586b15",
+      "shape": [
+       1,
+       32,
+       14
+      ]
+     }
+    },
+    "scene": {
+     "fields": {
+      "joint_action": {
+       "vector": [
+        "<f8",
+        [
+         14
+        ],
+        "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+       ]
+      },
+      "observation": {
+       "head_camera": {
+        "rgb": [
+         "|u1",
+         [
+          240,
+          320,
+          3
+         ],
+         "cb0fa59222df6cf990e5c70deedbc5e34ff53e534b8b7df9928d84c9fb547c08"
+        ]
+       },
+       "left_camera": {
+        "rgb": [
+         "|u1",
+         [
+          240,
+          320,
+          3
+         ],
+         "267723c54cf23dede72bb1c90ba7d9e6b341910742a7db49cfe16f4b1e6f9bac"
+        ]
+       },
+       "right_camera": {
+        "rgb": [
+         "|u1",
+         [
+          240,
+          320,
+          3
+         ],
+         "d236257a41c5d12f930505393b82dadfcf583df76985bd94e38f6cefe57bd40f"
+        ]
+       }
+      }
+     },
+     "initial_id": "020216b1754c66d56e47e827968a90e91daced217dfcfc57204b33eb750fc0de",
+     "initial_obs": "951d93a412ed0cd0f62a5aa29b79b58e1459705a7288340209caf4c06169add2",
+     "instruction": "Use the left arm to grab the bottle with red screw cap head-up.",
+     "instruction_type": "unseen",
+     "scene_seed": 4300001,
+     "step_limit": 400
+    },
+    "traces": {
+     "A": "d9725dda2254a74b6734f0e09ab758501df24d64a362db56912a79abf9c101c3",
+     "B": "49301d059fe2721fc00fabf902516f548963c3dd8c43c9fa1bfa904cf7892ffd",
+     "C": "9d2ba51fcf893eb23cba4e4ef9e2c7cf08bfb9608216f659768051b279199fbb",
+     "S": "ece2c27c71689582dd9c6139b59c4c9b3a4dbfed49b672f4ed924d6f4de55f3c"
+    },
+    "trial": {
+     "B": 1,
+     "benchmark": "twin",
+     "cell": 0,
+     "condition": "clean",
+     "device": {
+      "egl": 2,
+      "id": 2,
+      "pci": "0000:61:00.0",
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "vk": 2
+     },
+     "env_seed": 42,
+     "initial_id": "020216b1754c66d56e47e827968a90e91daced217dfcfc57204b33eb750fc0de",
+     "initial_obs": "951d93a412ed0cd0f62a5aa29b79b58e1459705a7288340209caf4c06169add2",
+     "instruction": "Use the left arm to grab the bottle with red screw cap head-up.",
+     "limit": 400,
+     "noise_seed": 42,
+     "scene_seed": 4300001,
+     "slot": 0,
+     "task": "adjust_bottle",
+     "trial": 0,
+     "valid_ordinal": 0,
+     "worker": 0
+    }
+   },
+   {
+    "byte_equal": true,
+    "empty_deletion_A": "f4b09c43d3379cfc242eb40747ee8475e11946fee66c190cd91f8c06df8722e9",
+    "first_native_command": {
+     "dtype": "float32",
+     "max": 1.0002762079238892,
+     "min": -0.003751786658540368,
+     "sha256": "f4f9e54e3458a00db7338f93011eac77df04f4d759c396e1035a1036fb562caa",
+     "shape": [
+      14
+     ]
+    },
+    "io": {
+     "command": {
+      "qpos": {
+       "dtype": "float32",
+       "max": 1.8394874334335327,
+       "min": -0.9991125464439392,
+       "sha256": "52926f27dc484da602179a9811d1b7c2687cc97efc148ed6b255fd688d3af6bd",
+       "shape": [
+        24,
+        14
+       ]
+      }
+     },
+     "instruction": "Use the right arm to grab the hammer with black handle, beat the block.",
+     "raw": {
+      "head_camera": {
+       "dtype": "uint8",
+       "max": 255,
+       "min": 0,
+       "sha256": "df974db76de5e300f0ac8b6a266fc8dd4585fe183d56c57e950e76710fb81754",
+       "shape": [
+        240,
+        320,
+        3
+       ]
+      },
+      "joint_action.vector": {
+       "dtype": "float64",
+       "max": 1.0,
+       "min": 0.0,
+       "sha256": "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214",
+       "shape": [
+        14
+       ]
+      },
+      "left_camera": {
+       "dtype": "uint8",
+       "max": 213,
+       "min": 17,
+       "sha256": "987c07615ad6da9b6a30822ba1531f4bf26618980680578f4c9d46e6b11a0f83",
+       "shape": [
+        240,
+        320,
+        3
+       ]
+      },
+      "right_camera": {
+       "dtype": "uint8",
+       "max": 204,
+       "min": 15,
+       "sha256": "a757dde796ae24b90b339dd06203a412f2f953faee3dd652282f923b0ac924df",
+       "shape": [
+        240,
+        320,
+        3
+       ]
+      }
+     },
+     "text_sha256": "fec5eff5f261d6efb18c01bb430d3a3e358ec6c70c0984517d6f5490c19568ba"
+    },
+    "policy": {
+     "deltas": {
+      "dtype": "float32",
+      "max": -0.5,
+      "min": -0.5,
+      "sha256": "3d52d25cfe43a8513f27d09e9e56df26583c6c0d14228241cb240a52ea331233",
+      "shape": [
+       2
+      ]
+     },
+     "noise": {
+      "dtype": "float32",
+      "max": 2.218075752258301,
+      "min": -2.5849502086639404,
+      "sha256": "85c365abcaf0154bfe45d3fda53cfd614263ea230a27fdbc76a5fe8b117379e9",
+      "shape": [
+       1,
+       32,
+       14
+      ]
+     },
+     "normalized": {
+      "dtype": "float32",
+      "max": 1.4839401245117188,
+      "min": -1.1757619380950928,
+      "sha256": "e142c1510e3cd95509bf68ffd7811bb224bab875fc0ab26cfce20bbb79fd7b3a",
+      "shape": [
+       32,
+       14
+      ]
+     },
+     "physical": {
+      "dtype": "float32",
+      "max": 2.1272876262664795,
+      "min": -1.1507518291473389,
+      "sha256": "fd4ba24c43a21fdbdaf8c8ccdafb5d6f6542a14f9bd21ac9b96823ffc92f056d",
+      "shape": [
+       32,
+       14
+      ]
+     },
+     "prepared_image": {
+      "dtype": "bfloat16",
+      "max": 0.90625,
+      "min": -1.0,
+      "sha256": "357d7c73aa9f841175e5f8fc5e35dd83b1fd747eadfdf622e505575cc28e2264",
+      "shape": [
+       3,
+       384,
+       320
+      ]
+     },
+     "prompt": "A video recorded from a robot's point of view executing the following instruction: Use the right arm to grab the hammer with black handle, beat the block.",
+     "proprio": {
+      "dtype": "float32",
+      "max": 0.7379987239837646,
+      "min": -1.080033302307129,
+      "sha256": "56d448849de7d4f17dfe5d59aa0026914927150433c612d0628ca9efb5bb2993",
+      "shape": [
+       14
+      ]
+     },
+     "state": {
+      "dtype": "float32",
+      "max": 1.0,
+      "min": 0.0,
+      "sha256": "aed9607efe0f26286bd388129c3f8720abc4de43b417ae34e0a12dfec2d25747",
+      "shape": [
+       14
+      ]
+     },
+     "text": {
+      "dtype": "bfloat16",
+      "max": 1.03125,
+      "min": -1.234375,
+      "sha256": "afe56861b742f7f8e28b700802fa2676de6d44a7010c58d4b97e124c2da6ef18",
+      "shape": [
+       128,
+       4096
+      ]
+     },
+     "text_mask": {
+      "dtype": "bool",
+      "max": true,
+      "min": false,
+      "sha256": "a1d79930703a8506bd4a408b90418f4d60f0fe118909ea486e01728850e16de7",
+      "shape": [
+       128
+      ]
+     },
+     "times": {
+      "dtype": "float32",
+      "max": 1000.0,
+      "min": 500.0,
+      "sha256": "13f21763bb8afead48fc60b66cf871cd70c327abe4fa80ea472d77c998ea9727",
+      "shape": [
+       2
+      ]
+     },
+     "update/0": {
+      "dtype": "float32",
+      "max": 1.5375750064849854,
+      "min": -1.8165843486785889,
+      "sha256": "249d0d3d4ee2496f3de539c1956e6cecba4c9bdd5bad59fa4eb7a63a8425190e",
+      "shape": [
+       1,
+       32,
+       14
+      ]
+     },
+     "velocity/0": {
+      "dtype": "bfloat16",
+      "max": 3.09375,
+      "min": -2.890625,
+      "sha256": "8b1f9909b5b45e0ac956d9485f284466e29aa4545017045cad3a6e3cfae514f0",
+      "shape": [
+       1,
+       32,
+       14
+      ]
+     }
+    },
+    "scene": {
+     "fields": {
+      "joint_action": {
+       "vector": [
+        "<f8",
+        [
+         14
+        ],
+        "8881b906105a2087fe5e5cd1981ec8df4aeb348817af30d138e31df5bc075214"
+       ]
+      },
+      "observation": {
+       "head_camera": {
+        "rgb": [
+         "|u1",
+         [
+          240,
+          320,
+          3
+         ],
+         "df974db76de5e300f0ac8b6a266fc8dd4585fe183d56c57e950e76710fb81754"
+        ]
+       },
+       "left_camera": {
+        "rgb": [
+         "|u1",
+         [
+          240,
+          320,
+          3
+         ],
+         "987c07615ad6da9b6a30822ba1531f4bf26618980680578f4c9d46e6b11a0f83"
+        ]
+       },
+       "right_camera": {
+        "rgb": [
+         "|u1",
+         [
+          240,
+          320,
+          3
+         ],
+         "a757dde796ae24b90b339dd06203a412f2f953faee3dd652282f923b0ac924df"
+        ]
+       }
+      }
+     },
+     "initial_id": "8b9bb1c12cdf7a9d47ed42af334e8262205bb572c6e5f59dccf4943191ec14bf",
+     "initial_obs": "c1777ebb239685e68844c09ebe6e6f0b97bfbde937415220e7690cefbca12203",
+     "instruction": "Use the right arm to grab the hammer with black handle, beat the block.",
+     "instruction_type": "unseen",
+     "scene_seed": 4300000,
+     "step_limit": 400
+    },
+    "traces": {
+     "A": "f4b09c43d3379cfc242eb40747ee8475e11946fee66c190cd91f8c06df8722e9",
+     "B": "dd1c119b4099ce86570eee70ddc333e1d1e6a2394acc043e7c613c8956d06732",
+     "C": "72b485712049f4a8c9826baecfbe54e19bdf72ad110fa8107fab3c65c798ce13",
+     "S": "13524e65c6f85b0477f6f77469571ef06c7742b38d06361b913e10f1deeb1829"
+    },
+    "trial": {
+     "B": 1,
+     "benchmark": "twin",
+     "cell": 3,
+     "condition": "randomized",
+     "device": {
+      "egl": 2,
+      "id": 2,
+      "pci": "0000:61:00.0",
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "vk": 2
+     },
+     "env_seed": 42,
+     "initial_id": "8b9bb1c12cdf7a9d47ed42af334e8262205bb572c6e5f59dccf4943191ec14bf",
+     "initial_obs": "c1777ebb239685e68844c09ebe6e6f0b97bfbde937415220e7690cefbca12203",
+     "instruction": "Use the right arm to grab the hammer with black handle, beat the block.",
+     "limit": 400,
+     "noise_seed": 42,
+     "scene_seed": 4300000,
+     "slot": 0,
+     "task": "beat_block_hammer",
+     "trial": 0,
+     "valid_ordinal": 0,
+     "worker": 0
+    }
+   }
+  ]
+ },
+ "sha256": "f320992a8a7b2b6c4dde49613e66c543c08299f9571a78b69edf43a288faa4b7"
+}

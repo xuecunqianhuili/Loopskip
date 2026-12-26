@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "gpu": 3,
+  "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "shared": true,
+  "other_pids": [
+    [
+      9548,
+      2672416
+    ],
+    [
+      9548,
+      2672416
+    ],
+    [
+      9548,
+      2672416
+    ],
+    [
+      9548,
+      2672416,
+      3293559
+    ],
+    [
+      9548,
+      2672416,
+      3293559
+    ],
+    [
+      9548,
+      2672416,
+      3293559
+    ],
+    [
+      9548,
+      2672416,
+      3293559
+    ],
+    [
+      9548,
+      2672416,
+      3293559
+    ],
+    [
+      9548,
+      3293559
+    ],
+    [
+      9548,
+      3293559
+    ],
+    [
+      9548,
+      3293559,
+      3705276
+    ],
+    [
+      9548,
+      3384181,
+      3705276
+    ],
+    [
+      9548,
+      3384181,
+      3705276
+    ],
+    [
+      9548,
+      3384181,
+      3705276
+    ]
+  ],
+  "measurements": 100,
+  "warmup": 20,
+  "inputs": 4,
+  "static_routes": 10,
+  "gpu_util_percent": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "available_MiB": [
+    32634,
+    29087,
+    28475,
+    6055,
+    6055,
+    6055,
+    6055,
+    6055,
+    14451,
+    14451,
+    10903,
+    17385,
+    14735,
+    14735
+  ],
+  "static_sha256": "f73a29202e51cde332eff65b2e812d5919605bd5606381a7da5fc3d765d5b5c6",
+  "delta": "same N unskipped reference minus case, percent relative to reference",
+  "total": "synchronous wall from preprocessing through command conversion",
+  "action": "CUDA event from text and video completion through final inverse normalization",
+  "non_action": "wall total minus action CUDA time, including CPU and synchronization",
+  "summary_sha256": "29477625b160855e7a0ff3bfb284a29edd21c9de4867cb3d1bc77a081cbe92ac",
+  "router": {
+    "mean_ms": 4.69240508,
+    "p50_ms": 4.963998,
+    "p95_ms": 7.3075366,
+    "n": 100,
+    "raw_sha256": "346fa3a4ef9ec7a0a3ff6b62eab8846969dc64ae9e2d2380f07a758139fde0c0"
+  }
+}

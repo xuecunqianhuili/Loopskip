@@ -1,0 +1,42 @@
+{
+ "both_directions": [
+  true,
+  true
+ ],
+ "fixture_only": true,
+ "gr1": {
+  "n": 1200,
+  "per_gpu": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "sha256": "ddd9f25a17888bbd2e446d245bc512234d87acc60160bc21ac58f708cc1ab3a7"
+ },
+ "reject_corrupt": true,
+ "rejected_overwrite": true,
+ "stepwise": [
+  "/plans/0/raw_sha256",
+  "a",
+  "b"
+ ],
+ "twin": {
+  "n": 10000,
+  "per_gpu": [
+   1300,
+   1300,
+   1300,
+   1300,
+   1200,
+   1200,
+   1200,
+   1200
+  ],
+  "sha256": "1c04998686bf81d9408cced75748f35bf2611d63b8fa5f689e7bf5bc192d99d2"
+ }
+}

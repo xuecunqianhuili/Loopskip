@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "weight": "4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696",
+  "action_noise": 42,
+  "env_seed": 42,
+  "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+  "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+  "calls": {
+    "F150": [
+      30,
+      30,
+      30,
+      30,
+      30
+    ],
+    "U90": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "P90": [
+      12,
+      12,
+      18,
+      18,
+      30
+    ],
+    "P90-B": [
+      12,
+      12,
+      12,
+      24,
+      30
+    ],
+    "P75": [
+      12,
+      12,
+      12,
+      15,
+      24
+    ],
+    "U60": [
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "F60": [
+      30,
+      30
+    ],
+    "P48": [
+      18,
+      30
+    ],
+    "P42": [
+      12,
+      30
+    ],
+    "F36": [
+      18,
+      18
+    ],
+    "P36": [
+      12,
+      24
+    ],
+    "S36": [
+      12,
+      24
+    ],
+    "L30": [
+      12,
+      18
+    ]
+  },
+  "partial": {
+    "D15": [
+      "456",
+      "123456"
+    ],
+    "S24": [
+      "3456",
+      "1256",
+      "1234",
+      "123456"
+    ]
+  },
+  "contrasts_ordered": [
+    [
+      "S36",
+      "P36"
+    ],
+    [
+      "P36",
+      "F36"
+    ],
+    [
+      "S36",
+      "F36"
+    ],
+    [
+      "P90",
+      "U90"
+    ],
+    [
+      "P90-B",
+      "U90"
+    ],
+    [
+      "P90-B",
+      "P90"
+    ],
+    [
+      "F60",
+      "F150"
+    ],
+    [
+      "F60",
+      "U60"
+    ],
+    [
+      "P42",
+      "P48"
+    ],
+    [
+      "P42",
+      "L30"
+    ],
+    [
+      "P36",
+      "L30"
+    ],
+    [
+      "P75",
+      "P90-B"
+    ],
+    [
+      "U60",
+      "P75"
+    ],
+    [
+      "U90",
+      "F150"
+    ],
+    [
+      "P90",
+      "F150"
+    ],
+    [
+      "P90-B",
+      "F150"
+    ],
+    [
+      "P75",
+      "F150"
+    ],
+    [
+      "U60",
+      "F150"
+    ],
+    [
+      "P48",
+      "F60"
+    ],
+    [
+      "P48",
+      "F150"
+    ],
+    [
+      "P42",
+      "F60"
+    ],
+    [
+      "P42",
+      "F150"
+    ],
+    [
+      "F36",
+      "F60"
+    ],
+    [
+      "F36",
+      "F150"
+    ],
+    [
+      "P36",
+      "F60"
+    ],
+    [
+      "P36",
+      "F150"
+    ],
+    [
+      "S36",
+      "F60"
+    ],
+    [
+      "S36",
+      "F150"
+    ],
+    [
+      "L30",
+      "F60"
+    ],
+    [
+      "L30",
+      "F150"
+    ]
+  ],
+  "primary": {
+    "left": "S36",
+    "right": "P36",
+    "scope": "all",
+    "alpha": 0.05
+  },
+  "others": "exploratory including all subgroups",
+  "match": [
+    "suite",
+    "task_id",
+    "episode",
+    "initial_state_sha256"
+  ],
+  "require_agreement": [
+    "first_frame_sha256",
+    "proprio or accepted prior evidence",
+    "wave",
+    "slot",
+    "noise_sha256",
+    "protocol_sha256",
+    "topology_sha256",
+    "model_sha256",
+    "env_seed"
+  ],
+  "test": "Two-sided exact McNemar conditional on discordant pairs, p=1 if W+L=0, W counts left-only success, L right-only success, effect in percentage points",
+  "all_pairs_required": 2000,
+  "long_pairs_required": 500,
+  "scope": [
+    "all",
+    "Spatial",
+    "Object",
+    "Goal",
+    "Long",
+    "each task"
+  ],
+  "bootstrap": {
+    "rng": "numpy.PCG64",
+    "seed": 1420261224,
+    "draws": 10000,
+    "method": "Within each fixed task sample 50 paired initial states with replacement, shared draws across all contrasts, linear percentile 95% intervals in percentage points"
+  }
+}

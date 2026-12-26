@@ -1,0 +1,85 @@
+{
+ "coverage": {
+  "episodes": 24000,
+  "epochs": 0.2306954517713949,
+  "future": 1322402,
+  "positions": 1388800,
+  "repeat_fraction": 0.0
+ },
+ "timing": {
+  "accepted_steps_s": 102162.39822479239,
+  "beijing": "2026-12-26T20:07:28+08:00",
+  "eval_stage": "COMPLETE",
+  "eval_wall_s": 49642.0,
+  "first_train_start_bjt": "2026-12-24T22:22:21+08:00",
+  "formal_batch": 128,
+  "formal_occupied_s": 102300.99401974678,
+  "formal_wall_s": 102411.62736678123,
+  "gate_active_s": 1097.4675164222717,
+  "global_samples_per_active_s": 13.594042662782472,
+  "global_samples_per_formal_wall_s": 13.560960173263279,
+  "gpu_prep_active_s": 228.69815397262573,
+  "input_wait_including_vae_s": 2887.900447565742,
+  "jobs": {
+   "clean": {
+    "gpu_h": 0.0073317474126815795,
+    "observed_peak_mib": 4038,
+    "seconds": 26.394290685653687,
+    "starts": 1
+   },
+   "compare": {
+    "gpu_h": 0.008665278289053176,
+    "observed_peak_mib": 5008,
+    "seconds": 31.19500184059143,
+    "starts": 1
+   },
+   "frames": {
+    "gpu_h": 0.03251625690195296,
+    "observed_peak_mib": 2126,
+    "seconds": 117.05852484703064,
+    "starts": 1
+   },
+   "g4": {
+    "gpu_h": 0.33154007156689963,
+    "observed_peak_mib": 6326,
+    "seconds": 596.7721288204193,
+    "starts": 3
+   },
+   "gates": {
+    "gpu_h": 0.27816410422325133,
+    "observed_peak_mib": 7572,
+    "seconds": 500.6953876018524,
+    "starts": 1
+   },
+   "prefetch": {
+    "gpu_h": 25.17751453022162,
+    "observed_peak_mib": 2126,
+    "seconds": 90639.05230879784,
+    "starts": 11
+   },
+   "rms": {
+    "gpu_h": 0.02553945349322425,
+    "observed_peak_mib": 2122,
+    "seconds": 91.9420325756073,
+    "starts": 1
+   },
+   "text": {
+    "gpu_h": 0.005471554597218832,
+    "observed_peak_mib": 9968,
+    "seconds": 19.697596549987793,
+    "starts": 1
+   },
+   "train": {
+    "gpu_h": 56.833885566525986,
+    "observed_peak_mib": 7546,
+    "seconds": 102300.99401974678,
+    "starts": 2
+   }
+  },
+  "last_100_samples_s": 13.942760013954436,
+  "prep_including_gates_wait_s": 8061.0,
+  "step": 10850,
+  "step_gpu_peak_allocated_mib": 5480,
+  "train_between_processes_s": 110.63334703445435
+ }
+}

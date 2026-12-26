@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-18T20:21:19.376394+00:00",
+  "reason": "controller exit",
+  "stage": {
+    "label": "COMPLETE",
+    "utc": "2026-12-18T20:20:38.569602+00:00"
+  },
+  "controller_running": false,
+  "gpu": [
+    "index, uuid, memory.used [MiB], memory.free [MiB], power.draw [W], temperature.gpu",
+    "0, GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c, 40120, 41035, 104.24, 55",
+    "1, GPU-b52291c1-4c9f-6409-5d80-880108141b1e, 40122, 41033, 198.34, 41",
+    "2, GPU-e846c8a6-3b0e-d274-498f-784b1717edce, 55487, 25668, 106.77, 42",
+    "3, GPU-07690882-4a11-05d3-1d37-985ed2ea27a8, 55487, 25667, 166.63, 60",
+    "4, GPU-4d2d1cdb-a9d9-d437-1711-670c48251819, 45971, 35183, 152.58, 56",
+    "5, GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2, 40122, 41033, 127.16, 43",
+    "6, GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a, 43697, 37457, 118.52, 47",
+    "7, GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405, 40122, 41033, 138.58, 55"
+  ],
+  "pmon": [
+    "# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command ",
+    "# Idx           #    C/G      %      %      %      %      %      %    name ",
+    "    0      69310     C     51     19      -      -      -      -    python3.10     ",
+    "    1      69311     C     70     21      -      -      -      -    python3.10     ",
+    "    2      69312     C     70     22      -      -      -      -    python3.10     ",
+    "    2    1831328     C      -      -      -      -      -      -    python         ",
+    "    3      69313     C     67     22      -      -      -      -    python3.10     ",
+    "    3    3243580     C      -      -      -      -      -      -    python         ",
+    "    4      69314     C     69     22      -      -      -      -    python3.10     ",
+    "    4    3215559     C      -      -      -      -      -      -    python         ",
+    "    5      69315     C     67     22      -      -      -      -    python3.10     ",
+    "    6      69316     C     65     22      -      -      -      -    python3.10     ",
+    "    6    3215561     C      -      -      -      -      -      -    python         ",
+    "    7      69317     C     59     21      -      -      -      -    python3.10"
+  ]
+}

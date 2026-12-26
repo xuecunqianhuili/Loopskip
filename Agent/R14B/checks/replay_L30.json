@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "case": "L30",
+  "episodes": 32,
+  "excluded": 32,
+  "differences": 0,
+  "history_sha256": "20681aa62f7fdea6d51df3f4419349146f7dd4f401e770b94ac2773905b0d157",
+  "spec": {
+    "case": "L30",
+    "model": "F5",
+    "model_sha256": "4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696",
+    "env_seed": 42,
+    "noise_seed": 42,
+    "noise_sha256": "4003f7dd8a18b6232d37d926d88271271de8468ef5b0a15fd1fca19101fdf394",
+    "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+    "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+    "route": "L30",
+    "code": {
+      "src/paths14b.py": "c12ec94bacf024d3656d55d34c48c3ea5b57aaea20eb65a796c04d105942650d",
+      "src/step0b.py": "a4eb7dcfbb02e04089a657556ca8ed8ba6722f8d9df1a329d39be5f9682d234a",
+      "src/pathcheck.py": "c15dfbe9cb0fa026ea87c67e04da58265b782f60b1f93136aa6f05ad582fa297",
+      "src/worker14.py": "d4b3c1de80c93ddd6fc5b777f52cf4b24e12786f7f15db1ea8d4313deae2cab5",
+      "src/proto14.py": "df0de14d67cca14abd97056af6ccb366702869e6eba246635cf146fd4b7559b9",
+      "env.sh": "a3eca1682d279da3b763d42915fde547d19e808a0f9e141138f30b66489326a9",
+      "R10F/src/workerf.py": "f720fb70d2261beeee1c09bd0e946d322325b53396173c3cd8acfb22d481751c",
+      "R10F/src/inference.py": "83f1c73ed6c16b3712679c144adbda9f7f784c3d7ddab8bd6b02a22e83931d12",
+      "R10F/src/protocolf.py": "fb8024c2d836500995c5ca59d0f98f8924acbb1c51ca27037c7cd965e1d1e29b",
+      "R10F/src/protocol09.py": "32041166bd7bbc874f3a3273d5efa2aaeb3200234196ec441d22dd675bb7bdad",
+      "R10F/src/fullbench.py": "428a8de67d825d7cf4791a25cbf6bf643a2b9ac8c9d6d59bf6d0588ddad397ab",
+      "R10F/src/adapter/harness.py": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+      "R10F/src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "R10F/src/adapter/rendering.py": "a127f8eef4cdd24e81237c6e5fba65d9f420439609c832a6a068053f8a0fe0bf"
+    },
+    "code_sha256": "b0c47775d6e0380bc1463fdee48f2ca9d2ccd9259588dfa91efe7916893e0d6b",
+    "lock_sha256": "0a2479253f85d6f90f37320d168162b7cdbb5b54365ffb391130d395acb53da0",
+    "comparisons_sha256": "852e4292ef0db7211d29901270c0008de5a704c7dd7e77653997a13aa8a33138",
+    "N": 2,
+    "d": 0.5,
+    "K": [
+      1,
+      2
+    ],
+    "steps_slots": [
+      [
+        0,
+        1,
+        2,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        0,
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    ],
+    "action_blocks": 30,
+    "depths": [
+      12,
+      18
+    ],
+    "modes": [
+      "D12",
+      "D18"
+    ],
+    "masks": [
+      [
+        "",
+        "",
+        "",
+        "123456"
+      ],
+      [
+        "",
+        "",
+        "123456",
+        "123456"
+      ]
+    ],
+    "schedule": [
+      {
+        "t": 1000.0,
+        "d": 0.5,
+        "dt": -0.5
+      },
+      {
+        "t": 500.0,
+        "d": 0.5,
+        "dt": -0.5
+      }
+    ],
+    "signature_sha256": "232248aafa309210ab1d3867eba8f439ba6e4245d54517a87f01c92eefacc998"
+  },
+  "history_spec": {
+    "case": "L30",
+    "model": "F5",
+    "model_sha256": "4ac36efa7eeaf9484de37222da48a8df58b44e43911896ab2f6c84eb78feb696",
+    "env_seed": 42,
+    "noise_seed": 42,
+    "noise_sha256": "4003f7dd8a18b6232d37d926d88271271de8468ef5b0a15fd1fca19101fdf394",
+    "protocol_sha256": "98321d9714caf2ab5d127208f51ca2ae8b85e8538780508295b9f10c08b3b08c",
+    "topology_sha256": "ecccd54c56fb2326f085967d6cef73f278a0070aa2c33166aa2b69541a908b2b",
+    "route": "L30",
+    "code": {
+      "src/paths14.py": "7075276e3fce1eeaf140bcf6aa589e9686380d66b13d19f3a1935d9cad7b35d7",
+      "src/worker14.py": "fb2c634bc88209723ae6f9aa75fee6812072598fe006ba42ff825404106d46e4",
+      "src/proto14.py": "e58044102112bfdf9a163705ac63c20fa882e7a473319e0b3acbeb2f047c9157",
+      "env.sh": "a3eca1682d279da3b763d42915fde547d19e808a0f9e141138f30b66489326a9",
+      "R10F/src/workerf.py": "f720fb70d2261beeee1c09bd0e946d322325b53396173c3cd8acfb22d481751c",
+      "R10F/src/inference.py": "83f1c73ed6c16b3712679c144adbda9f7f784c3d7ddab8bd6b02a22e83931d12",
+      "R10F/src/protocolf.py": "fb8024c2d836500995c5ca59d0f98f8924acbb1c51ca27037c7cd965e1d1e29b",
+      "R10F/src/protocol09.py": "32041166bd7bbc874f3a3273d5efa2aaeb3200234196ec441d22dd675bb7bdad",
+      "R10F/src/fullbench.py": "428a8de67d825d7cf4791a25cbf6bf643a2b9ac8c9d6d59bf6d0588ddad397ab",
+      "R10F/src/adapter/harness.py": "6357c4fb1c7197a43fcb57abb0da83fb34938c8c06e07699110ec298b53271c2",
+      "R10F/src/adapter/eval_libero.py": "d6160c0d25a3c4565a0529e6da681ce340b4f557a712f6f83df7c01c7d24c7d0",
+      "R10F/src/adapter/rendering.py": "a127f8eef4cdd24e81237c6e5fba65d9f420439609c832a6a068053f8a0fe0bf"
+    },
+    "code_sha256": "6f26a5a4558e613916ed4647ab7d60ccd463fa43d1394a7302044b6e7f0d87bb",
+    "lock_sha256": null,
+    "comparisons_sha256": "1a7fe4d4e8d3f403430e94ab3eeb2e5fdb2740e7eaabf86eb12ede4f70d1c168",
+    "K": 2,
+    "N": 2,
+    "d": 0.5,
+    "steps_slots": [
+      [
+        0,
+        1,
+        2,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        0,
+        1,
+        2,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    ],
+    "action_blocks": 30,
+    "signature_sha256": "51a750fbe79a2bc1e84da9c7de2976ff695b31526e9e71d54394dffdb359cbdf"
+  },
+  "fields": [
+    "suite",
+    "task_id",
+    "episode",
+    "initial_state",
+    "initial_state_sha256",
+    "first_frame_sha256",
+    "rgb_sha256",
+    "input_sha256",
+    "plans",
+    "plan_sha256",
+    "raw_plan_sha256",
+    "commands",
+    "action_sha256",
+    "steps",
+    "requests",
+    "terminal",
+    "success",
+    "slot",
+    "wave",
+    "active_slots",
+    "call_trace",
+    "model",
+    "model_sha256",
+    "noise_sha256",
+    "env_seed",
+    "noise_seed",
+    "protocol_sha256",
+    "topology_sha256",
+    "d",
+    "N",
+    "steps_slots",
+    "action_blocks"
+  ],
+  "evidence": [
+    {
+      "wave": 0,
+      "history_sha256": "e662ef77e2246fe969873e57d66bb5c21489c87c19d7981f07737e313048c38a",
+      "raw_sha256": "eb31bc265d2f65bfdcc4c88eeb503e2dce9c6884882f87e045f69060fca1dc9e",
+      "matched_sha256": "aea005cc2a2e6da142711566999a77faf8630f0f02e5ed06f8d207d59c6d5c88",
+      "gpu": 4,
+      "requests": 205
+    },
+    {
+      "wave": 62,
+      "history_sha256": "2fadc68f079759aa51f7153b9da2e0b504c2e5905ff0aaa3bd8099a075666685",
+      "raw_sha256": "823f8203357b4a3de38b84caa84fb5cc7028e864363160b42959b308a95d2cc5",
+      "matched_sha256": "f9f8c1d7e9ab16c4af3eeb905b6e2c1a908e968566ce384f5c7540f6dfa0da00",
+      "gpu": 7,
+      "requests": 187
+    },
+    {
+      "wave": 124,
+      "history_sha256": "f896774e73ad8b2dc37a1aa30fa05d8cc2a631e798becfab3b8b0764ba6336dc",
+      "raw_sha256": "bd22f4c30c8b20aedbacb5570b3b57b09d240a15cd457d34c75001d5db3bd76e",
+      "matched_sha256": "399f57f911dbc0347e7bbb86b1211ccea2719db913b871bb2920f58e80683beb",
+      "gpu": 7,
+      "requests": 111
+    },
+    {
+      "wave": 186,
+      "history_sha256": "e25fefccfffbf01213e363fef9816bd7adba14c4e031e12c2031bb7641ee82a3",
+      "raw_sha256": "08cf9d4fc6ea3fcba2889a838cb2017cb64791c18409cdc02b5586be804c0f8a",
+      "matched_sha256": "c6157c7dda7db8c4b441ccf94aba517f642e2c447e56677da120ed69e6709962",
+      "gpu": 4,
+      "requests": 144
+    },
+    {
+      "wave": 248,
+      "history_sha256": "2b47403b25859699695dd2f9e47bafdb76c6f2963756ad32061a957b4f9e06d1",
+      "raw_sha256": "2cf0472461782eea176b533a9bd03755f81ad77e830300aee8972f86f3d3569e",
+      "matched_sha256": "71b6bc779c8c6e403639bdc5e7b1dfbb2297043bfc717b9f8c714789cc030931",
+      "gpu": 7,
+      "requests": 131
+    },
+    {
+      "wave": 310,
+      "history_sha256": "af16bd854c2b917f7bd02875f5be34dd07c36dcb109d58cf162a52485486dc9d",
+      "raw_sha256": "7c7ceb4437c1e8eb39958c504b19f172285a0c3265250a0b648edd5dbc7c06ea",
+      "matched_sha256": "9f703efd918e3f678c65aa4eb6958f0623fd61dbc504b2140bc02dfbe3197315",
+      "gpu": 4,
+      "requests": 137
+    },
+    {
+      "wave": 372,
+      "history_sha256": "8e2129e86721e27127a6574a4e2804ba25b619e44e5520a026e4627f875aaae7",
+      "raw_sha256": "84e1c7e5b4fa31bd096319200d15f3b21fe933826cd33594e7cc01f5b85adfe6",
+      "matched_sha256": "da7364aa0b1b493849b710eba7a9d34c971c8895b496bd4fd9fbd412d7ba2572",
+      "gpu": 7,
+      "requests": 173
+    },
+    {
+      "wave": 434,
+      "history_sha256": "5130ddd6107b530fc6bf171d5efb448e0fca20f4862049f149a32c5c8e48b2fb",
+      "raw_sha256": "ec5c2248a571ed6ac751e9061f325256f807748b7f38bf6fcba683f5ae923a63",
+      "matched_sha256": "b9929f1082a78d51ec90dadf93bb69efa2e5fa80e20e6faf05617d961aba6c3f",
+      "gpu": 4,
+      "requests": 120
+    }
+  ],
+  "missing": [
+    "separate proprio hash",
+    "normalized action hash"
+  ],
+  "equivalent": "prior input_sha256 incorporates float32 proprio, RGB, language, step, contact delta. All planning boundaries checked.",
+  "replays_sha256": "897dfc225d39178264c9711f23f8b4da6fd43ded031be95afb1b168be8e4dfa1"
+}

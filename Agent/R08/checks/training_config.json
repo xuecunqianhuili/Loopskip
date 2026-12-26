@@ -1,0 +1,51 @@
+{
+  "source": "1d47ff90a279570401f5036ea6f8c2ac32a5bd88394a32598f5fa0e8f70ea4b8",
+  "stats_sha256": "d5ad351eb3272f416d34082e8af5483ba1118ceca355a37d9f268fdb269fb3e4",
+  "micro": 16,
+  "recompute": true,
+  "use_gradient_checkpointing": true,
+  "checkpoint_stride": 3,
+  "workers": 2,
+  "accum": 1,
+  "world": 8,
+  "global_batch": 128,
+  "horizon": 8,
+  "execution": 8,
+  "loops": 4,
+  "epochs": 30,
+  "per_epoch": 2170,
+  "steps": 65100,
+  "warmup": 3255,
+  "min_lr_factor": 0.01,
+  "peak": [
+    0.0001,
+    2e-05
+  ],
+  "seed": 42,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "eps": 1e-08,
+  "decay": 0.01,
+  "clip": 1.0,
+  "amp": "bf16",
+  "weights": "fp32",
+  "tf32": true,
+  "sdpa": true,
+  "fused": true,
+  "normalization": "min/max",
+  "loss": {
+    "fm": 0.5,
+    "local": 1,
+    "end": 0.5,
+    "grip": 0.1,
+    "sc_fraction": 0.25,
+    "N": [
+      8,
+      5,
+      4,
+      2
+    ]
+  }
+}

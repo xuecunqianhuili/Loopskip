@@ -1,0 +1,108 @@
+{
+  "config": {
+    "stage": "P1",
+    "dry": true,
+    "source": "523c5c7e1cfada350231ce90c464a239d64e3b5141355dd0fdec809e03844131",
+    "micro": 16,
+    "recompute": true,
+    "workers": 2,
+    "graph_train": true,
+    "directory": "training/dry_P1_1797654884",
+    "available_gib": 25.0654296875,
+    "cards": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "accum": 1
+  },
+  "ended": "2026-12-19T04:36:47.186105+00:00",
+  "step": 50,
+  "elapsed": 95.85328463700716,
+  "sec_step": 1.7212418220571375,
+  "steps_s": 0.5809758903050896,
+  "eta_train_h": 6.225157923106647,
+  "peak_alloc_gib": 13.854309558868408,
+  "peak_reserved_gib": 13.97265625,
+  "minimum_free_gib": 10.39007568359375,
+  "max_data_wait": 0.00035688919310047527,
+  "ranks": [
+    {
+      "rank": 0,
+      "sec_step": 1.7212418220571375,
+      "data_wait_fraction": 0.0002907879947498494,
+      "min_free_gib": 24.9659423828125,
+      "initial_after_setup_gib": 32.4854736328125,
+      "peak_alloc_gib": 13.854309558868408,
+      "peak_reserved_gib": 13.97265625
+    },
+    {
+      "rank": 1,
+      "sec_step": 1.7199717502284328,
+      "data_wait_fraction": 0.0003229233785962732,
+      "min_free_gib": 25.3956298828125,
+      "initial_after_setup_gib": 32.9346923828125,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    },
+    {
+      "rank": 2,
+      "sec_step": 1.7200251828006003,
+      "data_wait_fraction": 0.0002830488781409613,
+      "min_free_gib": 10.39019775390625,
+      "initial_after_setup_gib": 17.92926025390625,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    },
+    {
+      "rank": 3,
+      "sec_step": 1.7199654823435204,
+      "data_wait_fraction": 0.000330144597250958,
+      "min_free_gib": 10.39007568359375,
+      "initial_after_setup_gib": 17.92913818359375,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    },
+    {
+      "rank": 4,
+      "sec_step": 1.719983641485617,
+      "data_wait_fraction": 0.00035688919310047527,
+      "min_free_gib": 19.68292236328125,
+      "initial_after_setup_gib": 27.22198486328125,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    },
+    {
+      "rank": 5,
+      "sec_step": 1.7200357979712342,
+      "data_wait_fraction": 0.0003236118706825966,
+      "min_free_gib": 25.3956298828125,
+      "initial_after_setup_gib": 32.9346923828125,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    },
+    {
+      "rank": 6,
+      "sec_step": 1.7200976642572121,
+      "data_wait_fraction": 0.0003228883940823106,
+      "min_free_gib": 21.90362548828125,
+      "initial_after_setup_gib": 29.44268798828125,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    },
+    {
+      "rank": 7,
+      "sec_step": 1.7198394505431809,
+      "data_wait_fraction": 0.00031927303989085333,
+      "min_free_gib": 25.3956298828125,
+      "initial_after_setup_gib": 32.9346923828125,
+      "peak_alloc_gib": 13.414856433868408,
+      "peak_reserved_gib": 13.50390625
+    }
+  ]
+}

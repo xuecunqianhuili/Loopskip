@@ -1,0 +1,196 @@
+{
+  "task": "R14B",
+  "edition": "1900",
+  "start": 1798093212.0,
+  "beijing": "2026-12-24T18:55:00+08:00",
+  "stage": "闭环与复核",
+  "elapsed_s": 16488.09158682823,
+  "controller_pid": 1687240,
+  "controller": true,
+  "accepted": [
+    "F150",
+    "U90",
+    "P90-B",
+    "F60",
+    "F36",
+    "L30"
+  ],
+  "episodes": {
+    "F150": 2000,
+    "P90-B": 2000,
+    "U90": 2000,
+    "F60": 2000,
+    "P42": 1152,
+    "F36": 2000,
+    "L30": 2000
+  },
+  "formal_waves": {
+    "F150": 500,
+    "P90-B": 500,
+    "U90": 500,
+    "F60": 500,
+    "P42": 288,
+    "F36": 500,
+    "L30": 500
+  },
+  "deferred": [
+    "P36",
+    "S36",
+    "P90",
+    "P75",
+    "U60",
+    "P48"
+  ],
+  "progress": {
+    "P42": {
+      "beijing": "2026-12-24T18:54:57+08:00",
+      "stage": "formal",
+      "group": "P42",
+      "waves": 288,
+      "goal": 500,
+      "devices": [
+        2,
+        0,
+        7,
+        1,
+        4,
+        5,
+        6,
+        3
+      ],
+      "net_s": 2434.032269716263,
+      "wait_s": 9863.361703395844,
+      "pid": 1829290,
+      "running": {
+        "2": 54,
+        "0": 29,
+        "7": 465,
+        "1": 408,
+        "4": 98,
+        "5": 282,
+        "6": 161,
+        "3": 217
+      },
+      "attempt": "1798097400315947208",
+      "errors": 0
+    }
+  },
+  "device_owners": {
+    "0": "P42",
+    "1": "P42",
+    "2": "P42",
+    "3": "P42",
+    "4": "P42",
+    "5": "P42",
+    "6": "P42",
+    "7": "P42"
+  },
+  "devices": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 14664,
+      "util": 0,
+      "temp": 46
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 7294,
+      "util": 0,
+      "temp": 44
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 7634,
+      "util": 0,
+      "temp": 39
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 7699,
+      "util": 0,
+      "temp": 56
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 10584,
+      "util": 0,
+      "temp": 44
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 9238,
+      "util": 0,
+      "temp": 36
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 11327,
+      "util": 0,
+      "temp": 41
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 10241,
+      "util": 0,
+      "temp": 48
+    }
+  },
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "scoring_gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "recent_window_minutes": 15,
+  "recent_waves": 128,
+  "recent_waves_h": 512.0,
+  "recent_episodes_h": 2048.0,
+  "recent_mean_cards": 7.882352941176471,
+  "projected_waves_h": 519.6417910447761,
+  "tail_estimates": {},
+  "scoring_eta_bjt": "2026-12-24T19:19:28+08:00",
+  "eta_by_case": {
+    "P42": "2026-12-24T19:19:28+08:00"
+  },
+  "remaining_new": 848,
+  "new_episodes_on_disk": 7152,
+  "remaining_by_case": {
+    "P42": 848
+  },
+  "manager_formal_s_sum": 16068.91642999649,
+  "worker_pool_wait_s_sum": 9863.480748414993,
+  "queue_wait_s": {
+    "P90-B": 0.027135133743286133,
+    "U90": 0.04795265197753906,
+    "P42": 9863.361703395844
+  },
+  "verification": "按组滚动，预计每组另需约 2–5 分钟，独立并行复核",
+  "failures": 0,
+  "exceptions": 0,
+  "plain_b1": true,
+  "bench": true,
+  "timing_rounds": {
+    "b1": 120,
+    "profile1": 120,
+    "profile4": 48
+  },
+  "resume": "bash reproduce_commands.sh resume",
+  "old_matrix_complete": false,
+  "queue": [
+    "P42"
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "utc": "2026-12-21T12:19:16.769614+00:00",
+  "R08": {
+    "stage": "done",
+    "utc": "2026-12-21T10:52:58.620635+00:00",
+    "controller": 4013988
+  },
+  "R08B": "WAITING_RESOURCE",
+  "R08B_pending": {
+    "utc": "2026-12-21T00:37:22.289680+00:00",
+    "reason": "exclusive B1, single GPU 7"
+  },
+  "R08C": "COMPLETE",
+  "locks": [
+    "357209 /home/jmguo/code/LooSkip/Agent/R08B_32x10/run.lock",
+    "797321 /home/jmguo/code/LooSkip/Agent/R08B_32x10/runtime/finish_return.lock"
+  ],
+  "queue_groups": [
+    {
+      "gpu": 6,
+      "pgid": 1544591,
+      "source": "device argument"
+    },
+    {
+      "gpu": 7,
+      "pgid": 1544789,
+      "source": "device argument"
+    },
+    {
+      "gpu": 5,
+      "pgid": 1544939,
+      "source": "device argument"
+    },
+    {
+      "gpu": 0,
+      "pgid": 1545167,
+      "source": "device argument"
+    },
+    {
+      "gpu": 2,
+      "pgid": 1556873,
+      "source": "device argument"
+    },
+    {
+      "gpu": 3,
+      "pgid": 1572523,
+      "source": "device argument"
+    },
+    {
+      "gpu": 2,
+      "pgid": 1573542,
+      "source": "device argument"
+    },
+    {
+      "gpu": 4,
+      "pgid": 1595815,
+      "source": "device argument"
+    },
+    {
+      "gpu": 3,
+      "pgid": 1609125,
+      "source": "device argument"
+    },
+    {
+      "gpu": 1,
+      "pgid": 1633199,
+      "source": "device argument"
+    }
+  ],
+  "scheduler": [],
+  "psi": {
+    "cpu": 1.05,
+    "io": 0.0,
+    "memory": 0.0
+  },
+  "cpu_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "load": [
+    27.5185546875,
+    22.75439453125,
+    23.04345703125
+  ],
+  "available_GiB": 3813.1018676757812,
+  "disk_GiB": 16482.14687347412,
+  "devices": [
+    {
+      "i": 0,
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "egl": 0,
+      "pci": "0000:3d:00.0",
+      "MiB": 45768,
+      "util": 0,
+      "processes": [
+        [
+          577620,
+          "C"
+        ],
+        [
+          1545323,
+          "C"
+        ],
+        [
+          1551891,
+          "C+G"
+        ],
+        [
+          1560644,
+          "G"
+        ],
+        [
+          1575860,
+          "G"
+        ],
+        [
+          1598072,
+          "G"
+        ],
+        [
+          1606183,
+          "G"
+        ],
+        [
+          1613892,
+          "G"
+        ],
+        [
+          1614959,
+          "G"
+        ],
+        [
+          1623768,
+          "G"
+        ],
+        [
+          1634213,
+          "G"
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "egl": 1,
+      "pci": "0000:42:00.0",
+      "MiB": 8,
+      "util": 0,
+      "processes": []
+    },
+    {
+      "i": 2,
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "egl": 2,
+      "pci": "0000:61:00.0",
+      "MiB": 50512,
+      "util": 0,
+      "processes": [
+        [
+          1556908,
+          "C"
+        ],
+        [
+          1560644,
+          "C+G"
+        ],
+        [
+          1573565,
+          "C"
+        ],
+        [
+          1575860,
+          "C+G"
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "egl": 3,
+      "pci": "0000:67:00.0",
+      "MiB": 62457,
+      "util": 0,
+      "processes": [
+        [
+          1609146,
+          "C"
+        ],
+        [
+          1614959,
+          "C+G"
+        ],
+        [
+          1622222,
+          "C"
+        ],
+        [
+          1623768,
+          "C+G"
+        ]
+      ]
+    },
+    {
+      "i": 4,
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "egl": 4,
+      "pci": "0000:ad:00.0",
+      "MiB": 26836,
+      "util": 0,
+      "processes": [
+        [
+          1595848,
+          "C"
+        ],
+        [
+          1598072,
+          "C+G"
+        ]
+      ]
+    },
+    {
+      "i": 5,
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "egl": 5,
+      "pci": "0000:b1:00.0",
+      "MiB": 31549,
+      "util": 0,
+      "processes": [
+        [
+          1630662,
+          "C"
+        ],
+        [
+          1634213,
+          "C+G"
+        ]
+      ]
+    },
+    {
+      "i": 6,
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "egl": 6,
+      "pci": "0000:d0:00.0",
+      "MiB": 36129,
+      "util": 0,
+      "processes": [
+        [
+          1608109,
+          "C"
+        ],
+        [
+          1613892,
+          "C+G"
+        ]
+      ]
+    },
+    {
+      "i": 7,
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "egl": 7,
+      "pci": "0000:d3:00.0",
+      "MiB": 47087,
+      "util": 0,
+      "processes": [
+        [
+          590664,
+          "C"
+        ],
+        [
+          1602532,
+          "C"
+        ],
+        [
+          1606183,
+          "C+G"
+        ]
+      ]
+    }
+  ],
+  "excluded": {
+    "7": [
+      "R08-B pending B1",
+      "queued group 1544789",
+      "busy"
+    ],
+    "6": [
+      "queued group 1544591",
+      "busy"
+    ],
+    "5": [
+      "queued group 1544939",
+      "busy"
+    ],
+    "0": [
+      "queued group 1545167",
+      "busy"
+    ],
+    "2": [
+      "queued group 1556873",
+      "queued group 1573542",
+      "busy"
+    ],
+    "3": [
+      "queued group 1572523",
+      "queued group 1609125",
+      "busy"
+    ],
+    "4": [
+      "queued group 1595815",
+      "busy"
+    ],
+    "1": [
+      "queued group 1633199"
+    ]
+  },
+  "eligible": []
+}

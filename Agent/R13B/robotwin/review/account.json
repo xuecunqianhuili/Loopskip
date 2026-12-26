@@ -1,0 +1,91 @@
+{
+ "coverage": {
+  "episodes": 27500,
+  "epochs": 0.22860517755830642,
+  "future": 1238230,
+  "positions": 1388800,
+  "repeat_fraction": 0.0
+ },
+ "timing": {
+  "accepted_steps_s": 158581.2331009458,
+  "beijing": "2026-12-26T20:07:29+08:00",
+  "eval_stage": "RUNNING",
+  "eval_wall_s": 4084.0,
+  "first_train_start_bjt": "2026-12-24T22:38:18+08:00",
+  "formal_batch": 128,
+  "formal_occupied_s": 158787.07347154617,
+  "formal_wall_s": 159565.63712477684,
+  "gate_active_s": 1353.8325142860413,
+  "global_samples_per_active_s": 8.757656709075729,
+  "global_samples_per_formal_wall_s": 8.703628331418178,
+  "gpu_prep_active_s": 923.3614008426666,
+  "input_wait_including_vae_s": 2777.7773838117428,
+  "jobs": {
+   "clean": {
+    "gpu_h": 0.007338590555720859,
+    "observed_peak_mib": 3680,
+    "seconds": 26.418926000595093,
+    "starts": 1
+   },
+   "compare": {
+    "gpu_h": 0.009446270399623447,
+    "observed_peak_mib": 6094,
+    "seconds": 34.00657343864441,
+    "starts": 1
+   },
+   "frames": {
+    "gpu_h": 0.05127408398522271,
+    "observed_peak_mib": 3268,
+    "seconds": 184.58670234680176,
+    "starts": 1
+   },
+   "g4": {
+    "gpu_h": 0.40945225993792217,
+    "observed_peak_mib": 5192,
+    "seconds": 737.0140678882599,
+    "starts": 3
+   },
+   "gates": {
+    "gpu_h": 0.3426769146654341,
+    "observed_peak_mib": 6720,
+    "seconds": 616.8184463977814,
+    "starts": 1
+   },
+   "prefetch": {
+    "gpu_h": 41.1154846379492,
+    "observed_peak_mib": 3268,
+    "seconds": 148015.74469661713,
+    "starts": 10
+   },
+   "rms": {
+    "gpu_h": 0.159657687942187,
+    "observed_peak_mib": 3266,
+    "seconds": 574.7676765918732,
+    "starts": 1
+   },
+   "text": {
+    "gpu_h": 0.04555750608444214,
+    "observed_peak_mib": 10162,
+    "seconds": 164.0070219039917,
+    "starts": 2
+   },
+   "textfeed": {
+    "gpu_h": 1.9574113390843073,
+    "observed_peak_mib": 10162,
+    "seconds": 7046.6808207035065,
+    "starts": 30
+   },
+   "train": {
+    "gpu_h": 88.21504081752565,
+    "observed_peak_mib": 7616,
+    "seconds": 158787.07347154617,
+    "starts": 5
+   }
+  },
+  "last_100_samples_s": 8.846068747639537,
+  "prep_including_gates_wait_s": 9018.0,
+  "step": 10850,
+  "step_gpu_peak_allocated_mib": 4896,
+  "train_between_processes_s": 778.5636532306671
+ }
+}

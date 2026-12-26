@@ -1,0 +1,288 @@
+{
+  "status": "PASS",
+  "scope": "2xB16 NCCL forward/backward only, uncalibrated test coefficient .375, no updates",
+  "records": [
+    [
+      {
+        "gradient": "d0b35611970d6cb2ccc0287ec2f6dcd1068b1f512fb0046241ca3e66d40f622e",
+        "sec": 2.1031367629766464,
+        "arm": "C",
+        "step": 1,
+        "lane": 0,
+        "active": 16,
+        "future": 15,
+        "allocated": 5.537448883056641,
+        "reserved": 5.55078125,
+        "free": 27.5921630859375,
+        "rank": 0
+      },
+      {
+        "gradient": "d0b35611970d6cb2ccc0287ec2f6dcd1068b1f512fb0046241ca3e66d40f622e",
+        "sec": 2.1032546070055105,
+        "arm": "C",
+        "step": 1,
+        "lane": 1,
+        "active": 16,
+        "future": 14,
+        "allocated": 5.537448883056641,
+        "reserved": 5.55078125,
+        "free": 27.12255859375,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "5dd2ccc8c0206ed650d85e0fb156011d9355a0d07c0eb39e5f92ca01ead47e55",
+        "sec": 1.180424055957701,
+        "arm": "C",
+        "step": 2,
+        "lane": 0,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.5531005859375,
+        "rank": 0
+      },
+      {
+        "gradient": "5dd2ccc8c0206ed650d85e0fb156011d9355a0d07c0eb39e5f92ca01ead47e55",
+        "sec": 1.1804572769906372,
+        "arm": "C",
+        "step": 2,
+        "lane": 1,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.08349609375,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "0466221c5aa5efa59cdae2ec6a9bf2c7e45a341a45e3d3f1fc3a95e0e8f15516",
+        "sec": 1.1478660739958286,
+        "arm": "C",
+        "step": 3,
+        "lane": 0,
+        "active": 16,
+        "future": 14,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.5531005859375,
+        "rank": 0
+      },
+      {
+        "gradient": "0466221c5aa5efa59cdae2ec6a9bf2c7e45a341a45e3d3f1fc3a95e0e8f15516",
+        "sec": 1.1478745090425946,
+        "arm": "C",
+        "step": 3,
+        "lane": 1,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.08349609375,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "cce9a40feab8219dc1bbc3b23c82f18752bcd2ae33602e0d4abec769d4736be9",
+        "sec": 1.1790414749993943,
+        "arm": "C",
+        "step": 4,
+        "lane": 0,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.5531005859375,
+        "rank": 0
+      },
+      {
+        "gradient": "cce9a40feab8219dc1bbc3b23c82f18752bcd2ae33602e0d4abec769d4736be9",
+        "sec": 1.1790434500435367,
+        "arm": "C",
+        "step": 4,
+        "lane": 1,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.08349609375,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "fb5446ac6a8d99cad18e8985bd0ecfb611f6deaf751ae1bc54e855abcc3e23ea",
+        "sec": 1.1459952439763583,
+        "arm": "C",
+        "step": 2170,
+        "lane": 0,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.5531005859375,
+        "rank": 0
+      },
+      {
+        "gradient": "fb5446ac6a8d99cad18e8985bd0ecfb611f6deaf751ae1bc54e855abcc3e23ea",
+        "sec": 1.1460266369977035,
+        "arm": "C",
+        "step": 2170,
+        "lane": 6,
+        "active": 0,
+        "future": 0,
+        "allocated": 5.568698883056641,
+        "reserved": 5.58984375,
+        "free": 27.08349609375,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "32bcfe1c1384a6542b4eedc60f1669c5270844687d7fa921df206a73dbd165a6",
+        "sec": 1.2281348549877293,
+        "arm": "F",
+        "step": 1,
+        "lane": 0,
+        "active": 16,
+        "future": 15,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.5511474609375,
+        "rank": 0
+      },
+      {
+        "gradient": "32bcfe1c1384a6542b4eedc60f1669c5270844687d7fa921df206a73dbd165a6",
+        "sec": 1.2281514559872448,
+        "arm": "F",
+        "step": 1,
+        "lane": 1,
+        "active": 16,
+        "future": 14,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.08154296875,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "6d5cca2e0518e208f8bfcd82593f803ad92451c3be6200c0ad2b717528255441",
+        "sec": 1.3281914879917167,
+        "arm": "F",
+        "step": 2,
+        "lane": 0,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.5511474609375,
+        "rank": 0
+      },
+      {
+        "gradient": "6d5cca2e0518e208f8bfcd82593f803ad92451c3be6200c0ad2b717528255441",
+        "sec": 1.3292507599689998,
+        "arm": "F",
+        "step": 2,
+        "lane": 1,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.08154296875,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "082729d855404cf289bc05cff17a1553d061f205f6c4aa8948dbf35a8eca1210",
+        "sec": 1.3541294460301287,
+        "arm": "F",
+        "step": 3,
+        "lane": 0,
+        "active": 16,
+        "future": 14,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.5511474609375,
+        "rank": 0
+      },
+      {
+        "gradient": "082729d855404cf289bc05cff17a1553d061f205f6c4aa8948dbf35a8eca1210",
+        "sec": 1.3564484899980016,
+        "arm": "F",
+        "step": 3,
+        "lane": 1,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.08154296875,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "3ccfde48a4df080779fdfe70fb05cbbeeebfc9b3f6060643aa405b6957ba02a7",
+        "sec": 1.3151686820201576,
+        "arm": "F",
+        "step": 4,
+        "lane": 0,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.5511474609375,
+        "rank": 0
+      },
+      {
+        "gradient": "3ccfde48a4df080779fdfe70fb05cbbeeebfc9b3f6060643aa405b6957ba02a7",
+        "sec": 1.3131320449756458,
+        "arm": "F",
+        "step": 4,
+        "lane": 1,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.08154296875,
+        "rank": 1
+      }
+    ],
+    [
+      {
+        "gradient": "8b5715bf2d8678ca7bd34ab650464558736b4fd636f07c575436767288a6b623",
+        "sec": 1.272939617978409,
+        "arm": "F",
+        "step": 2170,
+        "lane": 0,
+        "active": 16,
+        "future": 16,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.5511474609375,
+        "rank": 0
+      },
+      {
+        "gradient": "8b5715bf2d8678ca7bd34ab650464558736b4fd636f07c575436767288a6b623",
+        "sec": 1.2729688640101813,
+        "arm": "F",
+        "step": 2170,
+        "lane": 6,
+        "active": 0,
+        "future": 0,
+        "allocated": 5.568698883056641,
+        "reserved": 5.591796875,
+        "free": 27.08154296875,
+        "rank": 1
+      }
+    ]
+  ],
+  "source": "8431d8f28b4963ead80557fcbb6413edc57c4118441c63cb57da36a036cff241",
+  "model": "bc621e369d0dd1fbf59bafa4565b445f7cc2d3aa29bfc92b9b6e9fe5aa045b29"
+}
