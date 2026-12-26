@@ -89,4 +89,12 @@ def update():
          '[当前调度状态](STATUS.json) · [锁定设计](plans/frozen.json) · [逐任务时延](results/per_task_time.csv) · [已完成配对](results/paired.csv)','',
          '运行目录下执行 `bash reproduce_commands.sh inspect` 查看状态，执行 `bash reproduce_commands.sh resume` 接续。']
     write(D/'RETURN.md','\n'.join(hd)+'\n')
-if __name__=='__main__':update()
+if __name__=='__main__':
+    if (D/'plans/scope_1900.json').exists() and (RT/'master.json').exists():
+        from scope1900 import tick
+        if alive(read(RT/'master.json')['pid']):tick()
+        if (D/'src/edition1900.py').exists():
+            import edition1900
+            edition1900.refresh()
+        else:update()
+    else:update()

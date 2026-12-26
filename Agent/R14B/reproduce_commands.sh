@@ -3,6 +3,7 @@ set -eo pipefail
 cd "$(dirname "$0")"
 umask 077
 source env.sh
+if [[ -e plans/scope_1900.json ]]; then source src/revised.sh "$@"; exit 0; fi
 case "${1:-inspect}" in
   inspect)
     "$EASY" src/monitor14.py
