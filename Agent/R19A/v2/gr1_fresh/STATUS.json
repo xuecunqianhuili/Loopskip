@@ -1,0 +1,1564 @@
+{
+ "pid": 2803301,
+ "peer_jobs": {
+  "5": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "ahead",
+    "pid": 1565309
+   },
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "2": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "6": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "3": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "1": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "7": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "0": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ],
+  "4": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 1311740
+   }
+  ]
+ },
+ "paused": {
+  "robotwin": {
+   "status": "PAUSED_BY_USER",
+   "signed": 84,
+   "finished": "2026-12-27T15:15:01+08:00",
+   "auto_resume": false
+  }
+ },
+ "heartbeat": "2026-12-29T17:12:38+08:00",
+ "phase": "CLOSED_LOOP_ACCEPTED_B1_UNMEASURED",
+ "scope": {
+  "time": "2026-12-27T15:13:47+08:00",
+  "active": [
+   "robocasa_gr1"
+  ],
+  "paused": [
+   "robotwin"
+  ],
+  "auto_resume": false,
+  "requested": "GR1 official E only, 4 x 1200"
+ },
+ "minimum_gpus": 0,
+ "minimum_cards": 0,
+ "ready_tasks": [],
+ "demand": 0,
+ "gpu_uuids": [],
+ "physical_limit": 8,
+ "shared_with_B": [],
+ "shared_with_A": [],
+ "borrowed": [],
+ "next_release": "GR1 当前评测分片的最后一局原子提交，显存压力优先退让最新并发。",
+ "devices": [
+  {
+   "egl": 0,
+   "id": 0,
+   "pci": "0000:3d:00.0",
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+   "vk": 0,
+   "watts": 183.6,
+   "mode": "Default",
+   "free_mib": 38470,
+   "used_mib": 42683,
+   "util": 0,
+   "memory_util": 29,
+   "jobs": [
+    {
+     "pid": 14422,
+     "user": "?",
+     "cmd": "/home/tqzheng/project/SceneAssembly/p5e21/../p5e7/env/infer/bin/python -Bu worker21.py 4B serve ",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "10078 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/tqzheng/project/SceneAssembly/p5e21/../p5e7/env/infer/bin/python"
+    },
+    {
+     "pid": 1316443,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6274 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3866288,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6794 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866287,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6920 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866289,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6978 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885546,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5586 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 1,
+   "id": 1,
+   "pci": "0000:42:00.0",
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+   "vk": 1,
+   "watts": 132.3,
+   "mode": "Default",
+   "free_mib": 47831,
+   "used_mib": 33322,
+   "util": 0,
+   "memory_util": 36,
+   "jobs": [
+    {
+     "pid": 1316441,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6274 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3866291,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "7386 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866290,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6788 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866292,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "7208 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885455,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5622 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 2,
+   "id": 2,
+   "pci": "0000:61:00.0",
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "vk": 2,
+   "watts": 177.3,
+   "mode": "Default",
+   "free_mib": 55238,
+   "used_mib": 25915,
+   "util": 0,
+   "memory_util": 26,
+   "jobs": [
+    {
+     "pid": 1316381,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6484 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3866293,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6792 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866294,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6956 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885393,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5622 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    },
+    {
+     "pid": 3886013,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "12 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [
+    "3883981 /home/jmguo/code/LooSkip/Agent/.gpu_dispatch/gpu/GPU-e846c8a6-3b0e-d274-498f-784b1717edce.lock"
+   ],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 3,
+   "id": 3,
+   "pci": "0000:67:00.0",
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+   "vk": 3,
+   "watts": 127.7,
+   "mode": "Default",
+   "free_mib": 39457,
+   "used_mib": 41695,
+   "util": 0,
+   "memory_util": 29,
+   "jobs": [
+    {
+     "pid": 1316440,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6286 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 2749238,
+     "user": "?",
+     "cmd": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V3/.local/rua/RUABench-Policy/upstream_deps/openpi/.venv/bin/python -u /home/yssong/code/agentic_robot_harness_RSI/idea2/V5/rua/policy_serve",
+     "cwd": "",
+     "ppid": 2749233,
+     "kind": "C",
+     "memory": "8636 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V3/.local/rua/RUABench-Policy/upstream_deps/openpi/.venv/bin/python"
+    },
+    {
+     "pid": 3866296,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "7198 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866297,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6924 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866295,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6994 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885510,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5602 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 4,
+   "id": 4,
+   "pci": "0000:ad:00.0",
+   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+   "vk": 4,
+   "watts": 143.3,
+   "mode": "Default",
+   "free_mib": 37628,
+   "used_mib": 43525,
+   "util": 0,
+   "memory_util": 33,
+   "jobs": [
+    {
+     "pid": 1302139,
+     "user": "?",
+     "cmd": "python -B -u worker29.py --swap ",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "17944 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 1316444,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6218 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3866299,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6936 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866298,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6782 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885705,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5600 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 5,
+   "id": 5,
+   "pci": "0000:b1:00.0",
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+   "vk": 5,
+   "watts": 130.2,
+   "mode": "Default",
+   "free_mib": 53132,
+   "used_mib": 28021,
+   "util": 0,
+   "memory_util": 39,
+   "jobs": [
+    {
+     "pid": 1316417,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6274 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 1565309,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u -B src/latent19.py ahead ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1565285,
+     "kind": "C",
+     "memory": "2124 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3866300,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6978 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3866301,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_shared.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fi",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6978 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885424,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5622 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 6,
+   "id": 6,
+   "pci": "0000:d0:00.0",
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+   "vk": 6,
+   "watts": 103.9,
+   "mode": "Default",
+   "free_mib": 56862,
+   "used_mib": 24291,
+   "util": 0,
+   "memory_util": 31,
+   "jobs": [
+    {
+     "pid": 1316382,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6274 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3811613,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_e2e.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fixed",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6776 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3884385,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5622 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    },
+    {
+     "pid": 3885747,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5582 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 7,
+   "id": 7,
+   "pci": "0000:d3:00.0",
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "vk": 7,
+   "watts": 154.0,
+   "mode": "Default",
+   "free_mib": 37382,
+   "used_mib": 43770,
+   "util": 0,
+   "memory_util": 37,
+   "jobs": [
+    {
+     "pid": 581153,
+     "user": "?",
+     "cmd": "python -u resident28.py eden7 ",
+     "cwd": "",
+     "ppid": 581150,
+     "kind": "C",
+     "memory": "18274 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 1316442,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 1311740,
+     "kind": "C",
+     "memory": "6274 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3811615,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_e2e.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fixed",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6780 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3811614,
+     "user": "?",
+     "cmd": "/home/rliu/miniconda3/envs/verl/bin/python /home/rliu/code/www27/results/table4_reproduction_v1/src/run_table4_e2e.py --data-path /home/rliu/code/www27/results/depth_ablation/llama3_3b_fixed",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "6774 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/miniconda3/envs/verl/bin/python"
+    },
+    {
+     "pid": 3885625,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/easywam/bin/python -u src/democ.py worker ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R21C",
+     "ppid": 3883981,
+     "kind": "C",
+     "memory": "5622 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/easywam/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  }
+ ],
+ "jobs": [],
+ "required_mib": {
+  "resident_probe": 21000,
+  "resident_score": 19200,
+  "robocasa_gr1_gate": 11300,
+  "robocasa_gr1": 10000,
+  "additional_lane": 2300,
+  "text": 16200,
+  "b1": "exclusive"
+ },
+ "progress": {
+  "robocasa_gr1": {
+   "F60": {
+    "done": 1200,
+    "reused": 0,
+    "new": 1200,
+    "denominator": 1200,
+    "status": "ACCEPTED",
+    "successes": 629
+   },
+   "U36": {
+    "done": 1200,
+    "reused": 0,
+    "new": 1200,
+    "denominator": 1200,
+    "status": "ACCEPTED",
+    "successes": 623
+   },
+   "P42": {
+    "done": 1200,
+    "reused": 0,
+    "new": 1200,
+    "denominator": 1200,
+    "status": "ACCEPTED",
+    "successes": 630
+   },
+   "BS2-42": {
+    "done": 1200,
+    "reused": 0,
+    "new": 1200,
+    "denominator": 1200,
+    "status": "ACCEPTED",
+    "successes": 655
+   }
+  }
+ },
+ "reused": 0,
+ "pending_reconfirmation": 0,
+ "new": 4800,
+ "remaining": 0,
+ "scheduled_remaining": 0,
+ "latency": {
+  "robocasa_gr1": "PENDING"
+ },
+ "blockers": [
+  "用户要求仅离线验收，已停止派发。独占 B1 缺测。最终科研报告见 Agent/R19A/RETURN.md。"
+ ],
+ "resources": {
+  "robocasa_gr1": {
+   "asof": 1798535557.985359,
+   "wait_reviewed": true,
+   "interruption_s": 0,
+   "execution_blocked": false,
+   "last_evidence_s": 1798385698.753924,
+   "no_progress_s": 149859.2314350605,
+   "stalled": false,
+   "committed": 4800,
+   "remaining": 0,
+   "recent_count": 0,
+   "recent_window_s": 7200.0,
+   "assigned_environments": 0,
+   "active_environments": 0,
+   "weight_placement": {
+    "shared_resident": 4800
+   },
+   "distinct_tasks": 0,
+   "paired_BS2": {
+    "F60": 1200,
+    "U36": 1200,
+    "P42": 1200
+   },
+   "paths": {
+    "F60": {
+     "done": 1200,
+     "queries": 72000,
+     "modes": {
+      "tabletop": 1200
+     },
+     "timed_s": 115805.40750855248,
+     "planning_s": 58577.06739314011,
+     "simulation_and_ipc_s": 56423.23852821969,
+     "setup_s": 15174.538168214436
+    },
+    "U36": {
+     "done": 1200,
+     "queries": 72000,
+     "modes": {
+      "tabletop": 1200
+     },
+     "timed_s": 113024.25786260475,
+     "planning_s": 56004.171908026736,
+     "simulation_and_ipc_s": 56210.43627419486,
+     "setup_s": 15509.245790133078
+    },
+    "P42": {
+     "done": 1200,
+     "queries": 72000,
+     "modes": {
+      "tabletop": 1200
+     },
+     "timed_s": 133332.84598256403,
+     "planning_s": 78054.85378372081,
+     "simulation_and_ipc_s": 54533.38257470325,
+     "setup_s": 16148.580337221269
+    },
+    "BS2-42": {
+     "done": 1200,
+     "queries": 72000,
+     "modes": {
+      "tabletop": 1200
+     },
+     "timed_s": 133778.07759118738,
+     "planning_s": 78358.74019328621,
+     "simulation_and_ipc_s": 54704.6340836453,
+     "setup_s": 15666.476314983272
+    }
+   },
+   "episodes_h": null,
+   "eta_s": 0,
+   "screen_s": 0,
+   "setup_s": 62498.840610552055,
+   "planning_s": 270994.8332781739,
+   "simulation_and_ipc_s": 221871.6914607631,
+   "wall_score_s": 28389.31172966957,
+   "memory_wait_s": 149814.69103217125,
+   "memory_blocked": true,
+   "off_service_s": 149818.2412929535,
+   "gpu_hours": 64.17547099742625,
+   "leases": {
+    "score": {
+     "gpu_hours": 53.58101659940349,
+     "peak_mib": 17529
+    },
+    "gate": {
+     "gpu_hours": 0.0,
+     "peak_mib": 0
+    },
+    "pilot": {
+     "gpu_hours": 0.07256281693776448,
+     "peak_mib": 5889
+    },
+    "text": {
+     "gpu_hours": 10.511501935587988,
+     "peak_mib": 11522
+    },
+    "textbench": {
+     "gpu_hours": 0.01038964549700419,
+     "peak_mib": 11522
+    },
+    "timing": {
+     "gpu_hours": 0.0,
+     "peak_mib": 0
+    },
+    "placement": {
+     "gpu_hours": 0.0,
+     "peak_mib": 0
+    }
+   },
+   "expert_scenes_h": null,
+   "screening_eta_s": null,
+   "active_services": 0,
+   "closure_wall": {
+    "release_unix": 1798357282.2965393,
+    "last_episode_unix": 1798385698.753924,
+    "elapsed_s": 28416.457384586334,
+    "episodes_h": 608.09832014363,
+    "equivalent_1200_s": 7104.114346146584,
+    "control_steps": 3456000,
+    "plans": 288000,
+    "episode_mean_s": 116.34154782405432,
+    "episode_median_s": 117.26753041546908
+   }
+  }
+ },
+ "deficit": {
+  "robocasa_gr1": [
+   {
+    "id": 0,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 36744,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 1,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 46105,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 2,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": true,
+    "excluded": true,
+    "net_free_mib": 35478,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 3,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 37743,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 4,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 31711,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 5,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 39443,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 6,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 49200,
+    "net_missing_mib": 0
+   },
+   {
+    "id": 7,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false,
+    "net_free_mib": 35656,
+    "net_missing_mib": 0
+   }
+  ]
+ },
+ "eta_s": {
+  "robocasa_gr1": 0
+ },
+ "gpu_hours": 51.740495234264266,
+ "per_uuid_hours": {
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": 6.885257523655891,
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": 6.871687844263183,
+  "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819": 6.80718998544746,
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e": 7.649246292710305,
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": 7.6796818402078415,
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": 7.885919924908214,
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": 7.9615118230713735
+ },
+ "job_hours": 64.17547099742625,
+ "shared_admission": {
+  "0": {
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+   "free_mib": 38470,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  },
+  "1": {
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+   "free_mib": 47831,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  },
+  "2": {
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "free_mib": 55238,
+   "gr1": "GR1 exclusion",
+   "expert": "scope or exclusive timing"
+  },
+  "3": {
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+   "free_mib": 39457,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  },
+  "4": {
+   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+   "free_mib": 37628,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  },
+  "5": {
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+   "free_mib": 53132,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  },
+  "6": {
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+   "free_mib": 56862,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  },
+  "7": {
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "free_mib": 37382,
+   "gr1": "OK",
+   "expert": "scope or exclusive timing"
+  }
+ },
+ "no_progress_s": 149859.2314350605,
+ "stalled_domains": {},
+ "stalled": false,
+ "peer_release": "仅按显存风险、任务完成或训练拓扑调整在安全边界释放",
+ "peer_gpu_uuids": [
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+  "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+ ],
+ "domain_status": {
+  "robocasa_gr1": "CLOSED_LOOP_ACCEPTED"
+ },
+ "inspection_interval_s": 1200,
+ "adaptive": {
+  "time": 1798535557.8432314,
+  "heartbeat": "2026-12-29T17:12:37+08:00",
+  "since": 1798385739.6348243,
+  "stable_s": 149818.20840716362,
+  "topology": {},
+  "host": {
+   "ticks": 3388641671,
+   "idle": 1048049527,
+   "io": 1777245,
+   "psi": 1.19,
+   "load": 44.38720703125,
+   "n": 56,
+   "ram_free_gb": 3884.811294555664,
+   "busy": 0.7988008350593419,
+   "io_pct": 0.12287536574941645
+  },
+  "devices": {
+   "0": {
+    "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+    "free_mib": 38470,
+    "A_mib": 0,
+    "B_extra": 1726,
+    "guarded": 0,
+    "external_reserve": 0,
+    "head": 36744,
+    "util": 0,
+    "memory_util": 29,
+    "watts": 183.6,
+    "lanes": 0,
+    "workers": []
+   },
+   "1": {
+    "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "free_mib": 47831,
+    "A_mib": 0,
+    "B_extra": 1726,
+    "guarded": 0,
+    "external_reserve": 0,
+    "head": 46105,
+    "util": 0,
+    "memory_util": 36,
+    "watts": 132.3,
+    "lanes": 0,
+    "workers": []
+   },
+   "2": {
+    "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "free_mib": 55238,
+    "A_mib": 0,
+    "B_extra": 1516,
+    "guarded": 0,
+    "external_reserve": 18244,
+    "head": 35478,
+    "util": 0,
+    "memory_util": 26,
+    "watts": 177.3,
+    "lanes": 0,
+    "workers": []
+   },
+   "3": {
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "free_mib": 39457,
+    "A_mib": 0,
+    "B_extra": 1714,
+    "guarded": 0,
+    "external_reserve": 0,
+    "head": 37743,
+    "util": 0,
+    "memory_util": 29,
+    "watts": 127.7,
+    "lanes": 0,
+    "workers": []
+   },
+   "4": {
+    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+    "free_mib": 37628,
+    "A_mib": 0,
+    "B_extra": 1782,
+    "guarded": 0,
+    "external_reserve": 4135,
+    "head": 31711,
+    "util": 0,
+    "memory_util": 33,
+    "watts": 143.3,
+    "lanes": 0,
+    "workers": []
+   },
+   "5": {
+    "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+    "free_mib": 53132,
+    "A_mib": 0,
+    "B_extra": 2702,
+    "guarded": 0,
+    "external_reserve": 10987,
+    "head": 39443,
+    "util": 0,
+    "memory_util": 39,
+    "watts": 130.2,
+    "lanes": 0,
+    "workers": []
+   },
+   "6": {
+    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+    "free_mib": 56862,
+    "A_mib": 0,
+    "B_extra": 1726,
+    "guarded": 0,
+    "external_reserve": 5936,
+    "head": 49200,
+    "util": 0,
+    "memory_util": 31,
+    "watts": 103.9,
+    "lanes": 0,
+    "workers": []
+   },
+   "7": {
+    "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+    "free_mib": 37382,
+    "A_mib": 0,
+    "B_extra": 1726,
+    "guarded": 0,
+    "external_reserve": 0,
+    "head": 35656,
+    "util": 0,
+    "memory_util": 37,
+    "watts": 154.0,
+    "lanes": 0,
+    "workers": []
+   }
+  },
+  "n": 0,
+  "samples": [],
+  "text": {},
+  "aux_text": {},
+  "encoding_busy": 0.0,
+  "rate": {
+   "commits": 0,
+   "duration": 1200.0,
+   "hourly": 0.0,
+   "controls_s": 0.0,
+   "plans_s": 0.0,
+   "devices": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   }
+  },
+  "last20": {
+   "commits": 0,
+   "duration": 1200.0,
+   "hourly": 0.0,
+   "controls_s": 0.0,
+   "plans_s": 0.0,
+   "devices": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0
+   }
+  },
+  "peer": {
+   "stage": "离线续训",
+   "heartbeat": "2026-12-29T17:12:20+08:00",
+   "samples_s_last_100": 47.54024183485033,
+   "samples_s": 39.46666666666667,
+   "steps_per_hour": 1110.0
+  },
+  "extra_hold": [],
+  "addition": null,
+  "cooldown": 0
+ },
+ "packing": {
+  "stage": "observe",
+  "reason": "plateau",
+  "until": 1798375785.3646934,
+  "previous": 7,
+  "after": {
+   "commits": 211,
+   "duration": 1200.0,
+   "hourly": 633.0,
+   "controls_s": 126.6,
+   "plans_s": 10.55,
+   "devices": {
+    "0": 0,
+    "1": 26,
+    "2": 0,
+    "3": 59,
+    "4": 27,
+    "5": 45,
+    "6": 45,
+    "7": 9
+   }
+  },
+  "trend": 0.0082523347861585,
+  "gain": 0.014423076923076872,
+  "wait_for_turnover": {
+   "1809913": [
+    3,
+    7
+   ],
+   "1973904": [
+    5,
+    5
+   ],
+   "2195461": [
+    7,
+    1
+   ],
+   "2373335": [
+    4,
+    3
+   ],
+   "2995795": [
+    6,
+    1
+   ],
+   "1918870": [
+    6,
+    4
+   ],
+   "3713032": [
+    1,
+    3
+   ]
+  },
+  "updated": "2026-12-27T20:09:45+08:00",
+  "checked": 1798379829.655788
+ },
+ "closed_loop": "ACCEPTED",
+ "score_root": "/home/jmguo/code/LooSkip/Agent/R19A/v2/gr1_fresh/results/robocasa_gr1",
+ "share_ready": true,
+ "recent_20m": {
+  "steps": 0,
+  "queries": 0,
+  "steps_s": 0.0,
+  "queries_s": 0.0,
+  "queue_s": 0,
+  "commits": 0,
+  "unique_tasks": 0,
+  "episodes_h": 0.0,
+  "interval_s": 1200,
+  "per_path": {
+   "F60": 0,
+   "U36": 0,
+   "P42": 0,
+   "BS2-42": 0
+  },
+  "setup_s": 0,
+  "planning_s": 0,
+  "simulation_s": 0
+ },
+ "total": 4800,
+ "last_20m_eta_h": null,
+ "campaign": "gr1_fresh",
+ "root": "/home/jmguo/code/LooSkip/Agent/R19A/v2/gr1_fresh",
+ "score_release": {
+  "status": "READY",
+  "mode": "fast",
+  "unix": 1798357282.2965393,
+  "time": "2026-12-27T15:41:22+08:00",
+  "code": {
+   "engine19.py": "34c2998caa3b891acbb3134e0e621383c881b93937f00f051fb6c9fe2c489560",
+   "simfast19.py": "e6abf21e29488dd1d2e7f1f4181772efaafbe039d2fe20039159542a4910847d",
+   "textserver19.py": "5c62dd5c6dc0b773249df6575450b1a3aeb2d2e2d8bf3d1006ed53bfa2e72e74",
+   "request19.py": "718fe9d73046fcfd3e3a3b03d1351cb218678e12a965b6601ec18f3e9e221d72",
+   "episodes19.py": "102ae1d89417db6abda5a49fa27a7093db8addeea76d4de330042679ee75ed5d",
+   "paths19.py": "e115a5769d950b6f598177c2f170b53c0370d8d8930b2883760fd9b4f11ad559",
+   "service19.py": "3ce5e65631cb9395d76ee1082cd66772cce30537d3518707202b1a4e7bbd4109",
+   "resident19.py": "4f32ed8cc9b63dc8fe1eb36e03b03346f21012f4fd0ffdc36889b55dcea187a6"
+  },
+  "campaign": "gr1_fresh",
+  "weight": {
+   "checkpoint": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E/policy.pt",
+   "checkpoint_sha256": "1269f152bf669beabc6967073be0403a22666653e73611d26fdf5bfdcc0f3932",
+   "stats": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E/dataset_stats.json",
+   "stats_sha256": "4c5e6d8b68c947665b0729cb7de3eaf7472f815e83428bc86ede5eeb7474c544"
+  },
+  "protocol": "30875f369aa31b0be31197523bb9be476aaa42fa9bd99c93524908e5ee278658",
+  "layout": {
+   "path": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/official_e_fp32/plans/eval/0afad53dc4dddc42c3fa7a5bfcc9517bf465303e676a33d039079e9243d57085/layout.json",
+   "sha256": "307a794df8bce7ef17d9bc9136fccd81b591feb2c641883cf32c5b08e5e02da4"
+  },
+  "scoring_target": 4800,
+  "carry_scores": 0,
+  "diagnostic": "6c89855262a5a4ec4eea3f1367c6493677df319c83fa0045a65376c9dfe3e7dc",
+  "measurements": {
+   "native": {
+    "setup_s": 28.397559004020877,
+    "episode_s": 61.16561518498929,
+    "planning_s": 18.458464231691323,
+    "simulation_wait_s": 42.47097786399536,
+    "render": {
+     "deferred": 0,
+     "real": 720
+    },
+    "timing": {
+     "ipc.recv_plan": [
+      60,
+      18444.22221
+     ],
+     "ipc.send_plan": [
+      60,
+      164.62849
+     ],
+     "reset": [
+      1,
+      10459.54913
+     ],
+     "reset.mj_step1": [
+      250,
+      181.04065
+     ],
+     "reset.mj_step2": [
+      250,
+      52.43579
+     ],
+     "reset.mjr_readPixels": [
+      2,
+      9.25294
+     ],
+     "reset.mjr_render": [
+      2,
+      92.81975
+     ],
+     "setup": [
+      1,
+      14683.06749
+     ],
+     "setup.mj_step1": [
+      250,
+      189.99514
+     ],
+     "setup.mj_step2": [
+      250,
+      221.57768
+     ],
+     "setup.mjr_readPixels": [
+      3,
+      15.75329
+     ],
+     "setup.mjr_render": [
+      3,
+      80.82838
+     ],
+     "step": [
+      60,
+      42486.37444
+     ],
+     "step.mj_step1": [
+      18000,
+      13968.67041
+     ],
+     "step.mj_step2": [
+      18000,
+      4210.56849
+     ],
+     "step.mjr_readPixels": [
+      720,
+      3418.89167
+     ],
+     "step.mjr_render": [
+      720,
+      752.16109
+     ]
+    },
+    "sha256": "527f07719406210a4be9d394cda8f31d9f8a1acd412b88f2aeeb8e9b289a4ed5"
+   },
+   "fast": {
+    "setup_s": 28.296624576032627,
+    "episode_s": 55.88311143696774,
+    "planning_s": 18.158988520270213,
+    "simulation_wait_s": 37.44077390705934,
+    "render": {
+     "deferred": 660,
+     "real": 60
+    },
+    "timing": {
+     "ipc.recv_plan": [
+      60,
+      18243.8969
+     ],
+     "ipc.send_plan": [
+      60,
+      61.02224
+     ],
+     "reset": [
+      1,
+      10527.01069
+     ],
+     "reset.mj_step1": [
+      250,
+      194.64232
+     ],
+     "reset.mj_step2": [
+      250,
+      59.53929
+     ],
+     "reset.mjr_readPixels": [
+      2,
+      10.58812
+     ],
+     "reset.mjr_render": [
+      2,
+      70.46509
+     ],
+     "setup": [
+      1,
+      14872.61312
+     ],
+     "setup.mj_step1": [
+      250,
+      192.82485
+     ],
+     "setup.mj_step2": [
+      250,
+      224.19761
+     ],
+     "setup.mjr_readPixels": [
+      3,
+      28.93253
+     ],
+     "setup.mjr_render": [
+      3,
+      70.55956
+     ],
+     "step": [
+      60,
+      37514.8134
+     ],
+     "step.mj_step1": [
+      18000,
+      13719.21915
+     ],
+     "step.mj_step2": [
+      18000,
+      4180.10546
+     ],
+     "step.mjr_readPixels": [
+      60,
+      267.03805
+     ],
+     "step.mjr_render": [
+      60,
+      66.11738
+     ]
+    },
+    "sha256": "6ba733bdfad48db2310393ab1af08e8b2ba7ada522e8cba5a4ffc1dc2a6bc7d4"
+   }
+  },
+  "acceleration": "B1 independent cameras. Full fresh BF16 T5 forward per request. Render all consumed boundary frames with the pinned EGL configuration. Preserve native sampling clock, time and physics."
+ }
+}

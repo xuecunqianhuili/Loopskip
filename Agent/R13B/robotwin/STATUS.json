@@ -9,9 +9,9 @@
   },
   "timing": {
    "accepted_steps_s": 158581.2331009458,
-   "beijing": "2026-12-26T20:07:29+08:00",
+   "beijing": "2026-12-26T22:24:59+08:00",
    "eval_stage": "RUNNING",
-   "eval_wall_s": 4084.0,
+   "eval_wall_s": 12343.0,
    "first_train_start_bjt": "2026-12-24T22:38:18+08:00",
    "formal_batch": 128,
    "formal_occupied_s": 158787.07347154617,
@@ -102,32 +102,8 @@
   "step": 10801,
   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
  },
- "ahead_job": {
-  "cmd": [
-   "/home/jmguo/miniconda3/envs/loopskip/bin/python",
-   "-u",
-   "/home/jmguo/code/LooSkip/Agent/R13B/shared/src/ahead13.py",
-   "work"
-  ],
-  "device": [
-   {
-    "free_mib": 31018,
-    "id": 6,
-    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
-   }
-  ],
-  "end": "2026-12-26T18:55:39+08:00",
-  "limit_mib": 6200,
-  "peak_mib": 3268,
-  "pid": 4103864,
-  "rc": 0,
-  "release": null,
-  "seconds": 26.814034938812256,
-  "start": "2026-12-26T18:55:12+08:00"
- },
- "beijing": "2026-12-26T20:18:05+08:00",
+ "beijing": "2026-12-26T22:36:29.284945+08:00",
  "benchmark": "robotwin",
- "blocker": null,
  "capacity": null,
  "checks": {
   "G0.json": true,
@@ -150,296 +126,93 @@
   "rate": 8.480052748197311
  },
  "download": null,
- "elapsed_s": 173405,
+ "elapsed_s": 181228,
  "eval": {
-  "acceleration": "31be4ec1d8187e1aaad34688cb745a015300a699a4f03739070c987394a24ef3",
+  "beijing": "2026-12-26T22:28:26+08:00",
   "candidate": "F",
-  "committed": 281,
-  "episodes_per_hour": 288.5258171595065,
-  "eta_s": 121266.09793347286,
+  "checks": {
+   "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": {
+    "certified": false,
+    "cold": 1,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": {
+    "certified": false,
+    "cold": 0,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": {
+    "certified": false,
+    "cold": 0,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": {
+    "certified": false,
+    "cold": 1,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": {
+    "certified": false,
+    "cold": 9,
+    "interrupt": 1,
+    "resume": 0,
+    "step0": 1
+   }
+  },
+  "command": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/reproduce_commands.sh",
+  "committed": 0,
+  "controller": 2961506,
+  "details": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/RETURN.md",
+  "disk_free_gib": 12225,
+  "domain_phase": "BLOCKED",
+  "episodes_per_hour": null,
+  "eta_s": null,
   "expected": 10000,
-  "full_elapsed_s": 3506.09872613498,
-  "gpu_mib_high_water": {
-   "cold": 11528,
-   "full": 14926,
-   "step0": 9866
+  "gpu": [],
+  "gr1": {
+   "stage": "PAUSED",
+   "verified": 264,
+   "workers": []
   },
-  "gpu_snapshot": [
-   {
-    "free_mib": 7135,
-    "id": 0,
-    "jobs": [
-     [
-      14422,
-      "10078",
-      "shared"
-     ],
-     [
-      2869734,
-      "38276",
-      "shared"
-     ],
-     [
-      1216381,
-      "15390",
-      "shared"
-     ],
-     [
-      1921607,
-      "10128",
-      "shared"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
-   },
-   {
-    "free_mib": 4635,
-    "id": 1,
-    "jobs": [
-     [
-      2869735,
-      "38276",
-      "shared"
-     ],
-     [
-      4042000,
-      "15434",
-      "shared"
-     ],
-     [
-      392349,
-      "11899",
-      "shared"
-     ],
-     [
-      1979924,
-      "10128",
-      "shared"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
-   },
-   {
-    "free_mib": 16690,
+  "graph_replays": 0,
+  "monitor": 2961492,
+  "phase": null,
+  "pid": 2961506,
+  "primary": {
+   "egl": 7,
+   "id": 7,
+   "pci": "0000:d3:00.0",
+   "renderer": {
+    "egl": 2,
     "id": 2,
-    "jobs": [
-     [
-      2869736,
-      "38276",
-      "shared"
-     ],
-     [
-      3764730,
-      "15238",
-      "shared"
-     ],
-     [
-      2140089,
-      "10128",
-      "shared"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+    "pci": "0000:61:00.0",
+    "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "vk": 2
    },
-   {
-    "free_mib": 14092,
-    "id": 3,
-    "jobs": [
-     [
-      2869737,
-      "38276",
-      "shared"
-     ],
-     [
-      250931,
-      "11511",
-      "shared"
-     ],
-     [
-      2031016,
-      "3518",
-      "R13B"
-     ],
-     [
-      2072704,
-      "2762",
-      "R13B"
-     ],
-     [
-      2140090,
-      "10128",
-      "shared"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
-   },
-   {
-    "free_mib": 13068,
-    "id": 4,
-    "jobs": [
-     [
-      1302139,
-      "17944",
-      "shared"
-     ],
-     [
-      2869738,
-      "38276",
-      "shared"
-     ],
-     [
-      1148600,
-      "4768",
-      "R13B"
-     ],
-     [
-      1196904,
-      "7048",
-      "R13B"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
-   },
-   {
-    "free_mib": 23179,
-    "id": 5,
-    "jobs": [
-     [
-      2869739,
-      "38276",
-      "shared"
-     ],
-     [
-      3240684,
-      "13746",
-      "shared"
-     ],
-     [
-      2154570,
-      "3518",
-      "R13B"
-     ],
-     [
-      2197141,
-      "2376",
-      "R13B"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
-   },
-   {
-    "free_mib": 19933,
-    "id": 6,
-    "jobs": [
-     [
-      2869740,
-      "38276",
-      "shared"
-     ],
-     [
-      3581255,
-      "11709",
-      "shared"
-     ],
-     [
-      1439157,
-      "10128",
-      "shared"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
-   },
-   {
-    "free_mib": 12517,
-    "id": 7,
-    "jobs": [
-     [
-      581153,
-      "18274",
-      "shared"
-     ],
-     [
-      2869741,
-      "38276",
-      "shared"
-     ],
-     [
-      1739901,
-      "12025",
-      "shared"
-     ]
-    ],
-    "r14c": false,
-    "util": 0,
-    "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
-   }
-  ],
-  "phase": "SCORED",
-  "pid": 530866,
-  "qualified": [
-   "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
-   "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
-   "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
-   "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
-   "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
-  ],
-  "services": {
-   "3:0": {
-    "cell": 0,
-    "kind": "full",
-    "live_mib": 6280,
-    "log": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/logs/eval/e5c380b8b4af97990b77e6ac2dc936ec3baec8a6a43c405308700bd512387422/gpu3-full-0-None-1798287319453087284.log",
-    "peak_mib": 6280,
-    "pid": 2031016,
-    "required_free_mib": 20814,
-    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
-    "worker": 0
-   },
-   "4:0": {
-    "cell": 1,
-    "kind": "full",
-    "live_mib": 11816,
-    "log": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/logs/eval/e5c380b8b4af97990b77e6ac2dc936ec3baec8a6a43c405308700bd512387422/gpu4-full-1-None-1798284600778952946.log",
-    "peak_mib": 14856,
-    "pid": 1148600,
-    "required_free_mib": 20480,
-    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
-    "worker": 1
-   },
-   "5:0": {
-    "cell": 4,
-    "kind": "full",
-    "live_mib": 5894,
-    "log": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/logs/eval/e5c380b8b4af97990b77e6ac2dc936ec3baec8a6a43c405308700bd512387422/gpu5-full-4-None-1798287377618409189.log",
-    "peak_mib": 5894,
-    "pid": 2154570,
-    "required_free_mib": 20814,
-    "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
-    "worker": 4
-   }
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "vk": 7
   },
-  "sig": "e5c380b8b4af97990b77e6ac2dc936ec3baec8a6a43c405308700bd512387422",
-  "stage": "RUNNING",
-  "time": "2026-12-26T20:18:01+08:00",
-  "waiting_for_training": false
+  "report": null,
+  "sig": "4529615783dcac2467fdf717f7bc88e048e876a8c89fcb747cfdecf8c86ac786",
+  "stage": "PAUSED",
+  "target_scene_verified": false,
+  "time": "2026-12-26T22:28:26+08:00",
+  "verified": 0,
+  "why": "",
+  "workers": {}
  },
+ "evidence": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/STATUS.json",
  "first_update_verified": true,
  "framecache": null,
- "free_GiB": 12346,
+ "free_GiB": 12225,
  "gate_frames": {
   "alloc_mib": 2544,
   "beijing": "2026-12-24T22:15:19+08:00",
@@ -453,278 +226,7 @@
   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
  },
  "global_step": 10850,
- "gpu": [
-  {
-   "free_mib": 6610,
-   "id": 0,
-   "jobs": [
-    [
-     14422,
-     "10078",
-     "shared"
-    ],
-    [
-     2869734,
-     "38276",
-     "shared"
-    ],
-    [
-     1216381,
-     "15390",
-     "shared"
-    ],
-    [
-     1921607,
-     "10128",
-     "shared"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
-  },
-  {
-   "free_mib": 4635,
-   "id": 1,
-   "jobs": [
-    [
-     2869735,
-     "38276",
-     "shared"
-    ],
-    [
-     4042000,
-     "15434",
-     "shared"
-    ],
-    [
-     392349,
-     "11899",
-     "shared"
-    ],
-    [
-     1979924,
-     "10128",
-     "shared"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
-  },
-  {
-   "free_mib": 16690,
-   "id": 2,
-   "jobs": [
-    [
-     2869736,
-     "38276",
-     "shared"
-    ],
-    [
-     3764730,
-     "15238",
-     "shared"
-    ],
-    [
-     2140089,
-     "10128",
-     "shared"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
-  },
-  {
-   "free_mib": 14092,
-   "id": 3,
-   "jobs": [
-    [
-     2869737,
-     "38276",
-     "shared"
-    ],
-    [
-     250931,
-     "11511",
-     "shared"
-    ],
-    [
-     2031016,
-     "3518",
-     "R13B"
-    ],
-    [
-     2072704,
-     "2762",
-     "R13B"
-    ],
-    [
-     2140090,
-     "10128",
-     "shared"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
-  },
-  {
-   "free_mib": 13068,
-   "id": 4,
-   "jobs": [
-    [
-     1302139,
-     "17944",
-     "shared"
-    ],
-    [
-     2869738,
-     "38276",
-     "shared"
-    ],
-    [
-     1148600,
-     "4768",
-     "R13B"
-    ],
-    [
-     1196904,
-     "7048",
-     "R13B"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
-  },
-  {
-   "free_mib": 23179,
-   "id": 5,
-   "jobs": [
-    [
-     2869739,
-     "38276",
-     "shared"
-    ],
-    [
-     3240684,
-     "13746",
-     "shared"
-    ],
-    [
-     2154570,
-     "3518",
-     "R13B"
-    ],
-    [
-     2197141,
-     "2376",
-     "R13B"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
-  },
-  {
-   "free_mib": 19933,
-   "id": 6,
-   "jobs": [
-    [
-     2869740,
-     "38276",
-     "shared"
-    ],
-    [
-     3581255,
-     "11709",
-     "shared"
-    ],
-    [
-     1439157,
-     "10128",
-     "shared"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
-  },
-  {
-   "free_mib": 12517,
-   "id": 7,
-   "jobs": [
-    [
-     581153,
-     "18274",
-     "shared"
-    ],
-    [
-     2869741,
-     "38276",
-     "shared"
-    ],
-    [
-     1739901,
-     "12025",
-     "shared"
-    ]
-   ],
-   "r14c": false,
-   "util": 0,
-   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
-  }
- ],
- "gpu_eligible": [
-  0,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7
- ],
- "job": {
-  "cmd": [
-   "/home/jmguo/miniconda3/envs/loopskip/bin/python",
-   "-u",
-   "/home/jmguo/code/LooSkip/Agent/R13B/shared/src/export13.py",
-   "clean"
-  ],
-  "device": [
-   {
-    "free_mib": 31061,
-    "id": 6,
-    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
-   }
-  ],
-  "end": "2026-12-26T18:59:12+08:00",
-  "env": {
-   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
-   "CUDA_VISIBLE_DEVICES": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
-   "HF_HOME": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/cache/hf",
-   "MASTER_PORT": "54983",
-   "PYTHONPATH": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/src:/home/jmguo/code/LooSkip/Agent/R13B/shared/src:/home/jmguo/code/LooSkip/third_git/LoopedWAM/src:/home/jmguo/code/LooSkip/third_git/LoopedWAM",
-   "TMPDIR": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/tmp"
-  },
-  "job": "clean-1798282725327293323",
-  "kind": "clean",
-  "limit_mib": 27334,
-  "path": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/logs/clean-1798282725327293323.log",
-  "peak_mib": 3680,
-  "pgid": 458894,
-  "pid": 458894,
-  "port": 54983,
-  "rc": 0,
-  "resource_release": false,
-  "seconds": 26.418926000595093,
-  "start": "2026-12-26T18:58:45+08:00"
- },
- "processes": {
-  "super": 3038955
- },
+ "previous_eval": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/review/e5c380b8b4af97990b77e6ac2dc936ec3baec8a6a43c405308700bd512387422/eval.json",
  "progress": {
   "batch_plan": "b6825e633cd46e1bdda470870839c5e4834cabc47fca37aeb41e3af3b1b9a8a1",
   "beijing": "2026-12-26T18:57:38+08:00",
@@ -787,12 +289,84 @@
   "weighted_ratio": 4.812238446157758,
   "zero_change_mse": 0.9407088275541339
  },
- "r14c": {
-  "beijing": "2026-12-24T22:29:11+08:00",
-  "controller": false,
-  "deadline": "2026-12-24T22:00:00+08:00",
-  "owners": {},
-  "remaining": 0
+ "recovery": {
+  "beijing": "2026-12-26T22:28:26+08:00",
+  "candidate": "F",
+  "checks": {
+   "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": {
+    "certified": false,
+    "cold": 1,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": {
+    "certified": false,
+    "cold": 0,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": {
+    "certified": false,
+    "cold": 0,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": {
+    "certified": false,
+    "cold": 1,
+    "interrupt": 0,
+    "resume": 0,
+    "step0": 1
+   },
+   "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": {
+    "certified": false,
+    "cold": 9,
+    "interrupt": 1,
+    "resume": 0,
+    "step0": 1
+   }
+  },
+  "command": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/reproduce_commands.sh",
+  "controller": 2961506,
+  "details": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/RETURN.md",
+  "disk_free_gib": 12225,
+  "domain_phase": "BLOCKED",
+  "episodes_per_hour": null,
+  "eta_s": null,
+  "expected": 10000,
+  "gpu": [],
+  "gr1": {
+   "stage": "PAUSED",
+   "verified": 264,
+   "workers": []
+  },
+  "graph_replays": 0,
+  "monitor": 2961492,
+  "phase": null,
+  "primary": {
+   "egl": 7,
+   "id": 7,
+   "pci": "0000:d3:00.0",
+   "renderer": {
+    "egl": 2,
+    "id": 2,
+    "pci": "0000:61:00.0",
+    "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+    "vk": 2
+   },
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "vk": 7
+  },
+  "report": null,
+  "sig": "4529615783dcac2467fdf717f7bc88e048e876a8c89fcb747cfdecf8c86ac786",
+  "stage": "PAUSED",
+  "target_scene_verified": false,
+  "verified": 0,
+  "why": "",
+  "workers": {}
  },
  "rms": {
   "alloc_mib": 2545,
@@ -820,44 +394,7 @@
   "valid_windows": 5415103,
   "windows": 6075103
  },
- "sidejob": {
-  "cmd": [
-   "/home/jmguo/miniconda3/envs/loopskip/bin/python",
-   "-u",
-   "/home/jmguo/code/LooSkip/Agent/R13B/shared/src/text13.py",
-   "3861",
-   "resident"
-  ],
-  "device": [
-   {
-    "free_mib": 72493,
-    "id": 3,
-    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
-   }
-  ],
-  "end": "2026-12-25T00:14:39+08:00",
-  "env": {
-   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
-   "CUDA_VISIBLE_DEVICES": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
-   "HF_HOME": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/cache/hf",
-   "MASTER_PORT": "55441",
-   "PYTHONPATH": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/src:/home/jmguo/code/LooSkip/Agent/R13B/shared/src:/home/jmguo/code/LooSkip/third_git/LoopedWAM/src:/home/jmguo/code/LooSkip/third_git/LoopedWAM",
-   "TMPDIR": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/tmp"
-  },
-  "job": "textfeed-1798128735816594733",
-  "kind": "textfeed",
-  "limit_mib": 62000,
-  "path": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/logs/textfeed-1798128735816594733.log",
-  "peak_mib": 10162,
-  "pgid": 2759642,
-  "pid": 2759642,
-  "port": 55441,
-  "rc": 0,
-  "resource_release": false,
-  "seconds": 143.00756406784058,
-  "start": "2026-12-25T00:12:16+08:00"
- },
- "stage": "EVAL",
+ "stage": "PAUSED",
  "started_bjt": "2026-12-24T20:08:00+08:00",
  "step": 10850,
  "step_goal": 10850,
@@ -874,7 +411,7 @@
   "written": 3861
  },
  "timing": {
-  "eval_eta_s": 121266.09793347286,
+  "eval_eta_s": null,
   "samples_s": 8.896135986637628,
   "training_eta_s": 0.0
  },
@@ -941,6 +478,29 @@
   "zero_change_mse": 0.9407088275541339
  },
  "validation": null,
- "waiting": null,
- "waiting_for": null
+ "auto_resume": false,
+ "active_workers": 0,
+ "active_gpu_mib": 0,
+ "reason": "user_requested_closeout",
+ "handoff": "/home/jmguo/code/LooSkip/Agent/R13B/RETURN.md",
+ "last_live_status": "/home/jmguo/code/LooSkip/Agent/R13B/shared/closeout_20261226_2227/paused_original/robotwin/STATUS.json",
+ "closeout": {
+  "training": "COMPLETE",
+  "GR1_E_committed": 264,
+  "GR1_F_legacy_complete": 1200,
+  "Twin_F_committed": 0,
+  "holds": [
+   "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/run/stop",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/run/stop_eval",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/run/stop",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/run/stop_eval",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/run/stop_pair",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/run/stop",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/run/stop_eval",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/official_e_fp32/run/stop",
+   "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/official_e_fp32/run/stop_eval"
+  ],
+  "gpu_snapshot": "/home/jmguo/code/LooSkip/Agent/R13B/shared/closeout_20261226_2227/final_gpu.json",
+  "active_pids": []
+ }
 }

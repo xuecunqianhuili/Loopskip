@@ -51,3 +51,7 @@ source shared/env.sh robocasa_gr1
 为了让主 E 评测在 F 结束后尽快并行，src/qualify_e_tail.py 在后台等候。它只有在 E 单卡先行进程正常交还 prestage_E.lock 且 F 的剩余任务都已有执行服务时才会申请空闲次卡，复用已锁定的 Step-0、冷启动和跨卡逐位检查。该进程不会启动正式局。F 有未派发任务、训练请求或显存压力时让出卡。GPU 2 仍按原签名排除。来不及完成的复测由主 E 调度器接续，主 E 只会在对应卡通过门禁后派发正式局。
 
 状态见 run/qualify_E_tail.json，日志见 logs/qualify_E_tail.log。logs/test_e_tail.log 保留了测试初次模拟数据不全和修正模拟数据后 8 项调度测试通过的记录。双模型同时运行的第一次验签快照见 [dual_active.json](../checks/pair/95d6fac48c0483fe02427d9dfa863d028e11fb61ff75803ada4a9071b565f4f4/dual_active.json)。后台服务在服务器上独立运行，关闭对话不影响进程。
+
+### 2026-12-26 晚间补充
+
+官方 E 后续在 [独立渲染协议](../official_e_fp32/RETURN.md) 下重新验收。[新轮次进度](../official_e_fp32/STATUS.json) 与本文原记录分开保存。原 106 局保留，禁止将两套像素协议的记录联合计分或用作同场景配对。

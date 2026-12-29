@@ -1,0 +1,107 @@
+{
+  "stage": "DONE",
+  "pid": 3001974,
+  "started": "2026-12-28T02:58:00.918982+00:00",
+  "active": {},
+  "wait_s": 1.0048725605010986,
+  "error": null,
+  "anchors": 7680,
+  "roots": 2560,
+  "branches": 15360,
+  "branch_total": 15360,
+  "suffix_steps": 1296856,
+  "waves": 1000,
+  "episodes": 4000,
+  "smoke_nulls": 48,
+  "smoke_b": 48,
+  "suffix_checks": 45,
+  "timing": "PASS",
+  "retries": 2,
+  "eta": null,
+  "phase_start": "2026-12-28T06:32:07.756430+00:00",
+  "rate_per_hour": null,
+  "heartbeat": "2026-12-28T06:35:06.228854+00:00",
+  "gpus": [],
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 17811,
+      "util": 0,
+      "temp": 49
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 23209,
+      "util": 0,
+      "temp": 40
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 24858,
+      "util": 0,
+      "temp": 43
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 21129,
+      "util": 0,
+      "temp": 54
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 18682,
+      "util": 0,
+      "temp": 50
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 22640,
+      "util": 0,
+      "temp": 40
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 31031,
+      "util": 0,
+      "temp": 54
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 18348,
+      "util": 0,
+      "temp": 57
+    }
+  },
+  "cpu_idle_cores": 17.65,
+  "children": {},
+  "stage_units": 999,
+  "stage_total": 1000,
+  "stage_elapsed_s": 6071.571319103241,
+  "eta_basis": "current stage, measured committed throughput",
+  "queue": 0,
+  "quarantine": [],
+  "progress_at": "2026-12-28T06:29:08.419160+00:00",
+  "empty_intervention": "PASS",
+  "last_failure": {
+    "time": "2026-12-28T03:14:32.694057+00:00",
+    "unix": 1798427672.6940763,
+    "pid": 125953,
+    "job": "production",
+    "gpu": 6,
+    "rc": 1,
+    "elapsed": 28.871044635772705,
+    "log": "logs/production-1798427643799694265.log",
+    "tail": "conda3/envs/easywam/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/Agent/R21/src/check21.py\", line 86, in certify\n    data=check(p,obs,full)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/Agent/R21/src/check21.py\", line 22, in check\n    a=evidence(p,args)\n  File \"/home/jmguo/code/LooSkip/Agent/R17/src/model_step0.py\", line 59, in evidence\n    out=p.plan(args,details=details)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/Agent/R21/src/dynamic21.py\", line 42, in plan\n    frame=prefill(self,args,timer)\n  File \"/home/jmguo/code/LooSkip/Agent/R16/src/dynamic16.py\", line 66, in prefill\n    latents=parent.encode_image(images)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/loopedwam.py\", line 97, in encode_image\n    return self.encode_video(image.unsqueeze(2))\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/loopedwam.py\", line 88, in encode_video\n    latents = self.vae.model.encode(video.to(device=self.device, dtype=dtype), self.vae.scale)\n  File \"/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/wan_video_vae.py\", line 992, in encode\n    out, self._enc_feat_map, self._enc_conv_idx = self.encoder(x[:, :, :1, :, :],\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/wan_video_vae.py\", line 579, in forward\n    x = self.conv1(x, feat_cache[idx])\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/jmguo/code/LooSkip/third_git/LoopedWAM/src/loopedwam/models/wan_video_vae.py\", line 52, in forward\n    return super().forward(x)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/nn/modules/conv.py\", line 723, in forward\n    return self._conv_forward(input, self.weight, self.bias)\n  File \"/home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/torch/nn/modules/conv.py\", line 718, in _conv_forward\n    return F.conv3d(\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 74.00 MiB. GPU 0 has a total capacity of 79.25 GiB of which 4.95 GiB is free. Process 2869740 has 37.38 GiB memory in use. Process 2474936 has 6.07 GiB memory in use. Process 4118571 has 10.17 GiB memory in use. Process 3002065 has 5.63 GiB memory in use. Process 3422386 has 5.63 GiB memory in use. Including non-PyTorch memory, this process has 3.59 GiB memory in use. 3.14 GiB allowed; Of the allocated memory 3.09 GiB is allocated by PyTorch, and 20.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"
+  },
+  "detail": "fit_recheck",
+  "deployment": "5a29cf42e855173a3e68b43a5256fa185f8376e60dc61a487998a61bdff0c756",
+  "dev_mean": 42.00023444826508,
+  "dev_proportions": [
+    0.16348859018443263,
+    0.6729446702094405,
+    0.16356673960612692
+  ],
+  "timing_gpu": 2,
+  "report_sha256": "d3a792a3a15a5a9355161edb8306f8839c5229ee752abfccc1cba108dbdd4c68",
+  "verified": "2026-12-28T06:35:06.212066+00:00"
+}

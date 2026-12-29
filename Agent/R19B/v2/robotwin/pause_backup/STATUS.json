@@ -1,0 +1,2507 @@
+{
+ "accepted": false,
+ "active": [
+  {
+   "args": [],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "src/fill19.py"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [
+    {
+     "id": 3,
+     "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+    }
+   ],
+   "domain": "robotwin",
+   "gpu": [
+    {
+     "free_mib": 15376,
+     "id": 3,
+     "idle": true,
+     "jobs": [
+      [
+       2869737,
+       "38276",
+       "shared"
+      ],
+      [
+       3229249,
+       "11938",
+       "shared"
+      ],
+      [
+       1251641,
+       "6232",
+       "R19B"
+      ],
+      [
+       1941144,
+       "3268",
+       "R19B"
+      ],
+      [
+       2128023,
+       "4702",
+       "R19A"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6232 MiB",
+       "owner": "R19B",
+       "pid": 1251641,
+       "ppid": 1239786,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "3268 MiB",
+       "owner": "R19B",
+       "pid": 1941144,
+       "ppid": 1929922,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "4702 MiB",
+       "owner": "R19A",
+       "pid": 2128023,
+       "ppid": 2128004,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "466 MiB",
+       "owner": "R19A",
+       "pid": 2188823,
+       "ppid": 2128023,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "816 MiB",
+       "owner": "R19A",
+       "pid": 2188829,
+       "ppid": 2128023,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869737,
+       "ppid": 2869427,
+       "user": "ylu"
+      },
+      {
+       "encoding": false,
+       "kind": "C+G",
+       "memory": "11938 MiB",
+       "owner": "external",
+       "pid": 3229249,
+       "ppid": 3225309,
+       "user": "rliu"
+      }
+     ],
+     "r13": null,
+     "r19": 2128004,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 64505,
+     "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+    }
+   ],
+   "gpu_hours": 0.06545748048358493,
+   "headroom_at_start": {
+    "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": 17456
+   },
+   "heartbeat": "2026-12-27T15:14:12+08:00",
+   "job": "R19Bv2-robotwin-fill-1798355417152176076",
+   "kind": "fill",
+   "limit_mib": 6092,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robotwin/logs/R19Bv2-robotwin-fill-1798355417152176076.log",
+   "peak_mib": 3268,
+   "pid": 1941144,
+   "port": 51809,
+   "seconds": 236.92509937286377,
+   "since": 1798355417.1563313,
+   "start": "2026-12-27T15:10:17+08:00",
+   "supervisor": 1929922,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robotwin-fill.lock"
+  },
+  {
+   "args": [],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "-m",
+    "torch.distributed.run",
+    "--nnodes=1",
+    "--nproc-per-node=4",
+    "--master-port=43251",
+    "--max-restarts=0",
+    "src/train19.py"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [
+    {
+     "id": 6,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    },
+    {
+     "id": 4,
+     "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+    },
+    {
+     "id": 5,
+     "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+    },
+    {
+     "id": 2,
+     "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+    }
+   ],
+   "domain": "robotwin",
+   "gpu": [
+    {
+     "free_mib": 4821,
+     "id": 6,
+     "idle": false,
+     "jobs": [
+      [
+       2869740,
+       "38276",
+       "shared"
+      ],
+      [
+       1184580,
+       "10561",
+       "shared"
+      ],
+      [
+       1275788,
+       "6496",
+       "R19B"
+      ],
+      [
+       1575578,
+       "15742",
+       "R19A"
+      ],
+      [
+       1647740,
+       "3268",
+       "R19B"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C+G",
+       "memory": "10561 MiB",
+       "owner": "external",
+       "pid": 1184580,
+       "ppid": 1181139,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6496 MiB",
+       "owner": "R19B",
+       "pid": 1275788,
+       "ppid": 1259216,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "15742 MiB",
+       "owner": "R19A",
+       "pid": 1575578,
+       "ppid": 1548935,
+       "user": "jmguo"
+      },
+      {
+       "encoding": true,
+       "kind": "C",
+       "memory": "3268 MiB",
+       "owner": "R19B",
+       "pid": 1647740,
+       "ppid": 1624686,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "949 MiB",
+       "owner": "R19A",
+       "pid": 1654580,
+       "ppid": 1575578,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "949 MiB",
+       "owner": "R19A",
+       "pid": 1654582,
+       "ppid": 1575578,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869740,
+       "ppid": 2869427,
+       "user": "ylu"
+      }
+     ],
+     "r13": null,
+     "r19": 1548935,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 76333,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    },
+    {
+     "free_mib": 7639,
+     "id": 4,
+     "idle": true,
+     "jobs": [
+      [
+       1302139,
+       "17944",
+       "shared"
+      ],
+      [
+       2869738,
+       "38276",
+       "shared"
+      ],
+      [
+       1251671,
+       "12006",
+       "shared"
+      ],
+      [
+       1275789,
+       "5224",
+       "R19B"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C+G",
+       "memory": "12006 MiB",
+       "owner": "external",
+       "pid": 1251671,
+       "ppid": 1247793,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "5224 MiB",
+       "owner": "R19B",
+       "pid": 1275789,
+       "ppid": 1259216,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "17944 MiB",
+       "owner": "external",
+       "pid": 1302139,
+       "ppid": 1,
+       "user": "tqzheng"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869738,
+       "ppid": 2869427,
+       "user": "ylu"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 73516,
+     "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+    },
+    {
+     "free_mib": 14870,
+     "id": 5,
+     "idle": true,
+     "jobs": [
+      [
+       2869739,
+       "38276",
+       "shared"
+      ],
+      [
+       273931,
+       "15494",
+       "shared"
+      ],
+      [
+       1275790,
+       "5086",
+       "R19B"
+      ],
+      [
+       1621042,
+       "4252",
+       "R19A"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "15494 MiB",
+       "owner": "external",
+       "pid": 273931,
+       "ppid": 268964,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "5086 MiB",
+       "owner": "R19B",
+       "pid": 1275790,
+       "ppid": 1259216,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6306 MiB",
+       "owner": "R19A",
+       "pid": 1621042,
+       "ppid": 1588509,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "1071 MiB",
+       "owner": "R19A",
+       "pid": 1672458,
+       "ppid": 1621042,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869739,
+       "ppid": 2869427,
+       "user": "ylu"
+      }
+     ],
+     "r13": null,
+     "r19": 1588509,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 66201,
+     "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+    },
+    {
+     "free_mib": 12985,
+     "id": 2,
+     "idle": true,
+     "jobs": [
+      [
+       2869736,
+       "38276",
+       "shared"
+      ],
+      [
+       2690041,
+       "15494",
+       "shared"
+      ],
+      [
+       1251639,
+       "6542",
+       "R19B"
+      ],
+      [
+       1275791,
+       "5086",
+       "R19B"
+      ],
+      [
+       2049885,
+       "2705",
+       "R19A"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6542 MiB",
+       "owner": "R19B",
+       "pid": 1251639,
+       "ppid": 1239786,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "5086 MiB",
+       "owner": "R19B",
+       "pid": 1275791,
+       "ppid": 1259216,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C+G",
+       "memory": "2705 MiB",
+       "owner": "R19A",
+       "pid": 2049885,
+       "ppid": 2047918,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "15494 MiB",
+       "owner": "external",
+       "pid": 2690041,
+       "ppid": 2689936,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869736,
+       "ppid": 2869427,
+       "user": "ylu"
+      }
+     ],
+     "r13": null,
+     "r19": 2040897,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 68170,
+     "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+    }
+   ],
+   "gpu_hours": 0.7281010606553819,
+   "headroom_at_start": {
+    "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": 10376,
+    "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": 15669,
+    "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819": 12871,
+    "GPU-e846c8a6-3b0e-d274-498f-784b1717edce": 19214
+   },
+   "heartbeat": "2026-12-27T15:14:00+08:00",
+   "job": "R19Bv2-robotwin-train-1798354985284880601",
+   "kind": "train",
+   "limit_mib": 8140,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robotwin/logs/R19Bv2-robotwin-train-1798354985284880601.log",
+   "peak_mib": 6496,
+   "pid": 1259216,
+   "port": 43251,
+   "seconds": 668.7925498485565,
+   "since": 1798354985.2890434,
+   "start": "2026-12-27T15:03:05+08:00",
+   "supervisor": 1205822,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robotwin-train.lock"
+  },
+  {
+   "args": [],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "src/train19.py",
+    "ahead"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [
+    {
+     "id": 6,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    }
+   ],
+   "domain": "robotwin",
+   "gpu": [
+    {
+     "free_mib": 4821,
+     "id": 6,
+     "idle": false,
+     "jobs": [
+      [
+       2869740,
+       "38276",
+       "shared"
+      ],
+      [
+       1184580,
+       "10561",
+       "shared"
+      ],
+      [
+       1275788,
+       "6496",
+       "R19B"
+      ],
+      [
+       1575578,
+       "15742",
+       "R19A"
+      ],
+      [
+       1647740,
+       "3268",
+       "R19B"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C+G",
+       "memory": "10561 MiB",
+       "owner": "external",
+       "pid": 1184580,
+       "ppid": 1181139,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6496 MiB",
+       "owner": "R19B",
+       "pid": 1275788,
+       "ppid": 1259216,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "15742 MiB",
+       "owner": "R19A",
+       "pid": 1575578,
+       "ppid": 1548935,
+       "user": "jmguo"
+      },
+      {
+       "encoding": true,
+       "kind": "C",
+       "memory": "3268 MiB",
+       "owner": "R19B",
+       "pid": 1647740,
+       "ppid": 1624686,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "949 MiB",
+       "owner": "R19A",
+       "pid": 1654580,
+       "ppid": 1575578,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "G",
+       "memory": "949 MiB",
+       "owner": "R19A",
+       "pid": 1654582,
+       "ppid": 1575578,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869740,
+       "ppid": 2869427,
+       "user": "ylu"
+      }
+     ],
+     "r13": null,
+     "r19": 1548935,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 76333,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    }
+   ],
+   "gpu_hours": 0.12150372160805596,
+   "headroom_at_start": {
+    "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": 9062
+   },
+   "heartbeat": "2026-12-27T15:14:07+08:00",
+   "job": "R19Bv2-robotwin-ahead-1798355210302256031",
+   "kind": "ahead",
+   "limit_mib": 4044,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robotwin/logs/R19Bv2-robotwin-ahead-1798355210302256031.log",
+   "peak_mib": 3268,
+   "pid": 1647740,
+   "port": 40753,
+   "seconds": 443.7753629684448,
+   "since": 1798355210.3063304,
+   "start": "2026-12-27T15:06:50+08:00",
+   "supervisor": 1624686,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robotwin-ahead.lock"
+  },
+  {
+   "args": [
+    "--resident"
+   ],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "src/extra19.py",
+    "--resident"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [
+    {
+     "id": 1,
+     "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+    }
+   ],
+   "domain": "robotwin",
+   "gpu": [
+    {
+     "free_mib": 10843,
+     "id": 1,
+     "idle": true,
+     "jobs": [
+      [
+       2869735,
+       "38276",
+       "shared"
+      ],
+      [
+       1804306,
+       "15494",
+       "shared"
+      ],
+      [
+       1219083,
+       "10162",
+       "R19B"
+      ],
+      [
+       1251640,
+       "6336",
+       "R19B"
+      ]
+     ],
+     "mode": "Default",
+     "processes": [
+      {
+       "encoding": true,
+       "kind": "C",
+       "memory": "10162 MiB",
+       "owner": "R19B",
+       "pid": 1219083,
+       "ppid": 1205861,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6336 MiB",
+       "owner": "R19B",
+       "pid": 1251640,
+       "ppid": 1239786,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "15494 MiB",
+       "owner": "external",
+       "pid": 1804306,
+       "ppid": 1799081,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "38276 MiB",
+       "owner": "external",
+       "pid": 2869735,
+       "ppid": 2869427,
+       "user": "ylu"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "used_mib": 70311,
+     "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+    }
+   ],
+   "gpu_hours": 0.18401271283626555,
+   "headroom_at_start": {
+    "GPU-b52291c1-4c9f-6409-5d80-880108141b1e": 22882
+   },
+   "heartbeat": "2026-12-27T15:14:07+08:00",
+   "job": "R19Bv2-robotwin-text-1798354985264729605",
+   "kind": "text",
+   "limit_mib": 12000,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robotwin/logs/R19Bv2-robotwin-text-1798354985264729605.log",
+   "peak_mib": 10162,
+   "pid": 1219083,
+   "port": 33489,
+   "seconds": 668.8130431175232,
+   "since": 1798354985.2687347,
+   "start": "2026-12-27T15:03:05+08:00",
+   "supervisor": 1205861,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robotwin-text.lock"
+  },
+  {
+   "adopted": true,
+   "devices": [],
+   "domain": "robotwin",
+   "job": "adopted-2648214",
+   "kind": "decode",
+   "pid": 2648214
+  }
+ ],
+ "ahead": {
+  "alloc_mib": 2543,
+  "count": 32,
+  "encode_s": 12.892712226021104,
+  "index": 14603,
+  "pid": 1647740,
+  "reserved_mib": 2766,
+  "samples_s": 10.206730364287644,
+  "time": "2026-12-27T15:14:12+08:00",
+  "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+ },
+ "allocation": {
+  "accepted": false,
+  "borrowed": [],
+  "capacity": {
+   "policy": "memory_shared_v1",
+   "requested_change": null,
+   "stable_spares": 2,
+   "training_candidates": [
+    5,
+    3
+   ]
+  },
+  "controller": 3079205,
+  "demand": 8,
+  "device_policy": "memory_shared_v1",
+  "eligible": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "launching": [],
+  "minimum_gpus": 1,
+  "minimum_mib": {
+   "ahead_gr1": 5200,
+   "ahead_twin": 6144,
+   "fill_gr1": 7248,
+   "fill_twin": 8192,
+   "text": 5700,
+   "text_resident": 14500,
+   "train": 10100
+  },
+  "next_release": "仅按显存风险、任务完成或训练拓扑调整在安全边界释放",
+  "ready_tasks": [
+   "robocasa_gr1-train",
+   "robotwin-train",
+   "robotwin-fill",
+   "robotwin-ahead",
+   "robotwin-text",
+   "robocasa_gr1-ahead"
+  ],
+  "reserved": [],
+  "text_buffer": {
+   "active": true,
+   "domain": "robotwin",
+   "full": true,
+   "ready_batches": 1476,
+   "required": 3335,
+   "urgent": false,
+   "written": 927
+  }
+ },
+ "audit": {},
+ "audited": false,
+ "batch": 128,
+ "checkpoint": {
+  "file": "update_014532.pt",
+  "sha256": "82c75e53fede1a896d98807b0847c2f5083372a2baccc54e00bd76c985c95b4b",
+  "state": "7cb0b3281c4f931f183bc1c05c70af7f7dc597b5ac4070592803b4a1bc6c2dfd",
+  "step": 14532
+ },
+ "controller": 3079205,
+ "coverage": {
+  "all_windows": false,
+  "coverage": 0.30757404442360897,
+  "cursor": [
+   2190,
+   21982,
+   1701,
+   17586,
+   7124,
+   70538,
+   7106,
+   70641,
+   1299,
+   13121,
+   1203,
+   11951,
+   3764,
+   36242,
+   1480,
+   14668,
+   4311,
+   43719,
+   3432,
+   34063,
+   5187,
+   51998,
+   1720,
+   17243,
+   2358,
+   23490,
+   2213,
+   22648,
+   1822,
+   17996,
+   2348,
+   23556,
+   3224,
+   34270,
+   7458,
+   84667,
+   1848,
+   18912,
+   1906,
+   18884,
+   2316,
+   23021,
+   2271,
+   22797,
+   3705,
+   35246,
+   2549,
+   25419,
+   3660,
+   37035,
+   3873,
+   38734,
+   4445,
+   43782,
+   2436,
+   24005,
+   3507,
+   35593,
+   2649,
+   26482,
+   2252,
+   22438,
+   2329,
+   23491,
+   3767,
+   37947,
+   2233,
+   22477,
+   2150,
+   21254,
+   1945,
+   19686,
+   2738,
+   27045,
+   1827,
+   18286,
+   9592,
+   95729,
+   4216,
+   41880,
+   2347,
+   23526,
+   2619,
+   25886,
+   3798,
+   38362,
+   4265,
+   42656,
+   7313,
+   72435,
+   4800,
+   48062,
+   7232,
+   72556,
+   4844,
+   48386,
+   2268,
+   21904,
+   1498,
+   15111
+  ],
+  "episodes": 27500,
+  "epochs": 0.30757404442360897,
+  "full_passes": 0,
+  "modes": {
+   "clean": {
+    "coverage": 0.3076427780213064,
+    "episodes": 2500,
+    "positions": 169138,
+    "repeat_fraction": 0.0,
+    "strata": 50,
+    "unique": 169138,
+    "windows": 549787
+   },
+   "randomized": {
+    "coverage": 0.3075672052060009,
+    "episodes": 25000,
+    "positions": 1699406,
+    "repeat_fraction": 0.0,
+    "strata": 50,
+    "unique": 1699406,
+    "windows": 5525316
+   }
+  },
+  "positions": 1868544,
+  "repeat_fraction": 0.0,
+  "strata": {
+   "adjust_bottle/clean": {
+    "cursor": 2190,
+    "passes": 0,
+    "positions": 2190,
+    "repeat_fraction": 0.0,
+    "unique": 2190,
+    "windows": 7188
+   },
+   "adjust_bottle/randomized": {
+    "cursor": 21982,
+    "passes": 0,
+    "positions": 21982,
+    "repeat_fraction": 0.0,
+    "unique": 21982,
+    "windows": 71223
+   },
+   "beat_block_hammer/clean": {
+    "cursor": 1701,
+    "passes": 0,
+    "positions": 1701,
+    "repeat_fraction": 0.0,
+    "unique": 1701,
+    "windows": 5682
+   },
+   "beat_block_hammer/randomized": {
+    "cursor": 17586,
+    "passes": 0,
+    "positions": 17586,
+    "repeat_fraction": 0.0,
+    "unique": 17586,
+    "windows": 57214
+   },
+   "blocks_ranking_rgb/clean": {
+    "cursor": 7124,
+    "passes": 0,
+    "positions": 7124,
+    "repeat_fraction": 0.0,
+    "unique": 7124,
+    "windows": 23041
+   },
+   "blocks_ranking_rgb/randomized": {
+    "cursor": 70538,
+    "passes": 0,
+    "positions": 70538,
+    "repeat_fraction": 0.0,
+    "unique": 70538,
+    "windows": 229040
+   },
+   "blocks_ranking_size/clean": {
+    "cursor": 7106,
+    "passes": 0,
+    "positions": 7106,
+    "repeat_fraction": 0.0,
+    "unique": 7106,
+    "windows": 23170
+   },
+   "blocks_ranking_size/randomized": {
+    "cursor": 70641,
+    "passes": 0,
+    "positions": 70641,
+    "repeat_fraction": 0.0,
+    "unique": 70641,
+    "windows": 229862
+   },
+   "click_alarmclock/clean": {
+    "cursor": 1299,
+    "passes": 0,
+    "positions": 1299,
+    "repeat_fraction": 0.0,
+    "unique": 1299,
+    "windows": 4252
+   },
+   "click_alarmclock/randomized": {
+    "cursor": 13121,
+    "passes": 0,
+    "positions": 13121,
+    "repeat_fraction": 0.0,
+    "unique": 13121,
+    "windows": 42267
+   },
+   "click_bell/clean": {
+    "cursor": 1203,
+    "passes": 0,
+    "positions": 1203,
+    "repeat_fraction": 0.0,
+    "unique": 1203,
+    "windows": 3855
+   },
+   "click_bell/randomized": {
+    "cursor": 11951,
+    "passes": 0,
+    "positions": 11951,
+    "repeat_fraction": 0.0,
+    "unique": 11951,
+    "windows": 38513
+   },
+   "dump_bin_bigbin/clean": {
+    "cursor": 3764,
+    "passes": 0,
+    "positions": 3764,
+    "repeat_fraction": 0.0,
+    "unique": 3764,
+    "windows": 12122
+   },
+   "dump_bin_bigbin/randomized": {
+    "cursor": 36242,
+    "passes": 0,
+    "positions": 36242,
+    "repeat_fraction": 0.0,
+    "unique": 36242,
+    "windows": 118137
+   },
+   "grab_roller/clean": {
+    "cursor": 1480,
+    "passes": 0,
+    "positions": 1480,
+    "repeat_fraction": 0.0,
+    "unique": 1480,
+    "windows": 4728
+   },
+   "grab_roller/randomized": {
+    "cursor": 14668,
+    "passes": 0,
+    "positions": 14668,
+    "repeat_fraction": 0.0,
+    "unique": 14668,
+    "windows": 47821
+   },
+   "handover_block/clean": {
+    "cursor": 4311,
+    "passes": 0,
+    "positions": 4311,
+    "repeat_fraction": 0.0,
+    "unique": 4311,
+    "windows": 14084
+   },
+   "handover_block/randomized": {
+    "cursor": 43719,
+    "passes": 0,
+    "positions": 43719,
+    "repeat_fraction": 0.0,
+    "unique": 43719,
+    "windows": 142246
+   },
+   "handover_mic/clean": {
+    "cursor": 3432,
+    "passes": 0,
+    "positions": 3432,
+    "repeat_fraction": 0.0,
+    "unique": 3432,
+    "windows": 11092
+   },
+   "handover_mic/randomized": {
+    "cursor": 34063,
+    "passes": 0,
+    "positions": 34063,
+    "repeat_fraction": 0.0,
+    "unique": 34063,
+    "windows": 111092
+   },
+   "hanging_mug/clean": {
+    "cursor": 5187,
+    "passes": 0,
+    "positions": 5187,
+    "repeat_fraction": 0.0,
+    "unique": 5187,
+    "windows": 16889
+   },
+   "hanging_mug/randomized": {
+    "cursor": 51998,
+    "passes": 0,
+    "positions": 51998,
+    "repeat_fraction": 0.0,
+    "unique": 51998,
+    "windows": 168904
+   },
+   "lift_pot/clean": {
+    "cursor": 1720,
+    "passes": 0,
+    "positions": 1720,
+    "repeat_fraction": 0.0,
+    "unique": 1720,
+    "windows": 5554
+   },
+   "lift_pot/randomized": {
+    "cursor": 17243,
+    "passes": 0,
+    "positions": 17243,
+    "repeat_fraction": 0.0,
+    "unique": 17243,
+    "windows": 56178
+   },
+   "move_can_pot/clean": {
+    "cursor": 2358,
+    "passes": 0,
+    "positions": 2358,
+    "repeat_fraction": 0.0,
+    "unique": 2358,
+    "windows": 7568
+   },
+   "move_can_pot/randomized": {
+    "cursor": 23490,
+    "passes": 0,
+    "positions": 23490,
+    "repeat_fraction": 0.0,
+    "unique": 23490,
+    "windows": 76425
+   },
+   "move_pillbottle_pad/clean": {
+    "cursor": 2213,
+    "passes": 0,
+    "positions": 2213,
+    "repeat_fraction": 0.0,
+    "unique": 2213,
+    "windows": 7345
+   },
+   "move_pillbottle_pad/randomized": {
+    "cursor": 22648,
+    "passes": 0,
+    "positions": 22648,
+    "repeat_fraction": 0.0,
+    "unique": 22648,
+    "windows": 73866
+   },
+   "move_playingcard_away/clean": {
+    "cursor": 1822,
+    "passes": 0,
+    "positions": 1822,
+    "repeat_fraction": 0.0,
+    "unique": 1822,
+    "windows": 5884
+   },
+   "move_playingcard_away/randomized": {
+    "cursor": 17996,
+    "passes": 0,
+    "positions": 17996,
+    "repeat_fraction": 0.0,
+    "unique": 17996,
+    "windows": 58360
+   },
+   "move_stapler_pad/clean": {
+    "cursor": 2348,
+    "passes": 0,
+    "positions": 2348,
+    "repeat_fraction": 0.0,
+    "unique": 2348,
+    "windows": 7749
+   },
+   "move_stapler_pad/randomized": {
+    "cursor": 23556,
+    "passes": 0,
+    "positions": 23556,
+    "repeat_fraction": 0.0,
+    "unique": 23556,
+    "windows": 76777
+   },
+   "open_laptop/clean": {
+    "cursor": 3224,
+    "passes": 0,
+    "positions": 3224,
+    "repeat_fraction": 0.0,
+    "unique": 3224,
+    "windows": 10412
+   },
+   "open_laptop/randomized": {
+    "cursor": 34270,
+    "passes": 0,
+    "positions": 34270,
+    "repeat_fraction": 0.0,
+    "unique": 34270,
+    "windows": 111393
+   },
+   "open_microwave/clean": {
+    "cursor": 7458,
+    "passes": 0,
+    "positions": 7458,
+    "repeat_fraction": 0.0,
+    "unique": 7458,
+    "windows": 24333
+   },
+   "open_microwave/randomized": {
+    "cursor": 84667,
+    "passes": 0,
+    "positions": 84667,
+    "repeat_fraction": 0.0,
+    "unique": 84667,
+    "windows": 275544
+   },
+   "pick_diverse_bottles/clean": {
+    "cursor": 1848,
+    "passes": 0,
+    "positions": 1848,
+    "repeat_fraction": 0.0,
+    "unique": 1848,
+    "windows": 6060
+   },
+   "pick_diverse_bottles/randomized": {
+    "cursor": 18912,
+    "passes": 0,
+    "positions": 18912,
+    "repeat_fraction": 0.0,
+    "unique": 18912,
+    "windows": 61495
+   },
+   "pick_dual_bottles/clean": {
+    "cursor": 1906,
+    "passes": 0,
+    "positions": 1906,
+    "repeat_fraction": 0.0,
+    "unique": 1906,
+    "windows": 6129
+   },
+   "pick_dual_bottles/randomized": {
+    "cursor": 18884,
+    "passes": 0,
+    "positions": 18884,
+    "repeat_fraction": 0.0,
+    "unique": 18884,
+    "windows": 61319
+   },
+   "place_a2b_left/clean": {
+    "cursor": 2316,
+    "passes": 0,
+    "positions": 2316,
+    "repeat_fraction": 0.0,
+    "unique": 2316,
+    "windows": 7451
+   },
+   "place_a2b_left/randomized": {
+    "cursor": 23021,
+    "passes": 0,
+    "positions": 23021,
+    "repeat_fraction": 0.0,
+    "unique": 23021,
+    "windows": 74386
+   },
+   "place_a2b_right/clean": {
+    "cursor": 2271,
+    "passes": 0,
+    "positions": 2271,
+    "repeat_fraction": 0.0,
+    "unique": 2271,
+    "windows": 7349
+   },
+   "place_a2b_right/randomized": {
+    "cursor": 22797,
+    "passes": 0,
+    "positions": 22797,
+    "repeat_fraction": 0.0,
+    "unique": 22797,
+    "windows": 74212
+   },
+   "place_bread_basket/clean": {
+    "cursor": 3705,
+    "passes": 0,
+    "positions": 3705,
+    "repeat_fraction": 0.0,
+    "unique": 3705,
+    "windows": 11956
+   },
+   "place_bread_basket/randomized": {
+    "cursor": 35246,
+    "passes": 0,
+    "positions": 35246,
+    "repeat_fraction": 0.0,
+    "unique": 35246,
+    "windows": 115095
+   },
+   "place_bread_skillet/clean": {
+    "cursor": 2549,
+    "passes": 0,
+    "positions": 2549,
+    "repeat_fraction": 0.0,
+    "unique": 2549,
+    "windows": 8277
+   },
+   "place_bread_skillet/randomized": {
+    "cursor": 25419,
+    "passes": 0,
+    "positions": 25419,
+    "repeat_fraction": 0.0,
+    "unique": 25419,
+    "windows": 82639
+   },
+   "place_burger_fries/clean": {
+    "cursor": 3660,
+    "passes": 0,
+    "positions": 3660,
+    "repeat_fraction": 0.0,
+    "unique": 3660,
+    "windows": 12046
+   },
+   "place_burger_fries/randomized": {
+    "cursor": 37035,
+    "passes": 0,
+    "positions": 37035,
+    "repeat_fraction": 0.0,
+    "unique": 37035,
+    "windows": 120625
+   },
+   "place_can_basket/clean": {
+    "cursor": 3873,
+    "passes": 0,
+    "positions": 3873,
+    "repeat_fraction": 0.0,
+    "unique": 3873,
+    "windows": 12618
+   },
+   "place_can_basket/randomized": {
+    "cursor": 38734,
+    "passes": 0,
+    "positions": 38734,
+    "repeat_fraction": 0.0,
+    "unique": 38734,
+    "windows": 125857
+   },
+   "place_cans_plasticbox/clean": {
+    "cursor": 4445,
+    "passes": 0,
+    "positions": 4445,
+    "repeat_fraction": 0.0,
+    "unique": 4445,
+    "windows": 14375
+   },
+   "place_cans_plasticbox/randomized": {
+    "cursor": 43782,
+    "passes": 0,
+    "positions": 43782,
+    "repeat_fraction": 0.0,
+    "unique": 43782,
+    "windows": 142703
+   },
+   "place_container_plate/clean": {
+    "cursor": 2436,
+    "passes": 0,
+    "positions": 2436,
+    "repeat_fraction": 0.0,
+    "unique": 2436,
+    "windows": 7934
+   },
+   "place_container_plate/randomized": {
+    "cursor": 24005,
+    "passes": 0,
+    "positions": 24005,
+    "repeat_fraction": 0.0,
+    "unique": 24005,
+    "windows": 78657
+   },
+   "place_dual_shoes/clean": {
+    "cursor": 3507,
+    "passes": 0,
+    "positions": 3507,
+    "repeat_fraction": 0.0,
+    "unique": 3507,
+    "windows": 11510
+   },
+   "place_dual_shoes/randomized": {
+    "cursor": 35593,
+    "passes": 0,
+    "positions": 35593,
+    "repeat_fraction": 0.0,
+    "unique": 35593,
+    "windows": 115738
+   },
+   "place_empty_cup/clean": {
+    "cursor": 2649,
+    "passes": 0,
+    "positions": 2649,
+    "repeat_fraction": 0.0,
+    "unique": 2649,
+    "windows": 8617
+   },
+   "place_empty_cup/randomized": {
+    "cursor": 26482,
+    "passes": 0,
+    "positions": 26482,
+    "repeat_fraction": 0.0,
+    "unique": 26482,
+    "windows": 85761
+   },
+   "place_fan/clean": {
+    "cursor": 2252,
+    "passes": 0,
+    "positions": 2252,
+    "repeat_fraction": 0.0,
+    "unique": 2252,
+    "windows": 7358
+   },
+   "place_fan/randomized": {
+    "cursor": 22438,
+    "passes": 0,
+    "positions": 22438,
+    "repeat_fraction": 0.0,
+    "unique": 22438,
+    "windows": 72844
+   },
+   "place_mouse_pad/clean": {
+    "cursor": 2329,
+    "passes": 0,
+    "positions": 2329,
+    "repeat_fraction": 0.0,
+    "unique": 2329,
+    "windows": 7531
+   },
+   "place_mouse_pad/randomized": {
+    "cursor": 23491,
+    "passes": 0,
+    "positions": 23491,
+    "repeat_fraction": 0.0,
+    "unique": 23491,
+    "windows": 76182
+   },
+   "place_object_basket/clean": {
+    "cursor": 3767,
+    "passes": 0,
+    "positions": 3767,
+    "repeat_fraction": 0.0,
+    "unique": 3767,
+    "windows": 12298
+   },
+   "place_object_basket/randomized": {
+    "cursor": 37947,
+    "passes": 0,
+    "positions": 37947,
+    "repeat_fraction": 0.0,
+    "unique": 37947,
+    "windows": 123619
+   },
+   "place_object_scale/clean": {
+    "cursor": 2233,
+    "passes": 0,
+    "positions": 2233,
+    "repeat_fraction": 0.0,
+    "unique": 2233,
+    "windows": 7266
+   },
+   "place_object_scale/randomized": {
+    "cursor": 22477,
+    "passes": 0,
+    "positions": 22477,
+    "repeat_fraction": 0.0,
+    "unique": 22477,
+    "windows": 73161
+   },
+   "place_object_stand/clean": {
+    "cursor": 2150,
+    "passes": 0,
+    "positions": 2150,
+    "repeat_fraction": 0.0,
+    "unique": 2150,
+    "windows": 6952
+   },
+   "place_object_stand/randomized": {
+    "cursor": 21254,
+    "passes": 0,
+    "positions": 21254,
+    "repeat_fraction": 0.0,
+    "unique": 21254,
+    "windows": 69414
+   },
+   "place_phone_stand/clean": {
+    "cursor": 1945,
+    "passes": 0,
+    "positions": 1945,
+    "repeat_fraction": 0.0,
+    "unique": 1945,
+    "windows": 6357
+   },
+   "place_phone_stand/randomized": {
+    "cursor": 19686,
+    "passes": 0,
+    "positions": 19686,
+    "repeat_fraction": 0.0,
+    "unique": 19686,
+    "windows": 63524
+   },
+   "place_shoe/clean": {
+    "cursor": 2738,
+    "passes": 0,
+    "positions": 2738,
+    "repeat_fraction": 0.0,
+    "unique": 2738,
+    "windows": 8982
+   },
+   "place_shoe/randomized": {
+    "cursor": 27045,
+    "passes": 0,
+    "positions": 27045,
+    "repeat_fraction": 0.0,
+    "unique": 27045,
+    "windows": 87739
+   },
+   "press_stapler/clean": {
+    "cursor": 1827,
+    "passes": 0,
+    "positions": 1827,
+    "repeat_fraction": 0.0,
+    "unique": 1827,
+    "windows": 5953
+   },
+   "press_stapler/randomized": {
+    "cursor": 18286,
+    "passes": 0,
+    "positions": 18286,
+    "repeat_fraction": 0.0,
+    "unique": 18286,
+    "windows": 59157
+   },
+   "put_bottles_dustbin/clean": {
+    "cursor": 9592,
+    "passes": 0,
+    "positions": 9592,
+    "repeat_fraction": 0.0,
+    "unique": 9592,
+    "windows": 31231
+   },
+   "put_bottles_dustbin/randomized": {
+    "cursor": 95729,
+    "passes": 0,
+    "positions": 95729,
+    "repeat_fraction": 0.0,
+    "unique": 95729,
+    "windows": 311691
+   },
+   "put_object_cabinet/clean": {
+    "cursor": 4216,
+    "passes": 0,
+    "positions": 4216,
+    "repeat_fraction": 0.0,
+    "unique": 4216,
+    "windows": 13460
+   },
+   "put_object_cabinet/randomized": {
+    "cursor": 41880,
+    "passes": 0,
+    "positions": 41880,
+    "repeat_fraction": 0.0,
+    "unique": 41880,
+    "windows": 135772
+   },
+   "rotate_qrcode/clean": {
+    "cursor": 2347,
+    "passes": 0,
+    "positions": 2347,
+    "repeat_fraction": 0.0,
+    "unique": 2347,
+    "windows": 7724
+   },
+   "rotate_qrcode/randomized": {
+    "cursor": 23526,
+    "passes": 0,
+    "positions": 23526,
+    "repeat_fraction": 0.0,
+    "unique": 23526,
+    "windows": 76794
+   },
+   "scan_object/clean": {
+    "cursor": 2619,
+    "passes": 0,
+    "positions": 2619,
+    "repeat_fraction": 0.0,
+    "unique": 2619,
+    "windows": 8463
+   },
+   "scan_object/randomized": {
+    "cursor": 25886,
+    "passes": 0,
+    "positions": 25886,
+    "repeat_fraction": 0.0,
+    "unique": 25886,
+    "windows": 84221
+   },
+   "shake_bottle/clean": {
+    "cursor": 3798,
+    "passes": 0,
+    "positions": 3798,
+    "repeat_fraction": 0.0,
+    "unique": 3798,
+    "windows": 12436
+   },
+   "shake_bottle/randomized": {
+    "cursor": 38362,
+    "passes": 0,
+    "positions": 38362,
+    "repeat_fraction": 0.0,
+    "unique": 38362,
+    "windows": 124450
+   },
+   "shake_bottle_horizontally/clean": {
+    "cursor": 4265,
+    "passes": 0,
+    "positions": 4265,
+    "repeat_fraction": 0.0,
+    "unique": 4265,
+    "windows": 13911
+   },
+   "shake_bottle_horizontally/randomized": {
+    "cursor": 42656,
+    "passes": 0,
+    "positions": 42656,
+    "repeat_fraction": 0.0,
+    "unique": 42656,
+    "windows": 139151
+   },
+   "stack_blocks_three/clean": {
+    "cursor": 7313,
+    "passes": 0,
+    "positions": 7313,
+    "repeat_fraction": 0.0,
+    "unique": 7313,
+    "windows": 23619
+   },
+   "stack_blocks_three/randomized": {
+    "cursor": 72435,
+    "passes": 0,
+    "positions": 72435,
+    "repeat_fraction": 0.0,
+    "unique": 72435,
+    "windows": 234890
+   },
+   "stack_blocks_two/clean": {
+    "cursor": 4800,
+    "passes": 0,
+    "positions": 4800,
+    "repeat_fraction": 0.0,
+    "unique": 4800,
+    "windows": 15647
+   },
+   "stack_blocks_two/randomized": {
+    "cursor": 48062,
+    "passes": 0,
+    "positions": 48062,
+    "repeat_fraction": 0.0,
+    "unique": 48062,
+    "windows": 156380
+   },
+   "stack_bowls_three/clean": {
+    "cursor": 7232,
+    "passes": 0,
+    "positions": 7232,
+    "repeat_fraction": 0.0,
+    "unique": 7232,
+    "windows": 23550
+   },
+   "stack_bowls_three/randomized": {
+    "cursor": 72556,
+    "passes": 0,
+    "positions": 72556,
+    "repeat_fraction": 0.0,
+    "unique": 72556,
+    "windows": 235785
+   },
+   "stack_bowls_two/clean": {
+    "cursor": 4844,
+    "passes": 0,
+    "positions": 4844,
+    "repeat_fraction": 0.0,
+    "unique": 4844,
+    "windows": 15637
+   },
+   "stack_bowls_two/randomized": {
+    "cursor": 48386,
+    "passes": 0,
+    "positions": 48386,
+    "repeat_fraction": 0.0,
+    "unique": 48386,
+    "windows": 156961
+   },
+   "stamp_seal/clean": {
+    "cursor": 2268,
+    "passes": 0,
+    "positions": 2268,
+    "repeat_fraction": 0.0,
+    "unique": 2268,
+    "windows": 7279
+   },
+   "stamp_seal/randomized": {
+    "cursor": 21904,
+    "passes": 0,
+    "positions": 21904,
+    "repeat_fraction": 0.0,
+    "unique": 21904,
+    "windows": 70897
+   },
+   "turn_switch/clean": {
+    "cursor": 1498,
+    "passes": 0,
+    "positions": 1498,
+    "repeat_fraction": 0.0,
+    "unique": 1498,
+    "windows": 4863
+   },
+   "turn_switch/randomized": {
+    "cursor": 15111,
+    "passes": 0,
+    "positions": 15111,
+    "repeat_fraction": 0.0,
+    "unique": 15111,
+    "windows": 49335
+   }
+  },
+  "unique": 1868544,
+  "windows": 6075103
+ },
+ "decode": {
+  "extra_text_needed": 702,
+  "latest": 14644,
+  "packets": 3747,
+  "pid": 2648214,
+  "rate_including_throttle": 8.111490263238974,
+  "source": "9970652fdfed0d12e29bc8a987960de19333b4894bbcdba5ba4da8e18c891a12",
+  "step": 14597,
+  "time": "2026-12-27T15:14:07+08:00"
+ },
+ "domain": "robotwin",
+ "epochs": 0.30757404442360897,
+ "eta_bjt": "2027-01-09T05:27:28+08:00",
+ "exported": false,
+ "fill": {
+  "alloc_mib": 2544,
+  "count": 17,
+  "encode_s": 11.611212757998146,
+  "index": 14626,
+  "job": "R19Bv2-robotwin-fill-1798355417152176076",
+  "pid": 1941144,
+  "reserved_mib": 2766,
+  "samples_s": 11.375684796373957,
+  "time": "2026-12-27T15:14:02+08:00",
+  "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+ },
+ "gate": {
+  "date": "2026-12-27T15:04:49+08:00",
+  "formal_updates": 0,
+  "micro": 8,
+  "old_world": 2,
+  "origin": 14532,
+  "restored": true,
+  "status": "PASS",
+  "topology": {
+   "batch": 14532,
+   "batch_sha256": "eb6c877f37887824191924b966191d875c096dd2343ec3eccc5d70008c59e470",
+   "changed": true,
+   "chunk_size": 32,
+   "current": {
+    "micro": 8,
+    "recompute": true,
+    "world": 4
+   },
+   "differences": {
+    "auxiliary_head": {
+     "max_abs": 1.1641532182693481e-10,
+     "relative_L2": 3.801663428504298e-09
+    },
+    "auxiliary_lora": {
+     "max_abs": 1.1641532182693481e-10,
+     "relative_L2": 3.0198246125934247e-09
+    },
+    "main": {
+     "max_abs": 9.094947017729282e-13,
+     "relative_L2": 3.710647122900923e-09
+    },
+    "total": {
+     "max_abs": 3.637978807091713e-12,
+     "relative_L2": 3.817071103640046e-09
+    }
+   },
+   "gbs": 128,
+   "gradients_sha256": "663165e94cd8d5a53cc7eeccc3f8009cc486f29ff2ae298ba2ab4865972cf7cb",
+   "n_future": 118,
+   "previous": {
+    "micro": 8,
+    "recompute": true,
+    "world": 2
+   },
+   "r13_g3_sha256": "a2a83ca43408b034ce09e068a682b0d8b5b2781a1bbc4690d8187621c4fa3d4d",
+   "reference": "previous logical rank replay",
+   "rng_sha256": "53e0667aa41b44ec2d5c0c0a62dfe667a9fe58008a61520773d885c28e240e6d",
+   "sample_stream_sha256": "8491ef2f75a145327877d07f2ef0a43e07637fea072e5a95e5d63878c9ddb64f",
+   "status": "PASS",
+   "threshold": 0.0001
+  },
+  "vae": {
+   "batch": 3416,
+   "diff": "9aa8ae697d5f7bf387435d32ac772dc76fe875c2c585eb6448a3201aaa62b6a3",
+   "identical": true,
+   "key": "8fbb8dda9a8e3de7fde25aefbb6390d847b00cddd10b83444442c7035d37d7d0",
+   "parent": "497fc027aaa9a57b9eebaab49a5950c22885cc144523418cb69c5c5853333229"
+  },
+  "world": 4
+ },
+ "gpu_hours": {
+  "by_kind": {
+   "ahead": 14.750707683430779,
+   "fill": 0.06581589096122317,
+   "text": 0.9232298045688205,
+   "train": 30.718785729143356
+  },
+  "encoding": 15.739753378960822,
+  "total": 46.45853910810418,
+  "training": 30.718785729143356
+ },
+ "gpu_uuids": [
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+  "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+ ],
+ "heartbeat": "2026-12-27T15:14:14+08:00",
+ "horizon": 32,
+ "hundred_updates": [
+  {
+   "all_gradients_finite_nonzero": true,
+   "cached": 84,
+   "checkpoint": "f96a127735f7f1cd595330dc2488a816bf29036d6122cb92a40c21c351e2c68b",
+   "compute_seconds": 1897.0515718216775,
+   "eta_bjt": "2027-01-24T20:06:45+08:00",
+   "first_step": 10851,
+   "future": 0.5058884880536492,
+   "gpu_hours_effective": 0.9025166181412028,
+   "gradient_ranges": {
+    "g_future": [
+     0.09475889056921005,
+     0.19797734916210175
+    ],
+    "g_head": [
+     0.12889701128005981,
+     0.19477474689483643
+    ],
+    "g_main": [
+     0.0006265934207476676,
+     0.00394630478695035
+    ]
+   },
+   "jobs": [
+    "R19Bv2-robotwin-train-1798296723759483613",
+    "R19Bv2-robotwin-train-1798297276298131515",
+    "R19Bv2-robotwin-train-1798297976630181315"
+   ],
+   "label_count": 11420,
+   "last_step": 10950,
+   "lr": [
+    9e-06,
+    5.4e-05
+   ],
+   "main": 0.0007012600779034983,
+   "peak_alloc_mib": 4887,
+   "peak_reserved_mib": 5520,
+   "raw_wait_s": 0.8443278347840533,
+   "records_sha256": "7d2fb74fdfe2b87da2784d14a4c9232a1ccc414f60f7bc661b5267bac233bfb8",
+   "samples": 12800,
+   "samples_s": 6.747312614020594,
+   "updates": 100,
+   "updates_by_world": {
+    "1": 19,
+    "2": 81
+   },
+   "valid_label_rate": 0.8921875,
+   "wait_fraction": 0.09115443130206337,
+   "wall_samples_s": 5.8270709659613225,
+   "wall_seconds": 2196.643918491958
+  }
+ ],
+ "issues": [],
+ "jobs": [
+  "fill",
+  "train",
+  "ahead",
+  "text",
+  "decode"
+ ],
+ "last_progress_unix": 1798355654.0935388,
+ "last_update": {
+  "beijing": "2026-12-27T15:14:11+08:00",
+  "delta_l2": 0.0068092201836407185,
+  "devices": [
+   {
+    "alloc_mib": 4886,
+    "pid": 1275788,
+    "reserved_mib": 5520,
+    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+   },
+   {
+    "alloc_mib": 4007,
+    "pid": 1275789,
+    "reserved_mib": 4250,
+    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+   },
+   {
+    "alloc_mib": 3897,
+    "pid": 1275790,
+    "reserved_mib": 4112,
+    "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+   },
+   {
+    "alloc_mib": 3897,
+    "pid": 1275791,
+    "reserved_mib": 4112,
+    "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+   }
+  ],
+  "eta_bjt": "2027-01-09T05:27:28+08:00",
+  "eta_s": 1087997.9674832127,
+  "future": 0.4862489302953084,
+  "g_future": 0.165827214717865,
+  "g_head": 0.16346341371536255,
+  "g_main": 0.0009639954078011215,
+  "global_step": 14598,
+  "head_delta": 0.026527604088187218,
+  "job": "R19Bv2-robotwin-train-1798354985284880601",
+  "last_100_cached": 0.9545454545454546,
+  "last_100_samples_s": 15.051217637451229,
+  "last_100_wait_fraction": 0.08506071509482414,
+  "lr": [
+   2.496969592264288e-05,
+   0.00014981817553585727
+  ],
+  "main": 0.0005608761639450677,
+  "n": 128,
+  "n_future": 117,
+  "n_sc": 32,
+  "peak_alloc_mib": 4886,
+  "peak_reserved_mib": 5520,
+  "raw_wait_s": 0.008368054986931384,
+  "sample_key": "d34a57602194306943311d7f6e4438c923f52f2750ffde9e35fc26e8c6e990c5",
+  "samples_s": 15.03391043812072,
+  "step_s": 7.867300525016617,
+  "vae_cached": true,
+  "valid_label_rate": 0.9140625,
+  "wait_and_encode_s": 0.09188449400244281,
+  "world": 4
+ },
+ "lr": [
+  2.496969592264288e-05,
+  0.00014981817553585727
+ ],
+ "lr_schedule": {
+  "final": 142386,
+  "final_lr": [
+   5e-06,
+   3e-05
+  ],
+  "origin_lr": [
+   5e-06,
+   3e-05
+  ],
+  "warm_lr": [
+   2.5e-05,
+   0.00015
+  ],
+  "warmup_updates": 500
+ },
+ "milestones": [
+  {
+   "coverage": {
+    "coverage": 0.2286262471599247,
+    "cursor": [
+     1643,
+     16285,
+     1299,
+     13081,
+     5267,
+     52365,
+     5298,
+     52554,
+     972,
+     9662,
+     881,
+     8808,
+     2771,
+     27009,
+     1082,
+     10932,
+     3220,
+     32521,
+     2536,
+     25397,
+     3861,
+     38615,
+     1270,
+     12843,
+     1731,
+     17474,
+     1679,
+     16886,
+     1345,
+     13342,
+     1772,
+     17552,
+     2382,
+     25470,
+     5564,
+     62999,
+     1385,
+     14058,
+     1401,
+     14019,
+     1703,
+     17005,
+     1680,
+     16965,
+     2733,
+     26314,
+     1892,
+     18893,
+     2754,
+     27576,
+     2885,
+     28774,
+     3288,
+     32625,
+     1814,
+     17983,
+     2631,
+     26463,
+     1971,
+     19606,
+     1682,
+     16657,
+     1722,
+     17418,
+     2811,
+     28262,
+     1661,
+     16727,
+     1589,
+     15868,
+     1453,
+     14524,
+     2053,
+     20058,
+     1361,
+     13525,
+     7140,
+     71258,
+     3078,
+     31042,
+     1766,
+     17556,
+     1935,
+     19253,
+     2843,
+     28455,
+     3180,
+     31817,
+     5400,
+     53703,
+     3577,
+     35753,
+     5384,
+     53906,
+     3575,
+     35885,
+     1665,
+     16209,
+     1112,
+     11279
+    ],
+    "episodes": 27500,
+    "epochs": 0.2286262471599247,
+    "full_passes": 0,
+    "future": 1238340,
+    "modes": {
+     "clean": {
+      "episodes": 2500,
+      "positions": 125697,
+      "repeat_fraction": 0.0,
+      "strata": 50,
+      "unique": 125697,
+      "windows": 549787
+     },
+     "randomized": {
+      "episodes": 25000,
+      "positions": 1263231,
+      "repeat_fraction": 0.0,
+      "strata": 50,
+      "unique": 1263231,
+      "windows": 5525316
+     }
+    },
+    "positions": 1388928,
+    "repeat_fraction": 0.0,
+    "unique": 1388928
+   },
+   "name": "首步",
+   "status": "RECORDED",
+   "step": 10851,
+   "update": {
+    "beijing": "2026-12-26T22:53:35+08:00",
+    "delta_l2": 0.0014369104756042361,
+    "devices": [
+     {
+      "alloc_mib": 4820,
+      "pid": 2990080,
+      "reserved_mib": 5156,
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+     },
+     {
+      "alloc_mib": 3934,
+      "pid": 2990081,
+      "reserved_mib": 4174,
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+     }
+    ],
+    "eta_bjt": "2027-01-18T05:56:43+08:00",
+    "eta_s": 1926188.6191038333,
+    "future": 0.5748494516719471,
+    "g_future": 0.12590590119361877,
+    "g_head": 0.15779133141040802,
+    "g_main": 0.0012318090302869678,
+    "global_step": 10851,
+    "head_delta": 0.005715651903301477,
+    "job": "R19Bv2-robotwin-train-1798296723759483613",
+    "last_100_cached": 1.0,
+    "last_100_samples_s": 8.74082985850353,
+    "last_100_wait_fraction": 0.01202963892877458,
+    "lr": [
+     5.04e-06,
+     3.0240000000000002e-05
+    ],
+    "main": 0.0005809821177535923,
+    "n": 128,
+    "n_future": 110,
+    "n_sc": 32,
+    "peak_alloc_mib": 4820,
+    "peak_reserved_mib": 5156,
+    "raw_wait_s": 0.009035337949171662,
+    "sample_key": "f832b16f3c89cde928ea20369c093aff95af7e2eabf8da819811550e7bc1308e",
+    "samples_s": 8.740826226993926,
+    "step_s": 14.643918491958175,
+    "vae_cached": true,
+    "valid_label_rate": 0.859375,
+    "wait_and_encode_s": 0.176161051960662,
+    "world": 2
+   }
+  },
+  {
+   "coverage": {
+    "coverage": 0.23071213772013413,
+    "cursor": [
+     1655,
+     16444,
+     1307,
+     13212,
+     5317,
+     52861,
+     5332,
+     53030,
+     977,
+     9749,
+     894,
+     8897,
+     2798,
+     27234,
+     1091,
+     11032,
+     3250,
+     32814,
+     2557,
+     25608,
+     3889,
+     38976,
+     1280,
+     12962,
+     1748,
+     17642,
+     1691,
+     17022,
+     1362,
+     13449,
+     1787,
+     17710,
+     2403,
+     25705,
+     5622,
+     63591,
+     1396,
+     14185,
+     1416,
+     14130,
+     1717,
+     17179,
+     1703,
+     17120,
+     2759,
+     26528,
+     1910,
+     19064,
+     2780,
+     27828,
+     2915,
+     29046,
+     3319,
+     32897,
+     1828,
+     18160,
+     2660,
+     26697,
+     1990,
+     19768,
+     1704,
+     16808,
+     1735,
+     17576,
+     2842,
+     28507,
+     1681,
+     16874,
+     1602,
+     16029,
+     1470,
+     14665,
+     2072,
+     20237,
+     1376,
+     13650,
+     7196,
+     71877,
+     3107,
+     31308,
+     1780,
+     17697,
+     1958,
+     19430,
+     2871,
+     28712,
+     3216,
+     32119,
+     5452,
+     54206,
+     3614,
+     36099,
+     5427,
+     54422,
+     3604,
+     36226,
+     1685,
+     16375,
+     1119,
+     11379
+    ],
+    "episodes": 27500,
+    "epochs": 0.23071213772013413,
+    "full_passes": 0,
+    "future": 1249650,
+    "modes": {
+     "clean": {
+      "episodes": 2500,
+      "positions": 126864,
+      "repeat_fraction": 0.0,
+      "strata": 50,
+      "unique": 126864,
+      "windows": 549787
+     },
+     "randomized": {
+      "episodes": 25000,
+      "positions": 1274736,
+      "repeat_fraction": 0.0,
+      "strata": 50,
+      "unique": 1274736,
+      "windows": 5525316
+     }
+    },
+    "positions": 1401600,
+    "repeat_fraction": 0.0,
+    "unique": 1401600
+   },
+   "name": "续训 100 步",
+   "status": "RECORDED",
+   "step": 10950,
+   "update": {
+    "beijing": "2026-12-26T23:29:57+08:00",
+    "delta_l2": 0.0024739799555391073,
+    "devices": [
+     {
+      "alloc_mib": 4820,
+      "pid": 766909,
+      "reserved_mib": 5158,
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+     },
+     {
+      "alloc_mib": 3934,
+      "pid": 766915,
+      "reserved_mib": 4174,
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+     }
+    ],
+    "eta_bjt": "2027-01-18T07:50:10+08:00",
+    "eta_s": 1930813.2258934644,
+    "future": 0.5443662848354371,
+    "g_future": 0.11786466836929321,
+    "g_head": 0.15000134706497192,
+    "g_main": 0.0008720651385374367,
+    "global_step": 10950,
+    "head_delta": 0.009704112075269222,
+    "job": "R19Bv2-robotwin-train-1798297976630181315",
+    "last_100_cached": 1.0,
+    "last_100_samples_s": 8.71888226647954,
+    "last_100_wait_fraction": 0.0064943238789833485,
+    "lr": [
+     9e-06,
+     5.4e-05
+    ],
+    "main": 0.0005850834622833645,
+    "n": 128,
+    "n_future": 121,
+    "n_sc": 32,
+    "peak_alloc_mib": 4820,
+    "peak_reserved_mib": 5158,
+    "raw_wait_s": 0.011013843002729118,
+    "sample_key": "6e2fc5dd57f87074fa612fd0452df9afb63639574a43864cb8353492dc3cc529",
+    "samples_s": 8.713327511113848,
+    "step_s": 14.313871725986246,
+    "vae_cached": true,
+    "valid_label_rate": 0.9453125,
+    "wait_and_encode_s": 0.08612782502314076,
+    "world": 2
+   }
+  },
+  {
+   "name": "1 epoch",
+   "status": "PENDING",
+   "step": 47462
+  },
+  {
+   "name": "2 epoch",
+   "status": "PENDING",
+   "step": 94924
+  },
+  {
+   "name": "3 epoch",
+   "status": "PENDING",
+   "step": 142386
+  }
+ ],
+ "next_regular_save": 15000,
+ "next_regular_save_eta_bjt": "2026-12-27T16:11:09+08:00",
+ "no_progress_seconds": 0,
+ "origin": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/checkpoints/update_10850.pt",
+ "phase_key": [
+  "有效训练",
+  [
+   "R19Bv2-robotwin-fill-1798355417152176076",
+   "R19Bv2-robotwin-train-1798354985284880601",
+   "R19Bv2-robotwin-ahead-1798355210302256031",
+   "R19Bv2-robotwin-text-1798354985264729605",
+   "adopted-2648214"
+  ],
+  [
+   "RECORDED",
+   "RECORDED",
+   "PENDING",
+   "PENDING",
+   "PENDING"
+  ],
+  "PASS",
+  "PASS",
+  []
+ ],
+ "pid": 3079205,
+ "positions": 1868544,
+ "progress_high_water": [
+  14598,
+  0,
+  0,
+  0
+ ],
+ "reloaded": false,
+ "remaining_samples": 16356864,
+ "remaining_updates": 127788,
+ "replan": 24,
+ "samples_s": 15.051217637451229,
+ "saved_step": 14532,
+ "stage": "有效训练",
+ "start": 10850,
+ "step": 14598,
+ "switch_action": "PASS",
+ "target": 142386,
+ "text": {
+  "alloc_mib": 9344,
+  "beijing": "2026-12-27T15:14:13+08:00",
+  "per_s": 38.11965945612765,
+  "pid": 1219083,
+  "reserved_mib": 9630,
+  "resident": true,
+  "signature": "e40163633dec0891b4730e1aadeb785a5b9c7732ca77001a99ab948b0e3a3fa9",
+  "total": 3335,
+  "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+  "wall_s": 648.0645512699848,
+  "written": 927
+ },
+ "validation": {}
+}

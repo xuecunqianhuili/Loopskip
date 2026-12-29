@@ -8,7 +8,7 @@ def regression(sid,dev,kind):
         return
     tmp=Path.cwd()
     require(tmp.parent==D/'tmp','expected service directory')
-    subprocess.run(['bash','-c','source "$OUT/src/gr1_env.sh"; exec "$OUT/env/gr1/bin/python" -u "$D/eval/replay_reset.py"'],check=True)
+    subprocess.run(['bash','-c','source "$OUT/src/gr1_env.sh"; exec "$OUT/env/gr1/bin/python" -u "$D/eval/replay_reset.py"'],check=True,timeout=360)
     proof=L.load(tmp/'checks/replay.json')
     scene=proof['scene']
     check_reset("003-001",scene)

@@ -1,0 +1,307 @@
+{
+ "beijing": "2026-12-26T22:27:55+08:00",
+ "candidate": "F",
+ "checks": {
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": {
+   "certified": false,
+   "cold": 1,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": {
+   "certified": false,
+   "cold": 0,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": {
+   "certified": false,
+   "cold": 0,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": {
+   "certified": false,
+   "cold": 1,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": {
+   "certified": false,
+   "cold": 9,
+   "interrupt": 1,
+   "resume": 0,
+   "step0": 1
+  }
+ },
+ "command": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/reproduce_commands.sh",
+ "controller": 2961506,
+ "details": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/RETURN.md",
+ "disk_free_gib": 12225,
+ "domain_phase": "GATES",
+ "episodes_per_hour": null,
+ "eta_s": null,
+ "expected": 10000,
+ "gpu": [
+  {
+   "free_mib": 10323,
+   "id": 0,
+   "jobs": [
+    [
+     14422,
+     "10078",
+     "shared"
+    ],
+    [
+     2869734,
+     "38276",
+     "shared"
+    ],
+    [
+     3212341,
+     "11526",
+     "shared"
+    ],
+    [
+     3710164,
+     "10128",
+     "shared"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+  },
+  {
+   "free_mib": 15854,
+   "id": 1,
+   "jobs": [
+    [
+     2869735,
+     "38276",
+     "shared"
+    ],
+    [
+     2742877,
+     "15434",
+     "shared"
+    ],
+    [
+     516381,
+     "4318",
+     "R13B"
+    ],
+    [
+     10805,
+     "4446",
+     "R13B"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+  },
+  {
+   "free_mib": 6616,
+   "id": 2,
+   "jobs": [
+    [
+     2869736,
+     "38276",
+     "shared"
+    ],
+    [
+     3764730,
+     "15238",
+     "shared"
+    ],
+    [
+     3568342,
+     "10128",
+     "shared"
+    ],
+    [
+     3853963,
+     "10128",
+     "shared"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+  },
+  {
+   "free_mib": 9711,
+   "id": 3,
+   "jobs": [
+    [
+     2869737,
+     "38276",
+     "shared"
+    ],
+    [
+     250931,
+     "11541",
+     "shared"
+    ],
+    [
+     3568343,
+     "10128",
+     "shared"
+    ],
+    [
+     4163291,
+     "10128",
+     "shared"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+  },
+  {
+   "free_mib": 14328,
+   "id": 4,
+   "jobs": [
+    [
+     1302139,
+     "17944",
+     "shared"
+    ],
+    [
+     2869738,
+     "38276",
+     "shared"
+    ],
+    [
+     2983,
+     "10128",
+     "shared"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+  },
+  {
+   "free_mib": 14660,
+   "id": 5,
+   "jobs": [
+    [
+     2869739,
+     "38276",
+     "shared"
+    ],
+    [
+     3240684,
+     "13746",
+     "shared"
+    ],
+    [
+     3568344,
+     "10128",
+     "shared"
+    ],
+    [
+     185206,
+     "3516",
+     "R13B"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+  },
+  {
+   "free_mib": 9207,
+   "id": 6,
+   "jobs": [
+    [
+     2869740,
+     "38276",
+     "shared"
+    ],
+    [
+     3581255,
+     "11823",
+     "shared"
+    ],
+    [
+     3439186,
+     "21788",
+     "shared"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+  },
+  {
+   "free_mib": 10199,
+   "id": 7,
+   "jobs": [
+    [
+     581153,
+     "18274",
+     "shared"
+    ],
+    [
+     2869741,
+     "38276",
+     "shared"
+    ],
+    [
+     3568345,
+     "10128",
+     "shared"
+    ],
+    [
+     234776,
+     "3516",
+     "R13B"
+    ]
+   ],
+   "r14c": false,
+   "util": 0,
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+  }
+ ],
+ "gr1": {
+  "stage": "RUNNING",
+  "verified": 264,
+  "workers": [
+   "1:0",
+   "1:1",
+   "5:0",
+   "7:0"
+  ]
+ },
+ "graph_replays": 0,
+ "monitor": 2961492,
+ "phase": "GATES",
+ "primary": {
+  "egl": 7,
+  "id": 7,
+  "pci": "0000:d3:00.0",
+  "renderer": {
+   "egl": 2,
+   "id": 2,
+   "pci": "0000:61:00.0",
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "vk": 2
+  },
+  "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+  "vk": 7
+ },
+ "report": null,
+ "sig": "4529615783dcac2467fdf717f7bc88e048e876a8c89fcb747cfdecf8c86ac786",
+ "stage": "WAITING",
+ "target_scene_verified": false,
+ "verified": 0,
+ "why": "",
+ "workers": {}
+}

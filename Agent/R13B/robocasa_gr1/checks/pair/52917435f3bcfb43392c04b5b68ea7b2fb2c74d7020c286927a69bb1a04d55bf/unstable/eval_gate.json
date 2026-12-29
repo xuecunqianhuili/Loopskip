@@ -1,0 +1,8 @@
+{
+ "candidate": "F",
+ "sig": "52917435f3bcfb43392c04b5b68ea7b2fb2c74d7020c286927a69bb1a04d55bf",
+ "status": "UNSTABLE",
+ "time": "2026-12-26T11:57:39+08:00",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/jmguo/code/LooSkip/Agent/R13B/shared/eval/run.py\", line 597, in main\n    rc = supervise(sid, candidate, args)\n  File \"/home/jmguo/code/LooSkip/Agent/R13B/shared/eval/run.py\", line 444, in supervise\n    cards[d[\"uuid\"]] = verify_card(sid, d, primary, True)\n  File \"/home/jmguo/code/LooSkip/Agent/R13B/shared/eval/metrics.py\", line 191, in verify_card\n    report[\"renderer\"].append(check_render(sid, dev, cell, None, 1, primary))\n  File \"/home/jmguo/code/LooSkip/Agent/R13B/shared/eval/metrics.py\", line 135, in check_render\n    identical(x, L.load(render(sid, ref_dev, cell, 1) / name), f\"cell={cell}/render/{rep}/{name}\")\n  File \"/home/jmguo/code/LooSkip/Agent/R13B/shared/eval/metrics.py\", line 14, in identical\n    raise Drift(canonical(dict(first_difference=delta)))\nreport13.Drift: {\"first_difference\":[\"cell=1/render/None/0000.json/frame/ego_upright/sha256\",\"46c160ae2441d8098295ec8f715c3c78390859d0227ec7b29cc6125f0028d92a\",\"52b1a1960ceca53714eb73dd0130e2ca8c4f6f36e2998f884015a9986aadfcaf\"]}\n",
+ "why": "{\"first_difference\":[\"cell=1/render/None/0000.json/frame/ego_upright/sha256\",\"46c160ae2441d8098295ec8f715c3c78390859d0227ec7b29cc6125f0028d92a\",\"52b1a1960ceca53714eb73dd0130e2ca8c4f6f36e2998f884015a9986aadfcaf\"]}"
+}

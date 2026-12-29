@@ -21,6 +21,14 @@ if [[ "$mode" == prepare || "$mode" == resume || "$mode" == train || "$mode" == 
 fi
 process_domain() (
     source "$ROOT/shared/env.sh" "$1"
+    # Use the separately signed terminal Twin evaluation. The stopped legacy
+    # controller must never take the same endpoint or release another worker.
+    if [[ "$BENCH" == robotwin && -s "$D/recovery/run/eval_F.json" ]]; then
+        case "$mode" in
+          resume|eval) exec "$D/recovery/reproduce_commands.sh" "$mode" ;;
+          verify) exec "$PY" "$D/recovery/verify_all.py" ;;
+        esac
+    fi
     case "$mode" in
       inspect) bash "$OUT/shared/src/inspect.sh" "$1"; "$PY" "$OUT/shared/src/live13.py" once;cat STATUS.json ;;
       verify) exec "$PY" "$OUT/shared/src/verify13.py" ;;

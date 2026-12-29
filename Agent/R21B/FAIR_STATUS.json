@@ -1,0 +1,126 @@
+{
+  "project": "R21B",
+  "deadline": "2026-12-29T09:00:00+08:00",
+  "pid": 1565381,
+  "started": "2026-12-28T22:23:54+08:00",
+  "stage": "formal",
+  "port": 47219,
+  "resumed": 61,
+  "active": {},
+  "children": {},
+  "batch": "official",
+  "time": "2026-12-29T00:47:11+08:00",
+  "ts": 1798476431.5693543,
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 11804,
+      "util": 0,
+      "temp": 44,
+      "safety": 1920,
+      "leases": 3797,
+      "fluctuation": 202,
+      "pending": 3999,
+      "available": 5885
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 23568,
+      "util": 0,
+      "temp": 41,
+      "safety": 1920,
+      "leases": 3148,
+      "fluctuation": 92,
+      "pending": 3240,
+      "available": 18408
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 25921,
+      "util": 0,
+      "temp": 44,
+      "safety": 1920,
+      "leases": 0,
+      "fluctuation": 0,
+      "pending": 0,
+      "available": 24001
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 30915,
+      "util": 0,
+      "temp": 39,
+      "safety": 1920,
+      "leases": 8073,
+      "fluctuation": 366,
+      "pending": 8439,
+      "available": 20556
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 10497,
+      "util": 0,
+      "temp": 36,
+      "safety": 1920,
+      "leases": 2014,
+      "fluctuation": 0,
+      "pending": 2014,
+      "available": 6563
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 32307,
+      "util": 0,
+      "temp": 42,
+      "safety": 1920,
+      "leases": 6144,
+      "fluctuation": 6,
+      "pending": 6150,
+      "available": 24237
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 15579,
+      "util": 0,
+      "temp": 37,
+      "safety": 1920,
+      "leases": 4561,
+      "fluctuation": 1103,
+      "pending": 5664,
+      "available": 7995
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 14560,
+      "util": 0,
+      "temp": 36,
+      "safety": 1920,
+      "leases": 1059,
+      "fluctuation": 18,
+      "pending": 1077,
+      "available": 11563
+    }
+  },
+  "phase_done": 1000,
+  "keys_pending": 0,
+  "phase_total": 1000,
+  "progress_by_case": {
+    "Shuffle": 500,
+    "Adaptive": 500
+  },
+  "rate_per_hour": 254.8743055265349,
+  "eta": "2026-12-29T00:47:11+08:00",
+  "remaining_hours": 8.213452957140074,
+  "dispatch": "shared_uuid_incremental",
+  "last_failure": {
+    "time": "2026-12-28T14:37:20.370042+00:00",
+    "unix": 1798468640.3700533,
+    "pid": 2405144,
+    "job": "formal",
+    "gpu": 6,
+    "rc": 75,
+    "elapsed": 11.258983612060547,
+    "log": "logs/formal-1798468629109687509.log",
+    "tail": ""
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "beijing": "2026-12-26T22:28:26+08:00",
+ "candidate": "F",
+ "checks": {
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": {
+   "certified": false,
+   "cold": 1,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": {
+   "certified": false,
+   "cold": 0,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": {
+   "certified": false,
+   "cold": 0,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": {
+   "certified": false,
+   "cold": 1,
+   "interrupt": 0,
+   "resume": 0,
+   "step0": 1
+  },
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": {
+   "certified": false,
+   "cold": 9,
+   "interrupt": 1,
+   "resume": 0,
+   "step0": 1
+  }
+ },
+ "command": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/reproduce_commands.sh",
+ "controller": 2961506,
+ "details": "/home/jmguo/code/LooSkip/Agent/R13B/robotwin/recovery/RETURN.md",
+ "disk_free_gib": 12225,
+ "domain_phase": "BLOCKED",
+ "episodes_per_hour": null,
+ "eta_s": null,
+ "expected": 10000,
+ "gpu": [],
+ "gr1": {
+  "stage": "PAUSED",
+  "verified": 264,
+  "workers": []
+ },
+ "graph_replays": 0,
+ "monitor": 2961492,
+ "phase": null,
+ "primary": {
+  "egl": 7,
+  "id": 7,
+  "pci": "0000:d3:00.0",
+  "renderer": {
+   "egl": 2,
+   "id": 2,
+   "pci": "0000:61:00.0",
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "vk": 2
+  },
+  "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+  "vk": 7
+ },
+ "report": null,
+ "sig": "4529615783dcac2467fdf717f7bc88e048e876a8c89fcb747cfdecf8c86ac786",
+ "stage": "PAUSED",
+ "target_scene_verified": false,
+ "verified": 0,
+ "why": "",
+ "workers": {}
+}

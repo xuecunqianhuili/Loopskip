@@ -1,0 +1,743 @@
+{
+ "pid": 1914583,
+ "heartbeat": "2026-12-26T22:34:48+08:00",
+ "phase": "WAITING",
+ "progress": {
+  "libero": {
+   "F60": {
+    "done": 2000,
+    "reused": 2000,
+    "new": 0,
+    "successes": 1933,
+    "status": "ACCEPTED"
+   },
+   "U36": {
+    "done": 2000,
+    "reused": 2000,
+    "new": 0,
+    "successes": 1933,
+    "status": "ACCEPTED"
+   },
+   "P42": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   },
+   "BS2-42": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   }
+  },
+  "robotwin": {
+   "F60": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   },
+   "U36": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   },
+   "P42": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   },
+   "BS2-42": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   }
+  },
+  "robocasa_gr1": {
+   "F60": {
+    "done": 264,
+    "reused": 264,
+    "new": 0,
+    "status": "RESUMING"
+   },
+   "U36": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   },
+   "P42": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   },
+   "BS2-42": {
+    "done": 0,
+    "new": 0,
+    "reused": 0,
+    "status": "PENDING"
+   }
+  }
+ },
+ "denominators": {
+  "libero": 2000,
+  "robotwin": 10000,
+  "robocasa_gr1": 1200
+ },
+ "protocols": {
+  "libero": "READY",
+  "robotwin": "PENDING",
+  "robocasa_gr1": "READY"
+ },
+ "covered": 4264,
+ "reused": 4264,
+ "accepted_reuse": 4000,
+ "accepted_episodes": 4000,
+ "shared_verified": 264,
+ "new": 0,
+ "new_target": 48536,
+ "remaining": 48536,
+ "throughput": {
+  "libero": {
+   "new_per_hour": null,
+   "eta_s": null,
+   "remaining_local": 4000
+  },
+  "robotwin": {
+   "new_per_hour": null,
+   "eta_s": null,
+   "remaining_local": 40000
+  },
+  "robocasa_gr1": {
+   "new_per_hour": null,
+   "eta_s": null,
+   "remaining_local": 4536
+  }
+ },
+ "eta_s": {
+  "libero": null,
+  "robotwin": null,
+  "robocasa_gr1": null
+ },
+ "latency": {
+  "libero": "PENDING",
+  "robotwin": "PENDING",
+  "robocasa_gr1": "PENDING"
+ },
+ "dependencies": {
+  "robocasa_gr1": {
+   "controller": null,
+   "time": "2026-12-26T22:28:25+08:00",
+   "beijing": null,
+   "sig": null,
+   "sid": "0afad53dc4dddc42c3fa7a5bfcc9517bf465303e676a33d039079e9243d57085",
+   "stage": "PAUSED",
+   "phase": null,
+   "workers": null,
+   "verified": 264,
+   "expected": 1200,
+   "episodes_per_hour": null,
+   "eta_s": null,
+   "why": null,
+   "owner": "R19A",
+   "closed_by_owner": true
+  },
+  "robotwin": {
+   "controller": 2961506,
+   "time": null,
+   "beijing": "2026-12-26T22:28:26+08:00",
+   "sig": "4529615783dcac2467fdf717f7bc88e048e876a8c89fcb747cfdecf8c86ac786",
+   "sid": null,
+   "stage": "PAUSED",
+   "phase": null,
+   "workers": {},
+   "verified": 0,
+   "expected": 10000,
+   "episodes_per_hour": null,
+   "eta_s": null,
+   "why": "",
+   "domain_phase": "BLOCKED"
+  }
+ },
+ "gpu_uuids": [],
+ "borrowed": [],
+ "demand": 2,
+ "preferred": [
+  7,
+  6
+ ],
+ "idle": [],
+ "jobs": [],
+ "devices": [
+  {
+   "egl": 0,
+   "id": 0,
+   "pci": "0000:3d:00.0",
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+   "vk": 0,
+   "free_mib": 10325,
+   "used_mib": 70830,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 14422,
+     "ppid": 1,
+     "kind": "C",
+     "memory": "10078 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/tqzheng/project/SceneAssembly/p5e21/../p5e7/env/infer/bin/python"
+    },
+    {
+     "pid": 250931,
+     "ppid": 249411,
+     "kind": "G",
+     "memory": "6 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 426864,
+     "ppid": 426861,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "V2/.venv/bin/python"
+    },
+    {
+     "pid": 868237,
+     "ppid": 426864,
+     "kind": "G",
+     "memory": "706 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 2869734,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3212341,
+     "ppid": 3208535,
+     "kind": "C+G",
+     "memory": "11526 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 3581255,
+     "ppid": 3577416,
+     "kind": "G",
+     "memory": "6 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 1,
+   "id": 1,
+   "pci": "0000:42:00.0",
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+   "vk": 1,
+   "free_mib": 6095,
+   "used_mib": 75059,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 300302,
+     "ppid": 300299,
+     "kind": "C",
+     "memory": "10068 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "V2/.venv/bin/python"
+    },
+    {
+     "pid": 397178,
+     "ppid": 374580,
+     "kind": "C",
+     "memory": "11238 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "VLLM::Worker_TP0"
+    },
+    {
+     "pid": 2742877,
+     "ppid": 2742699,
+     "kind": "C",
+     "memory": "15434 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 2869735,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 2,
+   "id": 2,
+   "pci": "0000:61:00.0",
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "vk": 2,
+   "free_mib": 6181,
+   "used_mib": 74974,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2869736,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3568342,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 3670538,
+     "ppid": 3568342,
+     "kind": "G",
+     "memory": "708 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 3764730,
+     "ppid": 3763366,
+     "kind": "C",
+     "memory": "15238 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 3853963,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 3912902,
+     "ppid": 3853963,
+     "kind": "G",
+     "memory": "434 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 3,
+   "id": 3,
+   "pci": "0000:67:00.0",
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+   "vk": 3,
+   "free_mib": 10311,
+   "used_mib": 70844,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 53760,
+     "ppid": 4163291,
+     "kind": "G",
+     "memory": "708 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 250931,
+     "ppid": 249411,
+     "kind": "C+G",
+     "memory": "11543 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 2869737,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3568343,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 4163291,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 4,
+   "id": 4,
+   "pci": "0000:ad:00.0",
+   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+   "vk": 4,
+   "free_mib": 2811,
+   "used_mib": 78344,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2983,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 79853,
+     "ppid": 2983,
+     "kind": "G",
+     "memory": "708 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 397179,
+     "ppid": 374580,
+     "kind": "C",
+     "memory": "11238 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "VLLM::Worker_TP1"
+    },
+    {
+     "pid": 1302139,
+     "ppid": 1,
+     "kind": "C",
+     "memory": "17944 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 2869738,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 5,
+   "id": 5,
+   "pci": "0000:b1:00.0",
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+   "vk": 5,
+   "free_mib": 3904,
+   "used_mib": 77250,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 863599,
+     "ppid": 861578,
+     "kind": "C",
+     "memory": "10404 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 913958,
+     "ppid": 863599,
+     "kind": "G",
+     "memory": "1038 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 913959,
+     "ppid": 863599,
+     "kind": "G",
+     "memory": "1208 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 913960,
+     "ppid": 863599,
+     "kind": "G",
+     "memory": "776 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 913961,
+     "ppid": 863599,
+     "kind": "G",
+     "memory": "706 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 913962,
+     "ppid": 863599,
+     "kind": "G",
+     "memory": "434 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 2869739,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3240684,
+     "ppid": 3240648,
+     "kind": "C",
+     "memory": "13746 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 3568344,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 3662653,
+     "ppid": 3568344,
+     "kind": "G",
+     "memory": "202 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 6,
+   "id": 6,
+   "pci": "0000:d0:00.0",
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+   "vk": 6,
+   "free_mib": 5573,
+   "used_mib": 75582,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 1028894,
+     "ppid": 984409,
+     "kind": "G",
+     "memory": "706 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 1028895,
+     "ppid": 984409,
+     "kind": "G",
+     "memory": "1208 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 1028896,
+     "ppid": 984409,
+     "kind": "G",
+     "memory": "248 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 1028897,
+     "ppid": 984409,
+     "kind": "G",
+     "memory": "968 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    },
+    {
+     "pid": 2869740,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3439186,
+     "ppid": 3380457,
+     "kind": "C",
+     "memory": "21788 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "VLLM::EngineCore"
+    },
+    {
+     "pid": 3581255,
+     "ppid": 3577416,
+     "kind": "C+G",
+     "memory": "11825 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 7,
+   "id": 7,
+   "pci": "0000:d3:00.0",
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "vk": 7,
+   "free_mib": 3311,
+   "used_mib": 77844,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 581153,
+     "ppid": 581150,
+     "kind": "C",
+     "memory": "18274 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 984409,
+     "ppid": 984392,
+     "kind": "C",
+     "memory": "10404 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 2869741,
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3568345,
+     "ppid": 3562638,
+     "kind": "C",
+     "memory": "10128 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.venv/bin/python"
+    },
+    {
+     "pid": 3656732,
+     "ppid": 3568345,
+     "kind": "G",
+     "memory": "708 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/yssong/code/agentic_robot_harness_RSI/idea2/V2/.sim/bin/python"
+    }
+   ],
+   "locks": [],
+   "reserved": null,
+   "idle": false
+  }
+ ],
+ "blockers": [
+  "八卡均有在先作业或预约。新局和独占 B1 等待空卡，先做 LIBERO 的 CUDA 对照。",
+  "RoboTwin 修复版正式场景尚未锁定，历史指令漂移记录封存。"
+ ]
+}

@@ -1,0 +1,2518 @@
+{
+ "accepted": false,
+ "active": [
+  {
+   "args": [],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "src/latent19.py",
+    "ahead"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [
+    {
+     "id": 5,
+     "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+    }
+   ],
+   "domain": "robocasa_gr1",
+   "gpu": [
+    {
+     "free_mib": 49631,
+     "id": 5,
+     "idle": true,
+     "jobs": [
+      [
+       1316417,
+       "6274",
+       "R19B"
+      ],
+      [
+       1565309,
+       "2124",
+       "R19B"
+      ],
+      [
+       3866300,
+       "7202",
+       "external"
+      ],
+      [
+       3866301,
+       "6848",
+       "external"
+      ],
+      [
+       3885424,
+       "5622",
+       "external"
+      ],
+      [
+       3886051,
+       "3380",
+       "external"
+      ]
+     ],
+     "mem_util": 31,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "age_ms": 681,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6274 MiB",
+       "owner": "R19B",
+       "pid": 1316417,
+       "ppid": 1311740,
+       "sample_us": 1798535569568945,
+       "sm_pct": 33,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 882,
+       "encoding": false,
+       "kind": "C",
+       "memory": "2124 MiB",
+       "owner": "R19B",
+       "pid": 1565309,
+       "ppid": 1565285,
+       "sample_us": 1798535569367998,
+       "sm_pct": 20,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 2289,
+       "encoding": false,
+       "kind": "C",
+       "memory": "7202 MiB",
+       "owner": "external",
+       "pid": 3866300,
+       "ppid": 1,
+       "sample_us": 1798535567960909,
+       "sm_pct": 7,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 78,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6848 MiB",
+       "owner": "external",
+       "pid": 3866301,
+       "ppid": 1,
+       "sample_us": 1798535570171684,
+       "sm_pct": 7,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 279,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885424,
+       "ppid": 3883981,
+       "sample_us": 1798535569970732,
+       "sm_pct": 33,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "3380 MiB",
+       "owner": "external",
+       "pid": 3886051,
+       "ppid": 3883981,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 31522,
+     "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+    }
+   ],
+   "gpu_hours": 14.091885452800327,
+   "headroom_at_start": {
+    "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": 29228
+   },
+   "heartbeat": "2026-12-29T17:12:51+08:00",
+   "job": "R19Bv2-robocasa_gr1-ahead-1798484840285324089",
+   "kind": "ahead",
+   "limit_mib": 3100,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robocasa_gr1/logs/R19Bv2-robocasa_gr1-ahead-1798484840285324089.log",
+   "peak_mib": 2124,
+   "pid": 1565309,
+   "port": 45925,
+   "seconds": 50731.80726790428,
+   "since": 1798484840.2904098,
+   "start": "2026-12-29T03:07:20+08:00",
+   "supervisor": 1565285,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robocasa_gr1-ahead.lock"
+  },
+  {
+   "args": [
+    "--world8"
+   ],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "-m",
+    "torch.distributed.run",
+    "--nnodes=1",
+    "--nproc-per-node=8",
+    "--master-port=60319",
+    "--max-restarts=0",
+    "src/profile19.py"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [
+    {
+     "id": 2,
+     "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+    },
+    {
+     "id": 6,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    },
+    {
+     "id": 5,
+     "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+    },
+    {
+     "id": 3,
+     "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+    },
+    {
+     "id": 1,
+     "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+    },
+    {
+     "id": 7,
+     "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+    },
+    {
+     "id": 0,
+     "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+    },
+    {
+     "id": 4,
+     "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+    }
+   ],
+   "domain": "robocasa_gr1",
+   "gpu": [
+    {
+     "free_mib": 52826,
+     "id": 2,
+     "idle": true,
+     "jobs": [
+      [
+       1316381,
+       "6484",
+       "R19B"
+      ],
+      [
+       3866293,
+       "6916",
+       "external"
+      ],
+      [
+       3866294,
+       "6996",
+       "external"
+      ],
+      [
+       3885393,
+       "5622",
+       "external"
+      ],
+      [
+       3886013,
+       "2258",
+       "external"
+      ]
+     ],
+     "mem_util": 21,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "age_ms": 62,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6484 MiB",
+       "owner": "R19B",
+       "pid": 1316381,
+       "ppid": 1311740,
+       "sample_us": 1798535561432821,
+       "sm_pct": 40,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 464,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6916 MiB",
+       "owner": "external",
+       "pid": 3866293,
+       "ppid": 1,
+       "sample_us": 1798535561031290,
+       "sm_pct": 14,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 664,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6996 MiB",
+       "owner": "external",
+       "pid": 3866294,
+       "ppid": 1,
+       "sample_us": 1798535560830497,
+       "sm_pct": 20,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 865,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885393,
+       "ppid": 3883981,
+       "sample_us": 1798535560629827,
+       "sm_pct": 27,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "2258 MiB",
+       "owner": "external",
+       "pid": 3886013,
+       "ppid": 3883981,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 28327,
+     "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+    },
+    {
+     "free_mib": 56810,
+     "id": 6,
+     "idle": true,
+     "jobs": [
+      [
+       1316382,
+       "6274",
+       "R19B"
+      ],
+      [
+       3811613,
+       "6788",
+       "external"
+      ],
+      [
+       3884385,
+       "5622",
+       "external"
+      ],
+      [
+       3885747,
+       "5622",
+       "external"
+      ]
+     ],
+     "mem_util": 25,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "age_ms": 342,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6274 MiB",
+       "owner": "R19B",
+       "pid": 1316382,
+       "ppid": 1311740,
+       "sample_us": 1798535561806197,
+       "sm_pct": 40,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 142,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6788 MiB",
+       "owner": "external",
+       "pid": 3811613,
+       "ppid": 1,
+       "sample_us": 1798535562007106,
+       "sm_pct": 27,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 744,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3884385,
+       "ppid": 3883981,
+       "sample_us": 1798535561404226,
+       "sm_pct": 33,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885747,
+       "ppid": 3883981,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 24343,
+     "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+    },
+    {
+     "free_mib": 52071,
+     "id": 5,
+     "idle": true,
+     "jobs": [
+      [
+       1316417,
+       "6274",
+       "R19B"
+      ],
+      [
+       1565309,
+       "2124",
+       "R19B"
+      ],
+      [
+       3866300,
+       "7018",
+       "external"
+      ],
+      [
+       3866301,
+       "6998",
+       "external"
+      ],
+      [
+       3885424,
+       "5622",
+       "external"
+      ],
+      [
+       3886051,
+       "956",
+       "external"
+      ]
+     ],
+     "mem_util": 25,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "age_ms": 1731,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6274 MiB",
+       "owner": "R19B",
+       "pid": 1316417,
+       "ppid": 1311740,
+       "sample_us": 1798535560323025,
+       "sm_pct": 7,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 1529,
+       "encoding": false,
+       "kind": "C",
+       "memory": "2124 MiB",
+       "owner": "R19B",
+       "pid": 1565309,
+       "ppid": 1565285,
+       "sample_us": 1798535560524111,
+       "sm_pct": 7,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 324,
+       "encoding": false,
+       "kind": "C",
+       "memory": "7018 MiB",
+       "owner": "external",
+       "pid": 3866300,
+       "ppid": 1,
+       "sample_us": 1798535561730015,
+       "sm_pct": 20,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 524,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6998 MiB",
+       "owner": "external",
+       "pid": 3866301,
+       "ppid": 1,
+       "sample_us": 1798535561529042,
+       "sm_pct": 33,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 123,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885424,
+       "ppid": 3883981,
+       "sample_us": 1798535561930891,
+       "sm_pct": 33,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "956 MiB",
+       "owner": "external",
+       "pid": 3886051,
+       "ppid": 3883981,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 29082,
+     "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+    },
+    {
+     "free_mib": 39377,
+     "id": 3,
+     "idle": true,
+     "jobs": [
+      [
+       1316440,
+       "6286",
+       "R19B"
+      ],
+      [
+       2749238,
+       "8636",
+       "external"
+      ],
+      [
+       3866296,
+       "7198",
+       "external"
+      ],
+      [
+       3866297,
+       "6964",
+       "external"
+      ],
+      [
+       3866295,
+       "7014",
+       "external"
+      ],
+      [
+       3885510,
+       "5622",
+       "external"
+      ]
+     ],
+     "mem_util": 27,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "age_ms": 533,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6286 MiB",
+       "owner": "R19B",
+       "pid": 1316440,
+       "ppid": 1311740,
+       "sample_us": 1798535561253033,
+       "sm_pct": 33,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "8636 MiB",
+       "owner": "external",
+       "pid": 2749238,
+       "ppid": 2749233,
+       "user": "yssong"
+      },
+      {
+       "age_ms": 2944,
+       "encoding": false,
+       "kind": "C",
+       "memory": "7198 MiB",
+       "owner": "external",
+       "pid": 3866296,
+       "ppid": 1,
+       "sample_us": 1798535558841111,
+       "sm_pct": 7,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 131,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6964 MiB",
+       "owner": "external",
+       "pid": 3866297,
+       "ppid": 1,
+       "sample_us": 1798535561655002,
+       "sm_pct": 14,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 331,
+       "encoding": false,
+       "kind": "C",
+       "memory": "7014 MiB",
+       "owner": "external",
+       "pid": 3866295,
+       "ppid": 1,
+       "sample_us": 1798535561454150,
+       "sm_pct": 33,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 1135,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885510,
+       "ppid": 3883981,
+       "sample_us": 1798535560650281,
+       "sm_pct": 14,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 41775,
+     "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+    },
+    {
+     "free_mib": 47726,
+     "id": 1,
+     "idle": true,
+     "jobs": [
+      [
+       1316441,
+       "6274",
+       "R19B"
+      ],
+      [
+       3866291,
+       "7386",
+       "external"
+      ],
+      [
+       3866290,
+       "6876",
+       "external"
+      ],
+      [
+       3866292,
+       "7208",
+       "external"
+      ],
+      [
+       3885455,
+       "5622",
+       "external"
+      ],
+      [
+       3886089,
+       "12",
+       "external"
+      ]
+     ],
+     "mem_util": 35,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "age_ms": 75,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6274 MiB",
+       "owner": "R19B",
+       "pid": 1316441,
+       "ppid": 1311740,
+       "sample_us": 1798535561334338,
+       "sm_pct": 14,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 477,
+       "encoding": false,
+       "kind": "C",
+       "memory": "7386 MiB",
+       "owner": "external",
+       "pid": 3866291,
+       "ppid": 1,
+       "sample_us": 1798535560932625,
+       "sm_pct": 40,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 1684,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6876 MiB",
+       "owner": "external",
+       "pid": 3866290,
+       "ppid": 1,
+       "sample_us": 1798535559725366,
+       "sm_pct": 7,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 678,
+       "encoding": false,
+       "kind": "C",
+       "memory": "7208 MiB",
+       "owner": "external",
+       "pid": 3866292,
+       "ppid": 1,
+       "sample_us": 1798535560731228,
+       "sm_pct": 20,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 276,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885455,
+       "ppid": 3883981,
+       "sample_us": 1798535561133341,
+       "sm_pct": 20,
+       "user": "jmguo"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "12 MiB",
+       "owner": "external",
+       "pid": 3886089,
+       "ppid": 3883981,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 33427,
+     "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+    },
+    {
+     "free_mib": 37234,
+     "id": 7,
+     "idle": true,
+     "jobs": [
+      [
+       581153,
+       "18274",
+       "external"
+      ],
+      [
+       1316442,
+       "6274",
+       "R19B"
+      ],
+      [
+       3811615,
+       "6916",
+       "external"
+      ],
+      [
+       3811614,
+       "6786",
+       "external"
+      ],
+      [
+       3885625,
+       "5622",
+       "external"
+      ]
+     ],
+     "mem_util": 27,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "18274 MiB",
+       "owner": "external",
+       "pid": 581153,
+       "ppid": 581150,
+       "user": "tqzheng"
+      },
+      {
+       "age_ms": 285,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6274 MiB",
+       "owner": "R19B",
+       "pid": 1316442,
+       "ppid": 1311740,
+       "sample_us": 1798535562029444,
+       "sm_pct": 20,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 84,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6916 MiB",
+       "owner": "external",
+       "pid": 3811615,
+       "ppid": 1,
+       "sample_us": 1798535562230394,
+       "sm_pct": 33,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 486,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6786 MiB",
+       "owner": "external",
+       "pid": 3811614,
+       "ppid": 1,
+       "sample_us": 1798535561828414,
+       "sm_pct": 20,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 1089,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885625,
+       "ppid": 3883981,
+       "sample_us": 1798535561225574,
+       "sm_pct": 27,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 43918,
+     "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+    },
+    {
+     "free_mib": 38624,
+     "id": 0,
+     "idle": true,
+     "jobs": [
+      [
+       14422,
+       "10078",
+       "external"
+      ],
+      [
+       1316443,
+       "6274",
+       "R19B"
+      ],
+      [
+       3866288,
+       "6770",
+       "external"
+      ],
+      [
+       3866287,
+       "6960",
+       "external"
+      ],
+      [
+       3866289,
+       "6774",
+       "external"
+      ],
+      [
+       3885546,
+       "5622",
+       "external"
+      ]
+     ],
+     "mem_util": 27,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "10078 MiB",
+       "owner": "external",
+       "pid": 14422,
+       "ppid": 1,
+       "user": "tqzheng"
+      },
+      {
+       "age_ms": 87,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6274 MiB",
+       "owner": "R19B",
+       "pid": 1316443,
+       "ppid": 1311740,
+       "sample_us": 1798535561168016,
+       "sm_pct": 20,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 690,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6770 MiB",
+       "owner": "external",
+       "pid": 3866288,
+       "ppid": 1,
+       "sample_us": 1798535560565055,
+       "sm_pct": 27,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 1092,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6960 MiB",
+       "owner": "external",
+       "pid": 3866287,
+       "ppid": 1,
+       "sample_us": 1798535560163031,
+       "sm_pct": 33,
+       "user": "rliu"
+      },
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "6774 MiB",
+       "owner": "external",
+       "pid": 3866289,
+       "ppid": 1,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 489,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885546,
+       "ppid": 3883981,
+       "sample_us": 1798535560766079,
+       "sm_pct": 20,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 42529,
+     "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+    },
+    {
+     "free_mib": 37454,
+     "id": 4,
+     "idle": true,
+     "jobs": [
+      [
+       1302139,
+       "17944",
+       "external"
+      ],
+      [
+       1316444,
+       "6218",
+       "R19B"
+      ],
+      [
+       3866299,
+       "6996",
+       "external"
+      ],
+      [
+       3866298,
+       "6872",
+       "external"
+      ],
+      [
+       3885705,
+       "5622",
+       "external"
+      ]
+     ],
+     "mem_util": 30,
+     "mode": "Default",
+     "peer_extra_mib": 0,
+     "peer_peaks": [],
+     "processes": [
+      {
+       "encoding": false,
+       "kind": "C",
+       "memory": "17944 MiB",
+       "owner": "external",
+       "pid": 1302139,
+       "ppid": 1,
+       "user": "tqzheng"
+      },
+      {
+       "age_ms": 546,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6218 MiB",
+       "owner": "R19B",
+       "pid": 1316444,
+       "ppid": 1311740,
+       "sample_us": 1798535561410851,
+       "sm_pct": 14,
+       "user": "jmguo"
+      },
+      {
+       "age_ms": 345,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6996 MiB",
+       "owner": "external",
+       "pid": 3866299,
+       "ppid": 1,
+       "sample_us": 1798535561611681,
+       "sm_pct": 27,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 1149,
+       "encoding": false,
+       "kind": "C",
+       "memory": "6872 MiB",
+       "owner": "external",
+       "pid": 3866298,
+       "ppid": 1,
+       "sample_us": 1798535560808198,
+       "sm_pct": 14,
+       "user": "rliu"
+      },
+      {
+       "age_ms": 145,
+       "encoding": false,
+       "kind": "C",
+       "memory": "5622 MiB",
+       "owner": "external",
+       "pid": 3885705,
+       "ppid": 3883981,
+       "sample_us": 1798535561812524,
+       "sm_pct": 47,
+       "user": "jmguo"
+      }
+     ],
+     "r13": null,
+     "r19": null,
+     "reserved": false,
+     "sm": 0,
+     "source": "NVML",
+     "used_mib": 43699,
+     "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+    }
+   ],
+   "gpu_hours": 129.45092369238535,
+   "headroom_at_start": {
+    "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": 20172,
+    "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": 24941,
+    "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": 25761,
+    "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819": 10074,
+    "GPU-b52291c1-4c9f-6409-5d80-880108141b1e": 17514,
+    "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": 13931,
+    "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": 15359,
+    "GPU-e846c8a6-3b0e-d274-498f-784b1717edce": 26613
+   },
+   "heartbeat": "2026-12-29T17:12:42+08:00",
+   "job": "R19Bv2-robocasa_gr1-train-1798477309808362809",
+   "kind": "train",
+   "limit_mib": 6604,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robocasa_gr1/logs/R19Bv2-robocasa_gr1-train-1798477309808362809.log",
+   "peak_mib": 6484,
+   "pid": 1311740,
+   "port": 60319,
+   "seconds": 58262.2850921154,
+   "since": 1798477309.8128498,
+   "start": "2026-12-29T01:01:49+08:00",
+   "supervisor": 1311730,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robocasa_gr1-train.lock"
+  },
+  {
+   "args": [],
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-u",
+    "-B",
+    "src/pair_reader19.py"
+   ],
+   "device_policy": "memory_shared_v1",
+   "devices": [],
+   "domain": "robocasa_gr1",
+   "gpu_hours": 0,
+   "job": "R19Bv2-robocasa_gr1-decode-1798359200729624394",
+   "kind": "decode",
+   "limit_mib": -2100,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19B/v2/robocasa_gr1/logs/R19Bv2-robocasa_gr1-decode-1798359200729624394.log",
+   "pid": 3899553,
+   "port": 58893,
+   "seconds": 176371.36353111267,
+   "since": 1798359200.7344897,
+   "start": "2026-12-27T16:13:20+08:00",
+   "supervisor": 3899439,
+   "task_lease": "/home/jmguo/code/LooSkip/Agent/R19B/v2/control/robocasa_gr1-decode.lock"
+  }
+ ],
+ "ahead": {
+  "alloc_mib": 1472,
+  "count": 18150,
+  "encode_s": 1.310731037054211,
+  "index": 71954,
+  "pid": 1565309,
+  "reserved_mib": 1622,
+  "samples_s": 45.81851832729173,
+  "time": "2026-12-29T17:12:49+08:00",
+  "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+ },
+ "allocation": {
+  "accepted": false,
+  "borrowed": [],
+  "capacity": {
+   "policy": "memory_shared_v1",
+   "requested_change": null,
+   "stable_spares": 8,
+   "training_candidates": [
+    6,
+    2,
+    1,
+    3,
+    0,
+    4,
+    7,
+    5
+   ]
+  },
+  "controller": 3595084,
+  "demand": 8,
+  "device_policy": "memory_shared_v1",
+  "eligible": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "launching": [],
+  "minimum_gpus": 1,
+  "minimum_mib": {
+   "ahead_gr1": 5200,
+   "ahead_twin": 6144,
+   "fill_gr1": 7248,
+   "fill_twin": 8192,
+   "text": 5700,
+   "text_resident": 14500,
+   "train": 10100,
+   "world8_worker": 8704
+  },
+  "next_release": "仅按显存风险、任务完成或训练拓扑调整在安全边界释放",
+  "peer_share_ready": true,
+  "pressure": {},
+  "ready_tasks": [
+   "robocasa_gr1-train",
+   "robocasa_gr1-ahead"
+  ],
+  "reserved": [],
+  "share_ready": true,
+  "text_buffer": {
+   "active": false,
+   "domain": "robocasa_gr1",
+   "full": false,
+   "ready_batches": 0,
+   "required": 0,
+   "urgent": false,
+   "written": 0
+  }
+ },
+ "audit": {},
+ "audited": false,
+ "baselines_last_100": {
+  "four_gpu": {
+   "delta_samples_s": 21.698941581564338,
+   "delta_steps_per_hour": 610.282731981497,
+   "relative_change": 0.8427427987247296,
+   "samples_s": 25.748,
+   "speedup": 1.8427427987247296,
+   "steps_per_hour": 724.1625
+  },
+  "two_gpu": {
+   "delta_samples_s": 33.45594158156434,
+   "delta_steps_per_hour": 940.948356981497,
+   "relative_change": 2.391247343403927,
+   "samples_s": 13.991,
+   "speedup": 3.391247343403927,
+   "steps_per_hour": 393.496875
+  }
+ },
+ "batch": 128,
+ "bottleneck": "训练与同步",
+ "cards": {
+  "ahead": [
+   5
+  ],
+  "fill": [],
+  "train": [
+   2,
+   6,
+   5,
+   3,
+   1,
+   7,
+   0,
+   4
+  ]
+ },
+ "checkpoint": {
+  "file": "update_071500.pt",
+  "sha256": "2b8554837cff50d410611fabfb0de57952fb9c2cb078f0edbf9b4e0ceb734bb4",
+  "state": "99690b484104e581b176c8995777849293b4d40493ba1eafb4719da5f97d7510",
+  "step": 71500
+ },
+ "controller": 3595084,
+ "coverage": {
+  "all_windows": true,
+  "coverage": 1.0,
+  "cursor": [
+   539260,
+   488694,
+   406540,
+   581358,
+   671959,
+   723833,
+   365660,
+   304282,
+   321217,
+   295447,
+   337136,
+   365320,
+   316329,
+   297384,
+   353279,
+   315835,
+   305458,
+   320626,
+   299444,
+   305060,
+   299543,
+   296902,
+   340417,
+   355161
+  ],
+  "episodes": 24000,
+  "epochs": 1.5292450670741047,
+  "full_passes": 1,
+  "modes": {
+   "tabletop": {
+    "coverage": 1.0,
+    "episodes": 24000,
+    "positions": 9206144,
+    "repeat_fraction": 0.3460825726818959,
+    "strata": 24,
+    "unique": 6020058,
+    "windows": 6020058
+   }
+  },
+  "positions": 9206144,
+  "repeat_fraction": 0.3460825726818959,
+  "strata": {
+   "PnPBottleToCabinetClose|tabletop": {
+    "cursor": 186534,
+    "passes": 1,
+    "positions": 539260,
+    "repeat_fraction": 0.3459073545228647,
+    "unique": 352726,
+    "windows": 352726
+   },
+   "PnPCanToDrawerClose|tabletop": {
+    "cursor": 169038,
+    "passes": 1,
+    "positions": 488694,
+    "repeat_fraction": 0.3458974327493278,
+    "unique": 319656,
+    "windows": 319656
+   },
+   "PnPCupToDrawerClose|tabletop": {
+    "cursor": 140500,
+    "passes": 1,
+    "positions": 406540,
+    "repeat_fraction": 0.34559944900870765,
+    "unique": 266040,
+    "windows": 266040
+   },
+   "PnPMilkToMicrowaveClose|tabletop": {
+    "cursor": 201366,
+    "passes": 1,
+    "positions": 581358,
+    "repeat_fraction": 0.3463717709225641,
+    "unique": 379992,
+    "windows": 379992
+   },
+   "PnPPotatoToMicrowaveClose|tabletop": {
+    "cursor": 232524,
+    "passes": 1,
+    "positions": 671959,
+    "repeat_fraction": 0.34603896963951675,
+    "unique": 439435,
+    "windows": 439435
+   },
+   "PnPWineToCabinetClose|tabletop": {
+    "cursor": 250757,
+    "passes": 1,
+    "positions": 723833,
+    "repeat_fraction": 0.34642935594260005,
+    "unique": 473076,
+    "windows": 473076
+   },
+   "PosttrainPnPNovelFromCuttingboardToBasketSplitA|tabletop": {
+    "cursor": 126353,
+    "passes": 1,
+    "positions": 365660,
+    "repeat_fraction": 0.34554777662309244,
+    "unique": 239307,
+    "windows": 239307
+   },
+   "PosttrainPnPNovelFromCuttingboardToCardboardboxSplitA|tabletop": {
+    "cursor": 104884,
+    "passes": 1,
+    "positions": 304282,
+    "repeat_fraction": 0.34469340940311943,
+    "unique": 199398,
+    "windows": 199398
+   },
+   "PosttrainPnPNovelFromCuttingboardToPanSplitA|tabletop": {
+    "cursor": 111321,
+    "passes": 1,
+    "positions": 321217,
+    "repeat_fraction": 0.34656011356808636,
+    "unique": 209896,
+    "windows": 209896
+   },
+   "PosttrainPnPNovelFromCuttingboardToPotSplitA|tabletop": {
+    "cursor": 102100,
+    "passes": 1,
+    "positions": 295447,
+    "repeat_fraction": 0.34557805630113014,
+    "unique": 193347,
+    "windows": 193347
+   },
+   "PosttrainPnPNovelFromCuttingboardToTieredbasketSplitA|tabletop": {
+    "cursor": 116731,
+    "passes": 1,
+    "positions": 337136,
+    "repeat_fraction": 0.34624305918086473,
+    "unique": 220405,
+    "windows": 220405
+   },
+   "PosttrainPnPNovelFromPlacematToBasketSplitA|tabletop": {
+    "cursor": 126781,
+    "passes": 1,
+    "positions": 365320,
+    "repeat_fraction": 0.34704095039964966,
+    "unique": 238539,
+    "windows": 238539
+   },
+   "PosttrainPnPNovelFromPlacematToBowlSplitA|tabletop": {
+    "cursor": 109503,
+    "passes": 1,
+    "positions": 316329,
+    "repeat_fraction": 0.3461680718492456,
+    "unique": 206826,
+    "windows": 206826
+   },
+   "PosttrainPnPNovelFromPlacematToPlateSplitA|tabletop": {
+    "cursor": 102678,
+    "passes": 1,
+    "positions": 297384,
+    "repeat_fraction": 0.345270761036236,
+    "unique": 194706,
+    "windows": 194706
+   },
+   "PosttrainPnPNovelFromPlacematToTieredshelfSplitA|tabletop": {
+    "cursor": 122418,
+    "passes": 1,
+    "positions": 353279,
+    "repeat_fraction": 0.346519323254425,
+    "unique": 230861,
+    "windows": 230861
+   },
+   "PosttrainPnPNovelFromPlateToBowlSplitA|tabletop": {
+    "cursor": 109192,
+    "passes": 1,
+    "positions": 315835,
+    "repeat_fraction": 0.3457248246711099,
+    "unique": 206643,
+    "windows": 206643
+   },
+   "PosttrainPnPNovelFromPlateToCardboardboxSplitA|tabletop": {
+    "cursor": 105735,
+    "passes": 1,
+    "positions": 305458,
+    "repeat_fraction": 0.34615233518192356,
+    "unique": 199723,
+    "windows": 199723
+   },
+   "PosttrainPnPNovelFromPlateToPanSplitA|tabletop": {
+    "cursor": 110658,
+    "passes": 1,
+    "positions": 320626,
+    "repeat_fraction": 0.34513108731044895,
+    "unique": 209968,
+    "windows": 209968
+   },
+   "PosttrainPnPNovelFromPlateToPlateSplitA|tabletop": {
+    "cursor": 103998,
+    "passes": 1,
+    "positions": 299444,
+    "repeat_fraction": 0.347303669467413,
+    "unique": 195446,
+    "windows": 195446
+   },
+   "PosttrainPnPNovelFromTrayToCardboardboxSplitA|tabletop": {
+    "cursor": 105555,
+    "passes": 1,
+    "positions": 305060,
+    "repeat_fraction": 0.34601389890513345,
+    "unique": 199505,
+    "windows": 199505
+   },
+   "PosttrainPnPNovelFromTrayToPlateSplitA|tabletop": {
+    "cursor": 103809,
+    "passes": 1,
+    "positions": 299543,
+    "repeat_fraction": 0.3465579232363968,
+    "unique": 195734,
+    "windows": 195734
+   },
+   "PosttrainPnPNovelFromTrayToPotSplitA|tabletop": {
+    "cursor": 102776,
+    "passes": 1,
+    "positions": 296902,
+    "repeat_fraction": 0.34616135964055483,
+    "unique": 194126,
+    "windows": 194126
+   },
+   "PosttrainPnPNovelFromTrayToTieredbasketSplitA|tabletop": {
+    "cursor": 117753,
+    "passes": 1,
+    "positions": 340417,
+    "repeat_fraction": 0.3459081068219272,
+    "unique": 222664,
+    "windows": 222664
+   },
+   "PosttrainPnPNovelFromTrayToTieredshelfSplitA|tabletop": {
+    "cursor": 123122,
+    "passes": 1,
+    "positions": 355161,
+    "repeat_fraction": 0.34666531516692434,
+    "unique": 232039,
+    "windows": 232039
+   }
+  },
+  "unique": 6020058,
+  "windows": 6020058
+ },
+ "decode": {
+  "extra_text_needed": 0,
+  "latest": 71969,
+  "packets": 44140,
+  "pid": 3899553,
+  "rate_including_throttle": 32.03510804116718,
+  "source": "c618d6987ac642f67e2006234610b471c4e4f5b6a95e60a5994c8a96652fcc41",
+  "step": 71922,
+  "time": "2026-12-29T17:12:49+08:00"
+ },
+ "domain": "robocasa_gr1",
+ "ema": {
+  "ema": "ema_071500.pt",
+  "ema_sha256": "61e977b251cb9ce81cc7175744f0c74893e4b1cd39349d7c8b3ad0e90f3df36d",
+  "sha256": "2b8554837cff50d410611fabfb0de57952fb9c2cb078f0edbf9b4e0ceb734bb4",
+  "step": 71500,
+  "time": "2026-12-29T16:48:35+08:00",
+  "verified": true
+ },
+ "epochs": 1.5292450670741047,
+ "eta_bjt": "2027-01-01T06:51:57+08:00",
+ "exported": false,
+ "fill": {
+  "alloc_mib": 1472,
+  "count": 46,
+  "encode_s": 2.8026678669266403,
+  "index": 47028,
+  "job": "R19Bv2-robocasa_gr1-fill-1798454211335239453",
+  "pid": 4090091,
+  "reserved_mib": 1622,
+  "samples_s": 10.768754313093316,
+  "time": "2026-12-28T18:46:29+08:00",
+  "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+ },
+ "fixed_probe": {
+  "batch": 1720,
+  "future": 0.3302802159672692,
+  "g_future": 0.3598732054233551,
+  "g_head": 0.2921070158481598,
+  "g_main": 0.00045476399827748537,
+  "loss": 0.0035033099845671006,
+  "main": 0.0013809045267407782,
+  "n": 128,
+  "n_future": 126,
+  "physical_mae": {
+   "left_arm": 0.01851384303276745,
+   "left_hand": 0.010330271588230472,
+   "right_arm": 0.022825923180664558,
+   "right_hand": 0.01252504135540898,
+   "waist": 0.003251053313745895
+  },
+  "sha256": "a740180d28d29bf7130fef07fcd8e7835a035dd9b57e529901ad7877dd949b16",
+  "step": 71500,
+  "training_only": true,
+  "valid_fraction": 0.984375,
+  "zero_change_mse": 1.258478777749198
+ },
+ "gate": {
+  "date": "2026-12-29T01:02:57+08:00",
+  "formal_updates": 0,
+  "micro": 8,
+  "old_world": 7,
+  "origin": 51224,
+  "restored": true,
+  "status": "PASS",
+  "topology": {
+   "batch": 51224,
+   "batch_sha256": "c2fb4b1ed1ddcaaa6408af9ca8e0f45f4f66710f6bac92dec67cdd4d4209e30a",
+   "changed": true,
+   "chunk_size": 8,
+   "compute_shards": [
+    [
+     0,
+     16
+    ],
+    [
+     16,
+     32
+    ],
+    [
+     32,
+     48
+    ],
+    [
+     48,
+     64
+    ],
+    [
+     64,
+     80
+    ],
+    [
+     80,
+     96
+    ],
+    [
+     96,
+     112
+    ],
+    [
+     112,
+     128
+    ]
+   ],
+   "current": {
+    "micro": 8,
+    "recompute": false,
+    "world": 8
+   },
+   "differences": {
+    "auxiliary_head": {
+     "max_abs": 9.313225746154785e-10,
+     "relative_L2": 5.434193983688829e-09
+    },
+    "auxiliary_lora": {
+     "max_abs": 2.3283064365386963e-10,
+     "relative_L2": 6.399462293416036e-09
+    },
+    "main": {
+     "max_abs": 2.2737367544323206e-13,
+     "relative_L2": 6.407136599051455e-09
+    },
+    "total": {
+     "max_abs": 3.637978807091713e-12,
+     "relative_L2": 6.349001768768403e-09
+    }
+   },
+   "flex_sha256": "7d13be5dd3a33531422e917d8bae8977e090379404134f0644263183dbaf5730",
+   "gbs": 128,
+   "gradients_sha256": "1ebd5358247be6c10754b43849ea4e0361713f114600ecf09dd20c839ae9b123",
+   "n_future": 124,
+   "previous": {
+    "micro": 8,
+    "recompute": false,
+    "world": 7
+   },
+   "previous_compute_shards": [
+    [
+     0,
+     24
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     40,
+     56
+    ],
+    [
+     56,
+     80
+    ],
+    [
+     80,
+     96
+    ],
+    [
+     96,
+     112
+    ],
+    [
+     112,
+     128
+    ]
+   ],
+   "r13_g3_sha256": "f9245e452ac1eea7088d4455178afe548161393d8ef5483866850478fb6042f2",
+   "reference": "previous logical rank replay",
+   "rng_sha256": "53e0667aa41b44ec2d5c0c0a62dfe667a9fe58008a61520773d885c28e240e6d",
+   "sample_stream_sha256": "1d9c27f3150f0d18e0e0220a50b6b8b78364c16f78d874962f09027ad36a5b11",
+   "shard_semantics": "shards partition possible start indices [floor(i*128/world),floor((i+1)*128/world)); compute_shards are half-open sample ranges of complete 8-sample microbatches owned by start index",
+   "status": "PASS",
+   "threshold": 0.0001
+  },
+  "vae": {
+   "batch": 1720,
+   "diff": "07ed80252cebb43f040c56e53b66e2c7d6c94e3969a9d4b9451d40e6872aba89",
+   "identical": true,
+   "key": "aabace5820d6aaeb383951db01370b7883bafeba90d042dac923a84ba8eb3e30",
+   "parent": "12974fed9935a97f041c99c46d38a3cfc31235091cc7f54c77fa53287ed1c9aa"
+  },
+  "world": 8
+ },
+ "gpu_hours": {
+  "by_kind": {
+   "ahead": 61.98298900524774,
+   "fill": 24.64393559707536,
+   "text": 0.0,
+   "train": 412.8197749343845
+  },
+  "encoding": 86.6269246023231,
+  "total": 499.4466995367076,
+  "training": 412.8197749343845
+ },
+ "gpu_uuids": [
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+  "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+  "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+ ],
+ "heartbeat": "2026-12-29T17:12:52+08:00",
+ "horizon": 32,
+ "hundred_updates": [
+  {
+   "all_gradients_finite_nonzero": true,
+   "cached": 65,
+   "checkpoint": "4ed8fed85f477cd638f37486150936d5cf78e37289cb1d82488179102f653c1d",
+   "compute_seconds": 1417.5621236099396,
+   "eta_bjt": "2027-01-17T07:48:08+08:00",
+   "first_step": 10851,
+   "future": 0.5734890646204824,
+   "gpu_hours_effective": 0.6280596342007952,
+   "gradient_ranges": {
+    "g_future": [
+     0.258718878030777,
+     1.8342558145523071
+    ],
+    "g_head": [
+     0.20762617886066437,
+     0.506160318851471
+    ],
+    "g_main": [
+     0.0002209948725067079,
+     0.005143699701875448
+    ]
+   },
+   "jobs": [
+    "R19Bv2-robocasa_gr1-train-1798296585812914030",
+    "R19Bv2-robocasa_gr1-train-1798297348667164759",
+    "R19Bv2-robocasa_gr1-train-1798298069415642412"
+   ],
+   "label_count": 12194,
+   "last_step": 10950,
+   "lr": [
+    9e-06,
+    5.4e-05
+   ],
+   "main": 0.0010859070956121286,
+   "peak_alloc_mib": 5634,
+   "peak_reserved_mib": 5696,
+   "raw_wait_s": 0.8533000861061737,
+   "records_sha256": "5330fdb2ac3aab3460cbe9380c6211827b9dcd6d337003e0f5726a4dee6010db",
+   "samples": 12800,
+   "samples_s": 9.02958663102802,
+   "updates": 100,
+   "updates_by_world": {
+    "1": 32,
+    "2": 68
+   },
+   "valid_label_rate": 0.95265625,
+   "wait_fraction": 0.155050722220377,
+   "wall_samples_s": 7.350419267874934,
+   "wall_seconds": 1741.3972636829712
+  },
+  {
+   "all_gradients_finite_nonzero": true,
+   "cached": 100,
+   "checkpoint": "5eeae355f0db55c0b6fb8461b56fac42ed3f9e6a27b2cd929aae9178d9c91f4d",
+   "compute_seconds": 314.2274702133145,
+   "eta_bjt": "2027-01-01T04:54:41+08:00",
+   "first_step": 46933,
+   "future": 0.39980501075351826,
+   "gpu_hours_effective": 0.6982832671406989,
+   "gradient_ranges": {
+    "g_future": [
+     0.24236935377120972,
+     3.7960095405578613
+    ],
+    "g_head": [
+     0.24716779589653015,
+     0.5022813081741333
+    ],
+    "g_main": [
+     0.00011119923874503002,
+     0.005633361171931028
+    ]
+   },
+   "jobs": [
+    "R19Bv2-robocasa_gr1-train-1798437290783128807"
+   ],
+   "label_count": 12149,
+   "last_step": 47032,
+   "lr": [
+    2.1494139854437745e-05,
+    0.00012896483912662647
+   ],
+   "main": 0.001154300334656,
+   "peak_alloc_mib": 5416,
+   "peak_reserved_mib": 5448,
+   "raw_wait_s": 2.6325074343476444,
+   "records_sha256": "0b535f53aba4e1e0ff6ac56f0224284ed2638cbc4d1b23485abbefef22417ce7",
+   "samples": 12800,
+   "samples_s": 40.734821787893566,
+   "updates": 100,
+   "updates_by_world": {
+    "8": 100
+   },
+   "valid_label_rate": 0.949140625,
+   "wait_fraction": 0.028052384240483997,
+   "wall_samples_s": 39.61808136151597,
+   "wall_seconds": 323.0848026990425
+  }
+ ],
+ "issues": [],
+ "jobs": [
+  "ahead",
+  "train",
+  "decode"
+ ],
+ "last_progress_unix": 1798535572.1296785,
+ "last_update": {
+  "beijing": "2026-12-29T17:12:50+08:00",
+  "delta_l2": 0.0037806944455951452,
+  "devices": [
+   {
+    "alloc_mib": 5472,
+    "pid": 1316381,
+    "reserved_mib": 5508,
+    "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+   },
+   {
+    "alloc_mib": 5222,
+    "pid": 1316382,
+    "reserved_mib": 5298,
+    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+   },
+   {
+    "alloc_mib": 5222,
+    "pid": 1316417,
+    "reserved_mib": 5298,
+    "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+   },
+   {
+    "alloc_mib": 5229,
+    "pid": 1316440,
+    "reserved_mib": 5310,
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+   },
+   {
+    "alloc_mib": 5222,
+    "pid": 1316441,
+    "reserved_mib": 5298,
+    "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+   },
+   {
+    "alloc_mib": 5222,
+    "pid": 1316442,
+    "reserved_mib": 5298,
+    "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+   },
+   {
+    "alloc_mib": 5222,
+    "pid": 1316443,
+    "reserved_mib": 5298,
+    "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+   },
+   {
+    "alloc_mib": 5178,
+    "pid": 1316444,
+    "reserved_mib": 5242,
+    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+   }
+  ],
+  "eta_bjt": "2026-12-31T23:14:03+08:00",
+  "eta_s": 194473.6464738012,
+  "future": 0.3673413239541601,
+  "g_future": 0.43264979124069214,
+  "g_head": 0.3253421187400818,
+  "g_main": 0.0005257512675598264,
+  "global_step": 71923,
+  "head_delta": 0.012670761905610561,
+  "job": "R19Bv2-robocasa_gr1-train-1798477309808362809",
+  "last_100_cached": 1.0,
+  "last_100_samples_s": 47.44694158156434,
+  "last_100_wait_fraction": 0.027519814339234283,
+  "lr": [
+   1.6039296360489626e-05,
+   9.623577816293775e-05
+  ],
+  "main": 0.0008268629526355653,
+  "n": 128,
+  "n_future": 122,
+  "n_sc": 32,
+  "peak_alloc_mib": 5472,
+  "peak_reserved_mib": 5508,
+  "raw_wait_s": 0.04181998304557055,
+  "sample_key": "28f799c6641da0c112b1246db403e69c35d76be3df4e9d1141747f64f83eb8a0",
+  "samples_s": 45.52876012016774,
+  "step_s": 3.0201479149982333,
+  "vae_cached": true,
+  "valid_label_rate": 0.953125,
+  "wait_and_encode_s": 0.14303183904848993,
+  "world": 8
+ },
+ "lr": [
+  1.6039296360489626e-05,
+  9.623577816293775e-05
+ ],
+ "lr_schedule": {
+  "final": 141096,
+  "final_lr": [
+   5e-06,
+   3e-05
+  ],
+  "origin_lr": [
+   5e-06,
+   3e-05
+  ],
+  "warm_lr": [
+   2.5e-05,
+   0.00015
+  ],
+  "warmup_updates": 500
+ },
+ "milestone_eta": [
+  {
+   "epoch": 1,
+   "eta_bjt": null,
+   "eta_seconds": null,
+   "reached": true,
+   "remaining_updates": 0,
+   "step": 47032
+  },
+  {
+   "epoch": 2,
+   "eta_bjt": "2026-12-30T12:56:52+08:00",
+   "eta_seconds": 71040.64171122995,
+   "reached": false,
+   "remaining_updates": 22141,
+   "step": 94064
+  },
+  {
+   "epoch": 3,
+   "eta_bjt": "2027-01-01T06:51:57+08:00",
+   "eta_seconds": 221945.45454545456,
+   "reached": false,
+   "remaining_updates": 69173,
+   "step": 141096
+  }
+ ],
+ "milestones": [
+  {
+   "coverage": {
+    "coverage": 0.23071671402501437,
+    "cursor": [
+     81378,
+     73750,
+     61376,
+     87669,
+     101383,
+     109143,
+     55210,
+     46005,
+     48428,
+     44608,
+     50854,
+     55037,
+     47718,
+     44920,
+     53264,
+     47678,
+     46079,
+     48448,
+     45094,
+     46032,
+     45161,
+     44789,
+     51371,
+     53533
+    ],
+    "episodes": 24000,
+    "epochs": 0.23071671402501437,
+    "full_passes": 0,
+    "future": 1322521,
+    "modes": {
+     "tabletop": {
+      "episodes": 24000,
+      "positions": 1388928,
+      "repeat_fraction": 0.0,
+      "strata": 24,
+      "unique": 1388928,
+      "windows": 6020058
+     }
+    },
+    "positions": 1388928,
+    "repeat_fraction": 0.0,
+    "unique": 1388928
+   },
+   "name": "首步",
+   "status": "RECORDED",
+   "step": 10851,
+   "update": {
+    "beijing": "2026-12-26T22:50:56+08:00",
+    "delta_l2": 0.0011694402201101184,
+    "devices": [
+     {
+      "alloc_mib": 5462,
+      "pid": 2781914,
+      "reserved_mib": 5500,
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+     },
+     {
+      "alloc_mib": 5220,
+      "pid": 2781915,
+      "reserved_mib": 5296,
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+     }
+    ],
+    "eta_bjt": "2027-01-10T02:50:03+08:00",
+    "eta_s": 1223947.3992349734,
+    "future": 0.5750450506931594,
+    "g_future": 0.3477136492729187,
+    "g_head": 0.261335164308548,
+    "g_main": 0.0009434599196538329,
+    "global_step": 10851,
+    "head_delta": 0.003947388380765915,
+    "job": "R19Bv2-robocasa_gr1-train-1798296585812914030",
+    "last_100_cached": 1.0,
+    "last_100_samples_s": 13.620986312425016,
+    "last_100_wait_fraction": 0.017350050982438785,
+    "lr": [
+     5.04e-06,
+     3.0240000000000002e-05
+    ],
+    "main": 0.0010824719465745147,
+    "n": 128,
+    "n_future": 119,
+    "n_sc": 32,
+    "peak_alloc_mib": 5462,
+    "peak_reserved_mib": 5500,
+    "raw_wait_s": 0.009400749986525625,
+    "sample_key": "be2e0f6eae9b530f89c7246ece3865a9225160833381dbf8d09981c51949757c",
+    "samples_s": 13.620977511305151,
+    "step_s": 9.397263682971243,
+    "vae_cached": true,
+    "valid_label_rate": 0.9296875,
+    "wait_and_encode_s": 0.1630430039949715,
+    "world": 2
+   }
+  },
+  {
+   "coverage": {
+    "coverage": 0.23282167713334323,
+    "cursor": [
+     82155,
+     74421,
+     61960,
+     88469,
+     102336,
+     110145,
+     55747,
+     46431,
+     48847,
+     45011,
+     51299,
+     55514,
+     48159,
+     45341,
+     53714,
+     48074,
+     46509,
+     48915,
+     45511,
+     46438,
+     45531,
+     45169,
+     51872,
+     54032
+    ],
+    "episodes": 24000,
+    "epochs": 0.23282167713334323,
+    "full_passes": 0,
+    "future": 1334596,
+    "modes": {
+     "tabletop": {
+      "episodes": 24000,
+      "positions": 1401600,
+      "repeat_fraction": 0.0,
+      "strata": 24,
+      "unique": 1401600,
+      "windows": 6020058
+     }
+    },
+    "positions": 1401600,
+    "repeat_fraction": 0.0,
+    "unique": 1401600
+   },
+   "name": "续训 100 步",
+   "status": "RECORDED",
+   "step": 10950,
+   "update": {
+    "beijing": "2026-12-26T23:19:48+08:00",
+    "delta_l2": 0.0035086600109934807,
+    "devices": [
+     {
+      "alloc_mib": 5634,
+      "pid": 939321,
+      "reserved_mib": 5684,
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+     },
+     {
+      "alloc_mib": 5220,
+      "pid": 939322,
+      "reserved_mib": 5296,
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+     }
+    ],
+    "eta_bjt": "2027-01-10T03:12:15+08:00",
+    "eta_s": 1223547.3997577028,
+    "future": 0.7580727690556011,
+    "g_future": 1.3146915435791016,
+    "g_head": 0.41395309567451477,
+    "g_main": 0.0006538731977343559,
+    "global_step": 10950,
+    "head_delta": 0.008748299442231655,
+    "job": "R19Bv2-robocasa_gr1-train-1798298069415642412",
+    "last_100_cached": 1.0,
+    "last_100_samples_s": 13.631429558812302,
+    "last_100_wait_fraction": 0.010939022693086093,
+    "lr": [
+     9e-06,
+     5.4e-05
+    ],
+    "main": 0.001211626804433763,
+    "n": 128,
+    "n_future": 122,
+    "n_sc": 32,
+    "peak_alloc_mib": 5634,
+    "peak_reserved_mib": 5684,
+    "raw_wait_s": 0.011734776024241,
+    "sample_key": "7321f4a8a0792d814d373ce55a1ba8d39bea3bd4aec64f5f26add35b8c266ba7",
+    "samples_s": 13.61507368108411,
+    "step_s": 9.50869797100313,
+    "vae_cached": true,
+    "valid_label_rate": 0.953125,
+    "wait_and_encode_s": 0.11465060099726543,
+    "world": 2
+   }
+  },
+  {
+   "checkpoint": {
+    "ema": "ema_047032.pt",
+    "ema_sha256": "2a1bc4b45d2fec273650f4195f937aea60cf711ac73d2cd67ad4c9bf5718c6b8",
+    "file": "update_047032.pt",
+    "sha256": "5eeae355f0db55c0b6fb8461b56fac42ed3f9e6a27b2cd929aae9178d9c91f4d",
+    "state": "59a825ac88c0a177c8f0153af9d8252ba87aae79e2fef285a391d2b3dcdb1d3f",
+    "step": 47032
+   },
+   "coverage": {
+    "coverage": 1.0,
+    "cursor": [
+     352727,
+     319659,
+     266040,
+     379996,
+     439439,
+     473080,
+     239308,
+     199399,
+     209897,
+     193347,
+     220406,
+     238540,
+     206826,
+     194706,
+     230864,
+     206646,
+     199724,
+     209969,
+     195447,
+     199506,
+     195734,
+     194126,
+     222666,
+     232044
+    ],
+    "episodes": 24000,
+    "epochs": 1.0000063122315432,
+    "full_passes": 1,
+    "future": 5732094,
+    "modes": {
+     "tabletop": {
+      "episodes": 24000,
+      "positions": 6020096,
+      "repeat_fraction": 6.312191699220371e-06,
+      "strata": 24,
+      "unique": 6020058,
+      "windows": 6020058
+     }
+    },
+    "positions": 6020096,
+    "repeat_fraction": 6.312191699220371e-06,
+    "unique": 6020058
+   },
+   "name": "1 epoch",
+   "probe": {
+    "future": 0.39670048157374066,
+    "g_future": 1.7839725017547607,
+    "g_head": 0.373442143201828,
+    "g_main": 0.0004786512581631541,
+    "main": 0.0013802997709717602,
+    "n": 128,
+    "n_future": 126,
+    "n_sc": 32,
+    "peak_alloc_mib": null,
+    "peak_reserved_mib": null,
+    "valid_label_rate": 0.984375
+   },
+   "status": "RECORDED",
+   "step": 47032,
+   "update": {
+    "beijing": "2026-12-28T18:48:27+08:00",
+    "delta_l2": 0.00506330793723464,
+    "devices": [
+     {
+      "alloc_mib": 5416,
+      "pid": 822142,
+      "reserved_mib": 5448,
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822143,
+      "reserved_mib": 5242,
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822144,
+      "reserved_mib": 5242,
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822145,
+      "reserved_mib": 5242,
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822146,
+      "reserved_mib": 5242,
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822147,
+      "reserved_mib": 5242,
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822148,
+      "reserved_mib": 5242,
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+     },
+     {
+      "alloc_mib": 5178,
+      "pid": 822149,
+      "reserved_mib": 5242,
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+     }
+    ],
+    "eta_bjt": "2027-01-01T03:21:31+08:00",
+    "eta_s": 289984.92492340284,
+    "future": 0.442690550788375,
+    "g_future": 0.5005294680595398,
+    "g_head": 0.3618994951248169,
+    "g_main": 0.001057263114489615,
+    "global_step": 47032,
+    "head_delta": 0.01709369197487831,
+    "job": "R19Bv2-robocasa_gr1-train-1798437290783128807",
+    "last_100_cached": 1.0,
+    "last_100_samples_s": 40.734821787893566,
+    "last_100_wait_fraction": 0.028052384240483997,
+    "lr": [
+     2.1494139854437745e-05,
+     0.00012896483912662647
+    ],
+    "main": 0.0013616933247249108,
+    "n": 128,
+    "n_future": 121,
+    "n_sc": 32,
+    "peak_alloc_mib": 5416,
+    "peak_reserved_mib": 5448,
+    "raw_wait_s": 0.023255420965142548,
+    "sample_key": "f8a645fbe71640105c843b271cc787854baf6ac836f4a4f9d5f6a10eb646ff60",
+    "samples_s": 41.520061786592244,
+    "step_s": 5.731161118019372,
+    "vae_cached": true,
+    "valid_label_rate": 0.9453125,
+    "wait_and_encode_s": 0.0759376579662785,
+    "world": 8
+   }
+  },
+  {
+   "name": "2 epoch",
+   "status": "PENDING",
+   "step": 94064
+  },
+  {
+   "name": "3 epoch",
+   "status": "PENDING",
+   "step": 141096
+  }
+ ],
+ "next_inspection_bjt": "2026-12-29T17:21:49+08:00",
+ "next_regular_save": 72000,
+ "next_regular_save_eta_bjt": "2026-12-29T17:16:17+08:00",
+ "no_progress_seconds": 0,
+ "origin": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/checkpoints/update_10850.pt",
+ "phase_key": [
+  "有效训练",
+  [
+   "R19Bv2-robocasa_gr1-ahead-1798484840285324089",
+   "R19Bv2-robocasa_gr1-train-1798477309808362809",
+   "R19Bv2-robocasa_gr1-decode-1798359200729624394"
+  ],
+  [
+   "RECORDED",
+   "RECORDED",
+   "RECORDED",
+   "PENDING",
+   "PENDING"
+  ],
+  "PASS",
+  "PASS",
+  []
+ ],
+ "pid": 3595084,
+ "positions": 9206144,
+ "progress_high_water": [
+  71923,
+  0,
+  0,
+  0
+ ],
+ "reloaded": false,
+ "remaining_samples": 8854144,
+ "remaining_updates": 69173,
+ "replan": 12,
+ "samples_s": 39.89333333333333,
+ "samples_s_last_100": 47.44694158156434,
+ "saved_step": 71500,
+ "session_eta_bjt": "2026-12-31T23:14:03+08:00",
+ "stage": "有效训练",
+ "start": 10850,
+ "step": 71923,
+ "steps_per_hour": 1122.0,
+ "steps_per_hour_last_100": 1334.445231981497,
+ "summary": "GR1 2026-12-29T17:12:52+08:00，71923 步。近 20 分钟 +374 步，1122.0 步/小时，39.893 样本/秒，较双卡 13.991 为 +185.1%，较四卡 25.748 为 +54.9%。最近至多 100 步 47.447 样本/秒。训练卡 2, 6, 5, 3, 1, 7, 0, 4，VAE 主编码卡 5，VAE 补充编码卡未启用。VAE 命中 100.0%，前方 32/33 批就绪，连续 32 批。20 分钟内可查新封签 374 批（39.89 样本/秒），消费 374 批（39.89 样本/秒）。CPU 最近 30 批 48.79 样本/秒，含队列满时节流，已就绪 47 批。主要耗时为训练与同步，已存断点 71500，EMA ema_071500.pt。1 轮 已到达、2 轮 2026-12-30T12:56:52+08:00、3 轮 2027-01-01T06:51:57+08:00。下次巡检 2026-12-29T17:21:49+08:00。",
+ "switch_action": "PASS",
+ "target": 141096,
+ "text": {},
+ "vae": {
+  "buffered_batches": 32,
+  "cached_batches": 374,
+  "consumed_batches": 374,
+  "consumption_samples_s": 39.89333333333333,
+  "coverage": 0.9696969696969697,
+  "hit_rate": 1.0,
+  "lookahead": 33,
+  "observed_since": 1798357112.1988828,
+  "partial_history": false,
+  "producers": {
+   "ahead": {
+    "active": true,
+    "count": 18150,
+    "current": true,
+    "encode_s": 1.310731037054211,
+    "index": 71954,
+    "pid": 1565309,
+    "reserved_mib": 1622,
+    "samples_s": 45.81851832729173,
+    "single_frames": {
+     "encoded": 636346,
+     "full": 4507992,
+     "groups": 152267,
+     "hits": 4045185,
+     "requested": 4535270,
+     "tail": 27278,
+     "writes": 462807
+    },
+    "time": "2026-12-29T17:12:49+08:00",
+    "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2"
+   },
+   "fill": {
+    "active": false,
+    "count": 46,
+    "current": false,
+    "encode_s": 2.8026678669266403,
+    "index": 47028,
+    "pid": 4090091,
+    "reserved_mib": 1622,
+    "samples_s": 10.768754313093316,
+    "time": "2026-12-28T18:46:29+08:00",
+    "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c"
+   }
+  },
+  "production_samples_s": 39.89333333333333,
+  "publication_basis": "unique VAE batch seals in last 1200 s, retaining observed timestamps across rolling GC",
+  "published_batches": 374,
+  "raw": {
+   "child": 3909695,
+   "decoded": 3553829,
+   "elapsed": 176367.64037265698,
+   "fallback_requests": 5853774,
+   "hits": 5857819,
+   "index": 71969,
+   "last_30_samples_s": 48.79048998532977,
+   "mixed_legacy_frames": 2066125,
+   "packets": 54372,
+   "pid": 3899553,
+   "ready_ahead": 47,
+   "requests": 6959616,
+   "samples_s_including_throttle": 39.46084432095729,
+   "seconds": 7.257703691720963e-05,
+   "seeks": 2649257,
+   "signature": "5fae136e6f48726390823412df1e0eedefbd892134301e070b2fe6a92786d73a",
+   "source": "d413d7d39f28bd531471c26c0523a674e97290ef90384ab1e80837eed94c7805",
+   "time": "2026-12-29T17:12:49+08:00",
+   "written": 3553829
+  },
+  "ready_consecutive": 32
+ },
+ "validation": {},
+ "wall_samples_s": 39.89333333333333,
+ "window_20m": {
+  "baselines": {
+   "four_gpu": {
+    "delta_samples_s": 14.14533333333333,
+    "delta_steps_per_hour": 397.8374999999999,
+    "relative_change": 0.549376003314173,
+    "samples_s": 25.748,
+    "speedup": 1.549376003314173,
+    "steps_per_hour": 724.1625
+   },
+   "two_gpu": {
+    "delta_samples_s": 25.90233333333333,
+    "delta_steps_per_hour": 728.503125,
+    "relative_change": 1.8513568246253542,
+    "samples_s": 13.991,
+    "speedup": 2.8513568246253542,
+    "steps_per_hour": 393.496875
+   }
+  },
+  "bottleneck": "训练与同步",
+  "cache_hits": 374,
+  "compute_baselines": {
+   "four_gpu": {
+    "delta_samples_s": 14.438224291530066,
+    "delta_steps_per_hour": 406.0750581992831,
+    "relative_change": 0.5607512929753793,
+    "samples_s": 25.748,
+    "speedup": 1.5607512929753793,
+    "steps_per_hour": 724.1625
+   },
+   "two_gpu": {
+    "delta_samples_s": 26.195224291530067,
+    "delta_steps_per_hour": 736.7406831992831,
+    "relative_change": 1.8722910650796991,
+    "samples_s": 13.991,
+    "speedup": 2.872291065079699,
+    "steps_per_hour": 393.496875
+   }
+  },
+  "compute_samples_s": 40.18622429153007,
+  "delta_samples": 19712,
+  "delta_samples_s": 16.426666666666666,
+  "delta_steps_per_hour": 462.0,
+  "delta_updates": 154,
+  "duration_s": 1200,
+  "end_bjt": "2026-12-29T17:12:52+08:00",
+  "first_step": 71550,
+  "jobs": [
+   "R19Bv2-robocasa_gr1-train-1798477309808362809"
+  ],
+  "last_step": 71923,
+  "measured_step_s": 1191.2539892455097,
+  "milestone_eta": [
+   {
+    "epoch": 1,
+    "eta_bjt": null,
+    "eta_seconds": null,
+    "reached": true,
+    "remaining_updates": 0,
+    "step": 47032
+   },
+   {
+    "epoch": 2,
+    "eta_bjt": "2026-12-30T12:56:52+08:00",
+    "eta_seconds": 71040.64171122995,
+    "reached": false,
+    "remaining_updates": 22141,
+    "step": 94064
+   },
+   {
+    "epoch": 3,
+    "eta_bjt": "2027-01-01T06:51:57+08:00",
+    "eta_seconds": 221945.45454545456,
+    "reached": false,
+    "remaining_updates": 69173,
+    "step": 141096
+   }
+  ],
+  "previous_updates": 220,
+  "raw_wait_s": 10.328985562431626,
+  "relative_change": 0.7,
+  "samples": 47872,
+  "samples_s": 39.89333333333333,
+  "start_bjt": "2026-12-29T16:52:52+08:00",
+  "steps_per_hour": 1122.0,
+  "time_components_s": {
+   "批次装载与编码": 21.791262506740168,
+   "更新间隔和停顿": 8.746010754490271,
+   "等待原始批次": 10.328985562431626,
+   "训练与同步": 1159.133741176338
+  },
+  "updates": 374,
+  "wait_and_encode_s": 32.120248069171794,
+  "wait_fraction": 0.026963391820005917,
+  "worlds": [
+   8
+  ]
+ }
+}

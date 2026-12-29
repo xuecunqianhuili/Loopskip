@@ -13,6 +13,7 @@ if s.get('stage') in ('UNSTABLE','COMPLETE'):raise SystemExit(s['stage'])
 PY
     fi
     setsid -f "$D/reproduce_commands.sh" controller </dev/null >>logs/controller.log 2>&1
+    setsid -f "$D/monitor.sh" </dev/null >>logs/monitor.log 2>&1
     ;;
   controller)
     exec 9>run/controller.lock

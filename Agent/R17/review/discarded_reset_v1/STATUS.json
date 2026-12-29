@@ -1,0 +1,91 @@
+{
+  "stage": "BLOCKED",
+  "pid": 3391407,
+  "started": "2026-12-25T12:56:09+08:00",
+  "active": {},
+  "roots": 2035,
+  "root_total": 2560,
+  "mothers": 0,
+  "anchors": 0,
+  "anchor_total": null,
+  "branches": 0,
+  "branch_total": null,
+  "suffix_steps": 0,
+  "suffix_steps_per_s": 0,
+  "waves": 0,
+  "error": "termination requested",
+  "eta": null,
+  "progress_at": "2026-12-25T13:06:00+08:00",
+  "wait_s": 0.46980762481689453,
+  "retries": 1,
+  "detail": "工程波逐位重放与中断续接",
+  "heartbeat": "2026-12-25T13:06:04+08:00",
+  "episodes": 0,
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 11542,
+      "util": 0,
+      "temp": 53
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 3100,
+      "util": 0,
+      "temp": 45
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 9554,
+      "util": 0,
+      "temp": 46
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 5313,
+      "util": 0,
+      "temp": 60
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 9662,
+      "util": 0,
+      "temp": 50
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 21509,
+      "util": 0,
+      "temp": 42
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 11261,
+      "util": 0,
+      "temp": 46
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 7549,
+      "util": 0,
+      "temp": 55
+    }
+  },
+  "children": {},
+  "model_step0": "PASS",
+  "official_fingerprints": 2000,
+  "smoke_waves": 3,
+  "last_failure": {
+    "time": "2026-12-25T13:06:04+08:00",
+    "unix": 1798175164.5577967,
+    "pid": 77385,
+    "job": "empty0",
+    "gpu": 5,
+    "rc": 75,
+    "elapsed": 124.17376637458801,
+    "log": "logs/empty0-1798175040383412234.log",
+    "tail": "[robosuite WARNING] No private macro file found! (__init__.py:7)\n[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)\n[robosuite WARNING] To setup, run: python /home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)\nR16 frozen head collection replay PASS 5 /home/jmguo/code/LooSkip/Agent/R17/checks/collection_gpu5.json\nslot clients [119335, 119336, 119337, 119338]\n[robosuite WARNING] No private macro file found! (__init__.py:7)\n[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)\n[robosuite WARNING] To setup, run: python /home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)\n[robosuite WARNING] No private macro file found! (__init__.py:7)\n[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)\n[robosuite WARNING] To setup, run: python /home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)\n[robosuite WARNING] No private macro file found! (__init__.py:7)\n[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)\n[robosuite WARNING] To setup, run: python /home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)\n[robosuite WARNING] No private macro file found! (__init__.py:7)\n[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)\n[robosuite WARNING] To setup, run: python /home/jmguo/miniconda3/envs/easywam/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)\nGym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\nGym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\nGym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\nGym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"
+  },
+  "restart_test": "interrupted",
+  "blocked_stage": "ROOTS"
+}

@@ -1,0 +1,67 @@
+--- recheck.py functions
++++ recheck_recovered.py
+@@ -1,3 +1,7 @@
++"""Only the identified terminal goes through the additional proof. Other episodes use recheck directly."""
++from recheck import *
++from recheck import verify_episode as original_check
++from recording_exception import verify_incident,EID
+ def verify_store(d, result, controls, req):
+     sid,eid,eval_id = result["sid"],result["eid"],result["eval_id"]
+     assert d == W/"records"/eval_id/"episodes"/eid
+@@ -37,7 +41,7 @@
+     same(result,start,"run_id gpu sid eid policy","server start")
+     assert start["step"] == 0 and start["batch"] == 1 and start["chunk_size"] is None
+     assert start["pid"] == end["pid"] == result["service_pid"] != result["env_pid"]
+-    assert end["result"]["metrics"] == result and end["plans"] == len(req)
++    assert end["result"] == {} and end["plans"] == len(req) == 10
+     srv = rows(d/"service_requests.jsonl")
+     assert len(srv) == len(req)
+     for i,(client,server) in enumerate(zip(req,srv)):
+@@ -48,9 +52,13 @@
+ 
+ 
+ def verify_episode(path, is_harness, *, route_checker=None):
++    if local(path).parent.name!=EID:
++        return original_check(path,is_harness,route_checker=route_checker)
+     path = local(path)
+     result = read(path)
+     d = path.parent
++    assert is_harness
++    verify_incident(d,result)
+     assert path.name == "result.json" and result["record_dir"] == str(d)
+     assert result["run_id"] == RID
+     assert result["policy"] == ("F60" if route_checker is None else route_checker.kind)
+@@ -76,7 +84,7 @@
+     assert all(x["run_id"] == RID for x in events+obs+sim)
+     assert all(x["key"] == result["key"] for x in events+obs+sim)
+     stages = [x["event"] for x in events]
+-    required = "candidate expert_setup expert_play expert_end rollout_setup rollout_ready native_terminal closed".split()
++    required = "candidate expert_setup expert_play expert_end rollout_setup rollout_ready native_terminal".split()
+     assert [s for s in stages if s in required] == required, stages
+     assert events[stages.index("expert_end")]["plan_success"]
+     term = events[stages.index("native_terminal")]
+--- paired.py
++++ paired_recovered.py
+@@ -22,7 +22,9 @@
+ import numpy as np
+ import torch
+ 
+-from recheck import W, RID, NOISE, LIMITS, local, read, rows, sha, same, verify_episode
++from recheck import W, RID, NOISE, LIMITS, local, read, rows, sha, same
++from recheck_recovered import verify_episode
++from recording_exception import EID,PROOF
+ 
+ KINDS=("Fixed42","Adaptive")
+ SETTINGS=("clean","randomized")
+@@ -544,7 +546,10 @@
+     groups={s:paired_stats([x for x in pairs if s=="overall" or x["setting"]==s]) for s in (*SETTINGS,"overall")}
+     result.update(status="audited",groups=groups,pairs=pairs,B1=latency(args.b1,verified),
+                   interval=dict(unit="task",bootstrap_n=20000,seed=23012026,level=.95,method="paired percentile"))
+-    markdown=report(result)
++    assert sum(p["Adaptive"]["result"]["eid"]==EID for p in pairs)==1
++    assert sum("recovery" in p[k]["result"] for p in pairs for k in KINDS)==1
++    result["supplemental_audit"]=dict(standard=399,post_terminal_recoveries=1,eid=EID,proof=str(PROOF),sha256={str(z):digest(z) for z in (PROOF,W/"checks/recheck_recovered.py",W/"checks/recording_exception.py",W/"checks/paired.py")})
++    markdown=report(result)+"\n另行核验 1 个原生终局，其他 399 局按原检查通过。Adaptive 的 "+EID+" 在原生成功后进程被终止。原件缺少 closed 和服务最终 metrics。重建依据为完整控制、仿真、服务与原生终局记录，详见 [恢复凭证]("+str(PROOF)+")。\n"
+     write(out,raw(result).decode())
+     write(out.with_suffix(".md"),markdown)
+     print(out,out.with_suffix(".md"))

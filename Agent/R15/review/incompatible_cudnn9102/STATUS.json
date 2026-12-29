@@ -1,0 +1,84 @@
+{
+  "stage": "BLOCKED",
+  "pid": 234653,
+  "started": "2026-12-25T00:31:16+08:00",
+  "active": {},
+  "train": 2112,
+  "dev": 0,
+  "shards": 66,
+  "step": 0,
+  "best_epoch": null,
+  "waves": 0,
+  "error": "termination requested",
+  "eta": null,
+  "progress_at": "2026-12-25T00:36:26+08:00",
+  "wait_s": 0.31398892402648926,
+  "detail": "正式打标，逐片校验后提交",
+  "heartbeat": "2026-12-25T00:36:29+08:00",
+  "capacity": {
+    "0": {
+      "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+      "free": 21004,
+      "util": 0,
+      "temp": 53
+    },
+    "1": {
+      "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+      "free": 13139,
+      "util": 0,
+      "temp": 42
+    },
+    "2": {
+      "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+      "free": 20648,
+      "util": 0,
+      "temp": 40
+    },
+    "3": {
+      "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+      "free": 26571,
+      "util": 0,
+      "temp": 57
+    },
+    "4": {
+      "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+      "free": 19426,
+      "util": 0,
+      "temp": 49
+    },
+    "5": {
+      "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+      "free": 29752,
+      "util": 0,
+      "temp": 42
+    },
+    "6": {
+      "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+      "free": 26798,
+      "util": 0,
+      "temp": 41
+    },
+    "7": {
+      "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+      "free": 19097,
+      "util": 0,
+      "temp": 50
+    }
+  },
+  "children": {},
+  "smoke": "FAILED",
+  "label_eta": "2026-12-25T01:08:33+08:00",
+  "candidates": 10560,
+  "candidates_per_s": 110.647,
+  "last_failure": {
+    "time": "2026-12-25T00:36:29+08:00",
+    "unix": 1798130189.7507544,
+    "pid": 838036,
+    "job": "label_gpu1",
+    "gpu": 1,
+    "rc": -15,
+    "elapsed": 73.85516571998596,
+    "log": "logs/label_gpu1-1798130115895073673.log",
+    "tail": "ficient': True, 'math': True, 'matmul_tf32': False, 'cudnn_tf32': True, 'workspace': None}\ncross_card PASS {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130137.4764502}\nbegin train 18 144 152 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130137.5074763}\ncommitted {\"split\": \"train\", \"shard\": 18, \"windows\": 32, \"elapsed\": 6.045531511306763, \"sha256\": \"646afee335621ff4e87dcd2c6794a20809e3071823ee28430c8a3ae15a96a12b\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130143.553035}\nbegin train 25 200 208 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130143.5540185}\ncommitted {\"split\": \"train\", \"shard\": 25, \"windows\": 32, \"elapsed\": 5.879850149154663, \"sha256\": \"6e49e75a760e2eb5c82d019c411c4f03c7fe9c75dc182a12a893a5cc892943a7\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130149.4339426}\nbegin train 32 256 264 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130149.43494}\ncommitted {\"split\": \"train\", \"shard\": 32, \"windows\": 32, \"elapsed\": 5.920779228210449, \"sha256\": \"42d2c986d285b4cab9cdea798047df9e38a620ad80858a4a87f759097c6ec06e\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130155.3558474}\nbegin train 39 312 320 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130155.3574688}\ncommitted {\"split\": \"train\", \"shard\": 39, \"windows\": 32, \"elapsed\": 6.0549585819244385, \"sha256\": \"2117ed1d2e3a7a9c4354c14a7ae2e293cd3d85e237b4138fddbf089937a62f41\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130161.412651}\nbegin train 47 376 384 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130161.4199107}\ncommitted {\"split\": \"train\", \"shard\": 47, \"windows\": 32, \"elapsed\": 6.068092584609985, \"sha256\": \"db89b232608dfdd35a547e3a105ccde91a456a6d71c6e30f39976a939edcb21d\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130167.4845788}\nbegin train 53 424 432 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130167.485567}\ncommitted {\"split\": \"train\", \"shard\": 53, \"windows\": 32, \"elapsed\": 6.099775791168213, \"sha256\": \"f124519c54b323550d356f3c390abc85c9f415f7b31435b941c2a77b62464c98\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130173.5854356}\nbegin train 60 480 488 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130173.5893872}\ncommitted {\"split\": \"train\", \"shard\": 60, \"windows\": 32, \"elapsed\": 6.072744131088257, \"sha256\": \"8acf54077a5fcd078800d08f00c574f518258d84bbe7ac0b99d84b49995779bf\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130179.6626942}\nbegin train 65 520 528 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130179.6642222}\ncommitted {\"split\": \"train\", \"shard\": 65, \"windows\": 32, \"elapsed\": 6.157896995544434, \"sha256\": \"317da99cd90824acd0c9dd4b9296fd848b1a631e0cfef85ed18685ca97a4d2f4\", \"candidates\": 160, \"peak_mib\": 5112, \"free_mib\": 13138, \"uid\": \"GPU-b52291c1-4c9f-6409-5d80-880108141b1e\", \"pid\": 838036, \"t\": 1798130185.8219945}\nbegin train 70 560 568 {'peak_mib': 5112, 'free_mib': 13138, 'uid': 'GPU-b52291c1-4c9f-6409-5d80-880108141b1e', 'pid': 838036, 't': 1798130185.8228922}\n"
+  }
+}

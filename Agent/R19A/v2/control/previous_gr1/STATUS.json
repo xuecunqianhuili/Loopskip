@@ -1,0 +1,1673 @@
+{
+ "pid": 2803301,
+ "peer_jobs": {
+  "0": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "ahead",
+    "pid": 148402
+   },
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ],
+  "1": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "fill",
+    "pid": 298068
+   },
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ],
+  "2": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ],
+  "5": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ],
+  "6": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ],
+  "3": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ],
+  "7": [
+   {
+    "domain": "robocasa_gr1",
+    "role": "train",
+    "pid": 8571
+   }
+  ]
+ },
+ "paused": {
+  "robotwin": {
+   "status": "PAUSED_BY_USER",
+   "signed": 84,
+   "finished": "2026-12-27T15:15:01+08:00",
+   "auto_resume": false
+  }
+ },
+ "heartbeat": "2026-12-27T15:35:06+08:00",
+ "phase": "RUNNING",
+ "scope": {
+  "time": "2026-12-27T15:13:47+08:00",
+  "active": [
+   "robocasa_gr1"
+  ],
+  "paused": [
+   "robotwin"
+  ],
+  "auto_resume": false,
+  "requested": "GR1 official E only, 4 x 1200"
+ },
+ "minimum_gpus": 1,
+ "minimum_cards": 1,
+ "ready_tasks": [
+  "robocasa_gr1-score"
+ ],
+ "demand": 8,
+ "gpu_uuids": [
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+ ],
+ "physical_limit": 8,
+ "shared_with_B": [
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e"
+ ],
+ "shared_with_A": [
+  6,
+  3
+ ],
+ "borrowed": [
+  3
+ ],
+ "next_release": "GR1 当前评测分片的最后一局原子提交，显存压力优先退让最新并发。",
+ "devices": [
+  {
+   "egl": 0,
+   "id": 0,
+   "pci": "0000:3d:00.0",
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+   "vk": 0,
+   "watts": 154.6,
+   "mode": "Default",
+   "free_mib": 13543,
+   "used_mib": 67610,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 14422,
+     "user": "?",
+     "cmd": "/home/tqzheng/project/SceneAssembly/p5e21/../p5e7/env/infer/bin/python -Bu worker21.py 4B serve ",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "10078 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/tqzheng/project/SceneAssembly/p5e21/../p5e7/env/infer/bin/python"
+    },
+    {
+     "pid": 2869734,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 2455598,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+     "cwd": "",
+     "ppid": 2451450,
+     "kind": "C+G",
+     "memory": "10712 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 15832,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6292 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 148402,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u -B src/train19.py ahead ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 146729,
+     "kind": "C",
+     "memory": "2126 MiB",
+     "owner": "R19B",
+     "vae_encoder": true,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 1251671,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name store_laptop_and_headphones --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaac",
+     "cwd": "",
+     "ppid": 1247793,
+     "kind": "G",
+     "memory": "6 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 3229249,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+     "cwd": "",
+     "ppid": 3225309,
+     "kind": "G",
+     "memory": "6 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 3429444,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+     "cwd": "",
+     "ppid": 3426003,
+     "kind": "G",
+     "memory": "6 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 1,
+   "id": 1,
+   "pci": "0000:42:00.0",
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+   "vk": 1,
+   "watts": 127.7,
+   "mode": "Default",
+   "free_mib": 11955,
+   "used_mib": 69197,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2869735,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 1804306,
+     "user": "?",
+     "cmd": "/home/rliu/code/DEEP-in-robot/.venv/bin/python -u /home/rliu/code/DEEP-in-robot-v2/third_party/RoboDojo/XPolicyLab/setup_policy_server.py --config_path /home/rliu/code/DEEP-in-robot-v2/third",
+     "cwd": "",
+     "ppid": 1799081,
+     "kind": "C",
+     "memory": "15494 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 2264726,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/lanes19.py {\"case\":\"BS2-42\",\"cell\":11,\"domain\":\"robocasa_gr1\",\"items\":[{\"case\":\"BS2-42\",\"cell\":11,\"domain\":\"robocasa_gr1\",\"stage\":\"sco",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+     "ppid": 2261021,
+     "kind": "C",
+     "memory": "4652 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 15835,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6216 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 298068,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u -B src/fill19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 296113,
+     "kind": "C",
+     "memory": "2126 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 2347744,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-3rwar4lm/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-3rwar4lm/src/bridge.py 67 gr1 gr1_unified/Postt",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-3rwar4lm",
+     "ppid": 2264726,
+     "kind": "G",
+     "memory": "1331 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-3rwar4lm/env/gr1/bin/python"
+    },
+    {
+     "pid": 2347802,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-sf9asown/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-sf9asown/src/bridge.py 68 gr1 gr1_unified/Postt",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-sf9asown",
+     "ppid": 2264726,
+     "kind": "G",
+     "memory": "1035 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-sf9asown/env/gr1/bin/python"
+    }
+   ],
+   "locks": [
+    "2261021 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-b52291c1-4c9f-6409-5d80-880108141b1e.lock"
+   ],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 2,
+   "id": 2,
+   "pci": "0000:61:00.0",
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "vk": 2,
+   "watts": 195.3,
+   "mode": "Default",
+   "free_mib": 20845,
+   "used_mib": 60307,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2869736,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 2690041,
+     "user": "?",
+     "cmd": "/home/rliu/code/DEEP-in-robot/.venv/bin/python -u /home/rliu/code/DEEP-in-robot-v2/third_party/RoboDojo/XPolicyLab/setup_policy_server.py --config_path /home/rliu/code/DEEP-in-robot-v2/third",
+     "cwd": "",
+     "ppid": 2689936,
+     "kind": "C",
+     "memory": "15494 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 15831,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6502 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 3,
+   "id": 3,
+   "pci": "0000:67:00.0",
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+   "vk": 3,
+   "watts": 130.5,
+   "mode": "Default",
+   "free_mib": 17373,
+   "used_mib": 63780,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2869737,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 3229249,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+     "cwd": "",
+     "ppid": 3225309,
+     "kind": "C+G",
+     "memory": "11919 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 2128023,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/lanes19.py {\"borrowed\":true,\"case\":\"BS2-42\",\"cell\":8,\"domain\":\"robocasa_gr1\",\"items\":[{\"case\":\"BS2-42\",\"cell\":8,\"domain\":\"robocasa_gr1",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+     "ppid": 2128004,
+     "kind": "C",
+     "memory": "4652 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 15836,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6216 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 2188829,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu/src/bridge.py 68 gr1 gr1_unified/Postt",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu",
+     "ppid": 2128023,
+     "kind": "G",
+     "memory": "1339 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu/env/gr1/bin/python"
+    },
+    {
+     "pid": 2188823,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26/src/bridge.py 67 gr1 gr1_unified/Postt",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26",
+     "ppid": 2128023,
+     "kind": "G",
+     "memory": "1035 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26/env/gr1/bin/python"
+    },
+    {
+     "pid": 497451,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/init-test-bd7ja1ad/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/robocasa_gr1/stability/reset_only19.py 9 1 ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/init-test-bd7ja1ad",
+     "ppid": 4105741,
+     "kind": "G",
+     "memory": "246 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/init-test-bd7ja1ad/env/gr1/bin/python"
+    }
+   ],
+   "locks": [
+    "2128004 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-07690882-4a11-05d3-1d37-985ed2ea27a8.lock",
+    "4103193 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-07690882-4a11-05d3-1d37-985ed2ea27a8.lock"
+   ],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 4,
+   "id": 4,
+   "pci": "0000:ad:00.0",
+   "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+   "vk": 4,
+   "watts": 190.8,
+   "mode": "Default",
+   "free_mib": 7240,
+   "used_mib": 73913,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 1302139,
+     "user": "?",
+     "cmd": "python -B -u worker29.py --swap ",
+     "cwd": "",
+     "ppid": 1,
+     "kind": "C",
+     "memory": "17944 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 2869738,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 1251671,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name store_laptop_and_headphones --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaac",
+     "cwd": "",
+     "ppid": 1247793,
+     "kind": "C+G",
+     "memory": "11979 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 2834213,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/request19.py {\"case\":\"P42\",\"cell\":16,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15} ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+     "ppid": 2832658,
+     "kind": "C",
+     "memory": "4252 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 2880492,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-qfq2nyn9/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-qfq2nyn9/src/bridge.py 66 gr1 gr1_unified/Postt",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-qfq2nyn9",
+     "ppid": 2834213,
+     "kind": "G",
+     "memory": "1387 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-qfq2nyn9/env/gr1/bin/python"
+    }
+   ],
+   "locks": [
+    "2832658 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-4d2d1cdb-a9d9-d437-1711-670c48251819.lock"
+   ],
+   "source": "NVML",
+   "reserved": null,
+   "idle": false
+  },
+  {
+   "egl": 5,
+   "id": 5,
+   "pci": "0000:b1:00.0",
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+   "vk": 5,
+   "watts": 110.2,
+   "mode": "Default",
+   "free_mib": 21065,
+   "used_mib": 60088,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2869739,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 2759994,
+     "user": "?",
+     "cmd": "/home/rliu/code/DEEP-in-robot/.venv/bin/python -u /home/rliu/code/DEEP-in-robot-v2/third_party/RoboDojo/XPolicyLab/setup_policy_server.py --config_path /home/rliu/code/DEEP-in-robot-v2/third",
+     "cwd": "",
+     "ppid": 2756282,
+     "kind": "C",
+     "memory": "15484 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 15833,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6292 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 6,
+   "id": 6,
+   "pci": "0000:d0:00.0",
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+   "vk": 6,
+   "watts": 184.5,
+   "mode": "Default",
+   "free_mib": 20460,
+   "used_mib": 60692,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 2869740,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 2789528,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/request19.py {\"case\":\"BS2-42\",\"cell\":15,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15,\"with_A\":true} ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+     "ppid": 2787065,
+     "kind": "C",
+     "memory": "4252 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 3429444,
+     "user": "?",
+     "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+     "cwd": "",
+     "ppid": 3426003,
+     "kind": "C+G",
+     "memory": "10401 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 15834,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6300 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    },
+    {
+     "pid": 2836263,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-06wce0ky/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-06wce0ky/src/bridge.py 63 gr1 gr1_unified/Postt",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-06wce0ky",
+     "ppid": 2789528,
+     "kind": "G",
+     "memory": "1387 MiB",
+     "owner": "R19A",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-06wce0ky/env/gr1/bin/python"
+    }
+   ],
+   "locks": [
+    "2787065 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a.lock"
+   ],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  },
+  {
+   "egl": 7,
+   "id": 7,
+   "pci": "0000:d3:00.0",
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "vk": 7,
+   "watts": 197.7,
+   "mode": "Default",
+   "free_mib": 3992,
+   "used_mib": 77161,
+   "util": 0,
+   "jobs": [
+    {
+     "pid": 581153,
+     "user": "?",
+     "cmd": "python -u resident28.py eden7 ",
+     "cwd": "",
+     "ppid": 581150,
+     "kind": "C",
+     "memory": "18274 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "python"
+    },
+    {
+     "pid": 2869741,
+     "user": "?",
+     "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+     "cwd": "",
+     "ppid": 2869427,
+     "kind": "C",
+     "memory": "38276 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+    },
+    {
+     "pid": 273910,
+     "user": "?",
+     "cmd": "/home/rliu/code/DEEP-in-robot/.venv/bin/python -u /home/rliu/code/DEEP-in-robot-v2/third_party/RoboDojo/XPolicyLab/setup_policy_server.py --config_path /home/rliu/code/DEEP-in-robot-v2/third",
+     "cwd": "",
+     "ppid": 268963,
+     "kind": "C",
+     "memory": "14352 MiB",
+     "owner": "external",
+     "vae_encoder": false,
+     "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+    },
+    {
+     "pid": 15837,
+     "user": "jmguo",
+     "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/profile19.py ",
+     "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+     "ppid": 8571,
+     "kind": "C",
+     "memory": "6216 MiB",
+     "owner": "R19B",
+     "vae_encoder": false,
+     "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+    }
+   ],
+   "locks": [],
+   "source": "NVML",
+   "reserved": "R19B",
+   "idle": false
+  }
+ ],
+ "jobs": [
+  {
+   "job": {
+    "borrowed": true,
+    "case": "BS2-42",
+    "cell": 8,
+    "domain": "robocasa_gr1",
+    "items": [
+     {
+      "case": "BS2-42",
+      "cell": 8,
+      "domain": "robocasa_gr1",
+      "stage": "score",
+      "start": 12,
+      "stop": 17
+     },
+     {
+      "case": "P42",
+      "cell": 11,
+      "domain": "robocasa_gr1",
+      "stage": "score",
+      "start": 10,
+      "stop": 15
+     }
+    ],
+    "stage": "score",
+    "start": 12,
+    "stop": 17,
+    "with_B": true
+   },
+   "device": {
+    "egl": 3,
+    "id": 3,
+    "pci": "0000:67:00.0",
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "vk": 3
+   },
+   "pid": 2128004,
+   "birth": "42923371",
+   "time": "2026-12-27T15:12:57+08:00",
+   "started": 1798355577.895023,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19A/v2/logs/robocasa_gr1-score-BS2-42-8-12-1798355577895024145.log",
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-Bu",
+    "src/lanes19.py",
+    "{\"borrowed\":true,\"case\":\"BS2-42\",\"cell\":8,\"domain\":\"robocasa_gr1\",\"items\":[{\"case\":\"BS2-42\",\"cell\":8,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":12,\"stop\":17},{\"case\":\"P42\",\"cell\":11,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15}],\"stage\":\"score\",\"start\":12,\"stop\":17,\"with_B\":true}"
+   ],
+   "borrowed": true,
+   "admission": {
+    "egl": 3,
+    "id": 3,
+    "pci": "0000:67:00.0",
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "vk": 3,
+    "mode": "Default",
+    "free_mib": 21372,
+    "used_mib": 59781,
+    "util": 0,
+    "jobs": [
+     {
+      "pid": 2869737,
+      "user": "?",
+      "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+      "cwd": "",
+      "ppid": 2869427,
+      "kind": "C",
+      "memory": "38276 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+     },
+     {
+      "pid": 3229249,
+      "user": "?",
+      "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+      "cwd": "",
+      "ppid": 3225309,
+      "kind": "C+G",
+      "memory": "11938 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "python"
+     },
+     {
+      "pid": 1251641,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/train19.py ",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+      "ppid": 1239786,
+      "kind": "C",
+      "memory": "6232 MiB",
+      "owner": "R19B",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+     },
+     {
+      "pid": 1941144,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u -B src/fill19.py ",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+      "ppid": 1929922,
+      "kind": "C",
+      "memory": "3268 MiB",
+      "owner": "R19B",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+     }
+    ],
+    "locks": [
+     "2128004 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-07690882-4a11-05d3-1d37-985ed2ea27a8.lock"
+    ],
+    "source": "NVML",
+    "reserved": "R19B",
+    "idle": false
+   },
+   "worker_pid": 2128023,
+   "min_free_mib": 14404,
+   "peak_mib": 9666,
+   "heartbeat": "2026-12-27T15:35:04+08:00",
+   "observed_commits": 6,
+   "last_commit_observed": "2026-12-27T15:31:15+08:00",
+   "release": "current score shard ends"
+  },
+  {
+   "job": {
+    "case": "BS2-42",
+    "cell": 15,
+    "domain": "robocasa_gr1",
+    "stage": "score",
+    "start": 10,
+    "stop": 15,
+    "with_A": true
+   },
+   "device": {
+    "egl": 6,
+    "id": 6,
+    "pci": "0000:d0:00.0",
+    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+    "vk": 6
+   },
+   "pid": 2787065,
+   "birth": "42958884",
+   "time": "2026-12-27T15:18:53+08:00",
+   "started": 1798355933.078806,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19A/v2/logs/robocasa_gr1-score-BS2-42-15-10-1798355933078806928.log",
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-Bu",
+    "src/request19.py",
+    "{\"case\":\"BS2-42\",\"cell\":15,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15,\"with_A\":true}"
+   ],
+   "borrowed": false,
+   "admission": {
+    "egl": 6,
+    "id": 6,
+    "pci": "0000:d0:00.0",
+    "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+    "vk": 6,
+    "watts": 108.8,
+    "mode": "Default",
+    "free_mib": 19750,
+    "used_mib": 61403,
+    "util": 0,
+    "jobs": [
+     {
+      "pid": 2869740,
+      "user": "?",
+      "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+      "cwd": "",
+      "ppid": 2869427,
+      "kind": "C",
+      "memory": "38276 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+     },
+     {
+      "pid": 2276016,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/request19.py {\"case\":\"BS2-42\",\"cell\":13,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15,\"with_A\":true,\"with_B\":true} ",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+      "ppid": 2271722,
+      "kind": "C",
+      "memory": "3860 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+     },
+     {
+      "pid": 2429549,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/lanes19.py {\"case\":\"P42\",\"cell\":14,\"domain\":\"robocasa_gr1\",\"items\":[{\"case\":\"P42\",\"cell\":14,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"s",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+      "ppid": 2425400,
+      "kind": "C",
+      "memory": "15742 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+     },
+     {
+      "pid": 2324512,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-4plctwrb/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-4plctwrb/src/bridge.py 63 gr1 gr1_unified/Postt",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-4plctwrb",
+      "ppid": 2276016,
+      "kind": "G",
+      "memory": "1565 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-4plctwrb/env/gr1/bin/python"
+     },
+     {
+      "pid": 2496849,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-12v5yisg/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-12v5yisg/src/bridge.py 64 gr1 gr1_unified/Postt",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-12v5yisg",
+      "ppid": 2429549,
+      "kind": "G",
+      "memory": "945 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-12v5yisg/env/gr1/bin/python"
+     },
+     {
+      "pid": 2496907,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-6vly2nil/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-6vly2nil/src/bridge.py 65 gr1 gr1_unified/Postt",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-6vly2nil",
+      "ppid": 2429549,
+      "kind": "G",
+      "memory": "949 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-6vly2nil/env/gr1/bin/python"
+     }
+    ],
+    "locks": [
+     "2425400 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a.lock",
+     "2787065 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a.lock",
+     "2271722 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a.lock"
+    ],
+    "source": "NVML",
+    "reserved": null,
+    "idle": false
+   },
+   "worker_pid": 2789528,
+   "min_free_mib": 6086,
+   "peak_mib": 7863,
+   "heartbeat": "2026-12-27T15:35:02+08:00",
+   "observed_commits": 3,
+   "last_commit_observed": "2026-12-27T15:34:08+08:00",
+   "release": "current score shard ends"
+  },
+  {
+   "job": {
+    "case": "BS2-42",
+    "cell": 11,
+    "domain": "robocasa_gr1",
+    "items": [
+     {
+      "case": "BS2-42",
+      "cell": 11,
+      "domain": "robocasa_gr1",
+      "stage": "score",
+      "start": 10,
+      "stop": 15
+     },
+     {
+      "case": "P42",
+      "cell": 12,
+      "domain": "robocasa_gr1",
+      "stage": "score",
+      "start": 10,
+      "stop": 15
+     }
+    ],
+    "stage": "score",
+    "start": 10,
+    "stop": 15,
+    "with_B": true
+   },
+   "device": {
+    "egl": 1,
+    "id": 1,
+    "pci": "0000:42:00.0",
+    "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "vk": 1
+   },
+   "pid": 2261021,
+   "birth": "42933384",
+   "time": "2026-12-27T15:14:38+08:00",
+   "started": 1798355678.1080017,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19A/v2/logs/robocasa_gr1-score-BS2-42-11-10-1798355678108002910.log",
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-Bu",
+    "src/lanes19.py",
+    "{\"case\":\"BS2-42\",\"cell\":11,\"domain\":\"robocasa_gr1\",\"items\":[{\"case\":\"BS2-42\",\"cell\":11,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15},{\"case\":\"P42\",\"cell\":12,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15}],\"stage\":\"score\",\"start\":10,\"stop\":15,\"with_B\":true}"
+   ],
+   "borrowed": false,
+   "admission": {
+    "egl": 1,
+    "id": 1,
+    "pci": "0000:42:00.0",
+    "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+    "vk": 1,
+    "mode": "Default",
+    "free_mib": 21010,
+    "used_mib": 60143,
+    "util": 0,
+    "jobs": [
+     {
+      "pid": 2869735,
+      "user": "?",
+      "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+      "cwd": "",
+      "ppid": 2869427,
+      "kind": "C",
+      "memory": "38276 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+     },
+     {
+      "pid": 1804306,
+      "user": "?",
+      "cmd": "/home/rliu/code/DEEP-in-robot/.venv/bin/python -u /home/rliu/code/DEEP-in-robot-v2/third_party/RoboDojo/XPolicyLab/setup_policy_server.py --config_path /home/rliu/code/DEEP-in-robot-v2/third",
+      "cwd": "",
+      "ppid": 1799081,
+      "kind": "C",
+      "memory": "15494 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "/home/rliu/code/DEEP-in-robot/.venv/bin/python"
+     },
+     {
+      "pid": 1251640,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -u src/train19.py ",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19B/v2",
+      "ppid": 1239786,
+      "kind": "C",
+      "memory": "6336 MiB",
+      "owner": "R19B",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+     }
+    ],
+    "locks": [
+     "2261021 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-b52291c1-4c9f-6409-5d80-880108141b1e.lock"
+    ],
+    "source": "NVML",
+    "reserved": "R19B",
+    "idle": false
+   },
+   "worker_pid": 2264726,
+   "min_free_mib": 9323,
+   "peak_mib": 9652,
+   "heartbeat": "2026-12-27T15:35:06+08:00",
+   "observed_commits": 6,
+   "last_commit_observed": "2026-12-27T15:34:06+08:00",
+   "release": "current score shard ends"
+  },
+  {
+   "job": {
+    "case": "P42",
+    "cell": 16,
+    "domain": "robocasa_gr1",
+    "stage": "score",
+    "start": 10,
+    "stop": 15
+   },
+   "device": {
+    "egl": 4,
+    "id": 4,
+    "pci": "0000:ad:00.0",
+    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+    "vk": 4
+   },
+   "pid": 2832658,
+   "birth": "42960959",
+   "time": "2026-12-27T15:19:13+08:00",
+   "started": 1798355953.5252767,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19A/v2/logs/robocasa_gr1-score-P42-16-10-1798355953525277777.log",
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-Bu",
+    "src/request19.py",
+    "{\"case\":\"P42\",\"cell\":16,\"domain\":\"robocasa_gr1\",\"stage\":\"score\",\"start\":10,\"stop\":15}"
+   ],
+   "borrowed": false,
+   "admission": {
+    "egl": 4,
+    "id": 4,
+    "pci": "0000:ad:00.0",
+    "uuid": "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819",
+    "vk": 4,
+    "watts": 186.8,
+    "mode": "Default",
+    "free_mib": 12866,
+    "used_mib": 68287,
+    "util": 0,
+    "jobs": [
+     {
+      "pid": 1302139,
+      "user": "?",
+      "cmd": "python -B -u worker29.py --swap ",
+      "cwd": "",
+      "ppid": 1,
+      "kind": "C",
+      "memory": "17944 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "python"
+     },
+     {
+      "pid": 2869738,
+      "user": "?",
+      "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+      "cwd": "",
+      "ppid": 2869427,
+      "kind": "C",
+      "memory": "38276 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+     },
+     {
+      "pid": 1251671,
+      "user": "?",
+      "cmd": "python -u src/eval_client/main.py --task_name store_laptop_and_headphones --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaac",
+      "cwd": "",
+      "ppid": 1247793,
+      "kind": "C+G",
+      "memory": "12008 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "python"
+     }
+    ],
+    "locks": [
+     "2832658 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-4d2d1cdb-a9d9-d437-1711-670c48251819.lock"
+    ],
+    "source": "NVML",
+    "reserved": null,
+    "idle": false
+   },
+   "worker_pid": 2834213,
+   "min_free_mib": 5209,
+   "peak_mib": 7641,
+   "heartbeat": "2026-12-27T15:35:03+08:00",
+   "observed_commits": 4,
+   "last_commit_observed": "2026-12-27T15:34:51+08:00",
+   "release": "current score shard ends"
+  },
+  {
+   "job": {
+    "case": "initprobe",
+    "domain": "robocasa_gr1",
+    "init_probe": true,
+    "stage": "gate",
+    "with_A": true
+   },
+   "device": {
+    "egl": 3,
+    "id": 3,
+    "pci": "0000:67:00.0",
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "vk": 3
+   },
+   "pid": 4103193,
+   "birth": "43022138",
+   "time": "2026-12-27T15:29:24+08:00",
+   "started": 1798356564.9500842,
+   "log": "/home/jmguo/code/LooSkip/Agent/R19A/v2/logs/robocasa_gr1-gate-initprobe---1798356564950085206.log",
+   "cmd": [
+    "/home/jmguo/miniconda3/envs/loopskip/bin/python",
+    "-Bu",
+    "src/initprobe19.py"
+   ],
+   "borrowed": false,
+   "admission": {
+    "egl": 3,
+    "id": 3,
+    "pci": "0000:67:00.0",
+    "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+    "vk": 3,
+    "watts": 181.9,
+    "mode": "Default",
+    "free_mib": 23267,
+    "used_mib": 57886,
+    "util": 0,
+    "jobs": [
+     {
+      "pid": 2869737,
+      "user": "?",
+      "cmd": "/home/ylu/miniconda3/envs/easywam/bin/python3.10 -u scripts/train.py output_dir=./runs/libero_specflow_wam_3expert_6d_strongm3b_seq_nofinexattn_detachv0_shift1_mot_joint_wan22/2026-12-26_09-",
+      "cwd": "",
+      "ppid": 2869427,
+      "kind": "C",
+      "memory": "38276 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "/home/ylu/miniconda3/envs/easywam/bin/python3.10"
+     },
+     {
+      "pid": 3229249,
+      "user": "?",
+      "cmd": "python -u src/eval_client/main.py --task_name organize_table --env_cfg_type arx_x5 --num_envs 4 --enable_cameras --kit_args  --enable isaacsim.replicator.behavior --enable isaacsim.sensors.c",
+      "cwd": "",
+      "ppid": 3225309,
+      "kind": "C+G",
+      "memory": "11917 MiB",
+      "owner": "external",
+      "vae_encoder": false,
+      "exe": "python"
+     },
+     {
+      "pid": 2128023,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/miniconda3/envs/loopskip/bin/python -Bu src/lanes19.py {\"borrowed\":true,\"case\":\"BS2-42\",\"cell\":8,\"domain\":\"robocasa_gr1\",\"items\":[{\"case\":\"BS2-42\",\"cell\":8,\"domain\":\"robocasa_gr1",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2",
+      "ppid": 2128004,
+      "kind": "C",
+      "memory": "4652 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/miniconda3/envs/loopskip/bin/python"
+     },
+     {
+      "pid": 2188829,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu/src/bridge.py 68 gr1 gr1_unified/Postt",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu",
+      "ppid": 2128023,
+      "kind": "G",
+      "memory": "1403 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-d56902hu/env/gr1/bin/python"
+     },
+     {
+      "pid": 2188823,
+      "user": "jmguo",
+      "cmd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26/env/gr1/bin/python -u /home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26/src/bridge.py 67 gr1 gr1_unified/Postt",
+      "cwd": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26",
+      "ppid": 2128023,
+      "kind": "G",
+      "memory": "1557 MiB",
+      "owner": "R19A",
+      "vae_encoder": false,
+      "exe": "/home/jmguo/code/LooSkip/Agent/R19A/v2/tmp/robocasa_gr1-z2167f26/env/gr1/bin/python"
+     }
+    ],
+    "locks": [
+     "2128004 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-07690882-4a11-05d3-1d37-985ed2ea27a8.lock",
+     "4103193 /home/jmguo/code/LooSkip/Agent/R19A/control/gpu_locks/GPU-07690882-4a11-05d3-1d37-985ed2ea27a8.lock"
+    ],
+    "source": "NVML",
+    "reserved": null,
+    "idle": false
+   },
+   "worker_pid": 4105741,
+   "min_free_mib": 14505,
+   "peak_mib": 1591,
+   "heartbeat": "2026-12-27T15:35:03+08:00",
+   "observed_commits": null,
+   "release": "current gate shard ends"
+  }
+ ],
+ "required_mib": {
+  "resident_probe": 21000,
+  "resident_score": 19200,
+  "robocasa_gr1_gate": 11300,
+  "robocasa_gr1": 12200,
+  "b1": "exclusive"
+ },
+ "progress": {
+  "robocasa_gr1": {
+   "F60": {
+    "done": 264,
+    "reused": 264,
+    "new": 0,
+    "denominator": 1200,
+    "status": "INCOMPLETE"
+   },
+   "U36": {
+    "done": 0,
+    "reused": 0,
+    "new": 0,
+    "denominator": 1200,
+    "status": "INCOMPLETE"
+   },
+   "P42": {
+    "done": 321,
+    "reused": 0,
+    "new": 321,
+    "denominator": 1200,
+    "status": "INCOMPLETE"
+   },
+   "BS2-42": {
+    "done": 313,
+    "reused": 0,
+    "new": 313,
+    "denominator": 1200,
+    "status": "INCOMPLETE"
+   }
+  }
+ },
+ "reused": 264,
+ "pending_reconfirmation": 0,
+ "new": 634,
+ "remaining": 3902,
+ "scheduled_remaining": 3902,
+ "latency": {
+  "robocasa_gr1": "PENDING"
+ },
+ "blockers": [
+  "B1 单独排队，须已验签输入齐全且同一物理卡独占。"
+ ],
+ "resources": {
+  "robocasa_gr1": {
+   "asof": 1798356906.7382538,
+   "wait_reviewed": true,
+   "interruption_s": 0,
+   "execution_blocked": false,
+   "last_evidence_s": 1798356901.5264056,
+   "no_progress_s": 5.211848258972168,
+   "stalled": false,
+   "committed": 634,
+   "remaining": 3902,
+   "recent_count": 120,
+   "recent_window_s": 7200.0,
+   "active_environments": 6,
+   "weight_placement": {
+    "layer-wise": 604,
+    "resident_v1": 30
+   },
+   "distinct_tasks": 14,
+   "paired_BS2": {
+    "F60": 121,
+    "U36": 0,
+    "P42": 312
+   },
+   "paths": {
+    "F60": {
+     "done": 0,
+     "queries": 0,
+     "modes": {},
+     "timed_s": 0,
+     "planning_s": 0,
+     "simulation_and_ipc_s": 0,
+     "setup_s": 0
+    },
+    "U36": {
+     "done": 0,
+     "queries": 0,
+     "modes": {},
+     "timed_s": 0,
+     "planning_s": 0,
+     "simulation_and_ipc_s": 0,
+     "setup_s": 0
+    },
+    "P42": {
+     "done": 321,
+     "queries": 19260,
+     "modes": {
+      "tabletop": 321
+     },
+     "timed_s": 52002.56057154777,
+     "planning_s": 37885.01080535591,
+     "simulation_and_ipc_s": 14043.719434346072,
+     "setup_s": 7029.762908671983
+    },
+    "BS2-42": {
+     "done": 313,
+     "queries": 18780,
+     "modes": {
+      "tabletop": 313
+     },
+     "timed_s": 51385.441044207895,
+     "planning_s": 37652.526065107086,
+     "simulation_and_ipc_s": 13660.804982140136,
+     "setup_s": 6785.78310936573
+    }
+   },
+   "episodes_h": 60.0,
+   "eta_s": 234120.0,
+   "screen_s": 0,
+   "setup_s": 13815.546018037712,
+   "planning_s": 75537.536870463,
+   "simulation_and_ipc_s": 27704.52441648621,
+   "wall_score_s": 59195.26092529297,
+   "memory_wait_s": 204.50894236564636,
+   "memory_blocked": false,
+   "off_service_s": 560.9517467021942,
+   "gpu_hours": 33.51010157234139,
+   "leases": {
+    "score": {
+     "gpu_hours": 32.892677901188534,
+     "peak_mib": 19064
+    },
+    "gate": {
+     "gpu_hours": 0.5721000170707703,
+     "peak_mib": 7017
+    },
+    "expert": {
+     "gpu_hours": 0.0,
+     "peak_mib": 0
+    },
+    "probe": {
+     "gpu_hours": 0.0,
+     "peak_mib": 0
+    },
+    "timing": {
+     "gpu_hours": 0.0,
+     "peak_mib": 0
+    },
+    "placement": {
+     "gpu_hours": 0.04532365408208635,
+     "peak_mib": 17304
+    }
+   },
+   "expert_scenes_h": null,
+   "screening_eta_s": null,
+   "active_services": 4
+  }
+ },
+ "deficit": {
+  "robocasa_gr1": [
+   {
+    "id": 0,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false
+   },
+   {
+    "id": 1,
+    "missing_mib": 245,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": true,
+    "excluded": false
+   },
+   {
+    "id": 2,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": true
+   },
+   {
+    "id": 3,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": true,
+    "excluded": false
+   },
+   {
+    "id": 4,
+    "missing_mib": 4960,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": null,
+    "blocked_by_lease": true,
+    "excluded": false
+   },
+   {
+    "id": 5,
+    "missing_mib": 298,
+    "required_mib": 21363,
+    "cooldown": true,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false
+   },
+   {
+    "id": 6,
+    "missing_mib": 0,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": true,
+    "excluded": false
+   },
+   {
+    "id": 7,
+    "missing_mib": 8208,
+    "required_mib": 12200,
+    "cooldown": false,
+    "reserved": "R19B",
+    "blocked_by_lease": false,
+    "excluded": false
+   }
+  ]
+ },
+ "eta_s": {
+  "robocasa_gr1": 234120.0
+ },
+ "gpu_hours": 32.656836061610115,
+ "per_uuid_hours": {
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8": 8.252789013849364,
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2": 0.8303760303391351,
+  "GPU-4d2d1cdb-a9d9-d437-1711-670c48251819": 0.3398594613207711,
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e": 4.440936156113943,
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405": 5.697348016632928,
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a": 12.673920906186105,
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c": 0.42160647716787125
+ },
+ "job_hours": 33.51010157234139,
+ "shared_admission": {
+  "0": {
+   "uuid": "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+   "free_mib": 13543,
+   "gr1": "need 14882 MiB including B headroom",
+   "expert": "OK"
+  },
+  "1": {
+   "uuid": "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+   "free_mib": 11955,
+   "gr1": "other protected job",
+   "expert": "other protected job"
+  },
+  "2": {
+   "uuid": "GPU-e846c8a6-3b0e-d274-498f-784b1717edce",
+   "free_mib": 20845,
+   "gr1": "GR1 exclusion",
+   "expert": "OK"
+  },
+  "3": {
+   "uuid": "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+   "free_mib": 17373,
+   "gr1": "other protected job",
+   "expert": "other protected job"
+  },
+  "5": {
+   "uuid": "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+   "free_mib": 21065,
+   "gr1": "device cooling down",
+   "expert": "device cooling down"
+  },
+  "6": {
+   "uuid": "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+   "free_mib": 20460,
+   "gr1": "other protected job",
+   "expert": "other protected job"
+  },
+  "7": {
+   "uuid": "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+   "free_mib": 3992,
+   "gr1": "insufficient free memory",
+   "expert": "insufficient free memory"
+  }
+ },
+ "no_progress_s": 5.211848258972168,
+ "stalled_domains": {},
+ "stalled": false,
+ "peer_release": "仅按显存风险、任务完成或训练拓扑调整在安全边界释放",
+ "peer_gpu_uuids": [
+  "GPU-07690882-4a11-05d3-1d37-985ed2ea27a8",
+  "GPU-08343449-ad0e-c012-a8cf-a65b90dd87c2",
+  "GPU-4243f777-04f1-84b7-4e1f-903ce73e9f4a",
+  "GPU-b52291c1-4c9f-6409-5d80-880108141b1e",
+  "GPU-cc79857a-b9e4-9e4b-35ea-0dede4482b7c",
+  "GPU-e2e9722b-7c3f-aabb-ea4c-8ef77f1ad405",
+  "GPU-e846c8a6-3b0e-d274-498f-784b1717edce"
+ ],
+ "domain_status": {
+  "robocasa_gr1": "RUNNING"
+ },
+ "inspection_interval_s": 1200,
+ "share_ready": true,
+ "recent_20m": {
+  "steps": 38160,
+  "queries": 3180,
+  "steps_s": 31.8,
+  "queries_s": 2.65,
+  "queue_s": 1228.8217005207553,
+  "commits": 53,
+  "unique_tasks": 9,
+  "episodes_h": 159.0,
+  "interval_s": 1200,
+  "per_path": {
+   "F60": 0,
+   "U36": 0,
+   "P42": 29,
+   "BS2-42": 24
+  },
+  "setup_s": 2127.432873238926,
+  "planning_s": 6781.409418850148,
+  "simulation_s": 2755.8250468114275
+ },
+ "total": 4800
+}

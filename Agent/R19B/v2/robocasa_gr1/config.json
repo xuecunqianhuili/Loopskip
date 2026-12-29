@@ -1,0 +1,469 @@
+{
+ "E": 12,
+ "H": 32,
+ "Ka": 4,
+ "Kv": 4,
+ "action": {
+  "main": "0.5 * FM + local + 0.5 * endpoint",
+  "masked": true,
+  "n_sc": 32,
+  "reduction": "sum / 128",
+  "sc_denoms": [
+   8,
+   5,
+   4,
+   2
+  ],
+  "timesteps": 32
+ },
+ "action_size": 29,
+ "alpha": 32,
+ "base": {
+  "path": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E/policy.pt",
+  "sha256": "1269f152bf669beabc6967073be0403a22666653e73611d26fdf5bfdcc0f3932"
+ },
+ "batch": 128,
+ "clip_per_group": 1.0,
+ "contract": {
+  "base": {
+   "file": "update_10850.pt",
+   "sha256": "84d06bbeb16bfe0ef21ea27c67bc2e73df4a33fd10f6204f582c9e6960bb79db",
+   "state": "e62fe22ce285ff539a7c0b5cde0279c1236da24bb39efbb66fe495cac14e98fd",
+   "step": 10850
+  },
+  "batch": 128,
+  "code": {
+   "data19.py": "2afb5e19e2834c98d8c9545e737a76ca5feb439bf0bae7cfd471d265d4b0797d",
+   "extra19.py": "4ada4c3c98fb83082f8921f0c5123f49fa6cfe0141a7091f5e710df118a93def",
+   "plan19.py": "49649585d927c7173c021cac4ae792a36ddab0b84c80c13bdaa69b8d5ab2e3d0",
+   "state19.py": "7aee77ecc47b219b08053d1741fa79eaa9a64d11b865012bca595c9a133dc48a",
+   "topology19.py": "517cde3048e8bd0d63f12574ec9d85984c54ad7eec86d403f34138a30b3580fe",
+   "train19.py": "96a3daf9c9865ca72dd556aa681873c4f3aba621e791ba703d3b7b9397abe196"
+  },
+  "endpoint": "EMA",
+  "keys": {
+   "anchors.npy": "ebbca6b0456551b45942ab9c262eb8ac7213be5f078ec326230981201049b5a4",
+   "cursors.npy": "4b606dcf7d68d216ef7b9b0e9d6c340a8d346e17c28a2d6e25968d33405c9cda",
+   "rms.npy": "27328b68a0331c54842501613327cef4a70d5eb8daa32ccd8c5473d0c7a43774",
+   "windows.npy": "2872f2c14be7c3cc221bb1fda83448db2ce5711ba6004025750fc29ca4638f0d"
+  },
+  "learning_rate": "3fd0d036d5adc80ca0b1c1f1565cc464249ed27978c132cf36b8219a6a8fb8f8",
+  "milestones": [
+   47032,
+   94064,
+   141096
+  ],
+  "origin": {
+   "contract": {
+    "GBS": 128,
+    "base": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E",
+    "bench": "robocasa_gr1",
+    "data_sha": "03ada1638fcea9865393e5590a91a67795ce290abac6f90f8c356a19cc04db13",
+    "eval_N": 2,
+    "official": "51aac2536c4857275a66f0229ad02a1351a5c341",
+    "schedule": {
+     "anchors.npy": "3a38456ae143f8c28cede1fc423e592a889fff6d228f71e9e9f676c4077a2cf0",
+     "rms.npy": "27328b68a0331c54842501613327cef4a70d5eb8daa32ccd8c5473d0c7a43774",
+     "windows.npy": "fd64f0704eb9464f267041bf4ffa22a845e1101ecb87ce71dbdc8a4eb17ded22"
+    },
+    "seed": 42,
+    "source": {
+     "R13A/review/wan.sha256": "c2329423a985428dca220c3e3c8e27b82b8abbcc17d4fe488b54149254e02b89",
+     "R13B/robocasa_gr1/checks/expected.sha256": "6ccbb2abee871bb0de0a6ad80d95e15a1624bc278a1eb8e6acaeeffe137b073c",
+     "R13B/robocasa_gr1/checks/g0_data.json": "1715ec563d43f4a7b924a17d30e981a0af1dfd6c08dd94220315bb3933bdd83e",
+     "R13B/robocasa_gr1/checks/scale.json": "be4a769f3e498eeee5c216de78d27a90826fd15acaa86be088ce685324b636f6",
+     "R13B/robocasa_gr1/plans/schedule.json": "55b9a4532d5a7d4209212618241663efea84eb72b95686eb669ba474b2897493",
+     "R13B/robocasa_gr1/plans/text.json": "eedb0556c65b8a3d98cd163b1e062d91091996f2526cb3f103d3aded0bd481fc",
+     "R13B/robocasa_gr1/src/domain_cache.py": "e668d583365f60b4b86b89005482380aee348225e865d88e83d9cc430fb247d5",
+     "R13B/robocasa_gr1/src/domain_data.py": "d40bb281f8c5064676897e9793f07392a981ef1e4dda6df4ad4b7777106f770a",
+     "R13B/shared/src/common13.py": "cd0aff38fd6b33c12460a28a313f88084d85e2c83ffa967975f00dee62442337",
+     "R13B/shared/src/crash13.py": "e4f7f3dd5aeebe1699d58ce060dbfa772e8f2ef5b7db47e979490115d784126d",
+     "R13B/shared/src/engine13.py": "6f92fcb3dcc1396128f0bb4d53c50743085cc3558db8ee805d69e4c2c286cc81",
+     "R13B/shared/src/frames13.py": "7f5080919756c7eb8c3b43e29aa5fb231c14b14039bed8019a632cb355fcd4b4",
+     "R13B/shared/src/gates13.py": "095777b46c2a755bd2767799934fa348aaea5662901f1bde8e94c4b56eb7bb89",
+     "R13B/shared/src/model13b.py": "bded9d3497e2764614b503abc349ffb4c31a92dcedbe0c76c27ba61571729eaa",
+     "R13B/shared/src/pack13.py": "50ac371a9cfd546caa3bbef84fcd8e10a12f1b231bdce54196d1925ab35ec207",
+     "R13B/shared/src/plan13.py": "69a2984426036dd14c6a54096ed8a3e557f9d22e2ffc3acd062c35be9b9bf29e",
+     "R13B/shared/src/recover13.py": "8e9f785d4083aa7bd8d4de6b9ac3c7de635fa0964239d4a989e4c9bc250dec25",
+     "R13B/shared/src/storage13.py": "5ab14d37eb393ef1501878de340cdae6d000ba4165ba56abda2b8fbd927f2b04",
+     "R13B/shared/src/text13.py": "7177e001d06954964b93d5629733fe3447e01b03217b6e454d01aab76f67f92d",
+     "R13B/shared/src/train13.py": "0fdbb7f91c484d3eb033113fd414c3cd284713c0e470c53567d47601b7f8d608"
+    },
+    "target": 10850,
+    "torch": "2.11.0+cu128",
+    "weights_rev": "79fd79721b80dead1a38fca88183164d81d02d54"
+   },
+   "init": "a724d23bdf196128b12779be2a7bdde2a8744cbb0aec4fc8062749825c80f506",
+   "micro": 8,
+   "recompute": false,
+   "world": 2
+  },
+  "schedule": "29c48fe8646abbcf8784a4d5ecff96746e432370414df6b9d64a90bfc56ceeee",
+  "steps": 141096,
+  "text": "1c22f8d1f6db2b68b73dceda947fd22a2ae7448ca38742b62c290f5d2cf06c53"
+ },
+ "domain": "robocasa_gr1",
+ "effective_first": 10851,
+ "ema_lerp": 0.001,
+ "endpoint": "3 epoch LoRA EMA",
+ "first_batch": {
+  "cursor": [
+   81378,
+   73750,
+   61376,
+   87669,
+   101383,
+   109143,
+   55210,
+   46005,
+   48428,
+   44608,
+   50854,
+   55037,
+   47718,
+   44920,
+   53264,
+   47678,
+   46079,
+   48448,
+   45094,
+   46032,
+   45161,
+   44789,
+   51371,
+   53533
+  ],
+  "frozen_hash": "c126d729f3e747d36193da4a7b214b99142bb335c7f2762a7d553e7c55d94fa6",
+  "gate": "PASS",
+  "state_hash": "b3aec79dba1e10e6bda46df76bba41092ed9bd10fcb54fea71e82dd9ce3de99f"
+ },
+ "future": {
+  "head": [
+   "LayerNorm",
+   "Linear(512)",
+   "SiLU",
+   "Linear(V*16*4*4)"
+  ],
+  "independent_noise": true,
+  "lambda_fixed": 0.0064260750575403916,
+  "masked": true,
+  "mean_tokens": 12,
+  "normalization": {
+   "frozen": true,
+   "method": "FP32 RMS of paired delta across pairs, views and 4x4",
+   "per_channel_count": 49152,
+   "plan": "27328b68a0331c54842501613327cef4a70d5eb8daa32ccd8c5473d0c7a43774",
+   "s": [
+    0.06410487741231918,
+    0.08347924053668976,
+    0.11288580298423767,
+    0.12704584002494812,
+    0.11339343339204788,
+    0.11095080524682999,
+    0.09851764142513275,
+    0.08804338425397873,
+    0.10312000662088394,
+    0.05943240597844124,
+    0.09699878841638565,
+    0.10270383954048157,
+    0.09702181816101074,
+    0.12430979311466217,
+    0.10516747832298279,
+    0.1318269520998001
+   ],
+   "signature": "12974fed9935a97f041c99c46d38a3cfc31235091cc7f54c77fa53287ed1c9aa"
+  },
+  "offset": 12,
+  "reduction": "sum / valid future labels",
+  "regions": [
+   [
+    6,
+    26,
+    0,
+    32
+   ]
+  ],
+  "single_frame": true,
+  "step_size": 0.2,
+  "tau": 1,
+  "token_stop": 27,
+  "views": 1
+ },
+ "initial_world": 2,
+ "lr": {
+  "decay": "single cosine on effective global step",
+  "final": 141096,
+  "final_lr": [
+   5e-06,
+   3e-05
+  ],
+  "groups": [
+   [
+    {
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "eps": 1e-08,
+     "fused": true,
+     "lr": 5e-06,
+     "params": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "weight_decay": 0.01
+    }
+   ],
+   [
+    {
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "eps": 1e-08,
+     "fused": true,
+     "lr": 3e-05,
+     "params": [
+      0,
+      1
+     ],
+     "weight_decay": 0.01
+    },
+    {
+     "betas": [
+      0.9,
+      0.999
+     ],
+     "eps": 1e-08,
+     "fused": true,
+     "lr": 3e-05,
+     "params": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "weight_decay": 0.0
+    }
+   ]
+  ],
+  "milestones": [
+   47032,
+   94064,
+   141096
+  ],
+  "origin": 10850,
+  "origin_lr": [
+   5e-06,
+   3e-05
+  ],
+  "r13_peak": [
+   5e-05,
+   0.0003
+  ],
+  "warm_lr": [
+   2.5e-05,
+   0.00015
+  ],
+  "warmup_updates": 500
+ },
+ "lr_curve": {
+  "columns": [
+   "LoRA",
+   "head"
+  ],
+  "first_step": 10850,
+  "last_step": 141096,
+  "legacy_sha256": "e5e9e6afd9f7360d82beeb3fd67fe46c9df333d91a7920b670324f8acdfda82d",
+  "lr_sha256": "5e60279ed46a5ce427c129bedaa404fcb913083b3d0558245ac4d74ddc8c6acc",
+  "plan": "29c48fe8646abbcf8784a4d5ecff96746e432370414df6b9d64a90bfc56ceeee",
+  "status": "PASS",
+  "time": "2026-12-26T22:53:15+08:00"
+ },
+ "micro": 8,
+ "offline_only": true,
+ "optimizer": "AdamW",
+ "permanent": [
+  47032,
+  94064,
+  141096
+ ],
+ "precision": {
+  "TF32": true,
+  "dtype": "bfloat16",
+  "master": "float32",
+  "scaler": null
+ },
+ "probe": 1720,
+ "r13_contract": {
+  "contract": {
+   "GBS": 128,
+   "base": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E",
+   "bench": "robocasa_gr1",
+   "data_sha": "03ada1638fcea9865393e5590a91a67795ce290abac6f90f8c356a19cc04db13",
+   "eval_N": 2,
+   "official": "51aac2536c4857275a66f0229ad02a1351a5c341",
+   "schedule": {
+    "anchors.npy": "3a38456ae143f8c28cede1fc423e592a889fff6d228f71e9e9f676c4077a2cf0",
+    "rms.npy": "27328b68a0331c54842501613327cef4a70d5eb8daa32ccd8c5473d0c7a43774",
+    "windows.npy": "fd64f0704eb9464f267041bf4ffa22a845e1101ecb87ce71dbdc8a4eb17ded22"
+   },
+   "seed": 42,
+   "source": {
+    "R13A/review/wan.sha256": "c2329423a985428dca220c3e3c8e27b82b8abbcc17d4fe488b54149254e02b89",
+    "R13B/robocasa_gr1/checks/expected.sha256": "6ccbb2abee871bb0de0a6ad80d95e15a1624bc278a1eb8e6acaeeffe137b073c",
+    "R13B/robocasa_gr1/checks/g0_data.json": "1715ec563d43f4a7b924a17d30e981a0af1dfd6c08dd94220315bb3933bdd83e",
+    "R13B/robocasa_gr1/checks/scale.json": "be4a769f3e498eeee5c216de78d27a90826fd15acaa86be088ce685324b636f6",
+    "R13B/robocasa_gr1/plans/schedule.json": "55b9a4532d5a7d4209212618241663efea84eb72b95686eb669ba474b2897493",
+    "R13B/robocasa_gr1/plans/text.json": "eedb0556c65b8a3d98cd163b1e062d91091996f2526cb3f103d3aded0bd481fc",
+    "R13B/robocasa_gr1/src/domain_cache.py": "e668d583365f60b4b86b89005482380aee348225e865d88e83d9cc430fb247d5",
+    "R13B/robocasa_gr1/src/domain_data.py": "d40bb281f8c5064676897e9793f07392a981ef1e4dda6df4ad4b7777106f770a",
+    "R13B/shared/src/common13.py": "cd0aff38fd6b33c12460a28a313f88084d85e2c83ffa967975f00dee62442337",
+    "R13B/shared/src/crash13.py": "e4f7f3dd5aeebe1699d58ce060dbfa772e8f2ef5b7db47e979490115d784126d",
+    "R13B/shared/src/engine13.py": "6f92fcb3dcc1396128f0bb4d53c50743085cc3558db8ee805d69e4c2c286cc81",
+    "R13B/shared/src/frames13.py": "7f5080919756c7eb8c3b43e29aa5fb231c14b14039bed8019a632cb355fcd4b4",
+    "R13B/shared/src/gates13.py": "095777b46c2a755bd2767799934fa348aaea5662901f1bde8e94c4b56eb7bb89",
+    "R13B/shared/src/model13b.py": "bded9d3497e2764614b503abc349ffb4c31a92dcedbe0c76c27ba61571729eaa",
+    "R13B/shared/src/pack13.py": "50ac371a9cfd546caa3bbef84fcd8e10a12f1b231bdce54196d1925ab35ec207",
+    "R13B/shared/src/plan13.py": "69a2984426036dd14c6a54096ed8a3e557f9d22e2ffc3acd062c35be9b9bf29e",
+    "R13B/shared/src/recover13.py": "8e9f785d4083aa7bd8d4de6b9ac3c7de635fa0964239d4a989e4c9bc250dec25",
+    "R13B/shared/src/storage13.py": "5ab14d37eb393ef1501878de340cdae6d000ba4165ba56abda2b8fbd927f2b04",
+    "R13B/shared/src/text13.py": "7177e001d06954964b93d5629733fe3447e01b03217b6e454d01aab76f67f92d",
+    "R13B/shared/src/train13.py": "0fdbb7f91c484d3eb033113fd414c3cd284713c0e470c53567d47601b7f8d608"
+   },
+   "target": 10850,
+   "torch": "2.11.0+cu128",
+   "weights_rev": "79fd79721b80dead1a38fca88183164d81d02d54"
+  },
+  "init": "a724d23bdf196128b12779be2a7bdde2a8744cbb0aec4fc8062749825c80f506",
+  "micro": 8,
+  "recompute": false,
+  "world": 2
+ },
+ "rank": 32,
+ "recompute": false,
+ "regular_interval": 500,
+ "regular_keep": 2,
+ "resume": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1/checkpoints/update_10850.pt",
+ "resume_sha256": "84d06bbeb16bfe0ef21ea27c67bc2e73df4a33fd10f6204f582c9e6960bb79db",
+ "sampler": {
+  "END": 141096,
+  "M": 6020058,
+  "S0": 1388800,
+  "complete_permutations_verified": 3,
+  "excess_final": 114,
+  "method": "R13 replay through calibration choice, unused permutation tails, two full permutations, largest-remainder overshoot",
+  "nonempty_labels_all_steps": true,
+  "revision": "ea7ac0b68f87da62f1e726771bba0fe74300802f",
+  "seed": 42,
+  "windows_sha256": "2872f2c14be7c3cc221bb1fda83448db2ce5711ba6004025750fc29ca4638f0d"
+ },
+ "shared_order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "stats": {
+  "path": "/home/jmguo/code/LooSkip/Agent/R13A/weights/robocasa_gr1/LoopedWAM-E/dataset_stats.json",
+  "sha256": "4c5e6d8b68c947665b0729cb7de3eaf7472f815e83428bc86ede5eeb7474c544"
+ },
+ "trainable_matrices": [
+  "blocks.3.self_attn.q",
+  "blocks.3.self_attn.k",
+  "blocks.3.self_attn.v",
+  "blocks.3.self_attn.o",
+  "blocks.4.self_attn.q",
+  "blocks.4.self_attn.k",
+  "blocks.4.self_attn.v",
+  "blocks.4.self_attn.o",
+  "blocks.5.self_attn.q",
+  "blocks.5.self_attn.k",
+  "blocks.5.self_attn.v",
+  "blocks.5.self_attn.o",
+  "blocks.6.self_attn.q",
+  "blocks.6.self_attn.k",
+  "blocks.6.self_attn.v",
+  "blocks.6.self_attn.o",
+  "blocks.7.self_attn.q",
+  "blocks.7.self_attn.k",
+  "blocks.7.self_attn.v",
+  "blocks.7.self_attn.o",
+  "blocks.8.self_attn.q",
+  "blocks.8.self_attn.k",
+  "blocks.8.self_attn.v",
+  "blocks.8.self_attn.o"
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "M": 6020058,
+ "S": 1388800,
+ "accepted_training": false,
+ "additional_text": null,
+ "ahead": null,
+ "borrowed": [],
+ "comparisons": {
+  "F10850_minus_E": {
+   "reason": "需两套权重的全量逐局结果通过同协议验签。",
+   "status": "PENDING"
+  },
+  "F3_minus_E": {
+   "reason": "需两套权重的全量逐局结果通过同协议验签。",
+   "status": "PENDING"
+  },
+  "F3_minus_F10850": {
+   "reason": "需两套权重的全量逐局结果通过同协议验签。",
+   "status": "PENDING"
+  }
+ },
+ "controller_pids": [],
+ "coverage": {
+  "coverage": 0.2306954517713949,
+  "cursor": [
+   81372,
+   73743,
+   61374,
+   87662,
+   101376,
+   109136,
+   55207,
+   46000,
+   48422,
+   44604,
+   50846,
+   55030,
+   47714,
+   44918,
+   53259,
+   47672,
+   46075,
+   48439,
+   45089,
+   46025,
+   45155,
+   44784,
+   51368,
+   53530
+  ],
+  "episodes": 24000,
+  "epochs": 0.2306954517713949,
+  "full_passes": 0,
+  "future": 1322402,
+  "modes": {
+   "tabletop": {
+    "episodes": 24000,
+    "positions": 1388800,
+    "repeat_fraction": 0.0,
+    "strata": 24,
+    "unique": 1388800,
+    "windows": 6020058
+   }
+  },
+  "positions": 1388800,
+  "repeat_fraction": 0.0,
+  "unique": 1388800
+ },
+ "decode": {
+  "extra_text_needed": 0,
+  "latest": 10897,
+  "packets": 49,
+  "pid": 2131567,
+  "rate_including_throttle": 31.335959094960387,
+  "source": "c618d6987ac642f67e2006234610b471c4e4f5b6a95e60a5994c8a96652fcc41",
+  "step": 10850,
+  "time": "2026-12-26T22:09:29+08:00"
+ },
+ "demand": 2,
+ "domain": "robocasa_gr1",
+ "eta": null,
+ "eval_eligibility": {
+  "F10850": {
+   "allowed_gpus": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "committed": 0,
+   "controller_pids": [],
+   "domain": "robocasa_gr1",
+   "exclusive": false,
+   "expected": 1200,
+   "handoff_sha256": "30875f369aa31b0be31197523bb9be476aaa42fa9bd99c93524908e5ee278658",
+   "history": {
+    "checked": true,
+    "committed": 1200,
+    "episodes_per_hour": null,
+    "eta_s": null,
+    "phase": null,
+    "root": "/home/jmguo/code/LooSkip/Agent/R13B/robocasa_gr1",
+    "sig": "95d6fac48c0483fe02427d9dfa863d028e11fb61ff75803ada4a9071b565f4f4",
+    "stage": "COMPLETE",
+    "successes": 622,
+    "verified": null
+   },
+   "min_free_mib": 8192,
+   "model": "F10850",
+   "phase": "GR1_COLD_REPLAY",
+   "preferred_gpu": null,
+   "protocol_version": "robocasa_gr1-r13b-egl-msaa4-rgba32f-v1",
+   "reason": "eligible for one leased shard",
+   "required_gpu": null,
+   "root": "/home/jmguo/code/LooSkip/Agent/R19B/robocasa_gr1/eval/F10850",
+   "sig": null,
+   "state": "READY",
+   "time": "2026-12-26T22:44:14+08:00"
+  },
+  "F3": {
+   "allowed_gpus": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "committed": 0,
+   "controller_pids": [],
+   "domain": "robocasa_gr1",
+   "exclusive": false,
+   "expected": 1200,
+   "min_free_mib": 15607,
+   "model": "F3",
+   "phase": "PREFLIGHT",
+   "preferred_gpu": null,
+   "reason": "3 epoch EMA not yet exported",
+   "required_gpu": null,
+   "root": "/home/jmguo/code/LooSkip/Agent/R19B/robocasa_gr1/eval/F3",
+   "sig": null,
+   "state": "NEED_WEIGHT",
+   "time": "2026-12-26T22:44:14+08:00"
+  }
+ },
+ "gate": null,
+ "gpu_uuids": [],
+ "heartbeat": "2026-12-26T22:44:14+08:00",
+ "history_controller": {},
+ "issues": [
+  "新协议待双进程冷启动复放",
+  "无可分配空卡，按物理进程和预约复查"
+ ],
+ "jobs": [],
+ "latest": {
+  "file": "update_10850.pt",
+  "sha256": "84d06bbeb16bfe0ef21ea27c67bc2e73df4a33fd10f6204f582c9e6960bb79db",
+  "state": "e62fe22ce285ff539a7c0b5cde0279c1236da24bb39efbb66fe495cac14e98fd",
+  "step": 10850
+ },
+ "long": {
+  "alive": false,
+  "complete": false,
+  "episodes_per_hour": null,
+  "eta_s": null,
+  "expected": 1200,
+  "heartbeat": null,
+  "monitor": null,
+  "phase": null,
+  "pid": null,
+  "remaining": 1200,
+  "sig": null,
+  "source": "/home/jmguo/code/LooSkip/Agent/R19B/robocasa_gr1/eval/F3",
+  "stage": "PENDING",
+  "successes": null,
+  "verified": 0,
+  "why": "",
+  "workers": {}
+ },
+ "merge": {},
+ "milestones": [
+  47032,
+  94064,
+  141096
+ ],
+ "new_updates": 0,
+ "official": {
+  "complete": false,
+  "expected": 1200,
+  "path": "/home/jmguo/code/LooSkip/Agent/R19A/handoff/robocasa_gr1.E_F60.json",
+  "stage": "PENDING",
+  "verified": 0
+ },
+ "permanent": [
+  null,
+  null,
+  null
+ ],
+ "pid": 1881230,
+ "progress": 10850,
+ "protocol": {
+  "cold_verified": false,
+  "compatibility": "Compatible only with R13B official_e_fp32 after the MSAA correction. Original RGBA8 E and F trials excluded.",
+  "compatible_with_A": true,
+  "historical_reuse": false,
+  "may_reuse_legacy": false,
+  "path": "/home/jmguo/code/LooSkip/Agent/R19A/handoff/robocasa_gr1.protocol.json",
+  "renderer": "MuJoCo 3.2.6 EGL 4xMSAA RGBA32F color, native resolve to uint8",
+  "sha256": "30875f369aa31b0be31197523bb9be476aaa42fa9bd99c93524908e5ee278658",
+  "status": "READY",
+  "version": "robocasa_gr1-r13b-egl-msaa4-rgba32f-v1"
+ },
+ "remaining_updates": 130246,
+ "short": {
+  "alive": false,
+  "complete": false,
+  "episodes_per_hour": null,
+  "eta_s": null,
+  "expected": 1200,
+  "heartbeat": null,
+  "monitor": null,
+  "phase": null,
+  "pid": null,
+  "remaining": 1200,
+  "sig": null,
+  "source": "/home/jmguo/code/LooSkip/Agent/R19B/robocasa_gr1/eval/F10850",
+  "stage": "NEED_COLD_REPLAY",
+  "successes": null,
+  "verified": 0,
+  "why": "",
+  "workers": {}
+ },
+ "stage": "WAITING_GPU",
+ "target": 141096,
+ "throughput": null,
+ "training": {},
+ "usage": {}
+}

@@ -1,0 +1,542 @@
+{
+  "total": 36.21093290679984,
+  "by_stage": {
+    "production": 18.715019105010562,
+    "smoke": 0.28690586600038737,
+    "fit": 0.004323992994096544,
+    "repeatA": 0.23840650810135736,
+    "repeatB": 0.2643690388732486,
+    "timing": 0.19903237104415894,
+    "formal": 16.471847844719886,
+    "fit_recheck": 0.002343018386099074,
+    "preflight": 0.02868516167004903
+  },
+  "by_gpu": {
+    "4": 3.3130024607976276,
+    "6": 3.424591315189997,
+    "3": 3.4314352433549034,
+    "0": 3.344332759777705,
+    "7": 3.3562159776025347,
+    "1": 3.28216146296925,
+    "5": 3.3986067571904925,
+    "2": 3.4293908315234716
+  },
+  "union": 26.97973680840598,
+  "processes": [
+    {
+      "pid": 3953938,
+      "gpu": 4,
+      "stage": "production",
+      "start": 1798427364.2567399,
+      "end": 1798427388.126469,
+      "rc": 1,
+      "log": "logs/production-1798427364254260713.log"
+    },
+    {
+      "pid": 125953,
+      "gpu": 6,
+      "stage": "production",
+      "start": 1798427643.8230326,
+      "end": 1798427672.6940763,
+      "rc": 1,
+      "log": "logs/production-1798427643799694265.log"
+    },
+    {
+      "pid": 3002068,
+      "gpu": 3,
+      "stage": "smoke",
+      "start": 1798426681.3715353,
+      "end": 1798426939.585414,
+      "rc": 0,
+      "log": "logs/smoke-1798426681371029246.log"
+    },
+    {
+      "pid": 3422385,
+      "gpu": 0,
+      "stage": "production",
+      "start": 1798426948.6679263,
+      "end": 1798432490.6091347,
+      "rc": 0,
+      "log": "logs/production-1798426948667395476.log"
+    },
+    {
+      "pid": 3422384,
+      "gpu": 7,
+      "stage": "production",
+      "start": 1798426948.6669526,
+      "end": 1798432517.156609,
+      "rc": 0,
+      "log": "logs/production-1798426948666414529.log"
+    },
+    {
+      "pid": 3002065,
+      "gpu": 6,
+      "stage": "smoke",
+      "start": 1798426681.3686984,
+      "end": 1798426939.585414,
+      "rc": 0,
+      "log": "logs/smoke-1798426681368110141.log"
+    },
+    {
+      "pid": 814599,
+      "gpu": 1,
+      "stage": "production",
+      "start": 1798432449.6163888,
+      "end": 1798432628.0247912,
+      "rc": 0,
+      "log": "logs/production-1798428178716092824.log"
+    },
+    {
+      "pid": 3002067,
+      "gpu": 5,
+      "stage": "smoke",
+      "start": 1798426681.3706105,
+      "end": 1798426939.585414,
+      "rc": 0,
+      "log": "logs/smoke-1798426681370127511.log"
+    },
+    {
+      "pid": 1349000,
+      "gpu": 2,
+      "stage": "production",
+      "start": 1798431941.2403493,
+      "end": 1798432639.310034,
+      "rc": 0,
+      "log": "logs/production-1798431890952009814.log"
+    },
+    {
+      "pid": 2030890,
+      "gpu": 6,
+      "stage": "production",
+      "start": 1798432443.1043646,
+      "end": 1798432639.6619828,
+      "rc": 0,
+      "log": "logs/production-1798432402849823415.log"
+    },
+    {
+      "pid": 643957,
+      "gpu": 4,
+      "stage": "production",
+      "start": 1798432445.7804203,
+      "end": 1798432644.2703648,
+      "rc": 0,
+      "log": "logs/production-1798428044023616965.log"
+    },
+    {
+      "pid": 3422386,
+      "gpu": 6,
+      "stage": "production",
+      "start": 1798426948.66895,
+      "end": 1798432649.740259,
+      "rc": 0,
+      "log": "logs/production-1798426948668365541.log"
+    },
+    {
+      "pid": 3422383,
+      "gpu": 4,
+      "stage": "production",
+      "start": 1798426948.6659338,
+      "end": 1798432653.692834,
+      "rc": 0,
+      "log": "logs/production-1798426948665356966.log"
+    },
+    {
+      "pid": 3002066,
+      "gpu": 2,
+      "stage": "smoke",
+      "start": 1798426681.369694,
+      "end": 1798426939.585414,
+      "rc": 0,
+      "log": "logs/smoke-1798426681369206985.log"
+    },
+    {
+      "pid": 88456,
+      "gpu": 3,
+      "stage": "production",
+      "start": 1798427618.8845627,
+      "end": 1798432675.5605955,
+      "rc": 0,
+      "log": "logs/production-1798427618883856009.log"
+    },
+    {
+      "pid": 2805718,
+      "gpu": 3,
+      "stage": "production",
+      "start": 1798431944.3324442,
+      "end": 1798432680.4965665,
+      "rc": 0,
+      "log": "logs/production-1798429773628042153.log"
+    },
+    {
+      "pid": 2008384,
+      "gpu": 7,
+      "stage": "production",
+      "start": 1798432441.11241,
+      "end": 1798432687.5445755,
+      "rc": 0,
+      "log": "logs/production-1798432390837370863.log"
+    },
+    {
+      "pid": 3422387,
+      "gpu": 2,
+      "stage": "production",
+      "start": 1798426948.6702938,
+      "end": 1798432695.796557,
+      "rc": 0,
+      "log": "logs/production-1798426948669646676.log"
+    },
+    {
+      "pid": 3422382,
+      "gpu": 1,
+      "stage": "production",
+      "start": 1798426948.6648326,
+      "end": 1798432698.6111114,
+      "rc": 0,
+      "log": "logs/production-1798426948664108736.log"
+    },
+    {
+      "pid": 3422388,
+      "gpu": 5,
+      "stage": "production",
+      "start": 1798426948.671395,
+      "end": 1798432727.1764615,
+      "rc": 0,
+      "log": "logs/production-1798426948670829600.log"
+    },
+    {
+      "pid": 2051897,
+      "gpu": 5,
+      "stage": "production",
+      "start": 1798432686.4741514,
+      "end": 1798432729.288464,
+      "rc": 0,
+      "log": "logs/production-1798432415113214587.log"
+    },
+    {
+      "pid": 2030947,
+      "gpu": 3,
+      "stage": "production",
+      "start": 1798432734.6404204,
+      "end": 1798432777.3244221,
+      "rc": 0,
+      "log": "logs/production-1798432402875374355.log"
+    },
+    {
+      "pid": 2008385,
+      "gpu": 0,
+      "stage": "production",
+      "start": 1798432441.1208441,
+      "end": 1798432792.3979442,
+      "rc": 0,
+      "log": "logs/production-1798432390838798229.log"
+    },
+    {
+      "pid": 2976667,
+      "gpu": 2,
+      "stage": "fit",
+      "start": 1798432949.5321662,
+      "end": 1798432965.098541,
+      "rc": 0,
+      "log": "logs/fit-1798432949531524528.log"
+    },
+    {
+      "pid": 3006103,
+      "gpu": 6,
+      "stage": "repeatA",
+      "start": 1798432965.6554537,
+      "end": 1798433096.2485774,
+      "rc": 0,
+      "log": "logs/repeatA-1798432965654958609.log"
+    },
+    {
+      "pid": 3006106,
+      "gpu": 3,
+      "stage": "repeatA",
+      "start": 1798432965.6583524,
+      "end": 1798433099.5308893,
+      "rc": 0,
+      "log": "logs/repeatA-1798432965657836802.log"
+    },
+    {
+      "pid": 3006102,
+      "gpu": 4,
+      "stage": "repeatA",
+      "start": 1798432965.6545012,
+      "end": 1798433108.747841,
+      "rc": 0,
+      "log": "logs/repeatA-1798432965653991115.log"
+    },
+    {
+      "pid": 3006104,
+      "gpu": 5,
+      "stage": "repeatA",
+      "start": 1798432965.6564558,
+      "end": 1798433115.5603633,
+      "rc": 0,
+      "log": "logs/repeatA-1798432965655985249.log"
+    },
+    {
+      "pid": 3006105,
+      "gpu": 7,
+      "stage": "repeatA",
+      "start": 1798432965.6573842,
+      "end": 1798433115.6746035,
+      "rc": 0,
+      "log": "logs/repeatA-1798432965656905950.log"
+    },
+    {
+      "pid": 3006107,
+      "gpu": 0,
+      "stage": "repeatA",
+      "start": 1798432965.6594076,
+      "end": 1798433116.4427097,
+      "rc": 0,
+      "log": "logs/repeatA-1798432965658912595.log"
+    },
+    {
+      "pid": 3257304,
+      "gpu": 5,
+      "stage": "repeatB",
+      "start": 1798433116.8860226,
+      "end": 1798433242.2084227,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116885529561.log"
+    },
+    {
+      "pid": 3257308,
+      "gpu": 0,
+      "stage": "repeatB",
+      "start": 1798433116.8900204,
+      "end": 1798433246.2122805,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116889526071.log"
+    },
+    {
+      "pid": 3257305,
+      "gpu": 4,
+      "stage": "repeatB",
+      "start": 1798433116.8870032,
+      "end": 1798433249.100503,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116886479505.log"
+    },
+    {
+      "pid": 3257309,
+      "gpu": 1,
+      "stage": "repeatB",
+      "start": 1798433116.8909671,
+      "end": 1798433251.3537083,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116890461998.log"
+    },
+    {
+      "pid": 3257303,
+      "gpu": 6,
+      "stage": "repeatB",
+      "start": 1798433116.8850067,
+      "end": 1798433254.1642914,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116884326893.log"
+    },
+    {
+      "pid": 3257306,
+      "gpu": 7,
+      "stage": "repeatB",
+      "start": 1798433116.8880966,
+      "end": 1798433261.6523495,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116887565300.log"
+    },
+    {
+      "pid": 3257307,
+      "gpu": 3,
+      "stage": "repeatB",
+      "start": 1798433116.889066,
+      "end": 1798433265.2531672,
+      "rc": 0,
+      "log": "logs/repeatB-1798433116888562621.log"
+    },
+    {
+      "pid": 3006101,
+      "gpu": 2,
+      "stage": "timing",
+      "start": 1798432965.6529582,
+      "end": 1798433682.169494,
+      "rc": 0,
+      "log": "logs/timing-1798432965652384264.log"
+    },
+    {
+      "pid": 91162,
+      "gpu": 0,
+      "stage": "formal",
+      "start": 1798436847.7337518,
+      "end": 1798437245.573864,
+      "rc": 0,
+      "log": "logs/formal-1798436847732275055.log"
+    },
+    {
+      "pid": 3527948,
+      "gpu": 5,
+      "stage": "formal",
+      "start": 1798433267.3487055,
+      "end": 1798439179.1883821,
+      "rc": 0,
+      "log": "logs/formal-1798433267347642754.log"
+    },
+    {
+      "pid": 829361,
+      "gpu": 5,
+      "stage": "formal",
+      "start": 1798437298.4134252,
+      "end": 1798439179.1888702,
+      "rc": 0,
+      "log": "logs/formal-1798437298412612766.log"
+    },
+    {
+      "pid": 3527953,
+      "gpu": 0,
+      "stage": "formal",
+      "start": 1798433267.3574448,
+      "end": 1798439183.1197999,
+      "rc": 0,
+      "log": "logs/formal-1798433267356762345.log"
+    },
+    {
+      "pid": 4296,
+      "gpu": 2,
+      "stage": "formal",
+      "start": 1798433779.6425416,
+      "end": 1798439186.2925613,
+      "rc": 0,
+      "log": "logs/formal-1798433779641273248.log"
+    },
+    {
+      "pid": 829405,
+      "gpu": 6,
+      "stage": "formal",
+      "start": 1798437298.415573,
+      "end": 1798439190.7366035,
+      "rc": 0,
+      "log": "logs/formal-1798437298414012993.log"
+    },
+    {
+      "pid": 3527949,
+      "gpu": 3,
+      "stage": "formal",
+      "start": 1798433267.3500245,
+      "end": 1798439193.2046475,
+      "rc": 0,
+      "log": "logs/formal-1798433267349452480.log"
+    },
+    {
+      "pid": 68456,
+      "gpu": 1,
+      "stage": "formal",
+      "start": 1798436835.3090076,
+      "end": 1798439193.2050765,
+      "rc": 0,
+      "log": "logs/formal-1798436835308093488.log"
+    },
+    {
+      "pid": 3527950,
+      "gpu": 1,
+      "stage": "formal",
+      "start": 1798433267.3522675,
+      "end": 1798439198.7245142,
+      "rc": 0,
+      "log": "logs/formal-1798433267350566957.log"
+    },
+    {
+      "pid": 3527951,
+      "gpu": 4,
+      "stage": "formal",
+      "start": 1798433267.3550835,
+      "end": 1798439213.8302028,
+      "rc": 0,
+      "log": "logs/formal-1798433267353153018.log"
+    },
+    {
+      "pid": 4077220,
+      "gpu": 2,
+      "stage": "formal",
+      "start": 1798433685.264946,
+      "end": 1798439284.562166,
+      "rc": 0,
+      "log": "logs/formal-1798433685264295616.log"
+    },
+    {
+      "pid": 3527952,
+      "gpu": 7,
+      "stage": "formal",
+      "start": 1798433267.3562672,
+      "end": 1798439316.0746915,
+      "rc": 0,
+      "log": "logs/formal-1798433267355697930.log"
+    },
+    {
+      "pid": 3527943,
+      "gpu": 6,
+      "stage": "formal",
+      "start": 1798433267.3470364,
+      "end": 1798439351.196936,
+      "rc": 0,
+      "log": "logs/formal-1798433267346308679.log"
+    },
+    {
+      "pid": 25352,
+      "gpu": 6,
+      "stage": "fit_recheck",
+      "start": 1798439519.3213472,
+      "end": 1798439527.7562134,
+      "rc": 0,
+      "log": "logs/fit_recheck-1798439519320524932.log"
+    },
+    {
+      "pid": 2683176,
+      "gpu": 3,
+      "stage": "preflight",
+      "start": 1798426491.0,
+      "end": 1798426594.266582,
+      "rc": 0,
+      "log": "logs/preflight3.log"
+    },
+    {
+      "pid": 3002068,
+      "gpu": 3,
+      "stage": "production",
+      "start": 1798426939.585414,
+      "end": 1798429724.04871,
+      "rc": 0,
+      "log": "logs/smoke-1798426681371029246.log"
+    },
+    {
+      "pid": 3002065,
+      "gpu": 6,
+      "stage": "production",
+      "start": 1798426939.585414,
+      "end": 1798432525.1445687,
+      "rc": 0,
+      "log": "logs/smoke-1798426681368110141.log"
+    },
+    {
+      "pid": 3002067,
+      "gpu": 5,
+      "stage": "production",
+      "start": 1798426939.585414,
+      "end": 1798432628.7478187,
+      "rc": 0,
+      "log": "logs/smoke-1798426681370127511.log"
+    },
+    {
+      "pid": 3002066,
+      "gpu": 2,
+      "stage": "production",
+      "start": 1798426939.585414,
+      "end": 1798432662.0484967,
+      "rc": 0,
+      "log": "logs/smoke-1798426681369206985.log"
+    }
+  ],
+  "unclosed": [],
+  "note": "Process wall hours including startup. Preflight approximate. Union merges overlapping same-card leases. In-flight or incomplete process records excluded."
+}

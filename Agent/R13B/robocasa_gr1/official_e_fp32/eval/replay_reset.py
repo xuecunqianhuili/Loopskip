@@ -32,7 +32,7 @@ def take(idx,obs,text,info):
         fields[k]=[a.dtype.str,list(a.shape),hashlib.sha256(a.tobytes()).hexdigest()]
     scene=dict(info,instruction=str(text),fields=fields,initial_obs=L.digest(fields))
     L.seal(base/'checks/replay.json',dict(scene=scene,redraws=96,scored=False,trial='003-001'))
-    print('fixed-reset byte-identical',idx,scene['initial_id'],report['latest_rgb']['sha256'],flush=True)
+    print('fixed-reset byte-identical',idx,scene['initial_id'],info['frame_evidence']['latest_rgb']['sha256'],flush=True)
     raise Captured
 sim._frame_evidence=frame
 os.environ.pop('R13_RENDER_AUDIT',None)

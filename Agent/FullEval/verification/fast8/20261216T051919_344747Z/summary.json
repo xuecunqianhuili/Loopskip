@@ -1,0 +1,191 @@
+{
+  "name": "fast8",
+  "mode": "partial",
+  "started": "2026-12-16T05:19:19.344747+00:00",
+  "finished": "2026-12-16T05:19:29.910550+00:00",
+  "output": "/home/jmguo/code/LooSkip/Agent/FullEval/verification/fast8/20261216T051919_344747Z",
+  "complete_verified": false,
+  "reached_1970": null,
+  "plan_ok": true,
+  "summary_ok": false,
+  "deployment_files_rehashed": false,
+  "plan": "/home/jmguo/code/LooSkip/Agent/FullEval/plans/fast8.json",
+  "planned_batch_wait_ms": 15,
+  "verified_task_summaries": 20,
+  "n_databases": 20,
+  "n_native_submissions": 1000,
+  "framework_errors": 0,
+  "unresolved_framework_errors": 0,
+  "duplicate_submissions": 0,
+  "issues": {
+    "pending": 61
+  },
+  "issue_codes": {
+    "task_json_missing": 20,
+    "database_missing": 20,
+    "missing": 20,
+    "summary_missing": 1
+  },
+  "total": {
+    "expected": 2000,
+    "success": 870,
+    "fail": 130,
+    "missing": 1000,
+    "sql_valid": 1000,
+    "export_ok": 1000,
+    "trace_ok": 1000,
+    "verified": 1000,
+    "physical_steps": 195079,
+    "replans": 24782,
+    "hash_match": 1000,
+    "hash_mismatch": 0,
+    "both_success": 851,
+    "new_failure": 113,
+    "rescue": 19,
+    "both_fail": 17
+  },
+  "suites": {
+    "libero_spatial": {
+      "expected": 500,
+      "success": 225,
+      "fail": 25,
+      "missing": 250,
+      "sql_valid": 250,
+      "export_ok": 250,
+      "trace_ok": 250,
+      "verified": 250,
+      "physical_steps": 31808,
+      "replans": 4065,
+      "hash_match": 250,
+      "hash_mismatch": 0,
+      "both_success": 223,
+      "new_failure": 22,
+      "rescue": 2,
+      "both_fail": 3
+    },
+    "libero_object": {
+      "expected": 500,
+      "success": 244,
+      "fail": 6,
+      "missing": 250,
+      "sql_valid": 250,
+      "export_ok": 250,
+      "trace_ok": 250,
+      "verified": 250,
+      "physical_steps": 34437,
+      "replans": 4406,
+      "hash_match": 250,
+      "hash_mismatch": 0,
+      "both_success": 242,
+      "new_failure": 6,
+      "rescue": 2,
+      "both_fail": 0
+    },
+    "libero_goal": {
+      "expected": 500,
+      "success": 204,
+      "fail": 46,
+      "missing": 250,
+      "sql_valid": 250,
+      "export_ok": 250,
+      "trace_ok": 250,
+      "verified": 250,
+      "physical_steps": 41482,
+      "replans": 5273,
+      "hash_match": 250,
+      "hash_mismatch": 0,
+      "both_success": 199,
+      "new_failure": 43,
+      "rescue": 5,
+      "both_fail": 3
+    },
+    "libero_10": {
+      "expected": 500,
+      "success": 197,
+      "fail": 53,
+      "missing": 250,
+      "sql_valid": 250,
+      "export_ok": 250,
+      "trace_ok": 250,
+      "verified": 250,
+      "physical_steps": 87352,
+      "replans": 11038,
+      "hash_match": 250,
+      "hash_mismatch": 0,
+      "both_success": 187,
+      "new_failure": 42,
+      "rescue": 10,
+      "both_fail": 11
+    }
+  },
+  "H": 8,
+  "E": 8,
+  "run_config": {
+    "checkpoint": [
+      "/home/jmguo/code/LooSkip/outputs/wam_libero/h8_e8_stage1_skip7/final.pt",
+      2763419229,
+      1797322518045191783
+    ],
+    "official": false,
+    "action_loops": 4,
+    "router": [
+      "/home/jmguo/code/LooSkip/outputs/wam_libero/h8_e8_stage2_routers/joint.pt",
+      3045547,
+      1797325498059812562
+    ],
+    "dataset_stats": [
+      "/home/jmguo/code/LooSkip/data/prepared/libero/dataset_stats.json",
+      972,
+      1797233579624789908
+    ],
+    "vae": [
+      "/home/jmguo/code/video-prediction-policy-2/weights/checkpoints/Wan2.1-I2V-14B-480P/Wan2.1_VAE.pth",
+      507609880,
+      1793092331737008394
+    ],
+    "wan": "checkpoints/Wan2.1-T2V-1.3B",
+    "text_cache": "data/prepared/libero/text",
+    "mode": "router",
+    "steps": 2,
+    "video_mode": "auto",
+    "decision_mode": "error_threshold",
+    "epsilon": [
+      0.14,
+      0.28
+    ],
+    "video_threshold": 0.12,
+    "cost_lambda": 0.0,
+    "contact_weight": 25.0,
+    "gripper_weight": 5.0,
+    "oracle_family": "joint",
+    "rolling_noise": false,
+    "backend": "eager",
+    "seed": 42,
+    "trials": 50,
+    "max_steps": null,
+    "tag": "fast8"
+  },
+  "runtime": {
+    "version": "0.8.1.dev3+ga7d3f9d7f",
+    "envs_per_gpu": 4,
+    "max_batch_size": 4,
+    "timing": "batch_wall",
+    "fast_render": true,
+    "reused_render_assets": true
+  },
+  "request_batch_histogram": {
+    "1": 20416,
+    "3": 414,
+    "2": 3952
+  },
+  "predict_batch_histogram": {
+    "1": 20416,
+    "3": 138,
+    "2": 1976
+  },
+  "predict_batch_mean": 1.0999556147359077,
+  "batch_scope": "predict_batch includes all persisted calls, request_batch only selected episodes",
+  "unselected_trace_files": 0,
+  "counted_from": "First valid episode_results submission by sequential task DB mtime_ns, rowid",
+  "caveat": "Full pre-action simulator state and original policy chunk not stored. Hash pairing uses recorded initial_state_sha256. Post-action state, commands, step flags, route metadata and first grip at each replan are audited."
+}
